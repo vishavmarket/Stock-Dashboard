@@ -8,10 +8,12 @@ import yfinance as yf
 # SETTINGS - change only the numbers in this block
 # =====================================================================
 MIN_PRICE = 10               # rupees: ignore stocks priced below this for rankings
-MIN_AVG_VALUE_CR = 7         # rupees crore: minimum 20-day average daily value for rankings
+MIN_AVG_VALUE_CR = 7         # rupees crore: minimum average daily value for rankings
 VALUE_DAYS = 20              # trading days used for average traded value
 RS_CUTOFF = 80               # top 20% = RS rating of 80 or above
 NEAR_HIGH_PCT = 20           # "near 52-week high" = within 20% of it
+NEAR_3M_HIGH_PCT = 20        # "near 3-month high" = within 20% of it
+HIGH_3M_DAYS = 63            # trading days in the 3-month high window
 MIN_GROUP_SIZE = 4           # sectors/industries with fewer eligible stocks are ignored
 HISTORY_DAYS = 5             # trading days of history (RS and group performance)
 SCREEN_HISTORY_DAYS = 21     # trading days of screen history (about one month)
@@ -52,7 +54,8 @@ TREND_COLS = ["50 DMA", "200 DMA", "Above 50 DMA", "Above 200 DMA", "50 Above 20
               "200 DMA Rising", "52W Low", "% Above 52W Low", "Volume Ratio 5D/50D",
               "Swing Setup", "RS 3M Rank"]
 SCREEN_TREND_COLS = ["150 DMA", "Market Cap (Cr)", "Stage 2 Screen", "20% Month Screen"]
-STOCK_COLS = BASE_STOCK_COLS + TREND_COLS + SCREEN_TREND_COLS + ["1D %"]
+STOCK_COLS = (BASE_STOCK_COLS + TREND_COLS + SCREEN_TREND_COLS
+              + ["1D %", "3M High", "% From 3M High", "Within 20% of 3M High"])
 
 SCREEN_COLS = ["Symbol", "Company Name", "Sector", "Industry", "Price",
                "% From 52W High", "Within 20% of High", "RS 3M", "RS 1Y",
@@ -63,7 +66,8 @@ SCREEN_COLS = ["Symbol", "Company Name", "Sector", "Industry", "Price",
 GROUP_MID = (["Stocks"]
              + [f"Median {p} %" for p in PERIOD_LABELS]
              + ["Median % From 52W High", "Within 20% of High (count)",
-                "% Within 20% of High", "Top 20% RS (count)"]
+                "% Within 20% of High", "Within 20% of 3M High (count)",
+                "% Within 20% of 3M High", "Top 20% RS (count)"]
              + [f"RS {p}" for p in PERIOD_LABELS]
              + ["RS 1Y", "Top 20% Group", "Rank", "RS 3M Rank"])
 SECTOR_COLS = ["Sector"] + GROUP_MID
@@ -71,7 +75,7 @@ INDUSTRY_COLS = ["Industry Key", "Sector", "Industry"] + GROUP_MID
 
 GROUP_PERF_COLS = (["Date", "Level", "Key", "Group", "Sector", "Industry", "Stocks"]
                    + [f"Median {p} %" for p in GROUP_RETURNS]
-                   + ["% Within 20% of High"])
+                   + ["% Within 20% of High", "% Within 20% of 3M High"])
 
 
 def positive_number(value):
@@ -205,6 +209,7 @@ def stock_row(code, df, as_of):
     volume = d["Volume"].astype(float)
     price = float(close.iloc[-1])
     high_52 = float(high.tail(252).max())
+    high_3m = float(high.tail(HIGH_3M_DAYS).max())
     low_52 = float(low.tail(252).min())
     value = float((close * volume).tail(VALUE_DAYS).mean())
 
@@ -230,6 +235,8 @@ def stock_row(code, df, as_of):
         "Price": round(price, 2),
         "52W High": round(high_52, 2),
         "% From 52W High": round((price / high_52 - 1) * 100, 2),
+        "3M High": round(high_3m, 2),
+        "% From 3M High": round((price / high_3m - 1) * 100, 2),
         "Avg Value (Cr, 20D)": round(value / 1e7, 2),
         "Fresh": (as_of - last_date).days <= 5,
         "52W Low": round(low_52, 2),
@@ -267,9 +274,9 @@ def build_stocks(as_of):
             rows.append(row)
     t = meta.merge(pd.DataFrame(rows), on="Yahoo Code", how="left")
 
-    numeric = (["Price", "52W High", "% From 52W High", "Avg Value (Cr, 20D)",
-                "52W Low", "% Above 52W Low", "50 DMA", "150 DMA", "200 DMA",
-                "Volume Ratio 5D/50D", "Market Cap (Cr)"]
+    numeric = (["Price", "52W High", "% From 52W High", "3M High", "% From 3M High",
+                "Avg Value (Cr, 20D)", "52W Low", "% Above 52W Low", "50 DMA",
+                "150 DMA", "200 DMA", "Volume Ratio 5D/50D", "Market Cap (Cr)"]
                + [f"{p} %" for p in GROUP_RETURNS]
                + [f"{p} %" for p in PERIOD_LABELS])
     for col in numeric:
@@ -281,6 +288,7 @@ def build_stocks(as_of):
 
     t["Passes Filters"] = np.where(ok, "Yes", "No")
     t["Within 20% of High"] = np.where(ok & (t["% From 52W High"] >= -NEAR_HIGH_PCT), "Yes", "No")
+    t["Within 20% of 3M High"] = np.where(ok & (t["% From 3M High"] >= -NEAR_3M_HIGH_PCT), "Yes", "No")
     for p in PERIOD_LABELS:
         t[f"RS {p}"] = percentile(t[f"{p} %"], ok).round(1)
     t["RS 1Y"] = sum(w * t[f"RS {p}"] for p, w in WEIGHTS.items()).round(1)
@@ -332,6 +340,7 @@ def build_stocks(as_of):
 def build_groups(t, ok, keys):
     src = t[ok].copy()
     src["Within"] = (src["Within 20% of High"] == "Yes").astype(int)
+    src["Within3"] = (src["Within 20% of 3M High"] == "Yes").astype(int)
     src["Top"] = (src["Top 20% RS"] == "Yes").astype(int)
 
     agg = {"Stocks": ("Symbol", "count")}
@@ -339,11 +348,13 @@ def build_groups(t, ok, keys):
         agg[f"Median {p} %"] = (f"{p} %", "median")
     agg["Median % From 52W High"] = ("% From 52W High", "median")
     agg["Within 20% of High (count)"] = ("Within", "sum")
+    agg["Within 20% of 3M High (count)"] = ("Within3", "sum")
     agg["Top 20% RS (count)"] = ("Top", "sum")
 
     g = src.groupby(keys).agg(**agg).reset_index()
     g = g[g["Stocks"] >= MIN_GROUP_SIZE].copy()
     g["% Within 20% of High"] = (g["Within 20% of High (count)"] / g["Stocks"] * 100).round(1)
+    g["% Within 20% of 3M High"] = (g["Within 20% of 3M High (count)"] / g["Stocks"] * 100).round(1)
     for p in PERIOD_LABELS:
         g[f"RS {p}"] = (g[f"Median {p} %"].rank(pct=True) * 100).round(1)
     g["RS 1Y"] = sum(w * g[f"RS {p}"] for p, w in WEIGHTS.items()).round(1)
@@ -359,10 +370,11 @@ def build_groups(t, ok, keys):
 def build_group_performance(t, ok, day):
     src = t[ok].copy()
     src["Near"] = (src["Within 20% of High"] == "Yes").astype(int)
+    src["Near3"] = (src["Within 20% of 3M High"] == "Yes").astype(int)
     frames = []
     for level in ["Sector", "Industry"]:
         keys = ["Sector"] if level == "Sector" else ["Sector", "Industry"]
-        agg = {"Stocks": ("Symbol", "count"), "Near": ("Near", "sum")}
+        agg = {"Stocks": ("Symbol", "count"), "Near": ("Near", "sum"), "Near3": ("Near3", "sum")}
         for p in GROUP_RETURNS:
             agg[f"Median {p} %"] = (f"{p} %", "median")
         g = src.groupby(keys).agg(**agg).reset_index()
@@ -377,6 +389,7 @@ def build_group_performance(t, ok, day):
         g["Level"] = level
         g["Date"] = day
         g["% Within 20% of High"] = g["Near"] / g["Stocks"] * 100
+        g["% Within 20% of 3M High"] = g["Near3"] / g["Stocks"] * 100
         frames.append(g)
     out = pd.concat(frames, ignore_index=True)
     return out[GROUP_PERF_COLS]
@@ -443,6 +456,7 @@ pd.DataFrame({"Symbols with no price data": no_data.values}).to_csv("failed.csv"
 
 print("Eligible stocks:", int((latest_stocks["Passes Filters"] == "Yes").sum()))
 print("Top 20% RS stocks:", int((latest_stocks["Top 20% RS"] == "Yes").sum()))
+print("Within 20% of 3-month high:", int((latest_stocks["Within 20% of 3M High"] == "Yes").sum()))
 print("Swing setups today:", int((latest_stocks["Swing Setup"] == "Yes").sum()))
 print("Stage 2 screen today:", int((latest_stocks["Stage 2 Screen"] == "Yes").sum()))
 print("20% in one month screen today:", int((latest_stocks["20% Month Screen"] == "Yes").sum()))
