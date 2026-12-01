@@ -1,0 +1,12 @@
+{
+  "name": "NSE Market Strength",
+  "short_name": "NSE Strength",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdfcf7",
+  "theme_color": "#1f4d3c",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
