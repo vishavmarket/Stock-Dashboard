@@ -1,89 +1,4 @@
 Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of High,RS 3M,RS 1Y,Above 50 DMA,Above 200 DMA,50 Above 200,200 DMA Rising,Volume Ratio 5D/50D,Swing Setup,1M %,"Avg Value (Cr, 20D)",Market Cap (Cr),150 DMA,Stage 2 Screen,20% Month Screen
-2026-10-30,BHAGERIA,Bhageria Indust.,Chemicals,Chemicals & Petrochemicals,362.45,-12.83,Yes,99.5,96.1,Yes,Yes,Yes,Yes,1.99,Yes,-4.08,9.29,1582.0,231.67,Yes,No
-2026-10-30,NAVINFLUOR,Navin Fluorine International Ltd,Chemicals,Chemicals & Petrochemicals,8672.1,-3.01,Yes,86.3,85.1,Yes,Yes,Yes,Yes,2.15,Yes,5.41,114.19,44515.0,7556.01,Yes,No
-2026-10-30,OAL,Oriental Aromat.,Chemicals,Chemicals & Petrochemicals,569.3,-11.74,Yes,97.9,95.2,Yes,Yes,Yes,Yes,0.4,Yes,5.07,15.99,1916.0,386.24,Yes,No
-2026-10-30,VALIANTORG,Valiant Organics,Chemicals,Chemicals & Petrochemicals,418.2,-17.19,Yes,98.8,91.5,Yes,Yes,Yes,Yes,1.09,No,3.36,7.15,1172.0,317.31,Yes,No
-2026-10-30,MBAPL,M B Agro Prod.,Chemicals,Fertilizers & Agrochemicals,177.11,-1.42,Yes,76.9,87.5,Yes,Yes,Yes,Yes,1.15,No,6.16,13.87,7760.0,135.49,Yes,No
-2026-10-30,KRISHANA,Krishana Phosch.,Chemicals,Fertilizers & Agrochemicals,228.55,-0.63,Yes,91.8,94.4,Yes,Yes,Yes,Yes,1.06,Yes,23.41,23.39,7065.0,157.76,Yes,No
-2026-10-30,WSTCSTPAPR,West Coast Paper,Forest Materials,"Paper, Forest & Jute Products",815.45,-16.62,Yes,97.1,94.8,Yes,Yes,Yes,Yes,0.52,No,15.92,94.18,5386.0,582.58,Yes,No
-2026-10-30,SGMART,SG Mart,Metals & Mining,Metals & Minerals Trading,856.35,-6.28,Yes,90.1,93.2,Yes,Yes,Yes,Yes,4.44,Yes,13.28,67.55,10796.0,662.4,Yes,No
-2026-10-30,BOSCHLTD,Bosch,Automobile and Auto Components,Auto Components,47200.0,-5.6,Yes,84.0,79.7,Yes,Yes,Yes,Yes,0.9,Yes,3.28,102.7,139222.0,41270.55,No,No
-2026-10-30,SONACOMS,Sona BLW Precis.,Automobile and Auto Components,Auto Components,890.5,-0.95,Yes,85.6,89.2,Yes,Yes,Yes,Yes,2.69,Yes,9.18,267.02,55709.0,689.49,Yes,No
-2026-10-30,LUMAXTECH,Lumax Auto Tech.,Automobile and Auto Components,Auto Components,2022.7,-7.64,Yes,94.6,87.9,Yes,Yes,Yes,Yes,2.05,Yes,0.55,38.84,13786.0,1746.82,Yes,No
-2026-10-30,SSWL,Steel Str. Wheel,Automobile and Auto Components,Auto Components,493.65,-11.39,Yes,99.1,98.3,Yes,Yes,Yes,Yes,3.23,Yes,23.56,205.62,7763.0,284.75,Yes,Yes
-2026-10-30,KROSS,Kross Ltd,Automobile and Auto Components,Auto Components,280.4,-14.09,Yes,97.0,89.6,Yes,Yes,Yes,Yes,0.91,Yes,7.09,91.44,1851.0,209.09,Yes,No
-2026-10-30,ATHERENERG,Ather Energy,Automobile and Auto Components,Automobiles,1756.0,-1.6,Yes,96.4,97.1,Yes,Yes,Yes,Yes,1.59,Yes,24.8,590.27,69763.0,1214.02,Yes,Yes
-2026-10-30,SKYGOLD,Sky Gold & Diam.,Consumer Durables,Consumer Durables,883.2,-18.52,Yes,96.0,97.0,Yes,Yes,Yes,Yes,2.55,No,7.6,236.84,13678.0,638.22,Yes,No
-2026-10-30,NILKAMAL,Nilkamal Ltd,Consumer Durables,Consumer Durables,1948.7,-9.34,Yes,81.3,81.5,Yes,Yes,Yes,Yes,2.31,Yes,2.62,10.11,2918.0,1551.19,Yes,No
-2026-10-30,THELEELA,Leela Palaces Hotels,Consumer Services,Leisure Services,634.25,-2.48,Yes,95.2,89.5,Yes,Yes,Yes,Yes,1.09,Yes,18.86,43.94,21181.0,489.65,Yes,No
-2026-10-30,ORIENTHOT,Oriental Hotels,Consumer Services,Leisure Services,160.86,-1.04,Yes,88.7,86.0,Yes,Yes,Yes,Yes,0.43,Yes,15.44,16.49,2873.0,123.2,Yes,No
-2026-10-30,WESTLIFE,Westlife Food,Consumer Services,Leisure Services,593.8,-6.64,Yes,89.1,75.4,Yes,Yes,Yes,Yes,1.04,Yes,-0.47,36.05,9217.0,513.03,No,No
-2026-10-30,ETERNAL,Eternal,Consumer Services,Retailing,343.65,-0.82,Yes,80.7,75.5,Yes,Yes,Yes,Yes,1.0,Yes,4.82,914.46,316597.0,285.69,No,No
-2026-10-30,MEESHO,Meesho,Consumer Services,Retailing,223.01,-12.34,Yes,89.5,,Yes,Yes,Yes,Yes,0.45,Yes,-0.09,418.59,103292.0,193.09,No,No
-2026-10-30,LENSKART,Lenskart Solut.,Consumer Services,Retailing,678.2,-6.46,Yes,88.4,,Yes,Yes,Yes,Yes,0.53,Yes,0.53,282.82,117497.0,574.26,No,No
-2026-10-30,NAZARA,Nazara Technolo.,"Media, Entertainment & Publication",Entertainment,398.8,-5.03,Yes,92.8,87.8,Yes,Yes,Yes,Yes,1.02,Yes,2.68,73.47,16294.0,319.09,Yes,No
-2026-10-30,PVRINOX,PVR Inox,"Media, Entertainment & Publication",Entertainment,1495.1,-1.71,Yes,94.2,87.1,Yes,Yes,Yes,Yes,1.57,Yes,25.63,137.83,14383.0,1108.81,Yes,Yes
-2026-10-30,SAREGAMA,Saregama India,"Media, Entertainment & Publication",Entertainment,548.65,-4.5,Yes,74.8,80.2,Yes,Yes,Yes,Yes,1.45,No,11.19,17.4,10532.0,453.96,Yes,No
-2026-10-30,TIPSMUSIC,Tips Music,"Media, Entertainment & Publication",Entertainment,782.05,-3.31,Yes,87.7,83.5,Yes,Yes,Yes,Yes,1.45,Yes,21.9,69.16,9945.0,646.25,Yes,No
-2026-10-30,LOTUSDEV,Sri Lotus,Realty,Realty,245.98,-1.49,Yes,92.2,89.1,Yes,Yes,Yes,Yes,2.89,Yes,14.86,46.3,12022.0,169.25,Yes,No
-2026-10-30,SBC,SBC Exports,Textiles,Textiles & Apparels,66.15,-1.64,Yes,98.6,97.7,Yes,Yes,Yes,Yes,0.89,Yes,20.87,108.9,3150.0,42.71,Yes,No
-2026-10-30,WELSPUNLIV,Welspun Living,Textiles,Textiles & Apparels,219.08,-10.76,Yes,95.7,93.1,Yes,Yes,Yes,Yes,1.37,Yes,-2.72,114.27,20625.0,168.05,Yes,No
-2026-10-30,ICIL,Indo Count Inds.,Textiles,Textiles & Apparels,442.1,-9.02,Yes,80.5,86.8,Yes,Yes,Yes,Yes,0.55,Yes,1.64,15.58,8756.0,373.7,Yes,No
-2026-10-30,NITINSPIN,Nitin Spinners,Textiles,Textiles & Apparels,651.2,-2.37,Yes,90.8,91.6,Yes,Yes,Yes,Yes,0.83,Yes,7.43,7.86,3661.0,539.71,Yes,No
-2026-10-30,PASHUPATI,Pashupati Cotsp.,Textiles,Textiles & Apparels,53.8,-1.38,Yes,98.3,93.2,Yes,Yes,No,Yes,4.21,No,45.17,36.53,2123.0,35.33,No,Yes
-2026-10-30,MANOMAY,Manomay Tex Indi,Textiles,Textiles & Apparels,247.79,-4.65,Yes,87.4,72.0,Yes,Yes,Yes,Yes,1.18,Yes,4.79,7.07,447.0,210.59,No,No
-2026-10-30,CHENNPETRO,Chennai Petroleum Corporation Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,1511.5,-8.38,Yes,92.9,92.4,Yes,Yes,Yes,Yes,0.79,Yes,6.96,513.18,22508.0,1184.15,Yes,No
-2026-10-30,UTTAMSUGAR,Uttam Sug.Mills,Fast Moving Consumer Goods,Agricultural Food & other Products,327.25,-18.39,Yes,97.3,87.0,Yes,Yes,Yes,Yes,0.75,No,12.53,34.62,1248.0,262.39,Yes,No
-2026-10-30,DCMSRIND,DCM Shriram Inds,Fast Moving Consumer Goods,Agricultural Food & other Products,61.11,-65.66,No,98.4,74.3,Yes,Yes,Yes,No,2.06,No,55.34,42.97,532.0,41.43,No,Yes
-2026-10-30,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,324.55,-12.03,Yes,96.5,98.5,Yes,Yes,Yes,Yes,0.53,Yes,12.69,645.13,43641.0,208.71,Yes,No
-2026-10-30,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,461.6,-0.28,Yes,87.3,72.9,Yes,Yes,Yes,Yes,1.46,Yes,13.69,1213.93,459241.0,396.82,No,No
-2026-10-30,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,55.49,-3.12,Yes,88.1,83.2,Yes,Yes,Yes,Yes,1.04,Yes,13.92,120.23,14549.0,44.45,Yes,No
-2026-10-30,PNB,Punjab National Bank,Financial Services,Banks,122.85,-6.46,Yes,80.2,67.9,Yes,Yes,Yes,Yes,1.18,Yes,9.93,246.12,141191.0,110.24,No,No
-2026-10-30,ANANDRATHI,Anand Rathi Wealth Ltd,Financial Services,Capital Markets,2252.0,-1.66,Yes,80.8,81.3,Yes,Yes,Yes,Yes,0.88,Yes,7.41,106.12,37392.0,1974.72,Yes,No
-2026-10-30,GCSL,Gretex Corporate,Financial Services,Capital Markets,767.45,-0.72,Yes,97.4,98.1,Yes,Yes,Yes,Yes,0.59,Yes,15.19,27.3,1919.0,497.49,Yes,No
-2026-10-30,TFCILTD,Tour. Fin. Corp.,Financial Services,Finance,157.92,-2.49,Yes,98.7,97.8,Yes,Yes,Yes,Yes,0.9,Yes,13.68,190.33,7311.0,101.79,Yes,No
-2026-10-30,SGFIN,SG Finserve,Financial Services,Finance,689.0,-7.39,Yes,73.6,81.0,Yes,Yes,Yes,Yes,1.43,No,15.74,55.54,4540.0,610.63,Yes,No
-2026-10-30,DIVISLAB,Divi's Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,9780.0,-0.86,Yes,91.0,88.6,Yes,Yes,Yes,Yes,1.32,Yes,3.7,571.36,259628.0,7660.4,Yes,No
-2026-10-30,ZYDUSLIFE,Zydus Lifesciences Ltd,Healthcare,Pharmaceuticals & Biotechnology,1245.5,-0.27,Yes,82.1,80.6,Yes,Yes,Yes,Yes,1.21,Yes,3.75,165.9,124239.0,1076.62,Yes,No
-2026-10-30,LAURUSLABS,Laurus Labs Ltd,Healthcare,Pharmaceuticals & Biotechnology,2404.47,0.0,Yes,94.9,96.4,Yes,Yes,Yes,Yes,1.39,Yes,21.55,421.27,129917.0,1592.39,Yes,No
-2026-10-30,ACUTAAS,Acutaas Chemical,Healthcare,Pharmaceuticals & Biotechnology,4003.6,-0.71,Yes,90.3,93.2,Yes,Yes,Yes,Yes,4.56,Yes,21.17,311.32,32778.0,3090.04,Yes,Yes
-2026-10-30,GLAND,Gland Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,3095.9,-2.37,Yes,90.4,91.2,Yes,Yes,Yes,Yes,0.78,Yes,3.55,118.18,51087.0,2437.08,Yes,No
-2026-10-30,PPLPHARMA,Piramal Pharma,Healthcare,Pharmaceuticals & Biotechnology,238.91,-0.45,Yes,88.9,84.2,Yes,Yes,Yes,Yes,5.37,Yes,14.27,235.75,31681.0,183.61,Yes,No
-2026-10-30,SAILIFE,Sai Life Sciences Ltd,Healthcare,Pharmaceuticals & Biotechnology,1557.5,-8.22,Yes,87.2,89.3,Yes,Yes,Yes,Yes,0.78,Yes,-0.15,70.56,33093.0,1286.85,Yes,No
-2026-10-30,ALIVUS,Alivus Life,Healthcare,Pharmaceuticals & Biotechnology,1415.3,-5.58,Yes,93.1,89.4,Yes,Yes,Yes,Yes,2.15,Yes,4.31,21.09,17404.0,1190.05,Yes,No
-2026-10-30,SHILPAMED,Shilpa Medicare,Healthcare,Pharmaceuticals & Biotechnology,955.6,-12.73,Yes,98.9,98.9,Yes,Yes,Yes,Yes,0.6,Yes,-9.49,83.83,18690.0,673.46,Yes,No
-2026-10-30,AARTIPHARM,Aarti Pharma,Healthcare,Pharmaceuticals & Biotechnology,872.7,-12.94,Yes,93.2,77.1,Yes,Yes,Yes,Yes,1.56,Yes,-10.29,61.22,7914.0,753.38,No,No
-2026-10-30,SMSPHARMA,SMS Pharma.,Healthcare,Pharmaceuticals & Biotechnology,511.35,-2.6,Yes,95.4,89.8,Yes,Yes,Yes,Yes,1.38,Yes,6.66,28.0,4789.0,402.35,Yes,No
-2026-10-30,APOLLO,Apollo Micro Systems Ltd,Capital Goods,Aerospace & Defense,398.75,-14.47,Yes,75.1,80.8,Yes,Yes,Yes,Yes,2.71,No,-0.96,456.58,14818.0,367.14,Yes,No
-2026-10-30,ROSSTECH,Rossell Techsys Ltd,Capital Goods,Aerospace & Defense,1360.4,-19.93,Yes,97.5,93.7,Yes,Yes,Yes,Yes,0.21,No,-8.19,25.3,5148.0,1087.41,Yes,No
-2026-10-30,BEML,BEML Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",1988.6,-11.86,Yes,83.5,68.8,Yes,Yes,Yes,Yes,0.69,Yes,1.12,39.06,16563.0,1828.83,No,No
-2026-10-30,CPPLUS,Aditya Infotech,Capital Goods,Industrial Manufacturing,3811.5,-17.5,Yes,85.9,92.2,Yes,Yes,Yes,Yes,0.6,No,-0.16,140.59,46758.0,3235.19,Yes,No
-2026-10-30,SYRMA,Syrma SGS Tech.,Capital Goods,Industrial Manufacturing,1625.3,-10.83,Yes,86.9,91.9,Yes,Yes,Yes,Yes,0.92,Yes,-3.98,201.81,31307.0,1319.07,Yes,No
-2026-10-30,SETL,Standard Engineering Technology,Capital Goods,Industrial Manufacturing,395.85,-15.44,Yes,97.2,97.9,Yes,Yes,Yes,Yes,0.85,No,-7.72,28.61,7897.0,257.69,Yes,No
-2026-10-30,RAYMOND,Raymond,Capital Goods,Industrial Manufacturing,1100.2,-17.83,Yes,99.6,98.2,Yes,Yes,Yes,Yes,0.3,No,-7.21,126.33,7339.0,678.54,Yes,No
-2026-10-30,PTCIL,PTC Industries,Capital Goods,Industrial Products,23945.0,-8.2,Yes,94.7,87.6,Yes,Yes,Yes,Yes,0.54,Yes,6.26,75.03,37961.0,19163.67,Yes,No
-2026-10-30,APLAPOLLO,APL Apollo Tubes,Capital Goods,Industrial Products,2165.1,-5.56,Yes,84.7,73.3,Yes,Yes,Yes,Yes,1.89,Yes,-1.07,151.74,60116.0,1980.97,No,No
-2026-10-30,SHYAMMETL,Shyam Metalics,Capital Goods,Industrial Products,1162.9,-6.26,Yes,83.8,81.6,Yes,Yes,Yes,Yes,0.31,Yes,8.28,46.31,32373.0,983.93,Yes,No
-2026-10-30,SUNFLAG,Sunflag Iron,Capital Goods,Industrial Products,391.95,-18.19,Yes,79.9,83.1,Yes,Yes,Yes,Yes,0.51,No,-15.58,14.15,7064.0,350.62,Yes,No
-2026-10-30,AEROFLEX,Aeroflex,Capital Goods,Industrial Products,536.4,-12.6,Yes,91.5,95.4,Yes,Yes,Yes,Yes,3.78,Yes,-0.59,287.38,7098.0,433.29,Yes,No
-2026-10-30,SAMBHV,Sambhv Steel,Capital Goods,Industrial Products,152.26,-13.24,Yes,94.1,87.3,Yes,Yes,Yes,Yes,0.61,Yes,-6.15,45.06,4487.0,124.67,Yes,No
-2026-10-30,RATNAVEER,Ratnaveer Precis,Capital Goods,Industrial Products,360.25,-1.52,Yes,99.7,98.5,Yes,Yes,Yes,Yes,0.51,Yes,8.79,146.79,3023.0,221.44,Yes,No
-2026-10-30,GRWRHITECH,Garware Hi Tech,Capital Goods,Industrial Products,6974.5,-12.55,Yes,67.9,84.4,Yes,Yes,Yes,Yes,0.75,No,-0.6,57.93,16203.0,6135.3,Yes,No
-2026-10-30,KINGFA,Kingfa Science,Capital Goods,Industrial Products,6783.0,-3.06,Yes,94.5,89.5,Yes,Yes,Yes,Yes,0.58,Yes,3.96,7.39,9192.0,5438.86,Yes,No
-2026-10-30,CEIGALL,Ceigall India,Construction,Construction,390.2,-3.69,Yes,85.7,81.7,Yes,Yes,Yes,Yes,0.48,Yes,3.35,11.34,6797.0,348.36,Yes,No
-2026-10-30,CYIENT,Cyient,Information Technology,IT - Services,1134.9,-10.22,Yes,95.1,75.1,Yes,Yes,Yes,Yes,0.64,Yes,8.65,217.99,11832.0,938.41,No,No
-2026-10-30,COFORGE,Coforge Ltd,Information Technology,IT - Software,2045.0,-0.81,Yes,86.1,81.1,Yes,Yes,Yes,Yes,1.44,Yes,18.76,536.47,90616.0,1577.44,Yes,No
-2026-10-30,63MOONS,63 Moons Technologies Ltd,Information Technology,IT - Software,948.85,-2.05,Yes,82.8,79.8,Yes,Yes,Yes,Yes,1.09,Yes,17.03,50.27,4372.0,736.42,No,No
-2026-10-30,TANLA,Tanla Platforms,Information Technology,IT - Software,621.15,-4.4,Yes,75.8,72.4,Yes,Yes,Yes,Yes,2.53,No,27.82,65.02,8202.0,523.08,No,Yes
-2026-10-30,ONEPOINT,One Point One,Services,Commercial Services & Supplies,72.62,-17.1,Yes,92.0,87.2,Yes,Yes,Yes,Yes,0.58,No,1.4,29.19,1911.0,59.63,Yes,No
-2026-10-30,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,397.75,-5.43,Yes,85.2,77.1,Yes,Yes,No,Yes,2.4,No,22.65,94.53,17189.0,342.72,No,Yes
-2026-10-30,BLUSPRING,Bluspring Enter.,Services,Commercial Services & Supplies,147.85,-18.72,Yes,93.0,94.8,Yes,Yes,Yes,Yes,0.35,No,3.31,13.66,2211.0,105.33,Yes,No
-2026-10-30,KMEW,Knowledge Marine,Services,Engineering Services,618.96,-9.22,Yes,89.4,92.6,Yes,Yes,Yes,Yes,0.97,Yes,0.98,42.86,7850.0,481.09,Yes,No
-2026-10-30,ADANIPORTS,Adani Ports,Services,Transport Infrastructure,1850.0,-2.17,Yes,81.5,76.3,Yes,Yes,Yes,Yes,1.43,Yes,1.54,608.15,426232.0,1716.08,No,No
-2026-10-30,HILINFRA,Highway Infra,Services,Transport Infrastructure,67.25,-18.86,No,,,Yes,Yes,No,No,5.08,No,55.46,5.25,482.0,48.2,No,Yes
-2026-10-30,GESHIP,GE Shipping Co,Services,Transport Services,1577.77,-9.8,Yes,86.2,80.3,Yes,Yes,Yes,Yes,0.89,Yes,3.63,108.54,21128.0,1420.81,Yes,No
-2026-10-30,SHREEJISPG,Shreeji Ship. Gl,Services,Transport Services,843.3,-0.79,Yes,93.8,96.3,Yes,Yes,Yes,Yes,1.12,Yes,10.48,97.23,13739.0,568.27,Yes,No
-2026-10-30,OPTIEMUS,Optiemus Infra.,Telecommunication,Telecom - Equipment & Accessories,789.45,-14.64,Yes,92.1,89.9,Yes,Yes,Yes,Yes,0.45,Yes,-0.85,87.97,7118.0,539.1,Yes,No
 2026-11-02,BHAGERIA,Bhageria Indust.,Chemicals,Chemicals & Petrochemicals,379.85,-8.65,Yes,99.5,96.4,Yes,Yes,Yes,Yes,2.05,Yes,-6.54,9.16,1658.0,233.31,Yes,No
 2026-11-02,NAVINFLUOR,Navin Fluorine International Ltd,Chemicals,Chemicals & Petrochemicals,8398.34,-6.07,Yes,80.6,80.9,Yes,Yes,Yes,Yes,2.32,Yes,1.95,125.38,43110.0,7572.84,Yes,No
 2026-11-02,OAL,Oriental Aromat.,Chemicals,Chemicals & Petrochemicals,588.9,-8.7,Yes,99.2,96.0,Yes,Yes,Yes,Yes,0.29,Yes,10.44,15.91,1982.0,388.58,Yes,No
@@ -158,7 +73,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-02,ENGINERSIN,Engineers India,Construction,Construction,288.21,-9.88,Yes,93.9,86.1,Yes,Yes,Yes,Yes,1.5,Yes,-6.44,152.55,16198.0,245.43,Yes,No
 2026-11-02,CEIGALL,Ceigall India,Construction,Construction,392.45,-3.14,Yes,84.3,80.8,Yes,Yes,Yes,Yes,0.49,Yes,2.53,11.34,6837.0,349.23,Yes,No
 2026-11-02,CYIENT,Cyient,Information Technology,IT - Services,1141.4,-9.7,Yes,95.2,74.9,Yes,Yes,Yes,Yes,0.47,Yes,4.76,216.9,11900.0,940.8,No,No
-2026-11-02,COFORGE,Coforge Ltd,Information Technology,IT - Software,2099.0,-0.62,Yes,89.8,83.2,Yes,Yes,Yes,Yes,1.34,Yes,20.0,543.14,93009.0,1584.12,Yes,No
+2026-11-02,COFORGE,Coforge Ltd,Information Technology,IT - Software,2099.0,-0.62,Yes,89.8,83.2,Yes,Yes,Yes,Yes,1.34,Yes,20.0,543.14,92994.0,1584.12,Yes,No
 2026-11-02,TANLA,Tanla Platforms,Information Technology,IT - Software,645.45,-0.7,Yes,80.7,75.7,Yes,Yes,Yes,Yes,2.68,Yes,32.42,68.58,8523.0,524.77,No,Yes
 2026-11-02,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,398.25,-5.31,Yes,83.1,76.3,Yes,Yes,No,Yes,1.91,No,26.07,95.76,17211.0,343.27,No,Yes
 2026-11-02,KMEW,Knowledge Marine,Services,Engineering Services,644.8,-5.43,Yes,93.8,94.9,Yes,Yes,Yes,Yes,0.9,Yes,6.0,41.87,8177.0,483.46,Yes,No
@@ -251,8 +166,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-03,CEIGALL,Ceigall India,Construction,Construction,397.2,-1.97,Yes,86.5,82.0,Yes,Yes,Yes,Yes,0.67,Yes,4.5,11.96,6919.0,350.11,Yes,No
 2026-11-03,EBGNG,GNG Electronics,Information Technology,IT - Hardware,687.2,-7.19,Yes,93.4,94.3,Yes,Yes,Yes,Yes,0.74,Yes,-2.48,52.82,7835.0,547.37,Yes,No
 2026-11-03,CYIENT,Cyient,Information Technology,IT - Services,1139.2,-9.88,Yes,95.2,73.9,Yes,Yes,Yes,Yes,0.36,Yes,4.19,209.91,11877.0,943.12,No,No
-2026-11-03,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,894.55,-3.03,Yes,80.2,72.5,Yes,Yes,Yes,Yes,0.89,Yes,17.67,713.33,158589.0,751.73,No,No
-2026-11-03,COFORGE,Coforge Ltd,Information Technology,IT - Software,2060.8,-2.43,Yes,87.5,80.8,Yes,Yes,Yes,Yes,1.18,Yes,12.86,524.31,91316.0,1590.47,Yes,No
+2026-11-03,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,894.55,-3.03,Yes,80.2,72.5,Yes,Yes,Yes,Yes,0.89,Yes,17.67,713.33,167019.0,751.73,No,No
+2026-11-03,COFORGE,Coforge Ltd,Information Technology,IT - Software,2060.8,-2.43,Yes,87.5,80.8,Yes,Yes,Yes,Yes,1.18,Yes,12.86,524.31,91301.0,1590.47,Yes,No
 2026-11-03,TANLA,Tanla Platforms,Information Technology,IT - Software,662.05,-2.34,Yes,79.5,76.0,Yes,Yes,Yes,Yes,2.88,No,37.05,74.48,8742.0,526.5,No,Yes
 2026-11-03,ONEPOINT,One Point One,Services,Commercial Services & Supplies,73.07,-16.59,Yes,93.5,87.2,Yes,Yes,Yes,Yes,0.63,No,-1.75,24.04,1922.0,59.99,Yes,No
 2026-11-03,KMEW,Knowledge Marine,Services,Engineering Services,642.3,-5.79,Yes,93.9,93.9,Yes,Yes,Yes,Yes,0.73,Yes,8.86,41.18,8146.0,485.68,Yes,No
@@ -370,7 +285,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-04,CEIGALL,Ceigall India,Construction,Construction,399.45,-1.59,Yes,86.5,81.2,Yes,Yes,Yes,Yes,0.83,Yes,4.04,12.61,6959.0,350.94,Yes,No
 2026-11-04,EBGNG,GNG Electronics,Information Technology,IT - Hardware,728.9,-6.05,Yes,97.1,96.3,Yes,Yes,Yes,Yes,2.16,Yes,4.81,77.68,8310.0,549.67,Yes,No
 2026-11-04,CYIENT,Cyient,Information Technology,IT - Services,1113.0,-11.95,Yes,93.4,71.0,Yes,Yes,Yes,Yes,0.25,Yes,-1.38,207.99,11604.0,945.16,No,No
-2026-11-04,COFORGE,Coforge Ltd,Information Technology,IT - Software,2060.0,-2.47,Yes,86.6,79.6,Yes,Yes,Yes,Yes,1.16,Yes,11.23,525.7,91281.0,1596.47,No,No
+2026-11-04,COFORGE,Coforge Ltd,Information Technology,IT - Software,2060.0,-2.47,Yes,86.6,79.6,Yes,Yes,Yes,Yes,1.16,Yes,11.23,525.7,91266.0,1596.47,No,No
 2026-11-04,TANLA,Tanla Platforms,Information Technology,IT - Software,659.1,-2.77,Yes,77.4,72.9,Yes,Yes,Yes,Yes,2.15,No,36.37,76.9,8703.0,528.21,No,Yes
 2026-11-04,ONEPOINT,One Point One,Services,Commercial Services & Supplies,72.98,-16.69,Yes,92.9,86.1,Yes,Yes,Yes,Yes,0.76,No,-6.83,24.85,1920.0,60.18,Yes,No
 2026-11-04,IBULLSLTD,Indiabulls,Services,Commercial Services & Supplies,31.28,-19.57,Yes,83.4,88.1,Yes,Yes,Yes,Yes,0.6,No,6.11,73.28,7120.0,25.34,Yes,No
@@ -505,8 +420,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-05,CEIGALL,Ceigall India,Construction,Construction,386.85,-4.69,Yes,82.9,78.4,Yes,Yes,Yes,Yes,1.13,Yes,2.83,14.6,6739.0,351.73,No,No
 2026-11-05,EBGNG,GNG Electronics,Information Technology,IT - Hardware,729.55,-5.97,Yes,95.5,95.9,Yes,Yes,Yes,Yes,2.17,Yes,6.48,75.84,8318.0,552.07,Yes,No
 2026-11-05,CYIENT,Cyient,Information Technology,IT - Services,1128.9,-10.69,Yes,93.7,71.1,Yes,Yes,Yes,Yes,0.26,Yes,1.88,208.92,11769.0,947.51,No,No
-2026-11-05,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,911.35,-1.53,Yes,81.0,72.8,Yes,Yes,Yes,Yes,0.85,Yes,22.15,733.84,161568.0,754.72,No,No
-2026-11-05,COFORGE,Coforge Ltd,Information Technology,IT - Software,2079.0,-1.89,Yes,86.2,79.4,Yes,Yes,Yes,Yes,1.19,Yes,12.4,538.03,92123.0,1602.72,No,No
+2026-11-05,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,911.35,-1.53,Yes,81.0,72.8,Yes,Yes,Yes,Yes,0.85,Yes,22.15,733.84,170156.0,754.72,No,No
+2026-11-05,COFORGE,Coforge Ltd,Information Technology,IT - Software,2079.0,-1.89,Yes,86.2,79.4,Yes,Yes,Yes,Yes,1.19,Yes,12.4,538.03,92108.0,1602.72,No,No
 2026-11-05,TANLA,Tanla Platforms,Information Technology,IT - Software,655.75,-3.79,Yes,76.4,71.1,Yes,Yes,Yes,Yes,1.77,No,34.53,79.26,8659.0,529.98,No,Yes
 2026-11-05,ONEPOINT,One Point One,Services,Commercial Services & Supplies,77.33,-11.72,Yes,94.8,89.3,Yes,Yes,Yes,Yes,0.85,Yes,-1.68,25.22,2034.0,60.41,Yes,No
 2026-11-05,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,406.95,-3.25,Yes,82.3,74.0,Yes,Yes,Yes,Yes,0.88,Yes,27.33,99.65,17587.0,344.9,No,No
@@ -629,8 +544,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-06,CEMPRO,Cemindia Project,Construction,Construction,1323.3,-19.76,Yes,75.6,84.1,Yes,Yes,Yes,Yes,1.72,No,16.3,75.21,24405.0,1149.71,Yes,No
 2026-11-06,ENGINERSIN,Engineers India,Construction,Construction,292.7,-8.47,Yes,91.0,84.8,Yes,Yes,Yes,Yes,1.65,Yes,-4.58,137.0,16451.0,248.32,Yes,No
 2026-11-06,CEIGALL,Ceigall India,Construction,Construction,384.05,-5.38,Yes,86.5,79.0,Yes,Yes,Yes,Yes,1.21,Yes,3.02,13.57,6690.0,352.49,No,No
-2026-11-06,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,915.5,-1.56,Yes,83.5,75.5,Yes,Yes,Yes,Yes,0.77,Yes,23.81,739.99,162303.0,756.37,No,No
-2026-11-06,COFORGE,Coforge Ltd,Information Technology,IT - Software,2076.0,-2.44,Yes,87.6,80.9,Yes,Yes,Yes,Yes,0.89,Yes,13.93,546.53,91990.0,1609.14,Yes,No
+2026-11-06,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,915.5,-1.56,Yes,83.5,75.5,Yes,Yes,Yes,Yes,0.77,Yes,23.81,739.99,170931.0,756.37,No,No
+2026-11-06,COFORGE,Coforge Ltd,Information Technology,IT - Software,2076.0,-2.44,Yes,87.6,80.9,Yes,Yes,Yes,Yes,0.89,Yes,13.93,546.53,91975.0,1609.14,Yes,No
 2026-11-06,ONEPOINT,One Point One,Services,Commercial Services & Supplies,75.56,-13.74,Yes,94.9,88.3,Yes,Yes,Yes,Yes,0.78,Yes,-4.08,24.79,1988.0,60.64,Yes,No
 2026-11-06,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,407.4,-3.14,Yes,85.0,76.4,Yes,Yes,Yes,Yes,0.68,Yes,28.5,101.1,17606.0,345.52,No,No
 2026-11-06,BLUSPRING,Bluspring Enter.,Services,Commercial Services & Supplies,156.12,-14.17,Yes,95.8,96.4,Yes,Yes,Yes,Yes,0.66,Yes,9.4,14.44,2335.0,108.73,Yes,No
@@ -702,7 +617,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-09,MANORAMA,Manorama Indust.,Fast Moving Consumer Goods,Food Products,1962.2,-8.68,Yes,88.4,83.4,Yes,Yes,Yes,Yes,0.56,Yes,-1.82,22.39,12386.0,1664.67,Yes,No
 2026-11-09,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,342.85,-7.07,Yes,94.4,97.6,Yes,Yes,Yes,Yes,0.39,Yes,-3.87,448.42,46102.0,218.99,Yes,No
 2026-11-09,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,484.05,-4.46,Yes,67.3,80.4,Yes,Yes,Yes,Yes,1.36,No,3.54,51.32,15794.0,427.1,Yes,No
-2026-11-09,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1589.0,-0.19,Yes,81.7,74.4,Yes,Yes,Yes,Yes,2.15,Yes,17.79,2340.23,1141781.0,1354.84,No,No
+2026-11-09,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1589.0,-0.19,Yes,81.7,74.4,Yes,Yes,Yes,Yes,2.15,Yes,17.79,2340.23,1141872.0,1354.84,No,No
 2026-11-09,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,479.5,-0.77,Yes,90.5,77.0,Yes,Yes,Yes,Yes,1.06,Yes,10.23,1024.27,477050.0,401.11,No,No
 2026-11-09,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,58.68,-0.71,Yes,91.8,89.1,Yes,Yes,Yes,Yes,0.77,Yes,26.49,123.34,15385.0,45.3,Yes,No
 2026-11-09,KTKBANK,Karnataka Bank Ltd,Financial Services,Banks,331.9,-3.91,Yes,77.5,84.4,Yes,Yes,Yes,Yes,0.82,No,3.46,62.63,12559.0,286.45,Yes,No
@@ -768,8 +683,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-09,PRINCEPIPE,Prince Pipes,Capital Goods,Industrial Products,315.5,-3.33,Yes,86.8,74.6,Yes,Yes,Yes,Yes,5.78,Yes,26.58,21.65,3489.0,267.87,No,Yes
 2026-11-09,ENGINERSIN,Engineers India,Construction,Construction,299.35,-6.39,Yes,92.1,86.5,Yes,Yes,Yes,Yes,0.63,Yes,4.1,133.61,16825.0,248.99,Yes,No
 2026-11-09,CEIGALL,Ceigall India,Construction,Construction,387.75,-4.47,Yes,86.4,78.0,Yes,Yes,Yes,Yes,1.29,Yes,3.65,13.25,6755.0,353.22,No,No
-2026-11-09,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,902.5,-2.96,Yes,81.3,73.7,Yes,Yes,Yes,Yes,0.81,Yes,21.64,750.24,159999.0,757.86,No,No
-2026-11-09,COFORGE,Coforge Ltd,Information Technology,IT - Software,2047.0,-3.8,Yes,85.2,78.4,Yes,Yes,Yes,Yes,0.7,Yes,12.83,536.9,90705.0,1615.11,No,No
+2026-11-09,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,902.5,-2.96,Yes,81.3,73.7,Yes,Yes,Yes,Yes,0.81,Yes,21.64,750.24,168504.0,757.86,No,No
+2026-11-09,COFORGE,Coforge Ltd,Information Technology,IT - Software,2047.0,-3.8,Yes,85.2,78.4,Yes,Yes,Yes,Yes,0.7,Yes,12.83,536.9,90690.0,1615.11,No,No
 2026-11-09,ONEPOINT,One Point One,Services,Commercial Services & Supplies,74.1,-15.41,Yes,90.6,85.1,Yes,Yes,Yes,Yes,0.8,No,-5.54,23.01,1949.0,60.84,Yes,No
 2026-11-09,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,426.8,-3.0,Yes,89.1,80.9,Yes,Yes,Yes,Yes,0.86,Yes,39.0,105.05,18445.0,346.22,No,No
 2026-11-09,QUESS,Quess Corp,Services,Commercial Services & Supplies,345.7,-9.7,Yes,82.6,86.6,Yes,Yes,Yes,Yes,0.9,Yes,9.44,8.89,5103.0,277.51,Yes,No
@@ -1085,7 +1000,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-12,ENGINERSIN,Engineers India,Construction,Construction,307.55,-4.97,Yes,92.8,88.4,Yes,Yes,Yes,Yes,0.68,Yes,4.26,150.1,17286.0,250.47,Yes,No
 2026-11-12,CEIGALL,Ceigall India,Construction,Construction,394.55,-2.8,Yes,88.5,80.3,Yes,Yes,Yes,Yes,1.04,Yes,7.38,12.77,6873.0,354.73,Yes,No
 2026-11-12,SIMPLEXINF,Simplex Infra,Construction,Construction,302.2,-4.97,Yes,83.3,76.3,Yes,Yes,Yes,Yes,2.2,Yes,22.67,9.22,2470.0,247.81,No,Yes
-2026-11-12,COFORGE,Coforge Ltd,Information Technology,IT - Software,2034.0,-4.41,Yes,80.4,77.0,Yes,Yes,Yes,Yes,0.75,Yes,10.15,525.7,90129.0,1625.94,No,No
+2026-11-12,COFORGE,Coforge Ltd,Information Technology,IT - Software,2034.0,-4.41,Yes,80.4,77.0,Yes,Yes,Yes,Yes,0.75,Yes,10.15,525.7,90114.0,1625.94,No,No
 2026-11-12,TANLA,Tanla Platforms,Information Technology,IT - Software,730.7,-1.12,Yes,87.3,82.1,Yes,Yes,Yes,Yes,2.14,Yes,47.85,102.61,9649.0,537.44,Yes,Yes
 2026-11-12,ONEPOINT,One Point One,Services,Commercial Services & Supplies,73.07,-16.59,Yes,90.8,82.8,Yes,Yes,Yes,Yes,0.52,No,-12.52,20.21,1922.0,61.22,Yes,No
 2026-11-12,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,428.4,-5.57,Yes,90.9,81.0,Yes,Yes,Yes,Yes,1.06,Yes,38.82,111.22,18514.0,347.69,No,No
@@ -1241,7 +1156,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-13,ENGINERSIN,Engineers India,Construction,Construction,312.45,-3.46,Yes,93.7,89.2,Yes,Yes,Yes,Yes,0.68,Yes,8.83,151.73,17561.0,251.24,Yes,No
 2026-11-13,CEIGALL,Ceigall India,Construction,Construction,396.7,-2.27,Yes,90.9,81.1,Yes,Yes,Yes,Yes,0.53,Yes,3.43,12.37,6911.0,355.52,Yes,No
 2026-11-13,SIMPLEXINF,Simplex Infra,Construction,Construction,299.4,-5.85,Yes,86.2,75.8,Yes,Yes,Yes,Yes,2.14,Yes,20.33,8.19,2447.0,248.66,No,Yes
-2026-11-13,COFORGE,Coforge Ltd,Information Technology,IT - Software,2028.0,-4.69,Yes,81.7,77.3,Yes,Yes,Yes,Yes,0.72,Yes,5.13,516.07,89863.0,1631.27,No,No
+2026-11-13,COFORGE,Coforge Ltd,Information Technology,IT - Software,2028.0,-4.69,Yes,81.7,77.3,Yes,Yes,Yes,Yes,0.72,Yes,5.13,516.07,89848.0,1631.27,No,No
 2026-11-13,TANLA,Tanla Platforms,Information Technology,IT - Software,732.9,-0.82,Yes,91.0,83.7,Yes,Yes,Yes,Yes,2.15,Yes,38.28,102.95,9678.0,539.54,Yes,Yes
 2026-11-13,ONEPOINT,One Point One,Services,Commercial Services & Supplies,72.35,-17.41,Yes,87.8,80.7,Yes,Yes,Yes,Yes,0.37,No,-15.04,18.3,1903.0,61.39,Yes,No
 2026-11-13,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,438.9,-3.25,Yes,92.6,82.2,Yes,Yes,Yes,Yes,1.08,Yes,38.19,113.58,18967.0,348.51,No,No
@@ -1325,7 +1240,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-16,TASTYBITE,Tasty Bite Eat.,Fast Moving Consumer Goods,Food Products,11244.0,-3.84,No,,,Yes,Yes,Yes,Yes,2.93,No,20.96,6.65,2885.0,8848.01,No,Yes
 2026-11-16,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,361.9,-7.91,Yes,90.1,96.0,Yes,Yes,Yes,Yes,1.09,Yes,2.06,536.34,48663.0,226.49,Yes,No
 2026-11-16,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,501.25,-3.04,Yes,72.2,83.0,Yes,Yes,Yes,Yes,1.44,No,9.79,62.45,16355.0,432.22,Yes,No
-2026-11-16,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1585.0,-1.92,Yes,82.1,72.7,Yes,Yes,Yes,Yes,1.46,Yes,18.41,2595.48,1138907.0,1363.97,No,No
+2026-11-16,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1585.0,-1.92,Yes,82.1,72.7,Yes,Yes,Yes,Yes,1.46,Yes,18.41,2595.48,1138998.0,1363.97,No,No
 2026-11-16,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,494.2,-0.74,Yes,91.5,77.2,Yes,Yes,Yes,Yes,0.93,Yes,12.82,995.03,491675.0,404.45,No,No
 2026-11-16,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,390.25,-1.38,Yes,85.6,80.9,Yes,Yes,Yes,Yes,0.92,Yes,14.36,170.96,37724.0,318.32,Yes,No
 2026-11-16,CUB,City Union Bank Ltd,Financial Services,Banks,233.2,-6.29,Yes,80.8,71.5,Yes,Yes,Yes,Yes,1.11,Yes,2.29,77.55,23105.0,211.51,No,No
@@ -1394,7 +1309,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-16,ENGINERSIN,Engineers India,Construction,Construction,312.05,-3.58,Yes,94.5,88.7,Yes,Yes,Yes,Yes,0.8,Yes,8.2,150.19,17539.0,251.96,Yes,No
 2026-11-16,CEIGALL,Ceigall India,Construction,Construction,389.05,-4.15,Yes,90.4,79.3,Yes,Yes,Yes,Yes,0.44,Yes,0.18,12.23,6777.0,356.2,No,No
 2026-11-16,SIMPLEXINF,Simplex Infra,Construction,Construction,292.6,-7.99,Yes,86.7,74.8,Yes,Yes,Yes,Yes,2.21,Yes,9.75,8.24,2391.0,249.4,No,No
-2026-11-16,COFORGE,Coforge Ltd,Information Technology,IT - Software,2010.0,-5.54,Yes,80.3,77.4,Yes,Yes,Yes,Yes,0.65,Yes,4.25,506.02,89065.0,1636.22,No,No
+2026-11-16,COFORGE,Coforge Ltd,Information Technology,IT - Software,2010.0,-5.54,Yes,80.3,77.4,Yes,Yes,Yes,Yes,0.65,Yes,4.25,506.02,89051.0,1636.22,No,No
 2026-11-16,63MOONS,63 Moons Technologies Ltd,Information Technology,IT - Software,914.5,-6.86,Yes,83.9,80.5,Yes,Yes,Yes,Yes,0.36,Yes,0.12,34.33,4214.0,764.66,Yes,No
 2026-11-16,TANLA,Tanla Platforms,Information Technology,IT - Software,701.2,-5.11,Yes,89.6,81.8,Yes,Yes,Yes,Yes,2.13,Yes,24.62,102.05,9259.0,541.24,Yes,Yes
 2026-11-16,ONEPOINT,One Point One,Services,Commercial Services & Supplies,74.6,-14.84,Yes,91.3,84.1,Yes,Yes,Yes,Yes,0.44,Yes,-12.38,18.12,1963.0,61.55,Yes,No
@@ -1479,7 +1394,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-17,TASTYBITE,Tasty Bite Eat.,Fast Moving Consumer Goods,Food Products,11299.5,-3.83,Yes,82.5,81.9,Yes,Yes,Yes,Yes,3.32,Yes,20.93,7.47,2899.0,8877.0,Yes,Yes
 2026-11-17,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,365.85,-6.91,Yes,90.7,96.2,Yes,Yes,Yes,Yes,1.14,Yes,3.79,526.38,49194.0,228.31,Yes,No
 2026-11-17,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,517.8,-1.18,Yes,67.9,81.7,Yes,Yes,Yes,Yes,1.01,No,15.61,68.37,16895.0,433.47,Yes,No
-2026-11-17,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1598.7,-1.07,Yes,82.3,73.6,Yes,Yes,Yes,Yes,1.26,Yes,15.06,2613.41,1148751.0,1366.16,No,No
+2026-11-17,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1598.7,-1.07,Yes,82.3,73.6,Yes,Yes,Yes,Yes,1.26,Yes,15.06,2613.41,1148843.0,1366.16,No,No
 2026-11-17,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,497.25,-0.53,Yes,92.8,77.7,Yes,Yes,Yes,Yes,0.88,Yes,11.01,977.59,494709.0,405.29,No,No
 2026-11-17,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,393.5,-1.09,Yes,87.4,81.5,Yes,Yes,Yes,Yes,0.99,Yes,13.84,144.91,38038.0,319.1,Yes,No
 2026-11-17,CUB,City Union Bank Ltd,Financial Services,Banks,232.4,-6.61,Yes,80.6,71.4,Yes,Yes,Yes,Yes,1.16,Yes,3.74,79.51,23026.0,211.81,No,No
@@ -1550,7 +1465,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-17,ENGINERSIN,Engineers India,Construction,Construction,312.9,-3.32,Yes,93.9,89.0,Yes,Yes,Yes,Yes,0.94,Yes,13.51,156.06,17586.0,252.68,Yes,No
 2026-11-17,CEIGALL,Ceigall India,Construction,Construction,386.3,-4.83,Yes,89.2,79.8,Yes,Yes,Yes,Yes,0.4,Yes,-0.69,11.85,6730.0,356.84,No,No
 2026-11-17,SIMPLEXINF,Simplex Infra,Construction,Construction,287.65,-9.54,Yes,84.5,72.2,Yes,Yes,Yes,Yes,2.17,Yes,9.58,7.65,2351.0,250.11,No,No
-2026-11-17,COFORGE,Coforge Ltd,Information Technology,IT - Software,2041.0,-4.08,Yes,81.9,78.5,Yes,Yes,Yes,Yes,0.71,Yes,5.52,505.72,90439.0,1641.42,No,No
+2026-11-17,COFORGE,Coforge Ltd,Information Technology,IT - Software,2041.0,-4.08,Yes,81.9,78.5,Yes,Yes,Yes,Yes,0.71,Yes,5.52,505.72,90424.0,1641.42,No,No
 2026-11-17,63MOONS,63 Moons Technologies Ltd,Information Technology,IT - Software,958.9,-2.34,Yes,89.7,83.8,Yes,Yes,Yes,Yes,0.48,Yes,4.13,34.21,4418.0,767.39,Yes,No
 2026-11-17,TANLA,Tanla Platforms,Information Technology,IT - Software,711.0,-3.78,Yes,90.2,82.5,Yes,Yes,Yes,Yes,2.14,Yes,30.56,102.0,9389.0,542.89,Yes,Yes
 2026-11-17,ONEPOINT,One Point One,Services,Commercial Services & Supplies,75.87,-13.39,Yes,93.7,85.5,Yes,Yes,Yes,Yes,0.5,Yes,-10.5,18.5,1996.0,61.72,Yes,No
@@ -1628,7 +1543,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-18,TASTYBITE,Tasty Bite Eat.,Fast Moving Consumer Goods,Food Products,11110.0,-5.45,Yes,81.7,80.7,Yes,Yes,Yes,Yes,3.46,Yes,19.09,7.67,2851.0,8903.26,Yes,No
 2026-11-18,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,363.2,-7.58,Yes,96.1,98.3,Yes,Yes,Yes,Yes,1.13,Yes,2.69,500.78,48838.0,230.11,Yes,No
 2026-11-18,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,524.5,-1.94,Yes,80.3,87.1,Yes,Yes,Yes,Yes,1.26,Yes,15.98,76.9,17113.0,434.68,Yes,No
-2026-11-18,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1601.3,-0.91,Yes,84.1,74.5,Yes,Yes,Yes,Yes,0.98,Yes,14.62,2526.05,1150619.0,1368.09,No,No
+2026-11-18,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1601.3,-0.91,Yes,84.1,74.5,Yes,Yes,Yes,Yes,0.98,Yes,14.62,2526.05,1150711.0,1368.09,No,No
 2026-11-18,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,494.85,-1.63,Yes,92.7,77.8,Yes,Yes,Yes,Yes,0.9,Yes,10.61,1011.59,492322.0,406.1,No,No
 2026-11-18,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,387.0,-2.73,Yes,86.3,81.0,Yes,Yes,Yes,Yes,0.92,Yes,8.81,125.52,37410.0,319.82,Yes,No
 2026-11-18,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,61.02,-2.48,Yes,95.9,91.1,Yes,Yes,Yes,Yes,0.75,Yes,18.6,96.51,15999.0,46.26,Yes,No
@@ -1702,8 +1617,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-18,ENGINERSIN,Engineers India,Construction,Construction,304.7,-5.86,Yes,94.0,88.9,Yes,Yes,Yes,Yes,0.62,Yes,11.99,157.99,17125.0,253.3,Yes,No
 2026-11-18,CEIGALL,Ceigall India,Construction,Construction,387.15,-4.62,Yes,90.8,81.3,Yes,Yes,Yes,Yes,0.4,Yes,-1.1,11.48,6744.0,357.42,Yes,No
 2026-11-18,SIMPLEXINF,Simplex Infra,Construction,Construction,298.65,-6.08,Yes,88.6,76.5,Yes,Yes,Yes,Yes,2.05,Yes,8.27,7.3,2441.0,250.82,No,No
-2026-11-18,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,875.0,-5.91,Yes,80.4,73.4,Yes,Yes,Yes,Yes,0.55,Yes,-1.43,465.16,155123.0,765.15,No,No
-2026-11-18,COFORGE,Coforge Ltd,Information Technology,IT - Software,2049.0,-3.71,Yes,84.5,79.2,Yes,Yes,Yes,Yes,0.8,Yes,4.97,519.55,90793.0,1646.93,No,No
+2026-11-18,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,875.0,-5.91,Yes,80.4,73.4,Yes,Yes,Yes,Yes,0.55,Yes,-1.43,465.16,163369.0,765.15,No,No
+2026-11-18,COFORGE,Coforge Ltd,Information Technology,IT - Software,2049.0,-3.71,Yes,84.5,79.2,Yes,Yes,Yes,Yes,0.8,Yes,4.97,519.55,90779.0,1646.93,No,No
 2026-11-18,63MOONS,63 Moons Technologies Ltd,Information Technology,IT - Software,927.0,-5.59,Yes,88.9,81.2,Yes,Yes,Yes,Yes,0.54,Yes,0.8,33.79,4271.0,769.91,Yes,No
 2026-11-18,TANLA,Tanla Platforms,Information Technology,IT - Software,698.05,-5.53,Yes,91.0,82.4,Yes,Yes,Yes,Yes,1.21,Yes,25.93,101.54,9218.0,544.44,Yes,No
 2026-11-18,ONEPOINT,One Point One,Services,Commercial Services & Supplies,72.98,-16.69,Yes,93.7,83.9,Yes,Yes,Yes,Yes,0.54,No,-14.12,18.26,1920.0,61.86,Yes,No
@@ -1784,7 +1699,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-19,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,343.49,-8.51,Yes,99.1,83.7,Yes,Yes,Yes,Yes,0.77,Yes,27.45,102.92,4603.0,244.21,Yes,No
 2026-11-19,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,365.95,-6.88,Yes,94.4,97.7,Yes,Yes,Yes,Yes,0.69,Yes,8.82,479.51,49208.0,231.93,Yes,No
 2026-11-19,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,529.65,-0.98,Yes,81.9,87.9,Yes,Yes,Yes,Yes,1.2,Yes,19.99,78.71,17281.0,435.93,Yes,No
-2026-11-19,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1608.9,-0.44,Yes,84.0,75.2,Yes,Yes,Yes,Yes,0.89,Yes,16.5,2494.89,1156080.0,1369.89,No,No
+2026-11-19,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1608.9,-0.44,Yes,84.0,75.2,Yes,Yes,Yes,Yes,0.89,Yes,16.5,2494.89,1156173.0,1369.89,No,No
 2026-11-19,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,503.0,-0.01,Yes,94.6,80.2,Yes,Yes,Yes,Yes,0.77,Yes,13.72,1019.66,500430.0,406.97,Yes,No
 2026-11-19,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,384.0,-3.48,Yes,84.8,80.3,Yes,Yes,Yes,Yes,1.02,Yes,3.77,113.89,37120.0,320.52,Yes,No
 2026-11-19,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,59.64,-4.68,Yes,95.7,90.1,Yes,Yes,Yes,Yes,0.77,Yes,9.92,90.88,15637.0,46.4,Yes,No
@@ -1859,7 +1774,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-19,SIMPLEXINF,Simplex Infra,Construction,Construction,302.2,-4.97,Yes,87.0,77.2,Yes,Yes,Yes,Yes,1.47,Yes,4.71,7.66,2470.0,251.42,No,No
 2026-11-19,BLKASHYAP,B.L.Kashyap,Construction,Construction,58.82,-7.17,Yes,82.1,66.1,Yes,Yes,Yes,Yes,7.49,Yes,7.06,33.1,1326.0,54.63,No,No
 2026-11-19,LTTS,L&T Technology,Information Technology,IT - Services,4036.0,-13.21,Yes,86.0,67.5,Yes,Yes,Yes,Yes,0.24,Yes,12.32,101.64,42820.0,3514.58,No,No
-2026-11-19,COFORGE,Coforge Ltd,Information Technology,IT - Software,2041.0,-4.08,Yes,85.0,78.9,Yes,Yes,Yes,Yes,0.88,Yes,6.03,534.84,90439.0,1652.35,No,No
+2026-11-19,COFORGE,Coforge Ltd,Information Technology,IT - Software,2041.0,-4.08,Yes,85.0,78.9,Yes,Yes,Yes,Yes,0.88,Yes,6.03,534.84,90424.0,1652.35,No,No
 2026-11-19,63MOONS,63 Moons Technologies Ltd,Information Technology,IT - Software,952.45,-2.99,Yes,92.9,83.5,Yes,Yes,Yes,Yes,0.6,Yes,4.37,33.0,4389.0,772.48,Yes,No
 2026-11-19,TANLA,Tanla Platforms,Information Technology,IT - Software,670.0,-9.33,Yes,88.0,78.4,Yes,Yes,Yes,Yes,0.71,Yes,22.47,97.15,8847.0,545.89,No,No
 2026-11-19,ONEPOINT,One Point One,Services,Commercial Services & Supplies,72.1,-17.69,Yes,94.0,84.0,Yes,Yes,Yes,Yes,0.66,No,-14.05,15.55,1897.0,61.99,Yes,No
@@ -1941,7 +1856,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-20,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,33.91,-2.05,Yes,98.9,81.1,Yes,Yes,Yes,No,4.52,No,39.6,26.75,1698.0,23.28,No,Yes
 2026-11-20,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,365.65,-6.96,Yes,94.4,97.7,Yes,Yes,Yes,Yes,0.47,Yes,7.31,456.81,49168.0,233.75,Yes,No
 2026-11-20,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,525.4,-1.78,Yes,80.5,87.2,Yes,Yes,Yes,Yes,1.01,Yes,19.1,80.26,17143.0,437.16,Yes,No
-2026-11-20,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1640.0,-0.3,Yes,87.8,77.1,Yes,Yes,Yes,Yes,0.98,Yes,18.41,2529.63,1178427.0,1371.91,No,No
+2026-11-20,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1640.0,-0.3,Yes,87.8,77.1,Yes,Yes,Yes,Yes,0.98,Yes,18.41,2529.63,1178521.0,1371.91,No,No
 2026-11-20,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,515.8,-0.15,Yes,95.9,82.4,Yes,Yes,Yes,Yes,0.83,Yes,17.82,1031.69,513165.0,407.87,Yes,No
 2026-11-20,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,377.0,-5.24,Yes,84.4,79.7,Yes,Yes,Yes,Yes,1.15,Yes,4.82,114.37,36443.0,321.19,No,No
 2026-11-20,CUB,City Union Bank Ltd,Financial Services,Banks,248.8,-0.88,Yes,82.9,76.8,Yes,Yes,Yes,Yes,2.02,Yes,8.25,107.21,24651.0,212.81,No,No
@@ -2016,8 +1931,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-20,ENGINERSIN,Engineers India,Construction,Construction,296.55,-8.37,Yes,93.6,88.0,Yes,Yes,Yes,Yes,0.52,Yes,14.65,156.11,16667.0,254.45,Yes,No
 2026-11-20,SIMPLEXINF,Simplex Infra,Construction,Construction,299.75,-5.74,Yes,85.3,76.1,Yes,Yes,Yes,Yes,1.59,Yes,11.87,8.19,2450.0,251.9,No,No
 2026-11-20,LTTS,L&T Technology,Information Technology,IT - Services,4082.5,-12.21,Yes,86.4,69.4,Yes,Yes,Yes,Yes,0.28,Yes,2.67,76.54,43313.0,3519.29,No,No
-2026-11-20,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,873.1,-6.12,Yes,80.2,74.1,Yes,Yes,Yes,Yes,0.65,Yes,-4.04,422.54,154787.0,767.31,No,No
-2026-11-20,COFORGE,Coforge Ltd,Information Technology,IT - Software,2086.7,-4.18,Yes,85.6,82.1,Yes,Yes,Yes,Yes,1.39,Yes,6.96,598.33,92464.0,1657.73,Yes,No
+2026-11-20,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,873.1,-6.12,Yes,80.2,74.1,Yes,Yes,Yes,Yes,0.65,Yes,-4.04,422.54,163014.0,767.31,No,No
+2026-11-20,COFORGE,Coforge Ltd,Information Technology,IT - Software,2086.7,-4.18,Yes,85.6,82.1,Yes,Yes,Yes,Yes,1.39,Yes,6.96,598.33,92449.0,1657.73,Yes,No
 2026-11-20,63MOONS,63 Moons Technologies Ltd,Information Technology,IT - Software,925.7,-5.72,Yes,89.1,81.7,Yes,Yes,Yes,Yes,0.66,Yes,5.71,32.69,4265.0,774.56,Yes,No
 2026-11-20,TANLA,Tanla Platforms,Information Technology,IT - Software,660.6,-10.6,Yes,87.4,78.4,Yes,Yes,Yes,Yes,0.61,Yes,18.66,91.04,8723.0,547.16,No,No
 2026-11-20,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,422.2,-6.93,Yes,93.0,80.4,Yes,Yes,Yes,Yes,0.52,Yes,31.49,104.55,18246.0,351.84,Yes,No
@@ -2098,7 +2013,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-23,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,40.03,-1.62,Yes,99.7,90.5,Yes,Yes,Yes,No,6.2,No,66.65,51.65,2005.0,23.4,No,Yes
 2026-11-23,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,362.15,-7.85,Yes,94.8,97.9,Yes,Yes,Yes,Yes,0.38,Yes,13.15,441.28,48697.0,235.52,Yes,No
 2026-11-23,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,539.75,-0.6,Yes,84.5,89.2,Yes,Yes,Yes,Yes,1.15,Yes,22.0,86.17,17611.0,438.48,Yes,No
-2026-11-23,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1585.5,-3.62,Yes,84.6,74.7,Yes,Yes,Yes,Yes,1.14,Yes,13.37,2625.29,1139266.0,1373.58,No,No
+2026-11-23,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1585.5,-3.62,Yes,84.6,74.7,Yes,Yes,Yes,Yes,1.14,Yes,13.37,2625.29,1139357.0,1373.58,No,No
 2026-11-23,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,502.85,-3.58,Yes,93.8,80.5,Yes,Yes,Yes,Yes,0.89,Yes,15.07,1048.96,500281.0,408.7,Yes,No
 2026-11-23,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,384.1,-3.46,Yes,87.6,82.3,Yes,Yes,Yes,Yes,1.15,Yes,7.88,115.59,37130.0,321.89,Yes,No
 2026-11-23,CUB,City Union Bank Ltd,Financial Services,Banks,245.54,-3.33,Yes,84.1,76.3,Yes,Yes,Yes,Yes,2.16,Yes,8.52,113.9,24328.0,213.21,No,No
@@ -2175,8 +2090,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-23,ENGINERSIN,Engineers India,Construction,Construction,298.4,-7.8,Yes,94.3,87.6,Yes,Yes,Yes,Yes,0.51,Yes,19.34,154.1,16771.0,254.94,Yes,No
 2026-11-23,SIMPLEXINF,Simplex Infra,Construction,Construction,286.6,-9.87,Yes,82.6,73.4,Yes,Yes,Yes,Yes,1.66,Yes,9.35,8.25,2342.0,252.3,No,No
 2026-11-23,LTTS,L&T Technology,Information Technology,IT - Services,4222.6,-9.19,Yes,90.4,74.9,Yes,Yes,Yes,Yes,0.36,Yes,7.3,68.67,44800.0,3524.82,No,No
-2026-11-23,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,888.75,-4.44,Yes,84.7,77.6,Yes,Yes,Yes,Yes,0.76,Yes,-2.02,419.91,157561.0,768.43,No,No
-2026-11-23,COFORGE,Coforge Ltd,Information Technology,IT - Software,2142.3,-1.63,Yes,86.4,84.3,Yes,Yes,Yes,Yes,1.58,Yes,12.23,612.26,94928.0,1663.28,Yes,No
+2026-11-23,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,888.75,-4.44,Yes,84.7,77.6,Yes,Yes,Yes,Yes,0.76,Yes,-2.02,419.91,165936.0,768.43,No,No
+2026-11-23,COFORGE,Coforge Ltd,Information Technology,IT - Software,2142.3,-1.63,Yes,86.4,84.3,Yes,Yes,Yes,Yes,1.58,Yes,12.23,612.26,94912.0,1663.28,Yes,No
 2026-11-23,63MOONS,63 Moons Technologies Ltd,Information Technology,IT - Software,912.6,-9.19,Yes,90.6,82.0,Yes,Yes,Yes,Yes,1.16,Yes,5.23,38.36,4205.0,776.32,Yes,No
 2026-11-23,TANLA,Tanla Platforms,Information Technology,IT - Software,680.5,-7.91,Yes,91.3,82.7,Yes,Yes,Yes,Yes,0.59,Yes,18.2,91.01,8986.0,548.51,Yes,No
 2026-11-23,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,431.1,-4.97,Yes,95.2,81.7,Yes,Yes,Yes,Yes,0.5,Yes,22.06,66.29,18630.0,352.27,Yes,No
@@ -2262,7 +2177,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-25,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,43.35,-1.54,Yes,100.0,93.1,Yes,Yes,Yes,Yes,6.68,Yes,85.1,65.12,2171.0,23.52,No,Yes
 2026-11-25,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,366.35,-6.78,Yes,95.1,98.0,Yes,Yes,Yes,Yes,0.36,Yes,19.55,429.9,49262.0,237.28,Yes,No
 2026-11-25,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,536.45,-3.33,Yes,84.8,88.5,Yes,Yes,Yes,Yes,1.04,Yes,24.24,88.24,17503.0,439.77,Yes,No
-2026-11-25,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1640.0,-0.61,Yes,88.6,78.0,Yes,Yes,Yes,Yes,1.19,Yes,17.63,2725.27,1178427.0,1375.61,No,No
+2026-11-25,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1640.0,-0.61,Yes,88.6,78.0,Yes,Yes,Yes,Yes,1.19,Yes,17.63,2725.27,1178521.0,1375.61,No,No
 2026-11-25,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,509.0,-2.4,Yes,94.5,81.3,Yes,Yes,Yes,Yes,0.89,Yes,18.23,1017.38,506399.0,409.54,Yes,No
 2026-11-25,IDFCFIRSTB,IDFC First Bank Ltd,Financial Services,Banks,87.47,-2.39,Yes,66.5,64.8,Yes,Yes,Yes,No,1.62,No,20.98,198.58,75475.0,78.51,No,Yes
 2026-11-25,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,378.75,-4.8,Yes,86.0,81.2,Yes,Yes,Yes,Yes,1.31,Yes,12.62,122.05,36613.0,322.58,Yes,No
@@ -2285,7 +2200,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-25,LICHSGFIN,LIC Housing Fin.,Financial Services,Finance,598.0,-4.44,Yes,91.4,74.3,Yes,Yes,Yes,Yes,1.04,Yes,22.04,183.56,32894.0,536.91,No,No
 2026-11-25,SATIN,Satin Creditcare,Financial Services,Finance,252.91,-7.74,Yes,85.9,85.2,Yes,Yes,Yes,Yes,0.36,Yes,15.85,18.78,2782.0,230.31,Yes,No
 2026-11-25,INDGN,Indegene Ltd,Healthcare,Healthcare Services,653.55,-3.46,Yes,88.2,82.1,Yes,Yes,Yes,Yes,0.91,Yes,14.28,46.83,15739.0,554.18,Yes,No
-2026-11-25,VIJAYA,Vijaya Diagnostic Centre Ltd,Healthcare,Healthcare Services,1627.7,-1.9,Yes,79.6,83.7,Yes,Yes,Yes,Yes,2.78,No,17.15,38.52,16765.0,1375.33,Yes,No
+2026-11-25,VIJAYA,Vijaya Diagnostic Centre Ltd,Healthcare,Healthcare Services,1627.7,-1.9,Yes,79.6,83.7,Yes,Yes,Yes,Yes,2.78,No,17.15,38.52,16766.0,1375.33,Yes,No
 2026-11-25,NH,Narayana Hrudayalaya Ltd,Healthcare,Healthcare Services,2003.7,-4.26,Yes,82.3,65.7,Yes,Yes,No,Yes,1.72,No,21.66,42.73,40695.0,1872.47,No,Yes
 2026-11-25,MEDANTA,Global Health Ltd,Healthcare,Healthcare Services,1528.5,-1.0,Yes,80.0,77.0,Yes,Yes,Yes,Yes,0.94,Yes,28.99,44.16,41098.0,1329.73,No,No
 2026-11-25,AGARWALEYE,Dr Agarwal's Health Care Ltd,Healthcare,Healthcare Services,576.2,-0.66,Yes,88.4,76.4,Yes,Yes,Yes,Yes,0.81,Yes,21.59,14.32,19147.0,487.35,No,No
@@ -2336,8 +2251,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-25,ENGINERSIN,Engineers India,Construction,Construction,288.45,-10.88,Yes,90.8,84.5,Yes,Yes,Yes,Yes,0.35,Yes,19.54,153.68,16212.0,255.27,Yes,No
 2026-11-25,SIMPLEXINF,Simplex Infra,Construction,Construction,295.4,-7.11,Yes,88.7,78.6,Yes,Yes,Yes,Yes,1.7,Yes,18.46,8.45,2414.0,252.8,No,No
 2026-11-25,LTTS,L&T Technology,Information Technology,IT - Services,4178.0,-10.15,Yes,89.2,74.7,Yes,Yes,Yes,Yes,0.39,Yes,7.38,61.7,44326.0,3529.78,No,No
-2026-11-25,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,900.6,-3.16,Yes,87.7,79.9,Yes,Yes,Yes,Yes,0.74,Yes,0.63,397.98,159662.0,769.56,No,No
-2026-11-25,COFORGE,Coforge Ltd,Information Technology,IT - Software,2060.0,-5.75,Yes,80.6,80.5,Yes,Yes,Yes,Yes,1.81,Yes,8.39,604.6,91281.0,1668.25,Yes,No
+2026-11-25,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,900.6,-3.16,Yes,87.7,79.9,Yes,Yes,Yes,Yes,0.74,Yes,0.63,397.98,168149.0,769.56,No,No
+2026-11-25,COFORGE,Coforge Ltd,Information Technology,IT - Software,2060.0,-5.75,Yes,80.6,80.5,Yes,Yes,Yes,Yes,1.81,Yes,8.39,604.6,91266.0,1668.25,Yes,No
 2026-11-25,TANLA,Tanla Platforms,Information Technology,IT - Software,649.5,-12.11,Yes,88.0,79.3,Yes,Yes,Yes,Yes,0.62,Yes,17.7,91.49,8577.0,549.63,No,No
 2026-11-25,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,432.5,-4.66,Yes,94.9,82.3,Yes,Yes,Yes,Yes,0.46,Yes,13.47,60.52,18691.0,352.69,Yes,No
 2026-11-25,TEXINFRA,Texmaco Infrast.,Services,Commercial Services & Supplies,120.47,-9.9,Yes,84.0,76.9,Yes,Yes,Yes,Yes,0.21,Yes,2.32,8.86,1535.0,111.05,No,No
@@ -2421,7 +2336,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-26,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,2299.5,-16.4,Yes,72.3,55.9,Yes,Yes,No,No,2.53,No,21.87,14.91,13955.0,2183.42,No,Yes
 2026-11-26,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,371.1,-5.57,Yes,96.0,98.4,Yes,Yes,Yes,Yes,0.37,Yes,18.17,424.23,49900.0,239.05,Yes,No
 2026-11-26,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,533.25,-3.91,Yes,80.3,86.4,Yes,Yes,Yes,Yes,0.72,Yes,20.2,88.91,17399.0,441.05,Yes,No
-2026-11-26,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1611.0,-2.48,Yes,86.5,76.3,Yes,Yes,Yes,Yes,1.25,Yes,14.83,2737.02,1157589.0,1377.39,No,No
+2026-11-26,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1611.0,-2.48,Yes,86.5,76.3,Yes,Yes,Yes,Yes,1.25,Yes,14.83,2737.02,1157682.0,1377.39,No,No
 2026-11-26,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,509.95,-2.21,Yes,94.5,81.5,Yes,Yes,Yes,Yes,0.73,Yes,15.7,987.09,507344.0,410.41,Yes,No
 2026-11-26,IDFCFIRSTB,IDFC First Bank Ltd,Financial Services,Banks,86.71,-3.24,Yes,65.2,63.7,Yes,Yes,Yes,No,1.63,No,20.87,198.51,74819.0,78.64,No,Yes
 2026-11-26,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,370.0,-7.0,Yes,80.5,77.1,Yes,Yes,Yes,Yes,1.26,Yes,9.56,122.6,35767.0,323.23,No,No
@@ -2446,7 +2361,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-26,SATIN,Satin Creditcare,Financial Services,Finance,255.19,-6.91,Yes,86.7,85.0,Yes,Yes,Yes,Yes,0.35,Yes,16.19,18.87,2807.0,230.89,Yes,No
 2026-11-26,PAYTM,One 97,Financial Services,Fintech,1768.9,-9.75,Yes,79.8,83.5,Yes,Yes,Yes,Yes,1.7,No,6.9,765.63,113630.0,1443.7,Yes,No
 2026-11-26,INDGN,Indegene Ltd,Healthcare,Healthcare Services,657.6,-2.87,Yes,88.7,81.8,Yes,Yes,Yes,Yes,0.99,Yes,9.28,46.35,15837.0,555.36,Yes,No
-2026-11-26,VIJAYA,Vijaya Diagnostic Centre Ltd,Healthcare,Healthcare Services,1587.1,-4.35,Yes,76.7,81.6,Yes,Yes,Yes,Yes,2.33,No,13.71,39.08,16347.0,1379.09,Yes,No
+2026-11-26,VIJAYA,Vijaya Diagnostic Centre Ltd,Healthcare,Healthcare Services,1587.1,-4.35,Yes,76.7,81.6,Yes,Yes,Yes,Yes,2.33,No,13.71,39.08,16348.0,1379.09,Yes,No
 2026-11-26,AGARWALEYE,Dr Agarwal's Health Care Ltd,Healthcare,Healthcare Services,572.6,-3.11,Yes,87.6,76.2,Yes,Yes,Yes,Yes,0.96,Yes,20.48,14.89,19027.0,488.16,No,No
 2026-11-26,YATHARTH,Yatharth Hospital & Trauma Care Services Ltd,Healthcare,Healthcare Services,1079.45,-8.83,Yes,91.0,86.4,Yes,Yes,Yes,Yes,0.4,Yes,16.55,31.68,10401.0,910.39,Yes,No
 2026-11-26,ANTHEM,Anthem Bioscienc,Healthcare,Pharmaceuticals & Biotechnology,975.5,-1.37,Yes,81.6,81.5,Yes,Yes,Yes,Yes,0.72,Yes,18.64,41.76,54972.0,832.46,Yes,No
@@ -2496,7 +2411,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-26,ENGINERSIN,Engineers India,Construction,Construction,291.15,-10.04,Yes,88.2,84.0,Yes,Yes,Yes,Yes,0.27,Yes,19.82,151.28,16364.0,255.62,Yes,No
 2026-11-26,SIMPLEXINF,Simplex Infra,Construction,Construction,296.7,-6.7,Yes,89.2,77.0,Yes,Yes,Yes,Yes,1.23,Yes,17.34,8.73,2425.0,253.33,No,No
 2026-11-26,LTTS,L&T Technology,Information Technology,IT - Services,4245.2,-8.71,Yes,91.1,76.3,Yes,Yes,Yes,Yes,0.41,Yes,5.72,56.37,45039.0,3534.65,No,No
-2026-11-26,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,927.35,-0.28,Yes,90.3,82.7,Yes,Yes,Yes,Yes,0.81,Yes,3.33,399.36,164404.0,770.9,Yes,No
+2026-11-26,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,927.35,-0.28,Yes,90.3,82.7,Yes,Yes,Yes,Yes,0.81,Yes,3.33,399.36,173143.0,770.9,Yes,No
 2026-11-26,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,423.2,-6.71,Yes,93.6,81.2,Yes,Yes,Yes,Yes,0.49,Yes,9.84,48.16,18289.0,353.15,Yes,No
 2026-11-26,TEXINFRA,Texmaco Infrast.,Services,Commercial Services & Supplies,122.26,-8.56,Yes,81.2,76.7,Yes,Yes,Yes,Yes,0.22,Yes,-1.25,8.87,1558.0,111.2,No,No
 2026-11-26,KMEW,Knowledge Marine,Services,Engineering Services,693.8,-10.29,Yes,95.3,95.9,Yes,Yes,Yes,Yes,0.48,Yes,5.68,52.44,8799.0,521.61,Yes,No
@@ -2579,7 +2494,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-27,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,389.5,-0.89,Yes,97.8,99.1,Yes,Yes,Yes,Yes,0.49,Yes,23.03,445.74,52375.0,240.91,Yes,No
 2026-11-27,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,512.55,-7.64,Yes,75.2,83.1,Yes,Yes,Yes,Yes,0.72,No,13.42,91.15,16723.0,442.14,Yes,No
 2026-11-27,HDFCBANK,HDFC Bank Ltd,Financial Services,Banks,857.25,-14.36,Yes,89.7,63.0,Yes,Yes,No,No,1.52,No,26.03,3484.48,1323157.0,751.08,No,Yes
-2026-11-27,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1593.4,-3.55,Yes,83.6,74.4,Yes,Yes,Yes,Yes,1.21,Yes,14.89,2742.65,1144943.0,1378.83,No,No
+2026-11-27,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1593.4,-3.55,Yes,83.6,74.4,Yes,Yes,Yes,Yes,1.21,Yes,14.89,2742.65,1145034.0,1378.83,No,No
 2026-11-27,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,500.0,-4.12,Yes,93.6,80.1,Yes,Yes,Yes,Yes,0.71,Yes,12.99,976.61,497445.0,411.2,Yes,No
 2026-11-27,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,166.39,-17.53,Yes,82.4,81.9,Yes,Yes,No,Yes,2.23,No,34.28,57.63,18323.0,147.58,No,Yes
 2026-11-27,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,58.12,-7.11,Yes,95.1,88.5,Yes,Yes,Yes,Yes,0.91,Yes,7.02,89.94,15239.0,47.06,Yes,No
@@ -2659,8 +2574,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-27,ENGINERSIN,Engineers India,Construction,Construction,300.75,-7.08,Yes,92.1,86.8,Yes,Yes,Yes,Yes,0.28,Yes,20.81,150.74,16903.0,256.02,Yes,No
 2026-11-27,SIMPLEXINF,Simplex Infra,Construction,Construction,293.1,-6.45,Yes,89.7,74.4,Yes,Yes,Yes,Yes,1.1,Yes,15.43,9.07,2395.0,253.76,No,No
 2026-11-27,LTTS,L&T Technology,Information Technology,IT - Services,4227.2,-9.1,Yes,90.6,73.9,Yes,Yes,Yes,Yes,0.38,Yes,1.27,52.99,44848.0,3538.94,No,No
-2026-11-27,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,906.95,-2.97,Yes,86.1,79.6,Yes,Yes,Yes,Yes,0.83,Yes,0.14,392.48,160788.0,772.11,No,No
-2026-11-27,COFORGE,Coforge Ltd,Information Technology,IT - Software,2071.0,-5.24,Yes,80.5,79.6,Yes,Yes,Yes,Yes,2.17,Yes,3.71,669.34,91768.0,1678.23,No,No
+2026-11-27,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,906.95,-2.97,Yes,86.1,79.6,Yes,Yes,Yes,Yes,0.83,Yes,0.14,392.48,169334.0,772.11,No,No
+2026-11-27,COFORGE,Coforge Ltd,Information Technology,IT - Software,2071.0,-5.24,Yes,80.5,79.6,Yes,Yes,Yes,Yes,2.17,Yes,3.71,669.34,91753.0,1678.23,No,No
 2026-11-27,ONEPOINT,One Point One,Services,Commercial Services & Supplies,74.6,-14.84,Yes,96.9,85.9,Yes,Yes,Yes,Yes,0.84,Yes,2.0,17.71,1963.0,62.49,Yes,No
 2026-11-27,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,429.65,-5.29,Yes,93.9,81.1,Yes,Yes,Yes,Yes,0.73,Yes,9.45,50.89,18568.0,353.62,Yes,No
 2026-11-27,TEXINFRA,Texmaco Infrast.,Services,Commercial Services & Supplies,125.86,-5.87,Yes,86.2,80.7,Yes,Yes,Yes,Yes,0.26,Yes,4.4,8.99,1604.0,111.38,Yes,No
@@ -2749,7 +2664,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-30,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,2325.4,-15.45,Yes,72.1,56.5,Yes,Yes,No,No,1.55,No,25.12,15.67,14112.0,2182.11,No,Yes
 2026-11-30,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,419.95,-0.49,Yes,98.4,99.3,Yes,Yes,Yes,Yes,0.76,Yes,33.51,502.6,56469.0,242.96,Yes,No
 2026-11-30,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,531.9,-4.15,Yes,82.8,85.4,Yes,Yes,Yes,Yes,0.84,Yes,17.91,96.96,17355.0,443.39,Yes,No
-2026-11-30,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1685.1,0.0,Yes,88.3,79.1,Yes,Yes,Yes,Yes,1.24,Yes,22.32,2839.21,1210834.0,1381.02,No,No
+2026-11-30,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1685.1,0.0,Yes,88.3,79.1,Yes,Yes,Yes,Yes,1.24,Yes,22.32,2839.21,1210931.0,1381.02,No,No
 2026-11-30,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,511.55,-1.91,Yes,92.2,80.5,Yes,Yes,Yes,Yes,0.77,Yes,16.26,938.59,508936.0,412.11,Yes,No
 2026-11-30,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,155.77,-22.79,No,64.8,70.8,Yes,Yes,No,Yes,2.37,No,27.86,61.86,17153.0,147.73,No,Yes
 2026-11-30,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,57.97,-7.35,Yes,93.3,88.2,Yes,Yes,Yes,Yes,0.72,Yes,6.09,87.06,15199.0,47.18,Yes,No
@@ -2830,8 +2745,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-30,ENGINERSIN,Engineers India,Construction,Construction,300.15,-7.26,Yes,90.6,84.9,Yes,Yes,Yes,Yes,0.4,Yes,17.67,153.53,16870.0,256.41,Yes,No
 2026-11-30,SIMPLEXINF,Simplex Infra,Construction,Construction,292.65,-5.57,Yes,87.0,72.5,Yes,Yes,Yes,Yes,0.87,Yes,16.08,9.21,2392.0,254.22,No,No
 2026-11-30,LTTS,L&T Technology,Information Technology,IT - Services,4418.8,-4.97,Yes,93.4,77.5,Yes,Yes,Yes,Yes,0.49,Yes,8.09,54.36,46881.0,3545.11,No,No
-2026-11-30,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,950.5,0.0,Yes,91.4,83.5,Yes,Yes,Yes,Yes,0.78,Yes,7.0,391.79,168508.0,773.73,Yes,No
-2026-11-30,COFORGE,Coforge Ltd,Information Technology,IT - Software,2099.9,-3.92,Yes,81.8,80.6,Yes,Yes,Yes,Yes,3.29,Yes,7.03,1017.11,93049.0,1684.01,Yes,No
+2026-11-30,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,950.5,0.0,Yes,91.4,83.5,Yes,Yes,Yes,Yes,0.78,Yes,7.0,391.79,177465.0,773.73,Yes,No
+2026-11-30,COFORGE,Coforge Ltd,Information Technology,IT - Software,2099.9,-3.92,Yes,81.8,80.6,Yes,Yes,Yes,Yes,3.29,Yes,7.03,1017.11,93034.0,1684.01,Yes,No
 2026-11-30,SUBEXLTD,Subex,Information Technology,IT - Software,20.24,-11.23,Yes,85.1,89.6,Yes,Yes,Yes,Yes,1.12,Yes,17.74,11.41,1123.0,14.73,Yes,No
 2026-11-30,ONEPOINT,One Point One,Services,Commercial Services & Supplies,75.04,-14.34,Yes,96.8,85.1,Yes,Yes,Yes,Yes,1.07,Yes,4.11,19.15,1974.0,62.63,Yes,No
 2026-11-30,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,470.9,-0.36,Yes,96.9,86.4,Yes,Yes,Yes,Yes,1.18,Yes,18.18,60.37,20350.0,354.36,Yes,No
@@ -2849,8 +2764,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-01,NUVOCO,Nuvoco Vistas,Construction Materials,Cement & Cement Products,362.85,-8.83,Yes,81.0,62.9,Yes,Yes,Yes,Yes,0.71,Yes,9.26,25.7,12959.0,330.04,No,No
 2026-12-01,ARIS,Arisinfra Solu.,Construction Materials,Other Construction Materials,200.51,-1.28,Yes,97.5,90.8,Yes,Yes,Yes,Yes,2.24,Yes,40.07,52.39,1640.0,132.92,Yes,Yes
 2026-12-01,ARFIN,Arfin India,Metals & Mining,Non-Ferrous Metals,97.04,-14.75,Yes,83.7,76.7,Yes,Yes,Yes,Yes,0.56,Yes,5.87,16.32,1637.0,90.94,No,No
-2026-12-01,BOSCHLTD,Bosch,Automobile and Auto Components,Auto Components,53800.0,-0.34,Yes,79.3,82.7,Yes,Yes,Yes,Yes,2.33,No,13.11,230.32,158689.0,43386.81,Yes,No
-2026-12-01,SONACOMS,Sona BLW Precis.,Automobile and Auto Components,Auto Components,942.5,-0.36,Yes,85.1,89.2,Yes,Yes,Yes,Yes,1.0,Yes,7.89,202.09,58963.0,738.63,Yes,No
+2026-12-01,BOSCHLTD,Bosch,Automobile and Auto Components,Auto Components,53800.0,-0.34,Yes,79.3,82.7,Yes,Yes,Yes,Yes,2.33,No,13.11,230.33,158689.0,43386.81,Yes,No
+2026-12-01,SONACOMS,Sona BLW Precis.,Automobile and Auto Components,Auto Components,942.5,-0.36,Yes,85.1,89.2,Yes,Yes,Yes,Yes,1.0,Yes,7.89,202.1,58963.0,738.63,Yes,No
 2026-12-01,CRAFTSMAN,Craftsman Auto,Automobile and Auto Components,Auto Components,12210.0,-1.02,Yes,81.2,83.9,Yes,Yes,Yes,Yes,0.87,Yes,12.71,46.1,31935.0,10002.54,Yes,No
 2026-12-01,ASAHIINDIA,Asahi India Glas,Automobile and Auto Components,Auto Components,1193.0,-1.32,Yes,92.5,80.7,Yes,Yes,Yes,Yes,0.8,Yes,30.86,31.22,30413.0,929.68,Yes,No
 2026-12-01,SANSERA,Sansera Enginee.,Automobile and Auto Components,Auto Components,4966.2,-0.77,Yes,94.6,95.8,Yes,Yes,Yes,Yes,0.71,Yes,16.3,102.28,30998.0,3613.53,Yes,No
@@ -2858,28 +2773,28 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-01,RKFORGE,Ramkrishna Forg.,Automobile and Auto Components,Auto Components,809.3,-1.12,Yes,82.7,83.4,Yes,Yes,Yes,Yes,0.99,Yes,20.73,101.04,15018.0,652.89,Yes,No
 2026-12-01,LUMAXTECH,Lumax Auto Tech.,Automobile and Auto Components,Auto Components,2429.2,-4.28,Yes,92.6,87.7,Yes,Yes,Yes,Yes,0.62,Yes,18.01,45.93,16557.0,1827.32,Yes,No
 2026-12-01,BANCOINDIA,Banco Products,Automobile and Auto Components,Auto Components,701.15,-4.86,Yes,83.8,66.0,Yes,Yes,Yes,Yes,0.83,Yes,20.15,29.15,10029.0,628.55,No,No
-2026-12-01,SHARDAMOTR,Sharda Motor,Automobile and Auto Components,Auto Components,1140.7,-0.72,Yes,95.9,82.1,Yes,Yes,Yes,Yes,1.21,Yes,37.61,42.2,6549.0,872.48,Yes,No
+2026-12-01,SHARDAMOTR,Sharda Motor,Automobile and Auto Components,Auto Components,1140.7,-0.72,Yes,95.9,82.1,Yes,Yes,Yes,Yes,1.21,Yes,37.61,42.2,6548.0,872.48,Yes,No
 2026-12-01,WHEELS,Wheels India,Automobile and Auto Components,Auto Components,2262.3,-11.25,Yes,98.6,96.3,Yes,Yes,Yes,Yes,0.44,Yes,2.98,18.13,6077.0,1765.75,Yes,No
 2026-12-01,MMFL,M M Forgings,Automobile and Auto Components,Auto Components,665.45,-5.34,Yes,72.6,81.5,Yes,Yes,Yes,Yes,0.65,No,34.69,27.96,3213.0,544.71,Yes,No
 2026-12-01,KROSS,Kross Ltd,Automobile and Auto Components,Auto Components,278.65,-14.63,Yes,94.7,88.0,Yes,Yes,Yes,Yes,0.24,Yes,-7.38,31.67,1839.0,223.24,Yes,No
 2026-12-01,ALICON,Alicon Cast.,Automobile and Auto Components,Auto Components,1004.75,-9.64,Yes,98.4,84.1,Yes,Yes,Yes,Yes,0.39,Yes,16.86,27.44,1641.0,740.52,Yes,No
 2026-12-01,MENONBE,Menon Bearings,Automobile and Auto Components,Auto Components,341.15,-12.5,Yes,89.4,95.3,Yes,Yes,Yes,Yes,1.17,Yes,35.19,17.73,1912.0,231.92,Yes,No
 2026-12-01,ATHERENERG,Ather Energy,Automobile and Auto Components,Automobiles,1955.0,-3.29,Yes,95.2,97.3,Yes,Yes,Yes,Yes,0.54,Yes,17.56,436.6,77669.0,1356.46,Yes,No
-2026-12-01,KALYANKJIL,Kalyan Jewellers,Consumer Durables,Consumer Durables,703.95,-3.48,Yes,81.8,86.0,Yes,Yes,Yes,Yes,1.01,Yes,36.69,1153.05,72701.0,512.74,Yes,No
+2026-12-01,KALYANKJIL,Kalyan Jewellers,Consumer Durables,Consumer Durables,703.95,-3.48,Yes,81.8,86.0,Yes,Yes,Yes,Yes,1.01,Yes,36.69,1153.07,72701.0,512.74,Yes,No
 2026-12-01,SKYGOLD,Sky Gold & Diam.,Consumer Durables,Consumer Durables,926.6,-14.52,Yes,78.6,89.9,Yes,Yes,Yes,Yes,0.64,No,5.72,113.75,14351.0,710.12,Yes,No
 2026-12-01,KDDL,KDDL Ltd,Consumer Durables,Consumer Durables,4768.8,-8.26,Yes,89.9,92.0,Yes,Yes,Yes,Yes,0.74,Yes,23.54,64.19,5865.0,3475.97,Yes,No
 2026-12-01,BOROLTD,Borosil,Consumer Durables,Consumer Durables,317.85,-8.39,Yes,94.9,77.8,Yes,Yes,Yes,Yes,0.21,Yes,33.16,31.84,3801.0,254.54,No,No
 2026-12-01,SHALPAINTS,Shalimar Paints,Consumer Durables,Consumer Durables,114.59,-2.91,Yes,97.9,95.3,Yes,Yes,Yes,Yes,7.08,Yes,41.7,32.01,1555.0,70.68,Yes,Yes
-2026-12-01,DELTACORP,Delta Corp,Consumer Services,Leisure Services,80.12,-9.57,Yes,96.2,78.1,Yes,Yes,Yes,Yes,1.59,Yes,5.59,67.91,2145.0,68.42,No,No
+2026-12-01,DELTACORP,Delta Corp,Consumer Services,Leisure Services,80.12,-9.57,Yes,96.2,78.1,Yes,Yes,Yes,Yes,1.59,Yes,5.59,67.95,2145.0,68.42,No,No
 2026-12-01,INDHOTEL,Indian Hotels Co,Consumer Services,Leisure Services,918.0,-0.84,Yes,93.7,83.8,Yes,Yes,Yes,Yes,0.81,Yes,13.33,413.32,130671.0,734.39,Yes,No
 2026-12-01,EIHOTEL,EIH,Consumer Services,Leisure Services,358.9,-8.0,Yes,89.0,69.9,Yes,Yes,No,No,1.93,No,21.78,27.05,22444.0,310.55,No,Yes
 2026-12-01,THELEELA,Leela Palaces Hotels,Consumer Services,Leisure Services,712.9,-1.38,Yes,94.4,92.0,Yes,Yes,Yes,Yes,1.03,Yes,11.41,39.13,23808.0,524.27,Yes,No
 2026-12-01,ORIENTHOT,Oriental Hotels,Consumer Services,Leisure Services,184.11,-0.5,Yes,95.5,93.2,Yes,Yes,Yes,Yes,0.44,Yes,14.95,7.9,3288.0,134.03,Yes,No
 2026-12-01,THOMASCOOK,Thomas Cook (I),Consumer Services,Leisure Services,130.96,-17.54,Yes,88.5,70.6,Yes,Yes,Yes,No,6.59,No,48.21,147.06,6102.0,103.11,No,Yes
 2026-12-01,PWL,Physicswallah,Consumer Services,Other Consumer Services,138.64,-13.04,Yes,80.8,73.4,Yes,Yes,Yes,Yes,0.83,Yes,4.63,160.3,40346.0,124.39,No,No
-2026-12-01,ETERNAL,Eternal,Consumer Services,Retailing,373.6,-2.2,Yes,83.6,80.6,Yes,Yes,Yes,Yes,1.02,Yes,10.58,826.51,344189.0,301.86,Yes,No
+2026-12-01,ETERNAL,Eternal,Consumer Services,Retailing,373.6,-2.2,Yes,83.6,80.6,Yes,Yes,Yes,Yes,1.02,Yes,10.58,826.52,344189.0,301.86,Yes,No
 2026-12-01,MEESHO,Meesho,Consumer Services,Retailing,263.6,-4.33,Yes,93.4,,Yes,Yes,Yes,Yes,2.58,Yes,17.27,750.73,122092.0,205.17,No,No
-2026-12-01,URBANCO,Urban Company,Consumer Services,Retailing,182.58,-3.83,Yes,77.5,80.6,Yes,Yes,Yes,Yes,1.94,No,24.88,212.5,29999.0,146.71,Yes,Yes
+2026-12-01,URBANCO,Urban Company,Consumer Services,Retailing,182.58,-3.83,Yes,77.5,80.6,Yes,Yes,Yes,Yes,1.94,No,24.88,212.51,29999.0,146.71,Yes,Yes
 2026-12-01,ENTERO,Entero Healthcare Solutions Ltd,Consumer Services,Retailing,1837.1,-14.06,Yes,69.8,81.9,Yes,Yes,Yes,Yes,0.78,No,17.82,55.61,8004.0,1459.94,Yes,No
 2026-12-01,LENSKART,Lenskart Solut.,Consumer Services,Retailing,728.5,-4.49,Yes,83.5,84.7,Yes,Yes,Yes,Yes,1.55,Yes,6.86,538.02,126212.0,600.97,Yes,No
 2026-12-01,STYLEBAAZA,Baazar Style,Consumer Services,Retailing,534.35,-1.95,Yes,95.7,92.4,Yes,Yes,Yes,Yes,0.85,Yes,46.28,120.71,4228.0,368.89,Yes,No
@@ -2889,19 +2804,19 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-01,SUNTV,Sun TV Network,"Media, Entertainment & Publication",Entertainment,651.05,-8.8,Yes,97.6,80.8,Yes,Yes,Yes,Yes,0.43,Yes,5.68,57.92,25657.0,534.41,No,No
 2026-12-01,DLF,DLF,Realty,Realty,804.95,-1.35,Yes,88.6,78.2,Yes,Yes,Yes,Yes,1.04,Yes,15.93,255.68,199250.0,653.18,No,No
 2026-12-01,LODHA,Lodha Developers,Realty,Realty,1270.9,-5.17,Yes,63.2,65.6,Yes,Yes,Yes,Yes,1.64,No,21.52,216.92,126995.0,1082.46,No,Yes
-2026-12-01,PHOENIXLTD,Phoenix Mills,Realty,Realty,2247.3,-12.38,Yes,87.7,79.4,Yes,Yes,Yes,Yes,1.98,Yes,14.08,155.01,80386.0,1933.96,No,No
+2026-12-01,PHOENIXLTD,Phoenix Mills,Realty,Realty,2247.3,-12.38,Yes,87.7,79.4,Yes,Yes,Yes,Yes,1.98,Yes,14.08,155.02,80386.0,1933.96,No,No
 2026-12-01,PRESTIGE,Prestige Estates,Realty,Realty,1813.7,-4.13,Yes,80.9,72.7,Yes,Yes,Yes,Yes,2.96,Yes,26.04,186.64,78122.0,1531.61,No,Yes
 2026-12-01,AGIIL,AGI Infra,Realty,Realty,324.3,-25.29,No,81.9,63.6,Yes,Yes,No,Yes,1.59,No,35.12,81.15,4390.0,314.88,No,Yes
 2026-12-01,RAYMONDREL,Raymond Realty,Realty,Realty,649.95,-12.4,Yes,84.9,78.2,Yes,Yes,Yes,Yes,0.33,Yes,19.87,31.38,4332.0,606.17,No,No
 2026-12-01,PGIL,Pearl Global Ind,Textiles,Textiles & Apparels,1522.2,-1.22,Yes,95.8,94.5,Yes,Yes,Yes,Yes,1.31,Yes,28.3,37.53,14082.0,1084.27,Yes,No
 2026-12-01,GOKEX,Gokaldas Exports,Textiles,Textiles & Apparels,782.2,-16.78,Yes,60.3,50.1,Yes,Yes,No,Yes,2.66,No,21.06,61.65,5732.0,744.9,No,Yes
 2026-12-01,KITEX,Kitex Garments,Textiles,Textiles & Apparels,163.85,-28.74,No,93.2,55.4,Yes,Yes,No,No,6.3,No,42.89,89.09,3269.0,139.82,No,Yes
-2026-12-01,SBC,SBC Exports,Textiles,Textiles & Apparels,71.86,-2.23,Yes,99.7,98.2,Yes,Yes,Yes,Yes,0.85,Yes,8.03,91.05,3422.0,47.58,Yes,No
+2026-12-01,SBC,SBC Exports,Textiles,Textiles & Apparels,71.86,-2.23,Yes,99.7,98.2,Yes,Yes,Yes,Yes,0.85,Yes,8.03,91.06,3422.0,47.58,Yes,No
 2026-12-01,WELSPUNLIV,Welspun Living,Textiles,Textiles & Apparels,283.0,-3.71,Yes,98.3,96.9,Yes,Yes,Yes,Yes,0.79,Yes,33.38,317.57,26643.0,186.8,Yes,No
 2026-12-01,ICIL,Indo Count Inds.,Textiles,Textiles & Apparels,665.25,-0.56,Yes,99.2,97.9,Yes,Yes,Yes,Yes,2.68,Yes,48.06,98.26,13176.0,413.69,Yes,Yes
 2026-12-01,SANATHAN,Sanathan Textile,Textiles,Textiles & Apparels,577.55,-6.46,Yes,92.3,82.3,Yes,Yes,Yes,Yes,1.14,Yes,14.63,7.68,4875.0,475.82,Yes,No
 2026-12-01,NITINSPIN,Nitin Spinners,Textiles,Textiles & Apparels,736.05,-2.24,Yes,88.8,91.4,Yes,Yes,Yes,Yes,1.03,Yes,13.58,13.93,4138.0,579.15,Yes,No
-2026-12-01,SANGAMIND,Sangam India,Textiles,Textiles & Apparels,701.05,-1.68,Yes,89.8,86.1,Yes,Yes,Yes,Yes,0.92,Yes,17.03,8.73,3457.0,579.3,Yes,No
+2026-12-01,SANGAMIND,Sangam India,Textiles,Textiles & Apparels,701.05,-1.68,Yes,89.8,86.1,Yes,Yes,Yes,Yes,0.92,Yes,17.03,8.74,3457.0,579.3,Yes,No
 2026-12-01,FILATEX,Filatex India,Textiles,Textiles & Apparels,119.03,-2.27,Yes,98.8,98.3,Yes,Yes,Yes,Yes,1.26,Yes,26.95,37.39,5286.0,75.78,Yes,No
 2026-12-01,SPORTKING,Sportking India,Textiles,Textiles & Apparels,263.75,-3.24,Yes,86.0,91.8,Yes,Yes,Yes,Yes,2.3,Yes,22.76,23.18,3357.0,195.6,Yes,Yes
 2026-12-01,GHCLTEXTIL,GHCL Textiles,Textiles,Textiles & Apparels,154.9,-5.77,Yes,90.9,92.5,Yes,Yes,Yes,Yes,1.77,Yes,24.34,16.27,1481.0,115.31,Yes,Yes
@@ -2919,72 +2834,72 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-01,DWARKESH,Dwarikesh Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,51.99,-13.21,Yes,62.2,69.1,Yes,Yes,Yes,Yes,2.34,No,21.05,11.72,963.0,44.42,No,Yes
 2026-12-01,ABDL,Allied Blenders,Fast Moving Consumer Goods,Beverages,872.2,-1.88,Yes,98.0,91.0,Yes,Yes,Yes,Yes,0.97,Yes,22.81,57.12,24396.0,643.66,Yes,No
 2026-12-01,VADILALIND,Vadilal Inds.,Fast Moving Consumer Goods,Food Products,7879.5,-5.97,Yes,72.7,81.4,Yes,Yes,Yes,Yes,1.64,No,3.95,7.01,5664.0,6527.29,Yes,No
-2026-12-01,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,339.35,-3.32,Yes,97.7,85.0,Yes,Yes,Yes,Yes,0.57,Yes,38.54,109.61,4548.0,249.24,Yes,No
+2026-12-01,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,339.35,-3.32,Yes,97.7,85.0,Yes,Yes,Yes,Yes,0.57,Yes,38.54,109.62,4548.0,249.24,Yes,No
 2026-12-01,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,40.99,-16.31,Yes,99.9,90.1,Yes,Yes,Yes,Yes,5.06,No,67.79,127.08,2053.0,24.0,No,Yes
 2026-12-01,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,2292.8,-16.64,Yes,66.9,53.1,Yes,Yes,No,No,1.58,No,25.14,15.63,13915.0,2181.55,No,Yes
-2026-12-01,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,431.55,-0.1,Yes,99.1,99.6,Yes,Yes,Yes,Yes,0.91,Yes,34.8,544.34,58029.0,245.08,Yes,No
+2026-12-01,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,431.55,-0.1,Yes,99.1,99.6,Yes,Yes,Yes,Yes,0.91,Yes,34.8,544.89,58029.0,245.08,Yes,No
 2026-12-01,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,524.05,-5.57,Yes,76.9,82.9,Yes,Yes,Yes,Yes,0.63,No,17.05,97.77,17099.0,444.59,Yes,No
-2026-12-01,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1646.0,-2.32,Yes,84.0,76.1,Yes,Yes,Yes,Yes,1.2,Yes,18.71,2936.24,1182738.0,1383.09,No,No
-2026-12-01,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,519.7,-1.05,Yes,90.5,80.2,Yes,Yes,Yes,Yes,0.78,Yes,13.22,946.96,517045.0,413.11,Yes,No
+2026-12-01,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1646.0,-2.32,Yes,84.0,76.1,Yes,Yes,Yes,Yes,1.2,Yes,18.71,2936.25,1182833.0,1383.09,No,No
+2026-12-01,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,519.7,-1.05,Yes,90.5,80.2,Yes,Yes,Yes,Yes,0.78,Yes,13.22,946.98,517045.0,413.11,Yes,No
 2026-12-01,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,153.19,-24.07,No,60.1,67.9,Yes,Yes,No,Yes,2.46,No,25.31,63.88,16869.0,147.9,No,Yes
 2026-12-01,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,57.86,-7.53,Yes,92.8,87.0,Yes,Yes,Yes,Yes,0.64,Yes,2.28,85.82,15170.0,47.31,Yes,No
-2026-12-01,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,43.44,-2.91,Yes,95.6,90.2,Yes,Yes,Yes,Yes,2.98,Yes,35.16,95.22,1715.0,33.02,Yes,Yes
+2026-12-01,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,43.44,-2.91,Yes,95.6,90.2,Yes,Yes,Yes,Yes,2.98,Yes,35.16,95.23,1715.0,33.02,Yes,Yes
 2026-12-01,UNIONBANK,Union Bank of India,Financial Services,Banks,215.85,-1.76,Yes,86.5,78.8,Yes,Yes,Yes,Yes,1.03,Yes,15.74,315.44,164771.0,176.11,No,No
 2026-12-01,PNB,Punjab National Bank,Financial Services,Banks,150.14,-4.06,Yes,94.8,82.5,Yes,Yes,Yes,Yes,1.13,Yes,21.18,571.07,172555.0,114.87,Yes,No
 2026-12-01,MAHABANK,Bank of Maharashtra,Financial Services,Banks,99.72,-1.68,Yes,87.2,84.5,Yes,Yes,Yes,Yes,1.13,Yes,23.11,204.28,76700.0,83.09,Yes,No
-2026-12-01,BSE,BSE Ltd,Financial Services,Capital Markets,4080.0,-8.01,Yes,90.6,77.4,Yes,Yes,Yes,Yes,0.93,Yes,16.5,1591.43,165701.0,3639.98,No,No
-2026-12-01,MCX,MCX,Financial Services,Capital Markets,3990.0,-2.7,Yes,90.3,89.2,Yes,Yes,Yes,Yes,1.4,Yes,23.49,1067.94,101551.0,3112.84,Yes,No
+2026-12-01,BSE,BSE Ltd,Financial Services,Capital Markets,4080.0,-8.01,Yes,90.6,77.4,Yes,Yes,Yes,Yes,0.93,Yes,16.5,1591.45,165701.0,3639.98,No,No
+2026-12-01,MCX,MCX,Financial Services,Capital Markets,3990.0,-2.7,Yes,90.3,89.2,Yes,Yes,Yes,Yes,1.4,Yes,23.49,1067.95,101551.0,3112.84,Yes,No
 2026-12-01,ANANDRATHI,Anand Rathi Wealth Ltd,Financial Services,Capital Markets,2442.0,-1.47,Yes,81.3,85.0,Yes,Yes,Yes,Yes,0.93,Yes,7.58,61.54,40547.0,2066.98,Yes,No
 2026-12-01,GCSL,Gretex Corporate,Financial Services,Capital Markets,855.0,-1.21,Yes,99.3,98.1,Yes,Yes,Yes,Yes,0.72,Yes,12.24,24.58,2138.0,561.16,Yes,No
 2026-12-01,GROWW,Billionbrains,Financial Services,Capital Markets,225.68,-3.31,Yes,84.5,78.7,Yes,Yes,Yes,Yes,1.23,Yes,18.08,1110.34,140169.0,198.96,No,No
-2026-12-01,MOTILALOFS,Motilal Oswal Financial Services Ltd,Financial Services,Capital Markets,1224.9,-4.14,Yes,87.4,83.9,Yes,Yes,Yes,Yes,0.99,Yes,24.22,204.33,73859.0,968.42,Yes,No
-2026-12-01,ANGELONE,Angel One,Financial Services,Capital Markets,385.05,-3.0,Yes,95.3,84.0,Yes,Yes,Yes,Yes,1.93,Yes,31.13,494.32,35246.0,313.92,No,Yes
+2026-12-01,MOTILALOFS,Motilal Oswal Financial Services Ltd,Financial Services,Capital Markets,1224.9,-4.14,Yes,87.4,83.9,Yes,Yes,Yes,Yes,0.99,Yes,24.22,204.34,73859.0,968.42,Yes,No
+2026-12-01,ANGELONE,Angel One,Financial Services,Capital Markets,385.05,-3.0,Yes,95.3,84.0,Yes,Yes,Yes,Yes,1.93,Yes,31.13,494.33,35246.0,313.92,No,Yes
 2026-12-01,TFCILTD,Tour. Fin. Corp.,Financial Services,Finance,174.87,-0.41,Yes,90.8,95.4,Yes,Yes,Yes,Yes,0.77,Yes,9.53,173.97,8096.0,115.12,Yes,No
-2026-12-01,BAJAJHLDNG,Bajaj Holdings,Financial Services,Finance,12649.0,-1.94,Yes,80.6,71.0,Yes,Yes,Yes,Yes,2.09,Yes,24.5,55.74,140775.0,10774.2,No,Yes
-2026-12-01,LICHSGFIN,LIC Housing Fin.,Financial Services,Finance,610.65,-2.42,Yes,83.9,71.9,Yes,Yes,Yes,Yes,0.92,Yes,18.8,201.55,33590.0,538.45,No,No
+2026-12-01,BAJAJHLDNG,Bajaj Holdings,Financial Services,Finance,12649.0,-1.94,Yes,80.6,71.0,Yes,Yes,Yes,Yes,2.1,Yes,24.5,55.75,140775.0,10774.2,No,Yes
+2026-12-01,LICHSGFIN,LIC Housing Fin.,Financial Services,Finance,610.65,-2.42,Yes,83.9,71.9,Yes,Yes,Yes,Yes,0.92,Yes,18.8,201.56,33590.0,538.45,No,No
 2026-12-01,ALGOQUANT,Algoquant Fin,Financial Services,Finance,75.51,-13.59,Yes,85.9,,Yes,Yes,Yes,Yes,1.05,Yes,-1.2,11.27,2123.0,65.93,No,No
 2026-12-01,PAYTM,One 97,Financial Services,Fintech,1816.0,-7.35,Yes,75.6,81.8,Yes,Yes,Yes,Yes,0.79,No,7.68,793.08,116656.0,1456.42,Yes,No
 2026-12-01,INDGN,Indegene Ltd,Healthcare,Healthcare Services,668.8,-1.49,Yes,87.3,80.6,Yes,Yes,Yes,Yes,1.29,Yes,12.7,49.51,16106.0,558.93,Yes,No
-2026-12-01,AGARWALEYE,Dr Agarwal's Health Care Ltd,Healthcare,Healthcare Services,559.9,-9.45,Yes,82.1,71.7,Yes,Yes,Yes,Yes,3.56,Yes,14.57,26.1,18605.0,490.65,No,No
+2026-12-01,AGARWALEYE,Dr Agarwal's Health Care Ltd,Healthcare,Healthcare Services,559.9,-9.45,Yes,82.1,71.7,Yes,Yes,Yes,Yes,3.56,Yes,14.57,26.11,18605.0,490.65,No,No
 2026-12-01,JLHL,Jupiter Life Line Hospitals Ltd,Healthcare,Healthcare Services,337.25,-5.69,Yes,78.3,74.8,Yes,Yes,No,Yes,4.87,No,29.66,78.17,11056.0,281.09,No,Yes
 2026-12-01,YATHARTH,Yatharth Hospital & Trauma Care Services Ltd,Healthcare,Healthcare Services,1110.0,-6.25,Yes,84.0,83.5,Yes,Yes,Yes,Yes,0.36,Yes,20.22,30.34,10695.0,917.41,Yes,No
-2026-12-01,ANTHEM,Anthem Bioscienc,Healthcare,Pharmaceuticals & Biotechnology,1037.1,-0.55,Yes,81.5,83.4,Yes,Yes,Yes,Yes,1.1,Yes,24.93,50.71,58443.0,837.86,Yes,No
-2026-12-01,DIVISLAB,Divi's Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,12134.0,-0.23,Yes,96.3,94.9,Yes,Yes,Yes,Yes,0.95,Yes,25.56,940.08,322120.0,8337.22,Yes,No
+2026-12-01,ANTHEM,Anthem Bioscienc,Healthcare,Pharmaceuticals & Biotechnology,1037.1,-0.55,Yes,81.5,83.4,Yes,Yes,Yes,Yes,1.1,Yes,24.93,50.72,58443.0,837.86,Yes,No
+2026-12-01,DIVISLAB,Divi's Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,12134.0,-0.23,Yes,96.3,94.9,Yes,Yes,Yes,Yes,0.95,Yes,25.56,940.1,322120.0,8337.22,Yes,No
 2026-12-01,DRREDDY,Dr Reddy's Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,1378.3,-2.13,Yes,86.6,67.9,Yes,Yes,Yes,Yes,1.08,Yes,2.48,224.18,114905.0,1258.13,No,No
 2026-12-01,MANKIND,Mankind Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,2748.9,-0.03,Yes,83.4,75.4,Yes,Yes,Yes,Yes,0.88,Yes,11.32,140.02,113553.0,2446.96,No,No
 2026-12-01,AUROPHARMA,Aurobindo Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,1852.1,-0.42,Yes,83.2,83.4,Yes,Yes,Yes,Yes,1.29,Yes,12.0,275.18,106566.0,1598.25,Yes,No
 2026-12-01,GLENMARK,Glenmark Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,2915.0,-0.38,Yes,88.0,83.4,Yes,Yes,Yes,Yes,1.07,Yes,24.63,265.02,82268.0,2341.71,Yes,No
-2026-12-01,LAURUSLABS,Laurus Labs Ltd,Healthcare,Pharmaceuticals & Biotechnology,2519.3,-3.1,Yes,95.1,96.4,Yes,Yes,Yes,Yes,1.26,Yes,12.32,689.79,136121.0,1768.72,Yes,No
+2026-12-01,LAURUSLABS,Laurus Labs Ltd,Healthcare,Pharmaceuticals & Biotechnology,2519.3,-3.1,Yes,95.1,96.4,Yes,Yes,Yes,Yes,1.26,Yes,12.32,689.8,136121.0,1768.72,Yes,No
 2026-12-01,ACUTAAS,Acutaas Chemical,Healthcare,Pharmaceuticals & Biotechnology,4115.0,-1.21,Yes,91.0,90.5,Yes,Yes,Yes,Yes,0.81,Yes,3.48,177.65,33690.0,3301.44,Yes,No
 2026-12-01,EMCURE,Emcure Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,2352.3,-2.14,Yes,92.4,89.3,Yes,Yes,Yes,Yes,0.89,Yes,26.13,73.9,44626.0,1887.41,Yes,No
 2026-12-01,GLAND,Gland Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,3506.8,-0.15,Yes,90.1,91.8,Yes,Yes,Yes,Yes,0.79,Yes,14.06,140.85,57867.0,2646.32,Yes,No
 2026-12-01,PPLPHARMA,Piramal Pharma,Healthcare,Pharmaceuticals & Biotechnology,249.42,-1.76,Yes,85.7,83.8,Yes,Yes,Yes,Yes,1.55,Yes,8.08,150.55,33075.0,196.28,Yes,No
 2026-12-01,RUBICON,Rubicon Research,Healthcare,Pharmaceuticals & Biotechnology,1948.7,-0.72,Yes,71.9,87.6,Yes,Yes,Yes,Yes,1.29,No,24.97,39.78,32259.0,1476.3,Yes,No
-2026-12-01,WOCKPHARMA,Wockhardt Ltd,Healthcare,Pharmaceuticals & Biotechnology,2445.2,-0.8,Yes,91.5,87.5,Yes,Yes,Yes,Yes,1.66,Yes,27.16,208.13,39737.0,1925.17,Yes,Yes
-2026-12-01,SAILIFE,Sai Life Sciences Ltd,Healthcare,Pharmaceuticals & Biotechnology,1851.2,-5.3,Yes,91.4,92.9,Yes,Yes,Yes,Yes,0.44,Yes,23.77,356.27,39333.0,1392.41,Yes,No
+2026-12-01,WOCKPHARMA,Wockhardt Ltd,Healthcare,Pharmaceuticals & Biotechnology,2445.2,-0.8,Yes,91.5,87.5,Yes,Yes,Yes,Yes,1.66,Yes,27.16,208.15,39737.0,1925.17,Yes,Yes
+2026-12-01,SAILIFE,Sai Life Sciences Ltd,Healthcare,Pharmaceuticals & Biotechnology,1851.2,-5.3,Yes,91.4,92.9,Yes,Yes,Yes,Yes,0.44,Yes,23.77,356.28,39333.0,1392.41,Yes,No
 2026-12-01,APLLTD,Alembic Pharma,Healthcare,Pharmaceuticals & Biotechnology,1024.9,-4.66,Yes,91.3,81.2,Yes,Yes,Yes,Yes,0.73,Yes,28.94,68.29,20146.0,818.45,Yes,No
 2026-12-01,SUDEEPPHRM,Sudeep Pharma,Healthcare,Pharmaceuticals & Biotechnology,1312.6,-4.75,Yes,85.5,,Yes,Yes,Yes,Yes,0.81,Yes,16.15,27.57,14826.0,970.64,No,No
 2026-12-01,AARTIPHARM,Aarti Pharma,Healthcare,Pharmaceuticals & Biotechnology,1038.5,-2.8,Yes,93.9,89.3,Yes,Yes,Yes,Yes,0.66,Yes,11.95,59.51,9417.0,795.92,Yes,No
 2026-12-01,SMSPHARMA,SMS Pharma.,Healthcare,Pharmaceuticals & Biotechnology,496.75,-7.15,Yes,96.8,87.9,Yes,Yes,Yes,Yes,0.34,Yes,2.25,22.56,4652.0,414.55,Yes,No
 2026-12-01,AARTIDRUGS,Aarti Drugs,Healthcare,Pharmaceuticals & Biotechnology,494.5,-6.26,Yes,87.7,77.4,Yes,Yes,Yes,Yes,0.17,Yes,10.13,90.61,4513.0,413.1,No,No
 2026-12-01,SYNCOMF,Syncom Formul.,Healthcare,Pharmaceuticals & Biotechnology,27.63,-2.88,Yes,99.4,96.1,Yes,Yes,Yes,Yes,1.74,Yes,35.37,57.31,2597.0,17.23,Yes,Yes
-2026-12-01,KOPRAN,Kopran,Healthcare,Pharmaceuticals & Biotechnology,285.95,-5.78,Yes,98.5,95.2,Yes,Yes,Yes,Yes,3.63,Yes,13.47,35.48,1383.0,215.19,Yes,No
+2026-12-01,KOPRAN,Kopran,Healthcare,Pharmaceuticals & Biotechnology,285.95,-5.78,Yes,98.5,95.2,Yes,Yes,Yes,Yes,3.63,Yes,13.47,35.49,1383.0,215.19,Yes,No
 2026-12-01,AMANTA,Amanta Healthcar,Healthcare,Pharmaceuticals & Biotechnology,209.95,-14.55,Yes,81.4,88.4,Yes,Yes,Yes,Yes,0.69,Yes,22.85,8.06,815.0,170.55,Yes,No
-2026-12-01,APOLLO,Apollo Micro Systems Ltd,Capital Goods,Aerospace & Defense,437.5,-8.47,Yes,82.8,80.0,Yes,Yes,Yes,Yes,0.78,Yes,3.78,489.45,16257.0,394.71,No,No
+2026-12-01,APOLLO,Apollo Micro Systems Ltd,Capital Goods,Aerospace & Defense,437.5,-8.47,Yes,82.8,80.0,Yes,Yes,Yes,Yes,0.78,Yes,3.78,489.47,16257.0,394.71,No,No
 2026-12-01,SIGMAADV,Sigma Advanced System,Capital Goods,Aerospace & Defense,1023.6,-12.14,Yes,96.4,98.4,Yes,Yes,Yes,Yes,0.48,Yes,11.13,17.43,19441.0,672.74,Yes,No
 2026-12-01,UNIMECH,Unimech Aerospace & Manufacturing Ltd,Capital Goods,Aerospace & Defense,1854.2,-8.46,Yes,91.8,93.8,Yes,Yes,Yes,Yes,0.5,Yes,11.83,34.09,9438.0,1395.48,Yes,No
 2026-12-01,ROSSTECH,Rossell Techsys Ltd,Capital Goods,Aerospace & Defense,1527.3,-10.11,Yes,97.1,95.0,Yes,Yes,Yes,Yes,0.41,Yes,7.64,17.4,5779.0,1174.53,Yes,No
 2026-12-01,IDEAFORGE,ideaForge Technology Ltd,Capital Goods,Aerospace & Defense,838.55,-15.49,Yes,68.1,73.1,Yes,Yes,Yes,Yes,2.14,No,23.97,34.97,4202.0,783.65,No,Yes
 2026-12-01,KRISHNADEF,Krishna Defence and Allied Industries Ltd,Capital Goods,Aerospace & Defense,1426.4,-0.53,Yes,97.0,86.7,Yes,Yes,Yes,Yes,0.87,Yes,24.08,16.29,2130.0,1169.75,Yes,No
-2026-12-01,BEML,BEML Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",2388.4,-2.27,Yes,92.2,83.6,Yes,Yes,Yes,Yes,4.75,Yes,20.88,251.08,19893.0,1896.59,Yes,Yes
+2026-12-01,BEML,BEML Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",2388.4,-2.27,Yes,92.2,83.6,Yes,Yes,Yes,Yes,4.75,Yes,20.88,251.09,19893.0,1896.59,Yes,Yes
 2026-12-01,ACE,Action Const.Eq.,Capital Goods,"Agricultural, Commercial & Construction Vehicles",1356.8,-0.82,Yes,89.1,86.7,Yes,Yes,Yes,Yes,2.74,Yes,32.11,67.71,16151.0,1058.77,Yes,Yes
-2026-12-01,QPOWER,Quality Power Electrical Equipments Ltd,Capital Goods,Electrical Equipment,1626.8,-3.22,Yes,88.9,91.1,Yes,Yes,Yes,Yes,0.99,Yes,13.7,53.18,13234.0,1317.16,Yes,No
+2026-12-01,QPOWER,Quality Power Electrical Equipments Ltd,Capital Goods,Electrical Equipment,1626.8,-3.22,Yes,88.9,91.1,Yes,Yes,Yes,Yes,0.99,Yes,13.7,53.19,13234.0,1317.16,Yes,No
 2026-12-01,CPPLUS,Aditya Infotech,Capital Goods,Industrial Manufacturing,4272.8,-7.52,Yes,87.1,92.1,Yes,Yes,Yes,Yes,0.59,Yes,8.13,110.09,52417.0,3522.8,Yes,No
 2026-12-01,SYRMA,Syrma SGS Tech.,Capital Goods,Industrial Manufacturing,1616.0,-11.34,Yes,75.8,85.6,Yes,Yes,Yes,Yes,0.73,No,-3.18,238.05,31128.0,1403.56,Yes,No
 2026-12-01,DYNAMATECH,Dynamatic Tech.,Capital Goods,Industrial Manufacturing,14688.0,-1.63,Yes,93.8,87.1,Yes,Yes,Yes,Yes,0.82,Yes,20.57,21.04,9975.0,11682.16,Yes,No
 2026-12-01,SETL,Standard Engineering Technology,Capital Goods,Industrial Manufacturing,381.75,-18.46,Yes,79.2,90.9,Yes,Yes,Yes,Yes,0.33,No,-5.82,17.91,7616.0,289.61,Yes,No
 2026-12-01,RAYMOND,Raymond,Capital Goods,Industrial Manufacturing,1324.0,-1.12,Yes,100.0,99.5,Yes,Yes,Yes,Yes,0.55,Yes,20.16,75.19,8832.0,784.68,Yes,No
-2026-12-01,GMMPFAUDLR,GMM Pfaudler,Capital Goods,Industrial Manufacturing,1424.0,-7.15,Yes,97.3,86.7,Yes,Yes,Yes,Yes,1.95,Yes,9.86,39.47,6402.0,1034.88,Yes,No
+2026-12-01,GMMPFAUDLR,GMM Pfaudler,Capital Goods,Industrial Manufacturing,1424.0,-7.15,Yes,97.3,86.7,Yes,Yes,Yes,Yes,1.95,Yes,9.86,39.48,6402.0,1034.88,Yes,No
 2026-12-01,MACPOWER,Macpower CNC,Capital Goods,Industrial Manufacturing,2302.1,-6.04,Yes,90.7,95.1,Yes,Yes,Yes,Yes,0.75,Yes,18.1,12.36,2303.0,1619.75,Yes,No
 2026-12-01,EIMCOELECO,Eimco Elecon(I),Capital Goods,Industrial Manufacturing,2835.0,-3.3,Yes,94.2,92.6,Yes,Yes,Yes,Yes,0.96,Yes,29.33,8.16,1635.0,1996.12,Yes,No
 2026-12-01,TEXRAIL,Texmaco Rail,Capital Goods,Industrial Manufacturing,126.22,-11.14,Yes,86.7,70.0,Yes,Yes,Yes,No,1.93,No,21.18,38.78,5135.0,110.63,No,Yes
@@ -2996,7 +2911,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-01,SBCL,Shivalik Bimetal,Capital Goods,Industrial Products,1096.8,-9.61,Yes,70.5,84.8,Yes,Yes,Yes,Yes,0.67,No,6.07,23.53,6318.0,878.99,Yes,No
 2026-12-01,SAMBHV,Sambhv Steel,Capital Goods,Industrial Products,176.16,-3.2,Yes,97.8,93.1,Yes,Yes,Yes,Yes,0.35,Yes,10.56,48.51,5191.0,132.47,Yes,No
 2026-12-01,MANAKCOAT,Manaksia Coated,Capital Goods,Industrial Products,166.35,-9.99,Yes,96.9,85.7,Yes,Yes,Yes,Yes,1.76,Yes,12.52,31.02,1973.0,123.75,Yes,No
-2026-12-01,RATNAVEER,Ratnaveer Precis,Capital Goods,Industrial Products,444.75,-1.97,Yes,98.7,99.0,Yes,Yes,Yes,Yes,1.61,Yes,26.05,189.3,3733.0,253.03,Yes,Yes
+2026-12-01,RATNAVEER,Ratnaveer Precis,Capital Goods,Industrial Products,444.75,-1.97,Yes,98.7,99.0,Yes,Yes,Yes,Yes,1.61,Yes,26.05,189.34,3733.0,253.03,Yes,Yes
 2026-12-01,KAMDHENU,Kamdhenu,Capital Goods,Industrial Products,38.13,-12.75,Yes,75.5,82.9,Yes,Yes,Yes,Yes,0.67,No,9.44,7.14,1075.0,32.87,Yes,No
 2026-12-01,INOXINDIA,Inox India,Capital Goods,Industrial Products,2288.4,-2.18,Yes,70.4,84.1,Yes,Yes,Yes,Yes,0.73,No,20.52,82.87,20817.0,1891.79,Yes,No
 2026-12-01,GRWRHITECH,Garware Hi Tech,Capital Goods,Industrial Products,7577.5,-6.21,Yes,74.6,81.5,Yes,Yes,Yes,Yes,0.69,No,7.98,41.05,17604.0,6654.34,Yes,No
@@ -3005,7 +2920,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-01,SIMPLEXINF,Simplex Infra,Construction,Construction,296.85,-3.81,Yes,84.7,73.2,Yes,Yes,Yes,Yes,0.79,Yes,17.46,9.21,2426.0,254.7,No,No
 2026-12-01,LTTS,L&T Technology,Information Technology,IT - Services,4403.5,-5.3,Yes,92.2,77.5,Yes,Yes,Yes,Yes,0.47,Yes,5.28,51.88,46719.0,3551.84,No,No
 2026-12-01,PROTEAN,Protean eGov,Information Technology,IT - Services,704.25,-14.05,Yes,94.5,69.6,Yes,Yes,Yes,Yes,0.2,Yes,11.41,30.96,2872.0,592.78,No,No
-2026-12-01,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,924.45,-2.94,Yes,87.0,79.6,Yes,Yes,Yes,Yes,0.76,Yes,4.48,391.92,163890.0,775.31,No,No
+2026-12-01,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,924.45,-2.94,Yes,87.0,79.6,Yes,Yes,Yes,Yes,0.76,Yes,4.48,391.93,172602.0,775.31,No,No
 2026-12-01,TANLA,Tanla Platforms,Information Technology,IT - Software,657.8,-10.98,Yes,92.0,81.1,Yes,Yes,Yes,Yes,0.75,Yes,7.4,74.86,8686.0,553.52,Yes,No
 2026-12-01,SUBEXLTD,Subex,Information Technology,IT - Software,20.83,-8.64,Yes,85.7,90.4,Yes,Yes,Yes,Yes,1.13,Yes,17.42,11.86,1156.0,14.81,Yes,No
 2026-12-01,ONEPOINT,One Point One,Services,Commercial Services & Supplies,77.05,-12.04,Yes,97.2,86.9,Yes,Yes,Yes,Yes,1.09,Yes,3.09,18.66,2027.0,62.78,Yes,No
@@ -3015,5 +2930,181 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-01,VRLLOG,VRL Logistics,Services,Transport Services,334.1,-4.62,Yes,83.3,77.3,Yes,Yes,Yes,Yes,0.9,Yes,23.58,72.71,5552.0,272.28,No,No
 2026-12-01,GESHIP,GE Shipping Co,Services,Transport Services,1627.3,-6.97,Yes,91.7,81.2,Yes,Yes,Yes,Yes,0.6,Yes,1.53,109.24,21792.0,1440.2,Yes,No
 2026-12-01,SHREEJISPG,Shreeji Ship. Gl,Services,Transport Services,924.45,-2.16,Yes,98.1,98.2,Yes,Yes,Yes,Yes,0.69,Yes,11.03,64.03,15061.0,640.89,Yes,No
-2026-12-01,BHARTIARTL,Bharti Airtel,Telecommunication,Telecom - Services,2097.4,-3.47,Yes,80.7,65.2,Yes,Yes,Yes,Yes,0.78,Yes,6.35,1699.48,1308662.0,1894.21,No,No
+2026-12-01,BHARTIARTL,Bharti Airtel,Telecommunication,Telecom - Services,2097.4,-3.47,Yes,80.7,65.2,Yes,Yes,Yes,Yes,0.78,Yes,6.35,1699.49,1308662.0,1894.21,No,No
 2026-12-01,ACMESOLAR,ACME Solar Holdings Ltd,Power,Power,433.4,-9.12,Yes,81.6,86.5,Yes,Yes,Yes,Yes,1.0,Yes,4.23,35.97,30597.0,376.03,Yes,No
+2026-12-02,NAVINFLUOR,Navin Fluorine International Ltd,Chemicals,Chemicals & Petrochemicals,10910.0,0.0,Yes,94.0,91.8,Yes,Yes,Yes,Yes,1.2,Yes,25.81,240.9,56003.0,8064.42,Yes,No
+2026-12-02,AETHER,Aether Industries Ltd,Chemicals,Chemicals & Petrochemicals,1917.6,-0.63,Yes,83.0,89.7,Yes,Yes,Yes,Yes,1.41,Yes,18.65,52.96,25458.0,1469.91,Yes,No
+2026-12-02,NEOGEN,Neogen Chemicals,Chemicals,Chemicals & Petrochemicals,2993.2,-0.55,Yes,96.3,95.9,Yes,Yes,Yes,Yes,0.39,Yes,37.85,43.64,8992.0,2171.21,Yes,No
+2026-12-02,MBAPL,M B Agro Prod.,Chemicals,Fertilizers & Agrochemicals,198.9,-4.83,Yes,90.9,94.1,Yes,Yes,Yes,Yes,0.89,Yes,12.3,20.12,8714.0,148.31,Yes,No
+2026-12-02,KRISHANA,Krishana Phosch.,Chemicals,Fertilizers & Agrochemicals,247.23,-3.66,Yes,93.9,95.6,Yes,Yes,Yes,Yes,0.9,Yes,8.17,25.49,7643.0,175.85,Yes,No
+2026-12-02,ARIS,Arisinfra Solu.,Construction Materials,Other Construction Materials,205.6,-1.95,Yes,96.6,91.7,Yes,Yes,Yes,Yes,1.03,Yes,47.73,53.61,1682.0,133.48,Yes,No
+2026-12-02,ARFIN,Arfin India,Metals & Mining,Non-Ferrous Metals,101.24,-11.06,Yes,88.0,81.3,Yes,Yes,Yes,Yes,0.45,Yes,13.13,16.75,1708.0,90.98,Yes,No
+2026-12-02,BOSCHLTD,Bosch,Automobile and Auto Components,Auto Components,53810.0,-1.07,Yes,80.4,83.0,Yes,Yes,Yes,Yes,2.51,Yes,14.0,241.3,158719.0,43502.54,Yes,No
+2026-12-02,SONACOMS,Sona BLW Precis.,Automobile and Auto Components,Auto Components,939.15,-1.07,Yes,85.5,89.1,Yes,Yes,Yes,Yes,1.01,Yes,5.46,198.39,58753.0,741.14,Yes,No
+2026-12-02,CRAFTSMAN,Craftsman Auto,Automobile and Auto Components,Auto Components,12063.0,-2.8,Yes,77.9,82.6,Yes,Yes,Yes,Yes,0.96,No,17.45,48.98,31550.0,10032.56,Yes,No
+2026-12-02,ASAHIINDIA,Asahi India Glas,Automobile and Auto Components,Auto Components,1180.9,-2.32,Yes,92.4,78.4,Yes,Yes,Yes,Yes,0.62,Yes,30.49,31.07,30104.0,932.01,No,No
+2026-12-02,SANSERA,Sansera Enginee.,Automobile and Auto Components,Auto Components,5003.2,-0.45,Yes,94.9,96.0,Yes,Yes,Yes,Yes,0.72,Yes,21.68,103.45,31229.0,3630.03,Yes,No
+2026-12-02,LUMAXTECH,Lumax Auto Tech.,Automobile and Auto Components,Auto Components,2408.5,-5.09,Yes,90.5,87.1,Yes,Yes,Yes,Yes,0.59,Yes,19.07,45.37,16416.0,1831.9,Yes,No
+2026-12-02,BANCOINDIA,Banco Products,Automobile and Auto Components,Auto Components,707.7,-3.97,Yes,85.2,67.1,Yes,Yes,Yes,Yes,0.83,Yes,23.36,29.67,10123.0,629.28,No,No
+2026-12-02,SHARDAMOTR,Sharda Motor,Automobile and Auto Components,Auto Components,1124.8,-2.11,Yes,95.3,81.0,Yes,Yes,Yes,Yes,1.24,Yes,39.17,43.0,6457.0,874.46,Yes,No
+2026-12-02,INDNIPPON,India Nipp.Elec.,Automobile and Auto Components,Auto Components,1292.8,-17.34,Yes,90.7,88.0,Yes,Yes,Yes,Yes,7.43,No,15.23,41.95,2924.0,1074.46,Yes,No
+2026-12-02,ALICON,Alicon Cast.,Automobile and Auto Components,Auto Components,987.45,-11.2,Yes,98.1,82.0,Yes,Yes,Yes,Yes,0.24,Yes,17.64,27.43,1613.0,742.56,Yes,No
+2026-12-02,MENONBE,Menon Bearings,Automobile and Auto Components,Auto Components,342.3,-12.21,Yes,89.9,95.5,Yes,Yes,Yes,Yes,1.09,Yes,23.93,12.46,1918.0,233.42,Yes,No
+2026-12-02,ATHERENERG,Ather Energy,Automobile and Auto Components,Automobiles,1950.0,-3.54,Yes,90.1,95.3,Yes,Yes,Yes,Yes,0.44,Yes,11.05,419.68,77471.0,1363.58,Yes,No
+2026-12-02,FORCEMOT,Force Motors Ltd,Automobile and Auto Components,Automobiles,22725.0,-13.84,Yes,95.5,74.2,Yes,Yes,No,No,1.65,No,30.94,209.11,29943.0,18349.93,No,Yes
+2026-12-02,KALYANKJIL,Kalyan Jewellers,Consumer Durables,Consumer Durables,710.95,-2.52,Yes,85.9,88.1,Yes,Yes,Yes,Yes,1.13,Yes,42.76,1202.98,73423.0,514.79,Yes,No
+2026-12-02,SKYGOLD,Sky Gold & Diam.,Consumer Durables,Consumer Durables,950.4,-12.32,Yes,86.9,93.4,Yes,Yes,Yes,Yes,0.72,Yes,7.61,119.23,14719.0,713.7,Yes,No
+2026-12-02,KDDL,KDDL Ltd,Consumer Durables,Consumer Durables,4667.1,-10.21,Yes,88.4,91.2,Yes,Yes,Yes,Yes,0.66,Yes,24.66,64.95,5740.0,3490.39,Yes,No
+2026-12-02,BOROLTD,Borosil,Consumer Durables,Consumer Durables,319.7,-7.85,Yes,95.8,79.5,Yes,Yes,Yes,Yes,0.2,Yes,11.63,17.53,3823.0,255.04,No,No
+2026-12-02,SHALPAINTS,Shalimar Paints,Consumer Durables,Consumer Durables,115.98,-6.77,Yes,98.5,95.9,Yes,Yes,Yes,Yes,6.86,Yes,45.89,42.44,1573.0,71.12,Yes,Yes
+2026-12-02,INDHOTEL,Indian Hotels Co,Consumer Services,Leisure Services,921.0,-0.51,Yes,95.1,84.9,Yes,Yes,Yes,Yes,0.74,Yes,13.47,402.71,131098.0,736.32,Yes,No
+2026-12-02,EIHOTEL,EIH,Consumer Services,Leisure Services,359.85,-7.76,Yes,90.3,71.2,Yes,Yes,No,No,1.76,No,25.67,27.26,22504.0,310.78,No,Yes
+2026-12-02,THELEELA,Leela Palaces Hotels,Consumer Services,Leisure Services,717.45,-3.59,Yes,94.5,92.4,Yes,Yes,Yes,Yes,1.11,Yes,13.12,34.97,23960.0,526.2,Yes,No
+2026-12-02,ORIENTHOT,Oriental Hotels,Consumer Services,Leisure Services,182.03,-1.62,Yes,95.5,92.0,Yes,Yes,Yes,Yes,0.34,Yes,13.16,7.46,3251.0,134.61,Yes,No
+2026-12-02,WESTLIFE,Westlife Food,Consumer Services,Leisure Services,619.95,-14.32,Yes,81.5,75.6,Yes,Yes,Yes,Yes,0.31,Yes,4.4,16.42,9623.0,539.25,No,No
+2026-12-02,PWL,Physicswallah,Consumer Services,Other Consumer Services,136.51,-14.38,Yes,84.7,76.2,Yes,Yes,Yes,Yes,0.68,Yes,5.83,160.83,39726.0,124.57,No,No
+2026-12-02,ETERNAL,Eternal,Consumer Services,Retailing,373.6,-2.2,Yes,84.0,80.7,Yes,Yes,Yes,Yes,0.9,Yes,8.72,820.45,344189.0,302.64,Yes,No
+2026-12-02,MEESHO,Meesho,Consumer Services,Retailing,258.7,-6.1,Yes,92.3,,Yes,Yes,Yes,Yes,2.45,Yes,16.0,754.04,119823.0,205.69,No,No
+2026-12-02,URBANCO,Urban Company,Consumer Services,Retailing,185.06,-3.01,Yes,79.4,82.6,Yes,Yes,Yes,Yes,2.03,No,21.1,225.69,30406.0,147.0,Yes,Yes
+2026-12-02,LENSKART,Lenskart Solut.,Consumer Services,Retailing,720.25,-5.57,Yes,83.4,84.5,Yes,Yes,Yes,Yes,1.5,Yes,6.2,536.88,124782.0,602.22,Yes,No
+2026-12-02,STYLEBAAZA,Baazar Style,Consumer Services,Retailing,552.55,-0.35,Yes,96.0,93.5,Yes,Yes,Yes,Yes,0.95,Yes,56.64,125.5,4372.0,369.99,Yes,No
+2026-12-02,PVRINOX,PVR Inox,"Media, Entertainment & Publication",Entertainment,1669.9,-4.41,Yes,96.8,91.5,Yes,Yes,Yes,Yes,0.72,Yes,11.69,136.04,16064.0,1204.19,Yes,No
+2026-12-02,SAREGAMA,Saregama India,"Media, Entertainment & Publication",Entertainment,604.0,-12.89,Yes,91.3,87.8,Yes,Yes,Yes,Yes,0.37,Yes,10.09,147.62,11594.0,495.87,Yes,No
+2026-12-02,TIPSMUSIC,Tips Music,"Media, Entertainment & Publication",Entertainment,781.7,-6.33,Yes,90.6,82.9,Yes,Yes,Yes,Yes,0.4,Yes,-0.04,30.33,9940.0,680.2,Yes,No
+2026-12-02,SUNTV,Sun TV Network,"Media, Entertainment & Publication",Entertainment,655.0,-8.24,Yes,97.2,80.0,Yes,Yes,Yes,Yes,0.33,Yes,8.49,56.25,25813.0,534.84,No,No
+2026-12-02,DLF,DLF,Realty,Realty,794.9,-2.59,Yes,86.8,77.6,Yes,Yes,Yes,Yes,0.94,Yes,14.94,254.35,196763.0,654.61,No,No
+2026-12-02,LODHA,Lodha Developers,Realty,Realty,1248.4,-6.85,Yes,55.2,62.4,Yes,Yes,Yes,Yes,1.72,No,20.39,219.17,124746.0,1085.2,No,Yes
+2026-12-02,PHOENIXLTD,Phoenix Mills,Realty,Realty,2255.0,-12.08,Yes,87.6,80.0,Yes,Yes,Yes,Yes,1.93,Yes,15.22,155.38,80662.0,1937.17,No,No
+2026-12-02,PRESTIGE,Prestige Estates,Realty,Realty,1790.0,-5.39,Yes,82.5,73.4,Yes,Yes,Yes,Yes,2.79,Yes,23.17,186.42,77101.0,1534.41,No,Yes
+2026-12-02,MAXESTATES,Max Estates,Realty,Realty,614.9,-5.81,Yes,84.3,81.7,Yes,Yes,Yes,Yes,0.64,Yes,21.23,7.13,10059.0,483.86,Yes,No
+2026-12-02,RAYMONDREL,Raymond Realty,Realty,Realty,653.4,-11.93,Yes,87.3,80.4,Yes,Yes,Yes,Yes,0.35,Yes,28.16,31.52,4355.0,607.61,Yes,No
+2026-12-02,HUBTOWN,Hubtown,Realty,Realty,238.95,-26.25,No,94.2,66.1,Yes,Yes,No,No,4.84,No,29.96,134.15,3395.0,190.14,No,Yes
+2026-12-02,PGIL,Pearl Global Ind,Textiles,Textiles & Apparels,1533.8,-1.34,Yes,95.7,94.4,Yes,Yes,Yes,Yes,1.35,Yes,29.08,38.58,14190.0,1089.4,Yes,No
+2026-12-02,GOKEX,Gokaldas Exports,Textiles,Textiles & Apparels,781.1,-16.81,Yes,64.9,53.3,Yes,Yes,No,Yes,2.62,No,24.12,59.7,5724.0,745.38,No,Yes
+2026-12-02,KITEX,Kitex Garments,Textiles,Textiles & Apparels,160.2,-30.33,No,92.6,53.5,Yes,Yes,No,No,6.47,No,41.95,94.93,3196.0,139.8,No,Yes
+2026-12-02,SPAL,S P Apparels,Textiles,Textiles & Apparels,994.3,-18.4,Yes,53.9,66.4,Yes,Yes,Yes,Yes,4.99,No,22.23,11.89,2500.0,935.12,No,Yes
+2026-12-02,SBC,SBC Exports,Textiles,Textiles & Apparels,72.39,-1.51,Yes,99.6,98.3,Yes,Yes,Yes,Yes,0.86,Yes,9.43,89.0,3447.0,47.84,Yes,No
+2026-12-02,THOMASCOTT,Thomas Scott,Textiles,Textiles & Apparels,403.35,-1.77,No,,,Yes,Yes,No,No,4.55,No,41.5,5.31,599.0,285.96,No,Yes
+2026-12-02,WELSPUNLIV,Welspun Living,Textiles,Textiles & Apparels,288.75,-1.75,Yes,99.0,97.1,Yes,Yes,Yes,Yes,0.75,Yes,31.8,253.6,27184.0,187.86,Yes,No
+2026-12-02,ICIL,Indo Count Inds.,Textiles,Textiles & Apparels,665.75,-1.94,Yes,99.2,97.8,Yes,Yes,Yes,Yes,2.81,Yes,50.59,101.52,13185.0,416.38,Yes,Yes
+2026-12-02,SANATHAN,Sanathan Textile,Textiles,Textiles & Apparels,574.0,-7.04,Yes,93.8,82.8,Yes,Yes,Yes,Yes,1.1,Yes,15.67,7.74,4845.0,476.76,Yes,No
+2026-12-02,NITINSPIN,Nitin Spinners,Textiles,Textiles & Apparels,747.15,-0.77,Yes,89.6,91.6,Yes,Yes,Yes,Yes,1.08,Yes,14.73,12.35,4200.0,581.39,Yes,No
+2026-12-02,SANGAMIND,Sangam India,Textiles,Textiles & Apparels,720.1,-1.95,Yes,89.3,86.5,Yes,Yes,Yes,Yes,0.94,Yes,18.29,9.19,3551.0,580.69,Yes,No
+2026-12-02,FILATEX,Filatex India,Textiles,Textiles & Apparels,117.16,-4.77,Yes,98.8,98.1,Yes,Yes,Yes,Yes,1.27,Yes,31.26,38.44,5203.0,76.28,Yes,No
+2026-12-02,SPORTKING,Sportking India,Textiles,Textiles & Apparels,266.6,-2.2,Yes,89.8,92.6,Yes,Yes,Yes,Yes,2.22,Yes,42.17,20.8,3393.0,196.46,Yes,Yes
+2026-12-02,GHCLTEXTIL,GHCL Textiles,Textiles,Textiles & Apparels,153.35,-6.72,Yes,87.1,90.5,Yes,Yes,Yes,Yes,1.53,Yes,29.69,16.47,1466.0,115.77,Yes,Yes
+2026-12-02,PDSL,PDS,Textiles,Textiles & Apparels,465.5,-4.41,Yes,93.2,86.6,Yes,Yes,Yes,Yes,3.77,Yes,41.55,68.95,6574.0,346.38,Yes,Yes
+2026-12-02,GAIL,GAIL (India) Ltd,"Oil, Gas & Consumable Fuels",Gas,189.44,-1.49,Yes,80.8,68.2,Yes,Yes,Yes,Yes,1.57,Yes,12.82,217.06,124558.0,172.48,No,No
+2026-12-02,PETRONET,Petronet LNG Ltd,"Oil, Gas & Consumable Fuels",Gas,331.4,-1.46,Yes,86.4,75.2,Yes,Yes,Yes,Yes,1.16,Yes,17.06,117.24,49710.0,281.71,No,No
+2026-12-02,AEGISLOG,Aegis Logistics Ltd,"Oil, Gas & Consumable Fuels",Gas,1344.8,-12.03,Yes,70.4,83.6,Yes,Yes,Yes,Yes,0.96,No,22.62,191.75,51092.0,1159.52,Yes,No
+2026-12-02,HINDOILEXP,Hindustan Oil Exploration,"Oil, Gas & Consumable Fuels",Oil,223.82,-6.31,Yes,96.9,90.4,Yes,Yes,Yes,Yes,0.53,Yes,46.1,61.71,2960.0,169.5,Yes,No
+2026-12-02,AEGISVOPAK,Aegis Vopak Terminals Ltd,"Oil, Gas & Consumable Fuels",Oil,303.15,-5.55,Yes,82.1,78.6,Yes,Yes,Yes,Yes,0.76,Yes,37.2,21.7,33589.0,257.81,No,No
+2026-12-02,MARICO,Marico,Fast Moving Consumer Goods,Agricultural Food & other Products,925.0,-1.91,Yes,81.3,71.6,Yes,Yes,Yes,Yes,1.11,Yes,15.62,274.89,120070.0,834.14,No,No
+2026-12-02,AVTNPL,AVT Natural Prod,Fast Moving Consumer Goods,Agricultural Food & other Products,104.21,-3.91,Yes,91.2,88.3,Yes,Yes,Yes,Yes,0.46,Yes,18.64,9.72,1587.0,81.0,Yes,No
+2026-12-02,DALMIASUG,Dalmia Bharat,Fast Moving Consumer Goods,Agricultural Food & other Products,499.0,-4.04,Yes,70.9,81.8,Yes,Yes,Yes,Yes,1.16,No,26.17,26.85,4039.0,402.68,Yes,No
+2026-12-02,AVADHSUGAR,Avadh Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,936.75,-8.44,Yes,82.7,92.1,Yes,Yes,Yes,Yes,1.21,Yes,16.56,9.19,1875.0,663.51,Yes,No
+2026-12-02,DHAMPURSUG,Dhampur Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,197.84,-9.95,Yes,82.8,85.1,Yes,Yes,Yes,Yes,6.13,Yes,23.96,69.09,1272.0,159.09,Yes,Yes
+2026-12-02,UTTAMSUGAR,Uttam Sug.Mills,Fast Moving Consumer Goods,Agricultural Food & other Products,397.25,-2.0,Yes,95.9,94.0,Yes,Yes,Yes,Yes,1.43,Yes,21.39,15.01,1515.0,279.74,Yes,No
+2026-12-02,DWARKESH,Dwarikesh Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,50.31,-16.01,Yes,52.7,63.1,Yes,Yes,Yes,Yes,2.45,No,22.71,11.99,932.0,44.47,No,Yes
+2026-12-02,DBOL,Dhampur Bio,Fast Moving Consumer Goods,Agricultural Food & other Products,162.44,-2.44,No,,,Yes,Yes,Yes,Yes,1.83,No,38.36,5.29,1066.0,120.34,No,Yes
+2026-12-02,ABDL,Allied Blenders,Fast Moving Consumer Goods,Beverages,881.4,-0.85,Yes,97.9,91.0,Yes,Yes,Yes,Yes,1.03,Yes,26.23,58.85,24654.0,645.85,Yes,No
+2026-12-02,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,334.1,-4.81,Yes,97.6,84.7,Yes,Yes,Yes,Yes,0.64,Yes,43.3,111.43,4477.0,249.98,Yes,No
+2026-12-02,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,41.82,-14.62,Yes,99.9,90.9,Yes,Yes,Yes,Yes,4.3,Yes,68.22,129.73,2094.0,24.12,No,Yes
+2026-12-02,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,431.15,-1.79,Yes,99.1,99.6,Yes,Yes,Yes,Yes,0.96,Yes,32.85,541.29,57975.0,247.2,Yes,No
+2026-12-02,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,538.9,-2.89,Yes,85.1,87.0,Yes,Yes,Yes,Yes,0.64,Yes,21.9,101.59,17583.0,445.87,Yes,No
+2026-12-02,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1650.0,-2.08,Yes,86.2,76.9,Yes,Yes,Yes,Yes,1.1,Yes,18.03,2979.79,1185707.0,1385.32,No,No
+2026-12-02,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,519.35,-1.11,Yes,91.4,80.2,Yes,Yes,Yes,Yes,0.77,Yes,12.51,938.21,516696.0,414.1,Yes,No
+2026-12-02,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,148.51,-26.39,No,58.1,64.7,Yes,Yes,No,Yes,2.14,No,26.73,65.35,16354.0,148.05,No,Yes
+2026-12-02,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,58.27,-6.87,Yes,94.3,87.7,Yes,Yes,Yes,Yes,0.61,Yes,5.01,86.94,15278.0,47.44,Yes,No
+2026-12-02,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,44.44,-5.0,Yes,97.1,90.8,Yes,Yes,Yes,Yes,4.38,Yes,42.12,126.44,1754.0,33.14,Yes,Yes
+2026-12-02,UNIONBANK,Union Bank of India,Financial Services,Banks,212.15,-3.45,Yes,84.1,76.9,Yes,Yes,Yes,Yes,0.99,Yes,14.06,318.83,161947.0,176.38,No,No
+2026-12-02,PNB,Punjab National Bank,Financial Services,Banks,149.83,-4.26,Yes,95.0,82.7,Yes,Yes,Yes,Yes,1.08,Yes,21.96,581.58,172199.0,115.14,Yes,No
+2026-12-02,MAHABANK,Bank of Maharashtra,Financial Services,Banks,99.6,-1.79,Yes,88.5,85.1,Yes,Yes,Yes,Yes,1.09,Yes,22.42,208.44,76608.0,83.24,Yes,No
+2026-12-02,BSE,BSE Ltd,Financial Services,Capital Markets,3970.0,-10.49,Yes,86.5,74.8,Yes,Yes,Yes,Yes,0.93,Yes,13.09,1607.72,161233.0,3643.53,No,No
+2026-12-02,MCX,MCX,Financial Services,Capital Markets,3930.0,-4.16,Yes,87.8,88.0,Yes,Yes,Yes,Yes,1.36,Yes,23.24,1086.83,100024.0,3120.68,Yes,No
+2026-12-02,ANANDRATHI,Anand Rathi Wealth Ltd,Financial Services,Capital Markets,2420.0,-2.36,Yes,79.1,83.3,Yes,Yes,Yes,Yes,0.88,No,7.46,61.04,40182.0,2071.22,Yes,No
+2026-12-02,GCSL,Gretex Corporate,Financial Services,Capital Markets,860.65,-0.96,Yes,99.5,98.2,Yes,Yes,Yes,Yes,0.74,Yes,12.14,24.48,2152.0,564.64,Yes,No
+2026-12-02,GROWW,Billionbrains,Financial Services,Capital Markets,226.12,-3.12,Yes,87.9,80.4,Yes,Yes,Yes,Yes,1.18,Yes,18.07,1098.99,140442.0,199.01,Yes,No
+2026-12-02,MOTILALOFS,Motilal Oswal Financial Services Ltd,Financial Services,Capital Markets,1218.8,-4.62,Yes,87.5,84.4,Yes,Yes,Yes,Yes,0.89,Yes,29.39,203.15,73491.0,971.33,Yes,No
+2026-12-02,ANGELONE,Angel One,Financial Services,Capital Markets,381.6,-3.87,Yes,95.2,83.7,Yes,Yes,Yes,Yes,1.9,Yes,35.2,502.16,34930.0,314.38,No,Yes
+2026-12-02,TFCILTD,Tour. Fin. Corp.,Financial Services,Finance,174.02,-1.06,Yes,92.1,95.5,Yes,Yes,Yes,Yes,0.71,Yes,10.2,168.79,8057.0,115.8,Yes,No
+2026-12-02,BAJAJHLDNG,Bajaj Holdings,Financial Services,Finance,12304.0,-4.61,Yes,78.6,67.8,Yes,Yes,Yes,Yes,2.27,No,20.43,60.58,136936.0,10789.06,No,Yes
+2026-12-02,LICHSGFIN,LIC Housing Fin.,Financial Services,Finance,601.9,-3.82,Yes,82.4,69.8,Yes,Yes,Yes,Yes,0.96,Yes,21.92,199.82,33108.0,538.93,No,No
+2026-12-02,INDGN,Indegene Ltd,Healthcare,Healthcare Services,671.55,-1.08,Yes,86.4,80.7,Yes,Yes,Yes,Yes,1.16,Yes,14.44,46.37,16173.0,560.14,Yes,No
+2026-12-02,JLHL,Jupiter Life Line Hospitals Ltd,Healthcare,Healthcare Services,324.05,-9.38,Yes,76.2,72.0,Yes,Yes,No,Yes,2.26,No,26.02,78.58,10623.0,281.59,No,Yes
+2026-12-02,YATHARTH,Yatharth Hospital & Trauma Care Services Ltd,Healthcare,Healthcare Services,1093.3,-7.66,Yes,83.0,82.2,Yes,Yes,Yes,Yes,0.27,Yes,17.95,30.16,10534.0,919.91,Yes,No
+2026-12-02,ANTHEM,Anthem Bioscienc,Healthcare,Pharmaceuticals & Biotechnology,1015.3,-2.64,Yes,82.6,82.8,Yes,Yes,Yes,Yes,1.1,Yes,22.5,51.99,57215.0,839.71,Yes,No
+2026-12-02,DIVISLAB,Divi's Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,12450.0,0.0,Yes,96.1,95.2,Yes,Yes,Yes,Yes,0.92,Yes,27.3,937.27,330508.0,8377.98,Yes,No
+2026-12-02,DRREDDY,Dr Reddy's Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,1365.8,-3.02,Yes,86.1,67.0,Yes,Yes,Yes,Yes,1.12,Yes,1.02,230.05,113863.0,1258.51,No,No
+2026-12-02,MANKIND,Mankind Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,2723.1,-1.17,Yes,84.8,75.4,Yes,Yes,Yes,Yes,0.84,Yes,9.24,137.44,112487.0,2449.99,No,No
+2026-12-02,AUROPHARMA,Aurobindo Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,1830.0,-1.61,Yes,81.7,81.7,Yes,Yes,Yes,Yes,1.2,Yes,9.25,278.8,105294.0,1601.06,Yes,No
+2026-12-02,GLENMARK,Glenmark Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,2912.4,-0.63,Yes,85.9,83.2,Yes,Yes,Yes,Yes,1.05,Yes,26.7,258.72,82195.0,2345.81,Yes,No
+2026-12-02,LAURUSLABS,Laurus Labs Ltd,Healthcare,Pharmaceuticals & Biotechnology,2571.4,-1.1,Yes,95.6,96.5,Yes,Yes,Yes,Yes,1.15,Yes,6.94,675.55,138936.0,1778.45,Yes,No
+2026-12-02,ACUTAAS,Acutaas Chemical,Healthcare,Pharmaceuticals & Biotechnology,4135.0,-0.73,Yes,93.0,91.6,Yes,Yes,Yes,Yes,0.77,Yes,3.28,174.44,33854.0,3313.05,Yes,No
+2026-12-02,EMCURE,Emcure Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,2227.4,-7.34,Yes,89.2,85.9,Yes,Yes,Yes,Yes,4.77,Yes,19.0,167.69,42256.0,1891.37,Yes,No
+2026-12-02,GLAND,Gland Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,3443.1,-2.57,Yes,89.0,90.8,Yes,Yes,Yes,Yes,0.79,Yes,11.21,140.35,56816.0,2657.94,Yes,No
+2026-12-02,PPLPHARMA,Piramal Pharma,Healthcare,Pharmaceuticals & Biotechnology,247.45,-2.54,Yes,83.3,82.7,Yes,Yes,Yes,Yes,0.94,Yes,3.57,145.82,32814.0,196.83,Yes,No
+2026-12-02,RUBICON,Rubicon Research,Healthcare,Pharmaceuticals & Biotechnology,1971.9,-0.54,Yes,78.9,89.7,Yes,Yes,Yes,Yes,1.29,No,22.44,38.35,32643.0,1483.19,Yes,No
+2026-12-02,WOCKPHARMA,Wockhardt Ltd,Healthcare,Pharmaceuticals & Biotechnology,2385.0,-3.25,Yes,90.0,84.3,Yes,Yes,Yes,Yes,1.63,Yes,25.45,210.84,38759.0,1931.7,Yes,Yes
+2026-12-02,SAILIFE,Sai Life Sciences Ltd,Healthcare,Pharmaceuticals & Biotechnology,1877.5,-3.95,Yes,93.1,93.6,Yes,Yes,Yes,Yes,0.46,Yes,20.55,356.01,39892.0,1398.09,Yes,No
+2026-12-02,APLLTD,Alembic Pharma,Healthcare,Pharmaceuticals & Biotechnology,1050.2,-2.31,Yes,94.4,83.6,Yes,Yes,Yes,Yes,0.81,Yes,31.63,70.48,20643.0,820.52,Yes,No
+2026-12-02,AKUMS,Akums Drugs,Healthcare,Pharmaceuticals & Biotechnology,802.95,-4.27,Yes,69.6,82.4,Yes,Yes,Yes,Yes,1.08,No,9.74,28.11,12293.0,681.85,Yes,No
+2026-12-02,SUDEEPPHRM,Sudeep Pharma,Healthcare,Pharmaceuticals & Biotechnology,1350.8,-1.97,Yes,87.1,,Yes,Yes,Yes,Yes,0.83,Yes,26.44,28.69,15257.0,975.1,No,No
+2026-12-02,AARTIPHARM,Aarti Pharma,Healthcare,Pharmaceuticals & Biotechnology,1039.0,-2.75,Yes,92.2,88.6,Yes,Yes,Yes,Yes,0.66,Yes,19.06,59.99,9422.0,798.24,Yes,No
+2026-12-02,SMSPHARMA,SMS Pharma.,Healthcare,Pharmaceuticals & Biotechnology,498.65,-6.79,Yes,97.5,88.8,Yes,Yes,Yes,Yes,0.35,Yes,-2.48,20.84,4670.0,415.23,Yes,No
+2026-12-02,AARTIDRUGS,Aarti Drugs,Healthcare,Pharmaceuticals & Biotechnology,499.25,-5.36,Yes,89.1,78.9,Yes,Yes,Yes,Yes,0.26,Yes,14.72,90.65,4557.0,413.98,No,No
+2026-12-02,SYNCOMF,Syncom Formul.,Healthcare,Pharmaceuticals & Biotechnology,28.58,-3.77,Yes,98.6,96.4,Yes,Yes,Yes,Yes,2.22,Yes,48.54,73.47,2687.0,17.33,Yes,Yes
+2026-12-02,KOPRAN,Kopran,Healthcare,Pharmaceuticals & Biotechnology,297.8,-1.87,Yes,98.7,96.5,Yes,Yes,Yes,Yes,1.13,Yes,24.58,37.13,1440.0,216.16,Yes,No
+2026-12-02,AMANTA,Amanta Healthcar,Healthcare,Pharmaceuticals & Biotechnology,219.11,-10.82,Yes,88.1,91.8,Yes,Yes,Yes,Yes,0.76,Yes,33.96,8.23,851.0,171.13,Yes,No
+2026-12-02,HAL,Hindustan Aeronautics Ltd,Capital Goods,Aerospace & Defense,5460.0,-0.51,Yes,82.1,77.0,Yes,Yes,Yes,Yes,2.3,Yes,12.49,592.14,365151.0,4671.16,No,No
+2026-12-02,ZENTEC,Zen Technologies Ltd,Capital Goods,Aerospace & Defense,1935.3,-5.25,Yes,74.4,75.5,Yes,Yes,Yes,Yes,2.03,No,21.84,80.84,17408.0,1722.52,No,Yes
+2026-12-02,APOLLO,Apollo Micro Systems Ltd,Capital Goods,Aerospace & Defense,439.45,-8.06,Yes,83.6,81.0,Yes,Yes,Yes,Yes,0.77,Yes,10.21,493.99,16330.0,395.75,Yes,No
+2026-12-02,SIGMAADV,Sigma Advanced System,Capital Goods,Aerospace & Defense,1055.05,-9.44,Yes,96.5,98.4,Yes,Yes,Yes,Yes,1.01,Yes,18.47,21.61,20038.0,678.19,Yes,No
+2026-12-02,PARAS,Paras Defence,Capital Goods,Aerospace & Defense,1426.7,-9.93,Yes,58.3,80.4,Yes,Yes,Yes,Yes,2.03,No,14.16,92.94,11497.0,1207.3,Yes,No
+2026-12-02,UNIMECH,Unimech Aerospace & Manufacturing Ltd,Capital Goods,Aerospace & Defense,1914.2,-5.5,Yes,93.4,94.6,Yes,Yes,Yes,Yes,0.61,Yes,21.2,34.94,9744.0,1401.61,Yes,No
+2026-12-02,ROSSTECH,Rossell Techsys Ltd,Capital Goods,Aerospace & Defense,1585.8,-6.66,Yes,97.8,96.3,Yes,Yes,Yes,Yes,0.44,Yes,16.57,18.13,6001.0,1179.02,Yes,No
+2026-12-02,IDEAFORGE,ideaForge Technology Ltd,Capital Goods,Aerospace & Defense,835.3,-15.82,Yes,68.5,74.6,Yes,Yes,Yes,Yes,2.27,No,32.9,36.06,4185.0,785.79,No,Yes
+2026-12-02,KRISHNADEF,Krishna Defence and Allied Industries Ltd,Capital Goods,Aerospace & Defense,1427.9,-1.9,Yes,97.3,88.0,Yes,Yes,Yes,Yes,0.93,Yes,17.73,16.23,2132.0,1172.32,Yes,No
+2026-12-02,BEML,BEML Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",2380.9,-2.58,Yes,90.2,83.5,Yes,Yes,Yes,Yes,4.79,Yes,19.73,253.5,19830.0,1900.6,Yes,No
+2026-12-02,ACE,Action Const.Eq.,Capital Goods,"Agricultural, Commercial & Construction Vehicles",1335.0,-2.41,Yes,87.2,85.0,Yes,Yes,Yes,Yes,2.75,Yes,34.21,68.03,15891.0,1061.63,Yes,Yes
+2026-12-02,QPOWER,Quality Power Electrical Equipments Ltd,Capital Goods,Electrical Equipment,1642.7,-2.28,Yes,85.3,90.1,Yes,Yes,Yes,Yes,0.97,Yes,17.73,50.42,13364.0,1318.81,Yes,No
+2026-12-02,CPPLUS,Aditya Infotech,Capital Goods,Industrial Manufacturing,4274.3,-7.48,Yes,89.4,91.8,Yes,Yes,Yes,Yes,0.55,Yes,12.14,105.15,52435.0,3536.15,Yes,No
+2026-12-02,SYRMA,Syrma SGS Tech.,Capital Goods,Industrial Manufacturing,1594.0,-12.54,Yes,77.0,85.5,Yes,Yes,Yes,Yes,0.78,No,-1.93,204.72,30704.0,1407.73,Yes,No
+2026-12-02,DYNAMATECH,Dynamatic Tech.,Capital Goods,Industrial Manufacturing,14780.0,-1.01,Yes,94.6,88.7,Yes,Yes,Yes,Yes,0.8,Yes,27.43,20.54,10038.0,11701.9,Yes,No
+2026-12-02,SETL,Standard Engineering Technology,Capital Goods,Industrial Manufacturing,383.9,-18.0,Yes,73.0,88.4,Yes,Yes,Yes,Yes,0.38,No,-3.02,17.56,7658.0,291.25,Yes,No
+2026-12-02,RAYMOND,Raymond,Capital Goods,Industrial Manufacturing,1326.8,-1.7,Yes,100.0,99.6,Yes,Yes,Yes,Yes,0.61,Yes,20.6,74.84,8851.0,790.63,Yes,No
+2026-12-02,MARINE,Marine Electric.,Capital Goods,Industrial Manufacturing,452.6,-7.79,Yes,81.0,89.7,Yes,Yes,Yes,Yes,0.68,Yes,13.25,56.26,6334.0,336.76,Yes,No
+2026-12-02,GMMPFAUDLR,GMM Pfaudler,Capital Goods,Industrial Manufacturing,1513.2,-1.33,Yes,98.4,90.1,Yes,Yes,Yes,Yes,2.79,Yes,24.5,51.03,6803.0,1038.91,Yes,Yes
+2026-12-02,GALAPREC,Gala Precis. Eng,Capital Goods,Industrial Manufacturing,1154.6,-12.52,Yes,81.6,81.6,Yes,Yes,Yes,Yes,0.38,Yes,11.15,7.07,1480.0,1047.89,Yes,No
+2026-12-02,MACPOWER,Macpower CNC,Capital Goods,Industrial Manufacturing,2555.8,-0.64,Yes,93.5,96.7,Yes,Yes,Yes,Yes,1.45,Yes,31.27,14.92,2557.0,1629.53,Yes,No
+2026-12-02,EIMCOELECO,Eimco Elecon(I),Capital Goods,Industrial Manufacturing,2759.0,-5.89,Yes,92.8,91.7,Yes,Yes,Yes,Yes,0.9,Yes,29.27,8.19,1591.0,2003.73,Yes,No
+2026-12-02,TEXRAIL,Texmaco Rail,Capital Goods,Industrial Manufacturing,123.13,-13.31,Yes,83.5,67.3,Yes,Yes,Yes,No,1.74,No,25.31,39.35,5010.0,110.78,No,Yes
+2026-12-02,PTCIL,PTC Industries,Capital Goods,Industrial Products,26465.0,-0.54,Yes,89.5,86.0,Yes,Yes,Yes,Yes,1.25,Yes,10.52,49.35,41957.0,20391.89,Yes,No
+2026-12-02,NELCAST,Nelcast,Capital Goods,Industrial Products,152.35,-11.62,Yes,93.3,78.3,Yes,Yes,Yes,Yes,2.01,Yes,14.99,22.22,1329.0,132.21,No,No
+2026-12-02,GREAVESCOT,Greaves Cotton,Capital Goods,Industrial Products,346.3,-5.12,Yes,99.8,96.3,Yes,Yes,Yes,Yes,2.36,Yes,73.67,294.17,8067.0,208.78,Yes,Yes
+2026-12-02,GRAPHITE,Graphite India,Capital Goods,Industrial Products,820.0,-6.22,Yes,87.7,77.1,Yes,Yes,Yes,Yes,0.8,Yes,12.97,60.36,16021.0,721.65,No,No
+2026-12-02,RPEL,Raghav Product.,Capital Goods,Industrial Products,2017.7,-1.62,Yes,85.6,92.6,Yes,Yes,Yes,Yes,0.88,Yes,21.15,24.23,9266.0,1428.61,Yes,No
+2026-12-02,SHYAMMETL,Shyam Metalics,Capital Goods,Industrial Products,1360.4,-4.67,Yes,92.0,89.1,Yes,Yes,Yes,Yes,0.64,Yes,16.98,50.16,37872.0,1051.93,Yes,No
+2026-12-02,SBCL,Shivalik Bimetal,Capital Goods,Industrial Products,1153.6,-4.92,Yes,79.8,89.2,Yes,Yes,Yes,Yes,0.98,No,14.04,24.34,6645.0,882.75,Yes,No
+2026-12-02,SAMBHV,Sambhv Steel,Capital Goods,Industrial Products,174.2,-4.28,Yes,96.7,92.7,Yes,Yes,Yes,Yes,0.25,Yes,14.41,46.53,5133.0,132.84,Yes,No
+2026-12-02,MANAKCOAT,Manaksia Coated,Capital Goods,Industrial Products,166.27,-10.03,Yes,96.2,85.2,Yes,Yes,Yes,Yes,1.69,Yes,18.59,30.73,1973.0,124.15,Yes,No
+2026-12-02,RATNAVEER,Ratnaveer Precis,Capital Goods,Industrial Products,452.25,-1.43,Yes,99.3,99.3,Yes,Yes,Yes,Yes,1.77,Yes,25.54,184.18,3796.0,255.08,Yes,Yes
+2026-12-02,INOXINDIA,Inox India,Capital Goods,Industrial Products,2224.5,-4.92,Yes,71.6,84.2,Yes,Yes,Yes,Yes,0.75,No,19.58,83.49,20235.0,1896.57,Yes,No
+2026-12-02,GRWRHITECH,Garware Hi Tech,Capital Goods,Industrial Products,7623.0,-5.65,Yes,73.4,82.6,Yes,Yes,Yes,Yes,0.51,No,9.3,40.77,17710.0,6678.31,Yes,No
+2026-12-02,TIMETECHNO,Time Technoplast,Capital Goods,Industrial Products,214.26,-1.99,Yes,86.3,72.2,Yes,Yes,No,Yes,1.86,No,34.93,83.83,10577.0,183.54,No,Yes
+2026-12-02,CEMPRO,Cemindia Project,Construction,Construction,1324.3,-19.7,Yes,71.0,80.1,Yes,Yes,Yes,Yes,0.49,No,4.69,53.31,24423.0,1228.94,Yes,No
+2026-12-02,ENGINERSIN,Engineers India,Construction,Construction,306.25,-5.38,Yes,91.1,86.1,Yes,Yes,Yes,Yes,0.55,Yes,22.21,109.3,17213.0,257.31,Yes,No
+2026-12-02,LTTS,L&T Technology,Information Technology,IT - Services,4359.4,-6.25,Yes,91.5,76.4,Yes,Yes,Yes,Yes,0.45,Yes,1.85,49.64,46251.0,3558.73,No,No
+2026-12-02,CYIENT,Cyient,Information Technology,IT - Services,1225.8,-3.03,Yes,81.8,74.5,Yes,Yes,Yes,Yes,0.4,Yes,8.01,49.18,12780.0,976.67,No,No
+2026-12-02,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,906.5,-4.82,Yes,81.2,75.0,Yes,Yes,Yes,Yes,0.78,Yes,1.24,388.29,169250.0,776.98,No,No
+2026-12-02,63MOONS,63 Moons Technologies Ltd,Information Technology,IT - Software,885.05,-11.94,Yes,84.6,82.1,Yes,Yes,Yes,Yes,0.38,Yes,-6.72,29.37,4078.0,783.2,Yes,No
+2026-12-02,TANLA,Tanla Platforms,Information Technology,IT - Software,662.4,-10.36,Yes,91.6,81.8,Yes,Yes,Yes,Yes,0.77,Yes,6.64,72.94,8747.0,554.77,Yes,No
+2026-12-02,SUBEXLTD,Subex,Information Technology,IT - Software,21.14,-7.28,Yes,86.6,91.3,Yes,Yes,Yes,Yes,1.24,Yes,29.45,12.67,1173.0,14.89,Yes,No
+2026-12-02,ONEPOINT,One Point One,Services,Commercial Services & Supplies,77.18,-11.89,Yes,97.4,88.3,Yes,Yes,Yes,Yes,1.04,Yes,6.28,19.01,2030.0,62.94,Yes,No
+2026-12-02,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,493.75,-0.75,Yes,98.3,89.2,Yes,Yes,Yes,Yes,1.83,Yes,24.14,74.08,21338.0,356.14,Yes,Yes
+2026-12-02,KMEW,Knowledge Marine,Services,Engineering Services,727.35,-5.95,Yes,88.8,94.2,Yes,Yes,Yes,Yes,0.47,Yes,17.51,50.69,9224.0,531.4,Yes,No
+2026-12-02,ADANIPORTS,Adani Ports,Services,Transport Infrastructure,1904.0,-3.79,Yes,81.4,71.2,Yes,Yes,Yes,Yes,1.46,Yes,2.92,572.55,438674.0,1779.03,No,No
+2026-12-02,VRLLOG,VRL Logistics,Services,Transport Services,337.05,-3.78,Yes,83.9,77.8,Yes,Yes,Yes,Yes,1.0,Yes,29.68,73.97,5601.0,272.87,No,No
+2026-12-02,GATEWAY,Gateway Distri,Services,Transport Services,55.07,-11.71,Yes,66.9,52.3,Yes,Yes,No,No,3.23,No,28.46,13.13,2752.0,53.84,No,Yes
+2026-12-02,GESHIP,GE Shipping Co,Services,Transport Services,1662.2,-4.97,Yes,92.7,81.4,Yes,Yes,Yes,Yes,0.81,Yes,5.35,117.02,22259.0,1442.17,Yes,No
+2026-12-02,SHREEJISPG,Shreeji Ship. Gl,Services,Transport Services,929.7,-1.61,Yes,97.7,97.8,Yes,Yes,Yes,Yes,0.7,Yes,10.25,63.56,15147.0,644.6,Yes,No
