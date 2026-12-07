@@ -8,7 +8,7 @@ import yfinance as yf
 # SETTINGS - change only the numbers in this block
 # =====================================================================
 MIN_PRICE = 10               # rupees: ignore stocks priced below this for rankings
-MIN_AVG_VALUE_CR = 7         # rupees crore: minimum average daily value for rankings
+MIN_AVG_VALUE_CR = 7         # rupees crore: minimum 20-day average daily value for rankings
 VALUE_DAYS = 20              # trading days used for average traded value
 RS_CUTOFF = 80               # top 20% = RS rating of 80 or above
 NEAR_HIGH_PCT = 20           # "near 52-week high" = within 20% of it
@@ -17,6 +17,7 @@ HIGH_3M_DAYS = 63            # trading days in the 3-month high window
 MIN_GROUP_SIZE = 4           # sectors/industries with fewer eligible stocks are ignored
 HISTORY_DAYS = 5             # trading days of history (RS and group performance)
 SCREEN_HISTORY_DAYS = 21     # trading days of screen history (about one month)
+WEEKS_HISTORY = 5            # weeks of group ranking history (one snapshot per week)
 SWING_NEAR_HIGH_PCT = 15     # swing: within this % of the 52-week high
 SWING_RS3M_MIN = 80          # swing: RS 3M at or above this
 
@@ -69,7 +70,8 @@ GROUP_MID = (["Stocks"]
                 "% Within 20% of High", "Within 20% of 3M High (count)",
                 "% Within 20% of 3M High", "Top 20% RS (count)"]
              + [f"RS {p}" for p in PERIOD_LABELS]
-             + ["RS 1Y", "Top 20% Group", "Rank", "RS 3M Rank"])
+             + ["RS 1Y", "Median Stock RS 3M", "Median Stock RS 1Y",
+                "Top 20% Group", "Rank", "RS 3M Rank"])
 SECTOR_COLS = ["Sector"] + GROUP_MID
 INDUSTRY_COLS = ["Industry Key", "Sector", "Industry"] + GROUP_MID
 
@@ -193,6 +195,13 @@ if not good_dates:
     raise SystemExit("No price data was downloaded. Check the Actions log.")
 as_of_dates = good_dates[-SCREEN_HISTORY_DAYS:]
 rs_dates = as_of_dates[-HISTORY_DAYS:]
+
+# Last trading day of each of the last few calendar weeks
+week_last = {}
+for ts in good_dates:
+    iso = ts.isocalendar()
+    week_last[(iso[0], iso[1])] = ts          # good_dates is sorted, so the last day wins
+weekly_dates = sorted(week_last.values())[-WEEKS_HISTORY:]
 
 
 # ---------------------------------------------------------------------
@@ -334,6 +343,16 @@ def build_stocks(as_of):
     return t, ok
 
 
+stock_cache = {}
+
+
+def get_stocks(as_of):
+    # Each date is calculated once, then reused by the daily and weekly tables
+    if as_of not in stock_cache:
+        stock_cache[as_of] = build_stocks(as_of)
+    return stock_cache[as_of]
+
+
 # ---------------------------------------------------------------------
 # 4. Group sectors and industries (RS ranking)
 # ---------------------------------------------------------------------
@@ -350,6 +369,8 @@ def build_groups(t, ok, keys):
     agg["Within 20% of High (count)"] = ("Within", "sum")
     agg["Within 20% of 3M High (count)"] = ("Within3", "sum")
     agg["Top 20% RS (count)"] = ("Top", "sum")
+    agg["Median Stock RS 3M"] = ("RS 3M", "median")
+    agg["Median Stock RS 1Y"] = ("RS 1Y", "median")
 
     g = src.groupby(keys).agg(**agg).reset_index()
     g = g[g["Stocks"] >= MIN_GROUP_SIZE].copy()
@@ -396,13 +417,11 @@ def build_group_performance(t, ok, day):
 
 
 # ---------------------------------------------------------------------
-# 5. Run for each saved day and build history
+# 5. Daily history (last 5 trading days) and screen history (last month)
 # ---------------------------------------------------------------------
 stock_hist, sector_hist, industry_hist, screen_hist, group_hist = [], [], [], [], []
 for as_of in as_of_dates:
-    t, ok = build_stocks(as_of)
-    sec = build_groups(t, ok, ["Sector"])
-    ind = build_groups(t, ok, ["Industry Key", "Sector", "Industry"])
+    t, ok = get_stocks(as_of)
     day = pd.Timestamp(as_of).date().isoformat()
 
     any_screen = ((t["Swing Setup"] == "Yes")
@@ -413,6 +432,9 @@ for as_of in as_of_dates:
     screen_hist.append(screen)
 
     if as_of in rs_dates:
+        sec = build_groups(t, ok, ["Sector"])
+        ind = build_groups(t, ok, ["Industry Key", "Sector", "Industry"])
+
         s = sec[["Sector", "Stocks", "% Within 20% of High", "RS 1Y", "Rank",
                  "RS 3M", "RS 3M Rank"]].copy()
         s = s.rename(columns={"Rank": "Rank 1Y", "RS 3M Rank": "Rank 3M"})
@@ -432,8 +454,35 @@ for as_of in as_of_dates:
 
         group_hist.append(build_group_performance(t, ok, day))
 
-# The last loop pass is the latest day
-latest_stocks, latest_sectors, latest_industries = t, sec, ind
+# ---------------------------------------------------------------------
+# 5b. Weekly ranking history (one snapshot per week, last 5 weeks)
+# ---------------------------------------------------------------------
+weekly_sector_frames, weekly_industry_frames = [], []
+for as_of in weekly_dates:
+    t_w, ok_w = get_stocks(as_of)
+    sec_w = build_groups(t_w, ok_w, ["Sector"])
+    ind_w = build_groups(t_w, ok_w, ["Industry Key", "Sector", "Industry"])
+    week_end = pd.Timestamp(as_of).date().isoformat()
+
+    s = sec_w[["Sector", "Stocks", "% Within 20% of High", "RS 1Y", "Rank",
+               "RS 3M", "RS 3M Rank", "Median Stock RS 3M", "Median Stock RS 1Y"]].copy()
+    s = s.rename(columns={"Rank": "Rank 1Y", "RS 3M Rank": "Rank 3M"})
+    s.insert(0, "Week ending", week_end)
+    weekly_sector_frames.append(s)
+
+    i = ind_w[["Industry Key", "Sector", "Industry", "Stocks", "% Within 20% of High",
+               "RS 1Y", "Rank", "RS 3M", "RS 3M Rank",
+               "Median Stock RS 3M", "Median Stock RS 1Y"]].copy()
+    i = i.rename(columns={"Rank": "Rank 1Y", "RS 3M Rank": "Rank 3M"})
+    i.insert(0, "Week ending", week_end)
+    weekly_industry_frames.append(i)
+
+# ---------------------------------------------------------------------
+# 5c. Latest day tables
+# ---------------------------------------------------------------------
+latest_stocks, latest_ok = get_stocks(as_of_dates[-1])
+latest_sectors = build_groups(latest_stocks, latest_ok, ["Sector"])
+latest_industries = build_groups(latest_stocks, latest_ok, ["Industry Key", "Sector", "Industry"])
 
 # ---------------------------------------------------------------------
 # 6. Save the files
@@ -446,6 +495,8 @@ pd.concat(stock_hist).to_csv("history_stocks.csv", index=False)
 pd.concat(sector_hist).to_csv("history_sectors.csv", index=False)
 pd.concat(industry_hist).to_csv("history_industries.csv", index=False)
 pd.concat(screen_hist).to_csv("screen_history.csv", index=False)
+pd.concat(weekly_sector_frames).to_csv("weekly_sectors.csv", index=False)
+pd.concat(weekly_industry_frames).to_csv("weekly_industries.csv", index=False)
 
 group_out = pd.concat(group_hist).round(2)
 group_out = group_out.sort_values(["Date", "Level", "Group"])
@@ -460,5 +511,6 @@ print("Within 20% of 3-month high:", int((latest_stocks["Within 20% of 3M High"]
 print("Swing setups today:", int((latest_stocks["Swing Setup"] == "Yes").sum()))
 print("Stage 2 screen today:", int((latest_stocks["Stage 2 Screen"] == "Yes").sum()))
 print("20% in one month screen today:", int((latest_stocks["20% Month Screen"] == "Yes").sum()))
+print("Weeks of ranking saved:", len(weekly_dates))
 print("Group performance rows saved:", len(group_out))
 print("Files saved.")
