@@ -265,70 +265,70 @@ Date,Level,Key,Group,Sector,Industry,Stocks,Median 1D %,Median 1W %,Median 1M %,
 2026-12-04,Sector,Telecommunication,Telecommunication,Telecommunication,,17,-0.3,0.54,-2.61,-4.46,35.29,64.71
 2026-12-04,Sector,Textiles,Textiles,Textiles,,27,-0.74,1.07,10.1,5.94,62.96,85.19
 2026-12-04,Sector,Utilities,Utilities,Utilities,,4,0.31,0.74,0.53,-13.36,0.0,0.0
-2026-12-07,Industry,Capital Goods | Aerospace & Defense,Aerospace & Defense,Capital Goods,Aerospace & Defense,20,-0.77,2.86,7.65,4.02,70.0,95.0
-2026-12-07,Industry,Fast Moving Consumer Goods | Agricultural Food & other Products,Agricultural Food & other Products,Fast Moving Consumer Goods,Agricultural Food & other Products,21,0.48,6.85,5.51,6.68,61.9,85.71
-2026-12-07,Industry,"Capital Goods | Agricultural, Commercial & Construction Vehicles","Agricultural, Commercial & Construction Vehicles",Capital Goods,"Agricultural, Commercial & Construction Vehicles",6,1.16,-1.47,4.4,-8.07,50.0,83.33
-2026-12-07,Industry,Automobile and Auto Components | Auto Components,Auto Components,Automobile and Auto Components,Auto Components,60,-0.12,-0.94,3.86,1.65,61.67,85.0
-2026-12-07,Industry,Automobile and Auto Components | Automobiles,Automobiles,Automobile and Auto Components,Automobiles,12,0.18,-2.3,1.46,4.0,66.67,83.33
-2026-12-07,Industry,Financial Services | Banks,Banks,Financial Services,Banks,35,-0.04,-1.89,11.14,0.24,68.57,85.71
-2026-12-07,Industry,Fast Moving Consumer Goods | Beverages,Beverages,Fast Moving Consumer Goods,Beverages,10,0.29,-0.32,4.75,1.15,40.0,70.0
-2026-12-07,Industry,Financial Services | Capital Markets,Capital Markets,Financial Services,Capital Markets,21,-0.97,-0.97,5.73,3.57,76.19,90.48
-2026-12-07,Industry,Construction Materials | Cement & Cement Products,Cement & Cement Products,Construction Materials,Cement & Cement Products,13,-0.4,-5.06,1.45,-6.1,53.85,92.31
-2026-12-07,Industry,Chemicals | Chemicals & Petrochemicals,Chemicals & Petrochemicals,Chemicals,Chemicals & Petrochemicals,44,0.22,2.16,2.79,-8.56,45.45,59.09
-2026-12-07,Industry,Services | Commercial Services & Supplies,Commercial Services & Supplies,Services,Commercial Services & Supplies,14,-0.14,3.0,1.0,-7.86,35.71,64.29
-2026-12-07,Industry,Construction | Construction,Construction,Construction,Construction,32,-0.24,-1.64,0.14,-9.46,21.88,78.12
-2026-12-07,Industry,Consumer Durables | Consumer Durables,Consumer Durables,Consumer Durables,Consumer Durables,53,-0.14,-0.38,1.09,-7.3,39.62,73.58
-2026-12-07,Industry,Diversified | Diversified,Diversified,Diversified,Diversified,4,-0.27,-0.18,4.51,-7.94,50.0,75.0
-2026-12-07,Industry,Capital Goods | Electrical Equipment,Electrical Equipment,Capital Goods,Electrical Equipment,39,-0.53,-0.35,-2.4,-6.99,38.46,74.36
-2026-12-07,Industry,"Media, Entertainment & Publication | Entertainment",Entertainment,"Media, Entertainment & Publication",Entertainment,7,-0.13,2.56,1.53,26.42,71.43,71.43
-2026-12-07,Industry,Metals & Mining | Ferrous Metals,Ferrous Metals,Metals & Mining,Ferrous Metals,8,0.34,-1.82,-3.94,-9.04,37.5,75.0
-2026-12-07,Industry,Chemicals | Fertilizers & Agrochemicals,Fertilizers & Agrochemicals,Chemicals,Fertilizers & Agrochemicals,18,-0.1,0.23,1.38,-12.9,16.67,66.67
-2026-12-07,Industry,Financial Services | Finance,Finance,Financial Services,Finance,59,-0.68,-3.15,-1.72,-8.99,37.29,66.1
-2026-12-07,Industry,Financial Services | Fintech,Fintech,Financial Services,Fintech,5,-0.83,3.34,-0.11,6.68,40.0,60.0
-2026-12-07,Industry,Fast Moving Consumer Goods | Food Products,Food Products,Fast Moving Consumer Goods,Food Products,18,0.26,0.42,2.4,-9.05,50.0,88.89
-2026-12-07,Industry,"Oil, Gas & Consumable Fuels | Gas",Gas,"Oil, Gas & Consumable Fuels",Gas,8,-0.34,-0.52,5.22,0.34,50.0,87.5
-2026-12-07,Industry,Healthcare | Healthcare Services,Healthcare Services,Healthcare,Healthcare Services,21,-0.63,0.9,6.01,5.06,71.43,90.48
-2026-12-07,Industry,Information Technology | IT - Hardware,IT - Hardware,Information Technology,IT - Hardware,4,-0.6,0.56,-9.37,-20.75,0.0,0.0
-2026-12-07,Industry,Information Technology | IT - Services,IT - Services,Information Technology,IT - Services,16,0.32,0.88,6.52,-1.16,43.75,81.25
-2026-12-07,Industry,Information Technology | IT - Software,IT - Software,Information Technology,IT - Software,30,3.8,2.99,3.9,3.3,30.0,80.0
-2026-12-07,Industry,Capital Goods | Industrial Manufacturing,Industrial Manufacturing,Capital Goods,Industrial Manufacturing,29,-0.35,-0.15,2.46,-4.41,41.38,51.72
-2026-12-07,Industry,Capital Goods | Industrial Products,Industrial Products,Capital Goods,Industrial Products,77,-0.21,0.38,-1.57,-8.93,35.06,63.64
-2026-12-07,Industry,Financial Services | Insurance,Insurance,Financial Services,Insurance,13,-0.88,-3.6,5.09,-6.47,38.46,84.62
-2026-12-07,Industry,Consumer Services | Leisure Services,Leisure Services,Consumer Services,Leisure Services,21,0.11,0.28,5.93,1.41,52.38,95.24
-2026-12-07,Industry,Metals & Mining | Metals & Minerals Trading,Metals & Minerals Trading,Metals & Mining,Metals & Minerals Trading,4,0.08,-4.22,-5.1,-6.16,50.0,50.0
-2026-12-07,Industry,Metals & Mining | Minerals & Mining,Minerals & Mining,Metals & Mining,Minerals & Mining,6,-0.96,-2.86,-3.76,-17.98,0.0,33.33
-2026-12-07,Industry,Metals & Mining | Non-Ferrous Metals,Non-Ferrous Metals,Metals & Mining,Non-Ferrous Metals,6,1.5,-0.11,-2.55,-12.53,16.67,66.67
-2026-12-07,Industry,"Oil, Gas & Consumable Fuels | Oil",Oil,"Oil, Gas & Consumable Fuels",Oil,8,-0.45,-1.92,-1.98,-6.14,50.0,62.5
-2026-12-07,Industry,Utilities | Other Utilities,Other Utilities,Utilities,Other Utilities,4,0.22,1.94,-6.32,-14.3,0.0,0.0
-2026-12-07,Industry,Fast Moving Consumer Goods | Personal Products,Personal Products,Fast Moving Consumer Goods,Personal Products,9,0.02,0.63,4.82,3.86,33.33,88.89
-2026-12-07,Industry,"Oil, Gas & Consumable Fuels | Petroleum Products",Petroleum Products,"Oil, Gas & Consumable Fuels",Petroleum Products,8,-0.22,-1.08,-3.54,-1.57,25.0,75.0
-2026-12-07,Industry,Healthcare | Pharmaceuticals & Biotechnology,Pharmaceuticals & Biotechnology,Healthcare,Pharmaceuticals & Biotechnology,68,0.29,2.31,5.54,0.9,70.59,80.88
-2026-12-07,Industry,Power | Power,Power,Power,Power,23,0.2,-0.6,-4.31,-6.85,17.39,78.26
-2026-12-07,Industry,Realty | Realty,Realty,Realty,Realty,23,-1.35,-2.84,10.71,5.93,56.52,86.96
-2026-12-07,Industry,Consumer Services | Retailing,Retailing,Consumer Services,Retailing,25,-0.51,-0.44,2.99,-7.62,36.0,72.0
-2026-12-07,Industry,Telecommunication | Telecom - Equipment & Accessories,Telecom - Equipment & Accessories,Telecommunication,Telecom - Equipment & Accessories,5,-1.95,2.39,-3.5,-14.57,20.0,40.0
-2026-12-07,Industry,Telecommunication | Telecom - Services,Telecom - Services,Telecommunication,Telecom - Services,12,0.07,-0.46,-1.54,-2.33,41.67,75.0
-2026-12-07,Industry,Textiles | Textiles & Apparels,Textiles & Apparels,Textiles,Textiles & Apparels,24,0.24,0.14,7.56,6.44,62.5,87.5
-2026-12-07,Industry,Services | Transport Infrastructure,Transport Infrastructure,Services,Transport Infrastructure,5,-0.74,-1.85,1.38,4.72,80.0,80.0
-2026-12-07,Industry,Services | Transport Services,Transport Services,Services,Transport Services,15,0.02,-0.14,6.06,-0.34,60.0,86.67
-2026-12-07,Sector,Automobile and Auto Components,Automobile and Auto Components,Automobile and Auto Components,,72,-0.08,-1.21,3.5,1.94,62.5,84.72
-2026-12-07,Sector,Capital Goods,Capital Goods,Capital Goods,,172,-0.36,0.44,0.23,-6.48,41.28,68.02
-2026-12-07,Sector,Chemicals,Chemicals,Chemicals,,62,0.17,1.78,2.12,-10.43,37.1,61.29
-2026-12-07,Sector,Construction,Construction,Construction,,32,-0.24,-1.64,0.14,-9.46,21.88,78.12
-2026-12-07,Sector,Construction Materials,Construction Materials,Construction Materials,,14,-0.45,-4.76,1.98,-2.67,57.14,92.86
-2026-12-07,Sector,Consumer Durables,Consumer Durables,Consumer Durables,,53,-0.14,-0.38,1.09,-7.3,39.62,73.58
-2026-12-07,Sector,Consumer Services,Consumer Services,Consumer Services,,49,-0.08,-0.1,4.75,-2.08,44.9,81.63
-2026-12-07,Sector,Diversified,Diversified,Diversified,,4,-0.27,-0.18,4.51,-7.94,50.0,75.0
-2026-12-07,Sector,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Fast Moving Consumer Goods,,63,0.39,0.63,4.49,0.03,49.21,85.71
-2026-12-07,Sector,Financial Services,Financial Services,Financial Services,,133,-0.68,-2.5,2.25,-3.45,51.88,76.69
-2026-12-07,Sector,Healthcare,Healthcare,Healthcare,,91,0.24,2.16,5.96,1.07,70.33,82.42
-2026-12-07,Sector,Information Technology,Information Technology,Information Technology,,50,2.42,2.62,3.9,-0.84,32.0,74.0
-2026-12-07,Sector,"Media, Entertainment & Publication","Media, Entertainment & Publication","Media, Entertainment & Publication",,8,-0.18,2.66,2.0,17.84,75.0,75.0
-2026-12-07,Sector,Metals & Mining,Metals & Mining,Metals & Mining,,27,0.21,-1.46,-3.66,-11.8,22.22,59.26
-2026-12-07,Sector,"Oil, Gas & Consumable Fuels","Oil, Gas & Consumable Fuels","Oil, Gas & Consumable Fuels",,27,-0.27,-0.57,-0.88,-2.9,40.74,74.07
-2026-12-07,Sector,Power,Power,Power,,23,0.2,-0.6,-4.31,-6.85,17.39,78.26
-2026-12-07,Sector,Realty,Realty,Realty,,23,-1.35,-2.84,10.71,5.93,56.52,86.96
-2026-12-07,Sector,Services,Services,Services,,36,-0.24,0.79,1.58,0.12,52.78,75.0
-2026-12-07,Sector,Telecommunication,Telecommunication,Telecommunication,,17,0.0,-0.42,-1.76,-4.28,35.29,64.71
-2026-12-07,Sector,Textiles,Textiles,Textiles,,24,0.24,0.14,7.56,6.44,62.5,87.5
-2026-12-07,Sector,Utilities,Utilities,Utilities,,4,0.22,1.94,-6.32,-14.3,0.0,0.0
+2026-12-07,Industry,Capital Goods | Aerospace & Defense,Aerospace & Defense,Capital Goods,Aerospace & Defense,20,-0.26,3.5,7.64,4.16,70.0,95.0
+2026-12-07,Industry,Fast Moving Consumer Goods | Agricultural Food & other Products,Agricultural Food & other Products,Fast Moving Consumer Goods,Agricultural Food & other Products,21,0.88,6.82,6.5,3.92,66.67,80.95
+2026-12-07,Industry,"Capital Goods | Agricultural, Commercial & Construction Vehicles","Agricultural, Commercial & Construction Vehicles",Capital Goods,"Agricultural, Commercial & Construction Vehicles",6,1.16,-1.16,4.47,-7.53,50.0,83.33
+2026-12-07,Industry,Automobile and Auto Components | Auto Components,Auto Components,Automobile and Auto Components,Auto Components,61,0.02,-0.91,4.33,2.49,63.93,85.25
+2026-12-07,Industry,Automobile and Auto Components | Automobiles,Automobiles,Automobile and Auto Components,Automobiles,12,0.02,-2.45,0.54,3.05,66.67,83.33
+2026-12-07,Industry,Financial Services | Banks,Banks,Financial Services,Banks,35,0.76,-1.95,11.3,0.97,68.57,85.71
+2026-12-07,Industry,Fast Moving Consumer Goods | Beverages,Beverages,Fast Moving Consumer Goods,Beverages,10,0.54,-0.68,4.94,2.03,40.0,70.0
+2026-12-07,Industry,Financial Services | Capital Markets,Capital Markets,Financial Services,Capital Markets,21,-1.02,-0.26,6.27,4.13,76.19,90.48
+2026-12-07,Industry,Construction Materials | Cement & Cement Products,Cement & Cement Products,Construction Materials,Cement & Cement Products,13,-0.41,-5.09,2.15,-6.35,53.85,92.31
+2026-12-07,Industry,Chemicals | Chemicals & Petrochemicals,Chemicals & Petrochemicals,Chemicals,Chemicals & Petrochemicals,44,-0.1,3.04,2.63,-8.72,45.45,61.36
+2026-12-07,Industry,Services | Commercial Services & Supplies,Commercial Services & Supplies,Services,Commercial Services & Supplies,15,0.72,3.24,3.03,-6.61,46.67,73.33
+2026-12-07,Industry,Construction | Construction,Construction,Construction,Construction,32,-0.44,-1.8,-0.65,-9.47,21.88,71.88
+2026-12-07,Industry,Consumer Durables | Consumer Durables,Consumer Durables,Consumer Durables,Consumer Durables,55,0.14,0.18,0.93,-6.62,41.82,74.55
+2026-12-07,Industry,Diversified | Diversified,Diversified,Diversified,Diversified,4,-0.22,-0.32,4.66,-8.2,50.0,75.0
+2026-12-07,Industry,Capital Goods | Electrical Equipment,Electrical Equipment,Capital Goods,Electrical Equipment,40,-0.92,-0.34,-2.4,-7.4,32.5,70.0
+2026-12-07,Industry,"Media, Entertainment & Publication | Entertainment",Entertainment,"Media, Entertainment & Publication",Entertainment,7,-0.07,2.62,1.59,23.48,71.43,71.43
+2026-12-07,Industry,Metals & Mining | Ferrous Metals,Ferrous Metals,Metals & Mining,Ferrous Metals,8,0.36,-1.76,-4.04,-8.99,37.5,75.0
+2026-12-07,Industry,Chemicals | Fertilizers & Agrochemicals,Fertilizers & Agrochemicals,Chemicals,Fertilizers & Agrochemicals,18,-0.04,0.21,1.25,-12.78,16.67,66.67
+2026-12-07,Industry,Financial Services | Finance,Finance,Financial Services,Finance,59,-0.17,-3.04,-0.97,-8.23,37.29,66.1
+2026-12-07,Industry,Financial Services | Fintech,Fintech,Financial Services,Fintech,5,-0.29,3.55,0.15,6.9,40.0,60.0
+2026-12-07,Industry,Fast Moving Consumer Goods | Food Products,Food Products,Fast Moving Consumer Goods,Food Products,18,1.16,1.18,2.21,-8.34,55.56,94.44
+2026-12-07,Industry,"Oil, Gas & Consumable Fuels | Gas",Gas,"Oil, Gas & Consumable Fuels",Gas,8,-0.61,-0.78,5.24,0.08,50.0,87.5
+2026-12-07,Industry,Healthcare | Healthcare Services,Healthcare Services,Healthcare,Healthcare Services,22,0.11,1.52,6.94,4.64,72.73,90.91
+2026-12-07,Industry,Information Technology | IT - Hardware,IT - Hardware,Information Technology,IT - Hardware,4,-0.64,0.52,-9.34,-21.11,0.0,0.0
+2026-12-07,Industry,Information Technology | IT - Services,IT - Services,Information Technology,IT - Services,16,1.15,2.44,7.63,-0.59,50.0,81.25
+2026-12-07,Industry,Information Technology | IT - Software,IT - Software,Information Technology,IT - Software,30,4.44,3.38,4.36,3.16,30.0,83.33
+2026-12-07,Industry,Capital Goods | Industrial Manufacturing,Industrial Manufacturing,Capital Goods,Industrial Manufacturing,30,0.28,0.55,2.54,-2.83,40.0,56.67
+2026-12-07,Industry,Capital Goods | Industrial Products,Industrial Products,Capital Goods,Industrial Products,79,0.0,-0.09,-1.48,-9.92,32.91,60.76
+2026-12-07,Industry,Financial Services | Insurance,Insurance,Financial Services,Insurance,13,-0.21,-2.77,6.18,-5.51,38.46,84.62
+2026-12-07,Industry,Consumer Services | Leisure Services,Leisure Services,Consumer Services,Leisure Services,21,0.63,0.07,6.95,1.16,52.38,95.24
+2026-12-07,Industry,Metals & Mining | Metals & Minerals Trading,Metals & Minerals Trading,Metals & Mining,Metals & Minerals Trading,4,-0.78,-5.33,-5.46,-6.14,50.0,50.0
+2026-12-07,Industry,Metals & Mining | Minerals & Mining,Minerals & Mining,Metals & Mining,Minerals & Mining,6,-0.62,-2.14,-3.8,-17.53,0.0,33.33
+2026-12-07,Industry,Metals & Mining | Non-Ferrous Metals,Non-Ferrous Metals,Metals & Mining,Non-Ferrous Metals,6,1.83,0.9,-2.38,-12.25,16.67,66.67
+2026-12-07,Industry,"Oil, Gas & Consumable Fuels | Oil",Oil,"Oil, Gas & Consumable Fuels",Oil,8,0.96,-0.38,-1.86,-5.54,50.0,62.5
+2026-12-07,Industry,Utilities | Other Utilities,Other Utilities,Utilities,Other Utilities,4,0.03,2.11,-6.15,-14.14,0.0,0.0
+2026-12-07,Industry,Fast Moving Consumer Goods | Personal Products,Personal Products,Fast Moving Consumer Goods,Personal Products,9,-0.68,0.54,4.25,4.15,33.33,88.89
+2026-12-07,Industry,"Oil, Gas & Consumable Fuels | Petroleum Products",Petroleum Products,"Oil, Gas & Consumable Fuels",Petroleum Products,9,0.41,-0.63,-3.64,-4.84,22.22,66.67
+2026-12-07,Industry,Healthcare | Pharmaceuticals & Biotechnology,Pharmaceuticals & Biotechnology,Healthcare,Pharmaceuticals & Biotechnology,69,0.82,3.07,7.05,2.48,71.01,81.16
+2026-12-07,Industry,Power | Power,Power,Power,Power,23,0.39,-0.57,-3.81,-7.02,21.74,78.26
+2026-12-07,Industry,Realty | Realty,Realty,Realty,Realty,24,-1.35,-2.8,10.54,7.57,54.17,87.5
+2026-12-07,Industry,Consumer Services | Retailing,Retailing,Consumer Services,Retailing,25,-0.24,-0.44,2.87,-7.9,36.0,72.0
+2026-12-07,Industry,Telecommunication | Telecom - Equipment & Accessories,Telecom - Equipment & Accessories,Telecommunication,Telecom - Equipment & Accessories,5,-3.8,2.57,-3.44,-15.27,20.0,40.0
+2026-12-07,Industry,Telecommunication | Telecom - Services,Telecom - Services,Telecommunication,Telecom - Services,12,0.44,0.8,-0.84,-1.38,41.67,75.0
+2026-12-07,Industry,Textiles | Textiles & Apparels,Textiles & Apparels,Textiles,Textiles & Apparels,26,0.7,-0.08,8.72,11.16,65.38,88.46
+2026-12-07,Industry,Services | Transport Infrastructure,Transport Infrastructure,Services,Transport Infrastructure,5,-0.92,-3.17,1.38,3.9,80.0,80.0
+2026-12-07,Industry,Services | Transport Services,Transport Services,Services,Transport Services,15,0.22,-0.19,6.31,0.06,60.0,86.67
+2026-12-07,Sector,Automobile and Auto Components,Automobile and Auto Components,Automobile and Auto Components,,73,0.02,-1.01,3.89,2.49,64.38,84.93
+2026-12-07,Sector,Capital Goods,Capital Goods,Capital Goods,,176,-0.2,0.6,0.37,-6.54,38.64,66.48
+2026-12-07,Sector,Chemicals,Chemicals,Chemicals,,62,-0.06,1.92,2.16,-10.2,37.1,62.9
+2026-12-07,Sector,Construction,Construction,Construction,,32,-0.44,-1.8,-0.65,-9.47,21.88,71.88
+2026-12-07,Sector,Construction Materials,Construction Materials,Construction Materials,,14,-0.46,-5.07,2.24,-2.5,57.14,92.86
+2026-12-07,Sector,Consumer Durables,Consumer Durables,Consumer Durables,,55,0.14,0.18,0.93,-6.62,41.82,74.55
+2026-12-07,Sector,Consumer Services,Consumer Services,Consumer Services,,49,0.12,-0.18,6.5,-1.67,44.9,83.67
+2026-12-07,Sector,Diversified,Diversified,Diversified,,4,-0.22,-0.32,4.66,-8.2,50.0,75.0
+2026-12-07,Sector,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Fast Moving Consumer Goods,,63,0.78,1.86,4.97,0.51,52.38,85.71
+2026-12-07,Sector,Financial Services,Financial Services,Financial Services,,133,-0.21,-1.96,2.48,-2.59,51.88,76.69
+2026-12-07,Sector,Healthcare,Healthcare,Healthcare,,93,0.7,2.72,6.77,2.48,70.97,82.8
+2026-12-07,Sector,Information Technology,Information Technology,Information Technology,,50,3.62,3.1,5.0,-1.0,34.0,76.0
+2026-12-07,Sector,"Media, Entertainment & Publication","Media, Entertainment & Publication","Media, Entertainment & Publication",,8,-0.26,2.5,1.57,15.9,75.0,75.0
+2026-12-07,Sector,Metals & Mining,Metals & Mining,Metals & Mining,,27,0.37,-1.73,-3.69,-11.61,22.22,59.26
+2026-12-07,Sector,"Oil, Gas & Consumable Fuels","Oil, Gas & Consumable Fuels","Oil, Gas & Consumable Fuels",,28,0.16,-0.6,-1.14,-3.88,39.29,71.43
+2026-12-07,Sector,Power,Power,Power,,23,0.39,-0.57,-3.81,-7.02,21.74,78.26
+2026-12-07,Sector,Realty,Realty,Realty,,24,-1.35,-2.8,10.54,7.57,54.17,87.5
+2026-12-07,Sector,Services,Services,Services,,37,-0.2,0.63,2.32,0.11,56.76,78.38
+2026-12-07,Sector,Telecommunication,Telecommunication,Telecommunication,,17,0.29,0.96,-2.36,-2.42,35.29,64.71
+2026-12-07,Sector,Textiles,Textiles,Textiles,,26,0.7,-0.08,8.72,11.16,65.38,88.46
+2026-12-07,Sector,Utilities,Utilities,Utilities,,4,0.03,2.11,-6.15,-14.14,0.0,0.0
