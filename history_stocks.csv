@@ -1,1024 +1,4 @@
 Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 3M,RS 3M Rank
-2026-11-30,HSCL,Himadri Special,Chemicals,Chemicals & Petrochemicals,No,39.0,628,16.8,850
-2026-11-30,PCBL,PCBL Chemical,Chemicals,Chemicals & Petrochemicals,No,20.6,826,11.6,903
-2026-11-30,SRF,SRF,Chemicals,Chemicals & Petrochemicals,Yes,49.5,494,63.0,378
-2026-11-30,TATACHEM,Tata Chemicals,Chemicals,Chemicals & Petrochemicals,No,47.2,528,71.4,293
-2026-11-30,DEEPAKFERT,Deepak Fertilisers & Petrochemicals Ltd,Chemicals,Chemicals & Petrochemicals,Yes,61.9,324,61.4,395
-2026-11-30,GNFC,G N F C,Chemicals,Chemicals & Petrochemicals,No,28.4,745,11.7,902
-2026-11-30,GUJALKALI,Gujarat Alkalies,Chemicals,Chemicals & Petrochemicals,No,34.3,680,14.2,876
-2026-11-30,GHCL,GHCL,Chemicals,Chemicals & Petrochemicals,No,31.0,716,44.3,569
-2026-11-30,CHEMPLASTS,Chemplast Sanmar,Chemicals,Chemicals & Petrochemicals,No,63.5,315,98.3,18
-2026-11-30,JGCHEM,J.G.Chemicals,Chemicals,Chemicals & Petrochemicals,No,52.3,446,20.6,811
-2026-11-30,INDOBORAX,Indo Borax & Ch.,Chemicals,Chemicals & Petrochemicals,No,56.6,389,10.1,918
-2026-11-30,SUDARSCHEM,Sudarshan Chem.,Chemicals,Chemicals & Petrochemicals,Yes,49.2,495,32.5,689
-2026-11-30,KIRIINDUS,Kiri Industries,Chemicals,Chemicals & Petrochemicals,No,50.3,485,46.1,551
-2026-11-30,SHREEPUSHK,Sh.Pushkar Chem.,Chemicals,Chemicals & Petrochemicals,No,73.3,209,72.3,284
-2026-11-30,SOLARINDS,Solar Industries,Chemicals,Chemicals & Petrochemicals,Yes,68.9,252,60.2,407
-2026-11-30,PREMEXPLN,Prem. Explosives,Chemicals,Chemicals & Petrochemicals,No,36.9,652,25.8,758
-2026-11-30,LINDEINDIA,Linde India,Chemicals,Chemicals & Petrochemicals,Yes,55.4,402,67.0,337
-2026-11-30,ELLEN,Ellen.Indl.Gas,Chemicals,Chemicals & Petrochemicals,No,37.4,644,28.9,726
-2026-11-30,STALLION,Stallion India,Chemicals,Chemicals & Petrochemicals,No,28.1,752,7.3,947
-2026-11-30,SWANCORP,Swan Corp,Chemicals,Chemicals & Petrochemicals,No,5.7,954,8.4,935
-2026-11-30,RAIN,Rain Industries,Chemicals,Chemicals & Petrochemicals,No,45.6,550,23.5,781
-2026-11-30,MANALIPETC,Manali Petrochem,Chemicals,Chemicals & Petrochemicals,No,63.4,317,57.3,437
-2026-11-30,TNPETRO,T N Petro Prod.,Chemicals,Chemicals & Petrochemicals,No,60.6,340,55.7,453
-2026-11-30,PIDILITIND,Pidilite Inds.,Chemicals,Chemicals & Petrochemicals,Yes,53.0,434,49.6,515
-2026-11-30,FLUOROCHEM,Gujarat Fluoroch,Chemicals,Chemicals & Petrochemicals,Yes,76.1,181,69.0,317
-2026-11-30,NAVINFLUOR,Navin Fluorine International Ltd,Chemicals,Chemicals & Petrochemicals,Yes,89.8,60,90.9,94
-2026-11-30,DEEPAKNTR,Deepak Nitrite Ltd,Chemicals,Chemicals & Petrochemicals,Yes,31.0,716,26.6,750
-2026-11-30,ATUL,Atul Ltd,Chemicals,Chemicals & Petrochemicals,No,13.3,897,9.1,928
-2026-11-30,AARTIIND,Aarti Industries Ltd,Chemicals,Chemicals & Petrochemicals,No,30.3,720,13.4,884
-2026-11-30,BASF,BASF India Ltd,Chemicals,Chemicals & Petrochemicals,No,15.4,883,8.1,938
-2026-11-30,AETHER,Aether Industries Ltd,Chemicals,Chemicals & Petrochemicals,Yes,86.8,82,76.9,236
-2026-11-30,ANURAS,Anupam Rasayan India Ltd,Chemicals,Chemicals & Petrochemicals,Yes,61.3,329,75.0,256
-2026-11-30,FINEORG,Fine Organic,Chemicals,Chemicals & Petrochemicals,Yes,76.9,174,83.2,172
-2026-11-30,VINATIORGA,Vinati Organics,Chemicals,Chemicals & Petrochemicals,No,23.9,800,31.7,698
-2026-11-30,PRIVISCL,Privi Speciality Chemicals Ltd,Chemicals,Chemicals & Petrochemicals,Yes,70.4,237,75.7,249
-2026-11-30,JUBLINGREA,Jubilant Ingrev.,Chemicals,Chemicals & Petrochemicals,No,23.1,805,16.2,856
-2026-11-30,ALKYLAMINE,Alkyl Amines Chemicals Ltd,Chemicals,Chemicals & Petrochemicals,No,27.5,760,7.5,944
-2026-11-30,CLEAN,Clean Science and Technology Ltd,Chemicals,Chemicals & Petrochemicals,No,21.2,822,14.8,870
-2026-11-30,ACI,Archean Chemical Industries Ltd,Chemicals,Chemicals & Petrochemicals,No,24.9,788,35.7,657
-2026-11-30,GALAXYSURF,Galaxy Surfact.,Chemicals,Chemicals & Petrochemicals,No,50.0,489,37.3,641
-2026-11-30,NEOGEN,Neogen Chemicals,Chemicals,Chemicals & Petrochemicals,Yes,95.9,18,96.5,37
-2026-11-30,FCL,Fineotex Chem,Chemicals,Chemicals & Petrochemicals,No,71.6,222,48.2,529
-2026-11-30,BALAMINES,Balaji Amines Ltd,Chemicals,Chemicals & Petrochemicals,No,50.7,476,9.9,920
-2026-11-30,VISHNU,Vishnu Chemicals Ltd,Chemicals,Chemicals & Petrochemicals,No,30.8,718,13.8,880
-2026-11-30,LXCHEM,Laxmi Organic Industries Ltd,Chemicals,Chemicals & Petrochemicals,No,36.0,665,28.5,730
-2026-11-30,NOCIL,NOCIL,Chemicals,Chemicals & Petrochemicals,No,25.7,782,23.4,782
-2026-11-30,CAMLINFINE,Camlin Fine Sciences Ltd,Chemicals,Chemicals & Petrochemicals,No,1.5,972,2.3,998
-2026-11-30,YASHO,Yasho Industries,Chemicals,Chemicals & Petrochemicals,No,64.9,300,18.0,837
-2026-11-30,OAL,Oriental Aromat.,Chemicals,Chemicals & Petrochemicals,No,82.5,121,82.5,179
-2026-11-30,COROMANDEL,Coromandel International Ltd,Chemicals,Fertilizers & Agrochemicals,Yes,49.1,498,63.8,370
-2026-11-30,FACT,F A C T,Chemicals,Fertilizers & Agrochemicals,No,37.8,640,42.0,593
-2026-11-30,CHAMBLFERT,Chambal Fertilisers & Chemicals Ltd,Chemicals,Fertilizers & Agrochemicals,No,22.6,809,27.6,739
-2026-11-30,PARADEEP,Paradeep Phosph.,Chemicals,Fertilizers & Agrochemicals,Yes,41.7,599,25.2,764
-2026-11-30,RCF,Rashtriya Chemicals & Fertilizers Ltd,Chemicals,Fertilizers & Agrochemicals,No,19.3,843,25.5,760
-2026-11-30,GSFC,G S F C,Chemicals,Fertilizers & Agrochemicals,No,22.9,807,30.8,706
-2026-11-30,MBAPL,M B Agro Prod.,Chemicals,Fertilizers & Agrochemicals,Yes,92.0,47,85.8,146
-2026-11-30,KRISHANA,Krishana Phosch.,Chemicals,Fertilizers & Agrochemicals,Yes,92.9,40,87.7,126
-2026-11-30,UPL,UPL,Chemicals,Fertilizers & Agrochemicals,No,32.3,707,52.2,488
-2026-11-30,PIIND,P I Industries,Chemicals,Fertilizers & Agrochemicals,No,1.6,971,1.5,1006
-2026-11-30,SUMICHEM,Sumitomo Chemical India Ltd,Chemicals,Fertilizers & Agrochemicals,No,8.3,941,0.9,1012
-2026-11-30,BAYERCROP,Bayer Crop Sci.,Chemicals,Fertilizers & Agrochemicals,No,15.9,879,21.1,806
-2026-11-30,SHARDACROP,Sharda Cropchem,Chemicals,Fertilizers & Agrochemicals,No,18.4,854,23.3,783
-2026-11-30,DHANUKA,Dhanuka Agritech Ltd,Chemicals,Fertilizers & Agrochemicals,No,28.1,752,44.1,571
-2026-11-30,RALLIS,Rallis India,Chemicals,Fertilizers & Agrochemicals,No,18.7,850,30.0,714
-2026-11-30,GSPCROP,GSP Crop Science,Chemicals,Fertilizers & Agrochemicals,No,,,6.6,954
-2026-11-30,IPL,India Pesticides,Chemicals,Fertilizers & Agrochemicals,No,11.3,916,17.5,842
-2026-11-30,ULTRACEMCO,UltraTech Cem.,Construction Materials,Cement & Cement Products,Yes,65.9,286,79.0,215
-2026-11-30,GRASIM,Grasim Inds,Construction Materials,Cement & Cement Products,Yes,57.8,374,56.5,445
-2026-11-30,AMBUJACEM,Ambuja Cements Ltd,Construction Materials,Cement & Cement Products,No,28.3,748,45.9,553
-2026-11-30,SHREECEM,Shree Cement,Construction Materials,Cement & Cement Products,Yes,57.4,379,71.7,290
-2026-11-30,JKCEMENT,J K Cements,Construction Materials,Cement & Cement Products,Yes,55.3,403,69.9,308
-2026-11-30,ACC,ACC Ltd,Construction Materials,Cement & Cement Products,No,29.3,729,46.7,545
-2026-11-30,DALBHARAT,Dalmia Bharat Ltd,Construction Materials,Cement & Cement Products,No,13.3,897,10.5,913
-2026-11-30,RAMCOCEM,The Ramco Cement,Construction Materials,Cement & Cement Products,No,26.1,780,29.7,718
-2026-11-30,JSWCEMENT,JSW Cement,Construction Materials,Cement & Cement Products,Yes,58.7,365,70.8,299
-2026-11-30,NUVOCO,Nuvoco Vistas,Construction Materials,Cement & Cement Products,Yes,66.5,278,83.6,168
-2026-11-30,INDIACEM,India Cements,Construction Materials,Cement & Cement Products,No,17.7,860,22.0,796
-2026-11-30,JKLAKSHMI,JK Lakshmi Cem.,Construction Materials,Cement & Cement Products,No,30.2,723,51.9,492
-2026-11-30,MANGLMCEM,Mangalam Cement,Construction Materials,Cement & Cement Products,No,43.0,581,21.6,801
-2026-11-30,ARIS,Arisinfra Solu.,Construction Materials,Other Construction Materials,Yes,88.6,72,94.8,54
-2026-11-30,JKPAPER,JK Paper,Forest Materials,"Paper, Forest & Jute Products",No,38.5,635,32.5,689
-2026-11-30,WSTCSTPAPR,West Coast Paper,Forest Materials,"Paper, Forest & Jute Products",No,81.3,135,77.6,229
-2026-11-30,VEDL,Vedanta,Metals & Mining,Diversified Metals,No,12.9,904,27.5,740
-2026-11-30,JAINREC,Jain Resource,Metals & Mining,Diversified Metals,No,25.3,784,51.8,493
-2026-11-30,POCL,Pondy Oxides,Metals & Mining,Diversified Metals,No,8.4,940,4.8,972
-2026-11-30,IMFA,Indian Metals & Ferro Alloys Ltd,Metals & Mining,Ferrous Metals,No,8.7,939,4.6,974
-2026-11-30,JSWSTEEL,JSW Steel,Metals & Mining,Ferrous Metals,Yes,57.2,383,59.0,419
-2026-11-30,TATASTEEL,Tata Steel,Metals & Mining,Ferrous Metals,No,28.7,740,32.1,693
-2026-11-30,JINDALSTEL,Jindal Steel,Metals & Mining,Ferrous Metals,Yes,47.9,519,54.9,461
-2026-11-30,SAIL,Steel Authority of India Ltd,Metals & Mining,Ferrous Metals,No,35.1,671,21.5,802
-2026-11-30,JSL,Jindal Stainless Ltd,Metals & Mining,Ferrous Metals,Yes,54.2,420,66.9,339
-2026-11-30,SARDAEN,Sarda Energy,Metals & Mining,Ferrous Metals,No,36.1,664,38.6,627
-2026-11-30,NSLNISP,NMDC Steel Ltd,Metals & Mining,Ferrous Metals,No,37.1,649,42.8,584
-2026-11-30,LLOYDSENT,Lloyds Enterpris,Metals & Mining,Metals & Minerals Trading,No,29.2,732,14.5,873
-2026-11-30,SGMART,SG Mart,Metals & Mining,Metals & Minerals Trading,No,84.5,101,70.5,302
-2026-11-30,MWL,Mangalam World.,Metals & Mining,Metals & Minerals Trading,Yes,82.8,117,81.4,191
-2026-11-30,ADANIENT,Adani Enterp.,Metals & Mining,Metals & Minerals Trading,Yes,39.7,619,23.1,785
-2026-11-30,LLOYDSME,Lloyds Metals,Metals & Mining,Minerals & Mining,No,40.3,610,19.1,826
-2026-11-30,NMDC,NMDC,Metals & Mining,Minerals & Mining,No,21.7,816,12.1,898
-2026-11-30,GMDCLTD,G M D C,Metals & Mining,Minerals & Mining,No,18.9,847,15.1,867
-2026-11-30,GRAVITA,Gravita India,Metals & Mining,Minerals & Mining,No,23.8,801,13.6,882
-2026-11-30,ASHAPURMIN,Ashapura Minech.,Metals & Mining,Minerals & Mining,No,5.8,952,3.5,985
-2026-11-30,MOIL,MOIL,Metals & Mining,Minerals & Mining,No,13.1,902,19.0,827
-2026-11-30,HINDALCO,Hindalco Industries Ltd,Metals & Mining,Non-Ferrous Metals,No,38.8,631,31.8,697
-2026-11-30,NATIONALUM,National Aluminium Company Ltd,Metals & Mining,Non-Ferrous Metals,No,27.6,759,11.5,904
-2026-11-30,ARFIN,Arfin India,Metals & Mining,Non-Ferrous Metals,Yes,74.9,199,82.1,184
-2026-11-30,HINDCOPPER,Hindustan Copper Ltd,Metals & Mining,Non-Ferrous Metals,No,21.5,818,7.5,944
-2026-11-30,DECNGOLD,Dec.Gold Mines,Metals & Mining,Non-Ferrous Metals,No,,,3.9,981
-2026-11-30,HINDZINC,Hindustan Zinc Ltd,Metals & Mining,Non-Ferrous Metals,No,35.1,671,27.2,743
-2026-11-30,MOTHERSON,Samvardh. Mothe.,Automobile and Auto Components,Auto Components,Yes,74.9,199,70.7,300
-2026-11-30,BOSCHLTD,Bosch,Automobile and Auto Components,Auto Components,Yes,82.0,126,77.5,230
-2026-11-30,BHARATFORG,Bharat Forge,Automobile and Auto Components,Auto Components,No,48.4,513,40.0,612
-2026-11-30,UNOMINDA,Uno Minda,Automobile and Auto Components,Auto Components,Yes,70.8,234,80.4,201
-2026-11-30,SCHAEFFLER,Schaeffler India,Automobile and Auto Components,Auto Components,Yes,36.4,658,39.6,617
-2026-11-30,TIINDIA,Tube Investments,Automobile and Auto Components,Auto Components,No,19.8,836,17.2,846
-2026-11-30,SONACOMS,Sona BLW Precis.,Automobile and Auto Components,Auto Components,Yes,89.3,66,86.6,138
-2026-11-30,ENDURANCE,Endurance Tech.,Automobile and Auto Components,Auto Components,Yes,39.5,621,30.5,710
-2026-11-30,EXIDEIND,Exide Inds.,Automobile and Auto Components,Auto Components,No,46.0,543,33.4,680
-2026-11-30,ZFCVINDIA,ZF Commercial,Automobile and Auto Components,Auto Components,No,34.4,679,29.5,720
-2026-11-30,MSUMI,Motherson Wiring,Automobile and Auto Components,Auto Components,No,59.8,356,82.2,183
-2026-11-30,TENNIND,Tenneco Clean,Automobile and Auto Components,Auto Components,No,24.8,790,23.9,777
-2026-11-30,CRAFTSMAN,Craftsman Auto,Automobile and Auto Components,Auto Components,Yes,87.0,78,86.1,143
-2026-11-30,ASAHIINDIA,Asahi India Glas,Automobile and Auto Components,Auto Components,Yes,80.4,143,92.9,73
-2026-11-30,BELRISE,Belrise Industri,Automobile and Auto Components,Auto Components,Yes,75.1,195,76.0,246
-2026-11-30,SUNDRMFAST,Sundram Fasten.,Automobile and Auto Components,Auto Components,No,41.1,604,14.3,875
-2026-11-30,SANSERA,Sansera Enginee.,Automobile and Auto Components,Auto Components,Yes,95.7,19,94.5,57
-2026-11-30,SHRIPISTON,SPR Auto Technologies,Automobile and Auto Components,Auto Components,Yes,65.2,293,40.9,604
-2026-11-30,CIEINDIA,CIE Automotive,Automobile and Auto Components,Auto Components,No,41.4,600,58.1,428
-2026-11-30,GABRIEL,Gabriel India,Automobile and Auto Components,Auto Components,Yes,83.9,107,83.6,168
-2026-11-30,MINDACORP,Minda Corp,Automobile and Auto Components,Auto Components,Yes,66.7,274,63.7,371
-2026-11-30,JBMA,JBM Auto,Automobile and Auto Components,Auto Components,No,10.7,922,4.2,978
-2026-11-30,ARE&M,Amara Raja Ener.,Automobile and Auto Components,Auto Components,No,16.5,870,10.8,911
-2026-11-30,SEDEMAC,Sedemac Mechatro,Automobile and Auto Components,Auto Components,Yes,,,79.7,208
-2026-11-30,RKFORGE,Ramkrishna Forg.,Automobile and Auto Components,Auto Components,Yes,79.3,154,75.8,247
-2026-11-30,LUMAXTECH,Lumax Auto Tech.,Automobile and Auto Components,Auto Components,Yes,91.4,52,95.6,46
-2026-11-30,VARROC,Varroc Engineer,Automobile and Auto Components,Auto Components,Yes,71.1,231,59.5,414
-2026-11-30,BANCOINDIA,Banco Products,Automobile and Auto Components,Auto Components,Yes,64.5,305,81.9,186
-2026-11-30,ASKAUTOLTD,ASK Automotive,Automobile and Auto Components,Auto Components,Yes,75.0,197,65.9,348
-2026-11-30,PRICOLLTD,Pricol Ltd,Automobile and Auto Components,Auto Components,No,34.8,675,11.1,907
-2026-11-30,SJS,SJS Enterprises,Automobile and Auto Components,Auto Components,Yes,50.0,489,29.8,717
-2026-11-30,FIEMIND,Fiem Industries,Automobile and Auto Components,Auto Components,No,46.0,543,58.8,421
-2026-11-30,JAMNAAUTO,Jamna Auto Inds.,Automobile and Auto Components,Auto Components,Yes,61.2,332,76.4,241
-2026-11-30,SHARDAMOTR,Sharda Motor,Automobile and Auto Components,Auto Components,Yes,75.6,186,90.1,102
-2026-11-30,SANDHAR,Sandhar Tech,Automobile and Auto Components,Auto Components,No,21.4,821,7.4,946
-2026-11-30,NRBBEARING,NRB Bearings,Automobile and Auto Components,Auto Components,Yes,75.6,186,61.6,392
-2026-11-30,WHEELS,Wheels India,Automobile and Auto Components,Auto Components,Yes,96.1,17,98.9,12
-2026-11-30,ROLEXRINGS,Rolex Rings,Automobile and Auto Components,Auto Components,Yes,80.8,138,73.8,268
-2026-11-30,SSWL,Steel Str. Wheel,Automobile and Auto Components,Auto Components,Yes,98.7,5,99.6,5
-2026-11-30,DIVGIITTS,Divgi Torq,Automobile and Auto Components,Auto Components,No,33.2,694,1.6,1005
-2026-11-30,UNIPARTS,Uniparts India,Automobile and Auto Components,Auto Components,No,58.3,368,28.9,726
-2026-11-30,AUTOAXLES,Automotive Axles,Automobile and Auto Components,Auto Components,Yes,52.6,438,63.2,376
-2026-11-30,TALBROAUTO,Talbros Auto.,Automobile and Auto Components,Auto Components,Yes,69.6,244,58.4,425
-2026-11-30,MMFL,M M Forgings,Automobile and Auto Components,Auto Components,Yes,73.9,203,59.6,413
-2026-11-30,NDRAUTO,NDR Auto Compon.,Automobile and Auto Components,Auto Components,No,43.3,579,59.2,417
-2026-11-30,GNA,GNA Axles,Automobile and Auto Components,Auto Components,No,67.0,268,47.6,535
-2026-11-30,JAYBARMARU,Jay Bharat Maru.,Automobile and Auto Components,Auto Components,No,69.7,242,68.7,320
-2026-11-30,RICOAUTO,Rico Auto Inds,Automobile and Auto Components,Auto Components,No,12.9,904,5.3,967
-2026-11-30,FRONTSP,Frontier Springs,Automobile and Auto Components,Auto Components,Yes,,,89.8,105
-2026-11-30,KROSS,Kross Ltd,Automobile and Auto Components,Auto Components,Yes,87.4,76,95.0,52
-2026-11-30,ALICON,Alicon Cast.,Automobile and Auto Components,Auto Components,Yes,83.2,114,98.1,20
-2026-11-30,MENONBE,Menon Bearings,Automobile and Auto Components,Auto Components,Yes,95.5,21,90.2,101
-2026-11-30,MRF,MRF,Automobile and Auto Components,Auto Components,Yes,47.2,528,59.4,415
-2026-11-30,BALKRISIND,Balkrishna Inds,Automobile and Auto Components,Auto Components,Yes,58.8,364,69.7,310
-2026-11-30,APOLLOTYRE,Apollo Tyres,Automobile and Auto Components,Auto Components,No,43.9,570,51.2,499
-2026-11-30,CEATLTD,CEAT,Automobile and Auto Components,Auto Components,Yes,49.8,492,57.8,431
-2026-11-30,JKTYRE,JK Tyre & Indust,Automobile and Auto Components,Auto Components,No,34.1,681,52.7,483
-2026-11-30,TVSSRICHAK,TVS Srichakra,Automobile and Auto Components,Auto Components,Yes,47.6,522,30.6,709
-2026-11-30,BAJAJ-AUTO,Bajaj Auto Ltd,Automobile and Auto Components,Automobiles,Yes,48.7,508,37.0,643
-2026-11-30,EICHERMOT,Eicher Motors Ltd,Automobile and Auto Components,Automobiles,Yes,59.1,360,61.3,396
-2026-11-30,TVSMOTOR,TVS Motor Company Ltd,Automobile and Auto Components,Automobiles,Yes,72.1,220,67.5,332
-2026-11-30,HEROMOTOCO,Hero MotoCorp Ltd,Automobile and Auto Components,Automobiles,Yes,59.2,358,64.8,360
-2026-11-30,ATHERENERG,Ather Energy,Automobile and Auto Components,Automobiles,Yes,97.7,12,96.2,39
-2026-11-30,OLAELEC,Ola Electric,Automobile and Auto Components,Automobiles,No,27.7,757,20.5,812
-2026-11-30,MARUTI,Maruti Suzuki India Ltd,Automobile and Auto Components,Automobiles,Yes,50.7,476,65.4,353
-2026-11-30,M&M,Mahindra & Mahindra Ltd,Automobile and Auto Components,Automobiles,Yes,57.9,372,66.4,344
-2026-11-30,HYUNDAI,Hyundai Motor India Ltd,Automobile and Auto Components,Automobiles,Yes,36.4,658,32.7,687
-2026-11-30,TMPV,Tata Motors PVeh,Automobile and Auto Components,Automobiles,No,12.9,904,19.7,820
-2026-11-30,FORCEMOT,Force Motors Ltd,Automobile and Auto Components,Automobiles,Yes,66.6,275,90.4,98
-2026-11-30,OLECTRA,Olectra Greentech Ltd,Automobile and Auto Components,Automobiles,No,16.3,874,6.2,958
-2026-11-30,KAJARIACER,Kajaria Ceramics,Consumer Durables,Consumer Durables,Yes,65.3,292,64.4,364
-2026-11-30,SOMANYCERA,Somany Ceramics,Consumer Durables,Consumer Durables,Yes,66.3,280,59.9,410
-2026-11-30,HAVELLS,Havells India,Consumer Durables,Consumer Durables,No,27.3,763,32.3,692
-2026-11-30,DIXON,Dixon Technolog.,Consumer Durables,Consumer Durables,Yes,44.3,562,33.6,678
-2026-11-30,PGEL,PG Electroplast,Consumer Durables,Consumer Durables,Yes,51.4,455,53.4,476
-2026-11-30,IKIO,IKIO Tech,Consumer Durables,Consumer Durables,No,60.3,347,56.1,449
-2026-11-30,BATAINDIA,Bata India,Consumer Durables,Consumer Durables,No,28.1,752,39.0,623
-2026-11-30,CAMPUS,Campus Activewe.,Consumer Durables,Consumer Durables,No,16.0,878,22.8,788
-2026-11-30,SFL,Sheela Foam,Consumer Durables,Consumer Durables,No,33.5,691,28.1,734
-2026-11-30,TITAN,Titan Company,Consumer Durables,Consumer Durables,Yes,55.7,398,42.5,587
-2026-11-30,KALYANKJIL,Kalyan Jewellers,Consumer Durables,Consumer Durables,Yes,83.3,111,77.8,227
-2026-11-30,THANGAMAYL,Thangamayil Jew.,Consumer Durables,Consumer Durables,No,34.1,681,2.9,991
-2026-11-30,PCJEWELLER,PC Jeweller,Consumer Durables,Consumer Durables,No,86.3,86,94.0,62
-2026-11-30,BLUESTONE,Bluestone Jewel,Consumer Durables,Consumer Durables,No,61.3,329,29.2,723
-2026-11-30,SKYGOLD,Sky Gold & Diam.,Consumer Durables,Consumer Durables,Yes,84.6,99,66.2,346
-2026-11-30,PNGJL,P N Gadgil Jewe.,Consumer Durables,Consumer Durables,No,47.9,519,51.3,498
-2026-11-30,ETHOSLTD,Ethos,Consumer Durables,Consumer Durables,Yes,54.4,417,51.0,501
-2026-11-30,SENCO,Senco Gold,Consumer Durables,Consumer Durables,No,25.0,787,14.1,877
-2026-11-30,GOLDIAM,Goldiam Intl.,Consumer Durables,Consumer Durables,No,33.4,692,16.3,855
-2026-11-30,TIMEX,Timex Group,Consumer Durables,Consumer Durables,Yes,,,90.0,103
-2026-11-30,KDDL,KDDL Ltd,Consumer Durables,Consumer Durables,Yes,93.3,37,91.7,86
-2026-11-30,SHRINGARMS,Shringar House,Consumer Durables,Consumer Durables,No,72.4,217,88.4,119
-2026-11-30,SHANTIGOLD,Shanti Gold,Consumer Durables,Consumer Durables,No,31.4,714,13.3,885
-2026-11-30,PNGSREVA,PNGS Reva Diamo.,Consumer Durables,Consumer Durables,No,,,41.1,602
-2026-11-30,MOTISONS,Motisons Jewel,Consumer Durables,Consumer Durables,No,24.7,791,9.8,921
-2026-11-30,TBZ,T B Z,Consumer Durables,Consumer Durables,No,99.8,1,99.8,3
-2026-11-30,RGL,Renaiss. Global,Consumer Durables,Consumer Durables,Yes,58.4,366,42.6,586
-2026-11-30,POKARNA,Pokarna,Consumer Durables,Consumer Durables,No,10.5,925,8.3,936
-2026-11-30,LGEINDIA,LG Electronics,Consumer Durables,Consumer Durables,Yes,64.3,308,71.1,296
-2026-11-30,VOLTAS,Voltas,Consumer Durables,Consumer Durables,No,34.9,673,50.1,510
-2026-11-30,BLUESTARCO,Blue Star,Consumer Durables,Consumer Durables,Yes,61.9,324,88.6,117
-2026-11-30,AMBER,Amber Enterp.,Consumer Durables,Consumer Durables,No,36.0,665,39.4,619
-2026-11-30,CROMPTON,Crompton Gr. Con,Consumer Durables,Consumer Durables,No,21.5,818,30.8,706
-2026-11-30,VGUARD,V-Guard Industri,Consumer Durables,Consumer Durables,Yes,39.0,628,41.7,596
-2026-11-30,WHIRLPOOL,Whirlpool India,Consumer Durables,Consumer Durables,No,44.9,557,71.9,288
-2026-11-30,EUREKAFORB,Eureka Forbes,Consumer Durables,Consumer Durables,No,21.8,814,34.8,666
-2026-11-30,TTKPRESTIG,TTK Prestige,Consumer Durables,Consumer Durables,No,29.3,729,21.8,799
-2026-11-30,CARYSIL,Carysil,Consumer Durables,Consumer Durables,No,20.6,826,9.3,926
-2026-11-30,EPACK,Epack Durable,Consumer Durables,Consumer Durables,No,3.2,964,4.1,979
-2026-11-30,STOVEKRAFT,Stove Kraft,Consumer Durables,Consumer Durables,Yes,60.3,347,39.1,622
-2026-11-30,CELLO,Cello World,Consumer Durables,Consumer Durables,No,44.8,558,75.4,251
-2026-11-30,BOROLTD,Borosil,Consumer Durables,Consumer Durables,Yes,73.9,203,89.4,109
-2026-11-30,MAYURUNIQ,Mayur Uniquoters,Consumer Durables,Consumer Durables,No,48.6,509,37.6,637
-2026-11-30,ASIANPAINT,Asian Paints,Consumer Durables,Consumer Durables,Yes,47.8,521,54.2,468
-2026-11-30,BERGEPAINT,Berger Paints,Consumer Durables,Consumer Durables,No,38.7,634,44.9,563
-2026-11-30,KANSAINER,Kansai Nerolac,Consumer Durables,Consumer Durables,No,42.5,590,55.5,455
-2026-11-30,JSWDULUX,JSW Dulux,Consumer Durables,Consumer Durables,No,29.0,734,27.0,746
-2026-11-30,INDIGOPNTS,Indigo Paints,Consumer Durables,Consumer Durables,No,30.2,723,19.6,821
-2026-11-30,SIRCA,Sirca Paints,Consumer Durables,Consumer Durables,No,33.9,685,41.5,597
-2026-11-30,SHALPAINTS,Shalimar Paints,Consumer Durables,Consumer Durables,Yes,95.0,27,97.5,26
-2026-11-30,SAFARI,Safari Inds.,Consumer Durables,Consumer Durables,No,43.5,574,67.7,330
-2026-11-30,VIPIND,V I P Inds.,Consumer Durables,Consumer Durables,No,11.3,916,11.8,901
-2026-11-30,NILKAMAL,Nilkamal Ltd,Consumer Durables,Consumer Durables,Yes,67.8,260,46.0,552
-2026-11-30,CENTURYPLY,Century Plyboard,Consumer Durables,Consumer Durables,No,28.2,750,32.8,686
-2026-11-30,GREENLAM,Greenlam Industr,Consumer Durables,Consumer Durables,No,30.3,720,29.0,725
-2026-11-30,STYLAMIND,Stylam Industrie,Consumer Durables,Consumer Durables,No,60.2,349,35.1,663
-2026-11-30,CERA,Cera Sanitaryware Ltd,Consumer Durables,Consumer Durables,No,36.9,652,35.6,658
-2026-11-30,DELTACORP,Delta Corp,Consumer Services,Leisure Services,Yes,78.9,157,97.9,22
-2026-11-30,INDHOTEL,Indian Hotels Co,Consumer Services,Leisure Services,Yes,82.6,119,92.7,75
-2026-11-30,ITCHOTELS,ITC Hotels,Consumer Services,Leisure Services,Yes,70.3,238,88.2,121
-2026-11-30,EIHOTEL,EIH,Consumer Services,Leisure Services,Yes,65.5,290,85.4,150
-2026-11-30,CHALET,Chalet Hotels,Consumer Services,Leisure Services,Yes,46.9,535,45.6,556
-2026-11-30,THELEELA,Leela Palaces Hotels,Consumer Services,Leisure Services,Yes,92.5,44,95.2,50
-2026-11-30,LEMONTREE,Lemon Tree Hotel,Consumer Services,Leisure Services,No,60.4,344,86.2,142
-2026-11-30,ITDC,I T D C,Consumer Services,Leisure Services,Yes,63.9,313,56.8,442
-2026-11-30,SAMHI,Samhi Hotels,Consumer Services,Leisure Services,No,46.9,535,60.7,402
-2026-11-30,ORIENTHOT,Oriental Hotels,Consumer Services,Leisure Services,Yes,91.5,49,93.6,66
-2026-11-30,JUBLFOOD,Jubilant FoodWorks - International Ltd,Consumer Services,Leisure Services,No,26.4,774,25.3,763
-2026-11-30,DEVYANI,Devyani Intl.,Consumer Services,Leisure Services,Yes,37.3,645,26.7,748
-2026-11-30,WESTLIFE,Westlife Food,Consumer Services,Leisure Services,Yes,74.7,201,81.2,193
-2026-11-30,SAPPHIRE,Sapphire Foods,Consumer Services,Leisure Services,No,32.8,703,19.2,825
-2026-11-30,RBA,Restaurant Brand,Consumer Services,Leisure Services,No,56.5,390,25.0,766
-2026-11-30,IRCTC,I R C T C,Consumer Services,Leisure Services,No,26.7,771,44.3,569
-2026-11-30,TBOTEK,TBO Tek,Consumer Services,Leisure Services,Yes,48.8,505,36.4,649
-2026-11-30,BLS,BLS Internat.,Consumer Services,Leisure Services,No,27.7,757,44.4,568
-2026-11-30,IXIGO,Le Travenues,Consumer Services,Leisure Services,No,38.8,631,58.3,426
-2026-11-30,THOMASCOOK,Thomas Cook (I),Consumer Services,Leisure Services,No,66.3,280,83.1,173
-2026-11-30,YATRA,Yatra Online,Consumer Services,Leisure Services,No,9.2,934,7.0,950
-2026-11-30,PWL,Physicswallah,Consumer Services,Other Consumer Services,Yes,71.1,231,78.9,216
-2026-11-30,JARO,Jaro Institute,Consumer Services,Other Consumer Services,No,16.4,873,22.9,787
-2026-11-30,DMART,Avenue Super.,Consumer Services,Retailing,No,38.2,637,47.3,539
-2026-11-30,VMM,Vishal Mega Mart,Consumer Services,Retailing,No,27.2,764,39.5,618
-2026-11-30,EMIL,Electronics Mart,Consumer Services,Retailing,No,39.1,627,3.8,982
-2026-11-30,ETERNAL,Eternal,Consumer Services,Retailing,Yes,83.0,116,87.5,128
-2026-11-30,MEESHO,Meesho,Consumer Services,Retailing,Yes,,,93.9,63
-2026-11-30,NYKAA,FSN E-Commerce,Consumer Services,Retailing,Yes,77.0,172,73.6,270
-2026-11-30,SWIGGY,Swiggy,Consumer Services,Retailing,No,1.5,972,0.6,1015
-2026-11-30,URBANCO,Urban Company,Consumer Services,Retailing,Yes,83.3,111,82.3,182
-2026-11-30,FIRSTCRY,Brainbees Solut.,Consumer Services,Retailing,No,17.9,857,31.2,702
-2026-11-30,CARTRADE,Cartrade Tech,Consumer Services,Retailing,No,42.7,586,13.9,879
-2026-11-30,NAUKRI,Info Edg.(India),Consumer Services,Retailing,Yes,49.2,495,40.4,608
-2026-11-30,INDIAMART,Indiamart Inter.,Consumer Services,Retailing,No,18.7,850,31.4,701
-2026-11-30,JUSTDIAL,Just Dial,Consumer Services,Retailing,Yes,61.2,332,70.2,305
-2026-11-30,MEDPLUS,Medplus Health Services Ltd,Consumer Services,Retailing,No,20.7,825,34.0,674
-2026-11-30,ENTERO,Entero Healthcare Solutions Ltd,Consumer Services,Retailing,Yes,87.0,78,81.7,188
-2026-11-30,TRENT,Trent,Consumer Services,Retailing,No,64.5,305,84.2,162
-2026-11-30,LENSKART,Lenskart Solut.,Consumer Services,Retailing,Yes,86.1,87,83.8,166
-2026-11-30,ABLBL,A B Lifestyle,Consumer Services,Retailing,No,22.6,809,42.3,589
-2026-11-30,V2RETAIL,V2 Retail,Consumer Services,Retailing,No,3.7,961,1.9,1002
-2026-11-30,ABFRL,Aditya Bir. Fas.,Consumer Services,Retailing,No,3.4,962,4.9,971
-2026-11-30,AVL,Aditya Vision,Consumer Services,Retailing,No,53.5,425,50.6,505
-2026-11-30,ARVINDFASN,Arvind Fashions.,Consumer Services,Retailing,No,12.0,911,12.5,893
-2026-11-30,BUILDPRO,Shankara Buildpro,Consumer Services,Retailing,No,,,1.4,1007
-2026-11-30,STYLEBAAZA,Baazar Style,Consumer Services,Retailing,Yes,91.8,48,94.7,55
-2026-11-30,GOCOLORS,Go Fashion (I),Consumer Services,Retailing,No,11.1,919,11.3,906
-2026-11-30,KALAMANDIR,Sai Silks,Consumer Services,Retailing,No,39.7,619,74.2,264
-2026-11-30,NAZARA,Nazara Technolo.,"Media, Entertainment & Publication",Entertainment,Yes,80.9,137,79.2,213
-2026-11-30,PVRINOX,PVR Inox,"Media, Entertainment & Publication",Entertainment,Yes,91.5,49,95.8,44
-2026-11-30,PFOCUS,Prime Focus,"Media, Entertainment & Publication",Entertainment,No,29.5,726,6.7,953
-2026-11-30,SAREGAMA,Saregama India,"Media, Entertainment & Publication",Entertainment,Yes,89.4,65,90.6,96
-2026-11-30,TIPSMUSIC,Tips Music,"Media, Entertainment & Publication",Entertainment,Yes,82.2,125,89.1,112
-2026-11-30,NETWORK18,Netwrk.18 Media,"Media, Entertainment & Publication",Entertainment,No,10.5,925,14.6,872
-2026-11-30,SUNTV,Sun TV Network,"Media, Entertainment & Publication",Entertainment,Yes,80.4,143,97.7,24
-2026-11-30,ZEEL,Zee Entertainmen,"Media, Entertainment & Publication",Entertainment,No,7.0,947,1.8,1003
-2026-11-30,JAGRAN,Jagran Prakashan,"Media, Entertainment & Publication",Media,Yes,63.0,321,71.2,295
-2026-11-30,DLF,DLF,Realty,Realty,Yes,79.6,149,89.9,104
-2026-11-30,LODHA,Lodha Developers,Realty,Realty,Yes,67.6,264,64.1,367
-2026-11-30,PHOENIXLTD,Phoenix Mills,Realty,Realty,Yes,82.8,117,90.3,100
-2026-11-30,PRESTIGE,Prestige Estates,Realty,Realty,Yes,77.6,167,87.5,128
-2026-11-30,OBEROIRLTY,Oberoi Realty,Realty,Realty,Yes,71.2,228,73.3,273
-2026-11-30,GODREJPROP,Godrej Propert.,Realty,Realty,Yes,49.0,501,48.3,528
-2026-11-30,ANANTRAJ,Anant Raj,Realty,Realty,No,14.7,885,5.9,960
-2026-11-30,BRIGADE,Brigade Enterpr.,Realty,Realty,Yes,54.7,411,50.2,509
-2026-11-30,ABREL,A B Real Estate,Realty,Realty,No,38.5,635,43.4,578
-2026-11-30,SOBHA,Sobha,Realty,Realty,Yes,49.8,492,70.9,298
-2026-11-30,SIGNATURE,SignatureGlobal,Realty,Realty,No,51.9,450,80.7,198
-2026-11-30,EMBDL,Embassy Develop,Realty,Realty,No,16.5,870,17.3,845
-2026-11-30,LOTUSDEV,Sri Lotus,Realty,Realty,Yes,85.8,90,89.2,111
-2026-11-30,MAXESTATES,Max Estates,Realty,Realty,Yes,81.4,133,80.9,196
-2026-11-30,DBREALTY,Valor Estate,Realty,Realty,No,7.0,947,9.6,923
-2026-11-30,SUNTECK,Sunteck Realty,Realty,Realty,No,51.0,466,75.6,250
-2026-11-30,AGIIL,AGI Infra,Realty,Realty,No,60.6,340,78.1,224
-2026-11-30,RAYMONDREL,Raymond Realty,Realty,Realty,Yes,78.3,162,84.6,158
-2026-11-30,TARC,TARC Ltd,Realty,Realty,No,50.9,469,74.9,257
-2026-11-30,HUBTOWN,Hubtown,Realty,Realty,No,54.1,423,82.8,176
-2026-11-30,AJMERA,Ajmera Realty,Realty,Realty,No,71.5,224,97.1,31
-2026-11-30,ALEMBICLTD,Alembic,Realty,Realty,Yes,71.2,228,78.2,223
-2026-11-30,PAGEIND,Page Industries,Textiles,Textiles & Apparels,No,28.4,745,31.2,702
-2026-11-30,ARVIND,Arvind Ltd,Textiles,Textiles & Apparels,Yes,65.0,299,52.2,488
-2026-11-30,PGIL,Pearl Global Ind,Textiles,Textiles & Apparels,Yes,94.9,28,96.1,41
-2026-11-30,GOKEX,Gokaldas Exports,Textiles,Textiles & Apparels,Yes,53.2,431,62.3,386
-2026-11-30,KITEX,Kitex Garments,Textiles,Textiles & Apparels,No,50.6,479,91.0,93
-2026-11-30,SPAL,S P Apparels,Textiles,Textiles & Apparels,No,70.3,238,64.6,362
-2026-11-30,SBC,SBC Exports,Textiles,Textiles & Apparels,Yes,97.8,10,99.5,6
-2026-11-30,KPRMILL,K P R Mill Ltd,Textiles,Textiles & Apparels,Yes,72.7,214,74.7,259
-2026-11-30,VTL,Vardhman Textile,Textiles,Textiles & Apparels,No,41.3,601,33.0,684
-2026-11-30,WELSPUNLIV,Welspun Living,Textiles,Textiles & Apparels,Yes,97.0,15,98.6,15
-2026-11-30,TRIDENT,Trident,Textiles,Textiles & Apparels,No,42.3,592,53.5,475
-2026-11-30,ICIL,Indo Count Inds.,Textiles,Textiles & Apparels,Yes,97.2,14,98.8,13
-2026-11-30,RAYMONDLSL,Raymond Lifestyl,Textiles,Textiles & Apparels,No,9.4,931,12.6,892
-2026-11-30,SANATHAN,Sanathan Textile,Textiles,Textiles & Apparels,Yes,81.7,130,91.9,84
-2026-11-30,NITINSPIN,Nitin Spinners,Textiles,Textiles & Apparels,Yes,90.1,58,86.3,141
-2026-11-30,JINDWORLD,Jindal Worldwide,Textiles,Textiles & Apparels,No,73.1,213,76.3,243
-2026-11-30,SANGAMIND,Sangam India,Textiles,Textiles & Apparels,Yes,85.6,92,89.6,107
-2026-11-30,BOMDYEING,Bombay Dyeing,Textiles,Textiles & Apparels,No,27.1,765,41.2,601
-2026-11-30,GANECOS,Ganesha Ecosphe.,Textiles,Textiles & Apparels,No,43.0,581,28.3,732
-2026-11-30,FILATEX,Filatex India,Textiles,Textiles & Apparels,Yes,97.9,9,98.7,14
-2026-11-30,SPORTKING,Sportking India,Textiles,Textiles & Apparels,Yes,92.5,44,88.8,115
-2026-11-30,PASHUPATI,Pashupati Cotsp.,Textiles,Textiles & Apparels,No,50.4,481,66.5,343
-2026-11-30,FAZE3Q,Faze Three,Textiles,Textiles & Apparels,Yes,65.5,290,86.0,144
-2026-11-30,CENTENKA,Century Enka,Textiles,Textiles & Apparels,No,51.2,457,38.4,629
-2026-11-30,GHCLTEXTIL,GHCL Textiles,Textiles,Textiles & Apparels,Yes,92.7,42,91.5,88
-2026-11-30,PDSL,PDS,Textiles,Textiles & Apparels,Yes,87.7,74,95.7,45
-2026-11-30,COALINDIA,Coal India Ltd,"Oil, Gas & Consumable Fuels",Consumable Fuels,Yes,50.7,476,62.1,388
-2026-11-30,BHARATCOAL,Bharat Coking Coal Ltd,"Oil, Gas & Consumable Fuels",Consumable Fuels,No,,,37.8,635
-2026-11-30,SANDUMA,Sandur Manganese & Iron Ores Ltd,"Oil, Gas & Consumable Fuels",Consumable Fuels,No,10.8,921,7.9,940
-2026-11-30,GAIL,GAIL (India) Ltd,"Oil, Gas & Consumable Fuels",Gas,Yes,68.0,259,79.4,211
-2026-11-30,ATGL,Adani Total Gas Ltd,"Oil, Gas & Consumable Fuels",Gas,No,29.0,734,26.1,754
-2026-11-30,PETRONET,Petronet LNG Ltd,"Oil, Gas & Consumable Fuels",Gas,Yes,77.2,170,89.0,113
-2026-11-30,IGL,Indraprastha Gas Ltd,"Oil, Gas & Consumable Fuels",Gas,No,39.5,621,60.5,404
-2026-11-30,MGL,Mahanagar Gas Ltd,"Oil, Gas & Consumable Fuels",Gas,Yes,45.5,552,52.1,490
-2026-11-30,CONFIPET,Confidence Petro,"Oil, Gas & Consumable Fuels",Gas,No,57.0,386,22.2,795
-2026-11-30,IRMENERGY,IRM Energy,"Oil, Gas & Consumable Fuels",Gas,No,32.6,705,27.5,740
-2026-11-30,AEGISLOG,Aegis Logistics Ltd,"Oil, Gas & Consumable Fuels",Gas,Yes,76.3,177,52.5,485
-2026-11-30,JINDRILL,Jindal Drilling,"Oil, Gas & Consumable Fuels",Oil,No,36.4,658,26.3,753
-2026-11-30,DEEPINDS,Deep Industries,"Oil, Gas & Consumable Fuels",Oil,No,67.7,263,47.4,538
-2026-11-30,ONGC,ONGC,"Oil, Gas & Consumable Fuels",Oil,No,41.8,596,60.3,406
-2026-11-30,OIL,Oil India,"Oil, Gas & Consumable Fuels",Oil,Yes,48.1,517,55.0,460
-2026-11-30,ANTELOPUS,Antelopus Selan Energy,"Oil, Gas & Consumable Fuels",Oil,No,73.5,206,71.0,297
-2026-11-30,HINDOILEXP,Hindustan Oil Exploration,"Oil, Gas & Consumable Fuels",Oil,Yes,92.6,43,98.5,16
-2026-11-30,GNRL,Gujarat Natural Resources,"Oil, Gas & Consumable Fuels",Oil,Yes,,,80.2,203
-2026-11-30,AEGISVOPAK,Aegis Vopak Terminals Ltd,"Oil, Gas & Consumable Fuels",Oil,Yes,75.0,197,77.5,230
-2026-11-30,CASTROLIND,Castrol India Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,Yes,56.9,387,62.4,385
-2026-11-30,SOTL,Savita Oil Technologies Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,55.8,397,13.7,881
-2026-11-30,PANAMAPET,Panama Petrochem Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,69.3,249,47.0,542
-2026-11-30,GANDHAR,Gandhar Oil Refinery,"Oil, Gas & Consumable Fuels",Petroleum Products,No,73.5,206,48.1,530
-2026-11-30,RELIANCE,Reliance Industries Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,Yes,55.2,405,74.0,266
-2026-11-30,IOC,Indian Oil Corporation Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,46.8,537,64.9,359
-2026-11-30,BPCL,Bharat Petroleum Corporation Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,43.4,576,55.8,451
-2026-11-30,HINDPETRO,Hindustan Petroleum Corporation Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,48.8,505,66.1,347
-2026-11-30,MRPL,Mangalore Refinery & Petrochemicals Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,48.6,509,52.7,483
-2026-11-30,CHENNPETRO,Chennai Petroleum Corporation Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,70.3,238,54.6,464
-2026-11-30,MARICO,Marico,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,71.3,227,80.0,205
-2026-11-30,PATANJALI,Patanjali Foods,Fast Moving Consumer Goods,Agricultural Food & other Products,No,42.7,586,83.3,171
-2026-11-30,AWL,AWL Agri Busine.,Fast Moving Consumer Goods,Agricultural Food & other Products,No,20.6,826,21.9,798
-2026-11-30,LTFOODS,L T Foods,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,42.9,583,37.9,634
-2026-11-30,KRBL,KRBL,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,52.4,445,44.5,567
-2026-11-30,GRMOVER,GRM Overseas,Fast Moving Consumer Goods,Agricultural Food & other Products,No,10.0,930,23.6,780
-2026-11-30,AEROPLANE,A C J K Exports,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,,,97.5,26
-2026-11-30,AVTNPL,AVT Natural Prod,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,83.5,108,82.9,175
-2026-11-30,BALRAMCHIN,Balrampur Chini,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,72.4,217,59.8,411
-2026-11-30,TRIVENI,Triven.Engg.Ind.,Fast Moving Consumer Goods,Agricultural Food & other Products,No,9.4,931,16.9,848
-2026-11-30,RENUKA,Sh.Renuka Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,No,10.6,923,8.8,931
-2026-11-30,BAJAJHIND,Bajaj Hindusthan,Fast Moving Consumer Goods,Agricultural Food & other Products,No,28.3,748,11.1,907
-2026-11-30,DALMIASUG,Dalmia Bharat,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,78.1,164,62.8,380
-2026-11-30,AVADHSUGAR,Avadh Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,89.1,67,76.1,244
-2026-11-30,DHAMPURSUG,Dhampur Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,79.5,152,70.6,301
-2026-11-30,UTTAMSUGAR,Uttam Sug.Mills,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,90.9,56,90.8,95
-2026-11-30,DWARKESH,Dwarikesh Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,No,52.2,447,31.0,705
-2026-11-30,TATACONSUM,Tata Consumer,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,52.7,437,73.1,275
-2026-11-30,CCL,CCL Products,Fast Moving Consumer Goods,Agricultural Food & other Products,No,27.4,762,21.2,805
-2026-11-30,VINCOFE,Vintage Coffee,Fast Moving Consumer Goods,Agricultural Food & other Products,No,42.1,594,40.0,612
-2026-11-30,UNITDSPR,United Spirits,Fast Moving Consumer Goods,Beverages,Yes,54.6,413,50.9,502
-2026-11-30,RADICO,Radico Khaitan,Fast Moving Consumer Goods,Beverages,Yes,80.2,147,69.4,313
-2026-11-30,UBL,United Breweries,Fast Moving Consumer Goods,Beverages,No,35.3,670,49.2,519
-2026-11-30,ABDL,Allied Blenders,Fast Moving Consumer Goods,Beverages,Yes,91.1,54,97.8,23
-2026-11-30,TI,Tilaknagar Inds.,Fast Moving Consumer Goods,Beverages,Yes,64.1,311,58.7,422
-2026-11-30,INDIAGLYCO,India Glycols,Fast Moving Consumer Goods,Beverages,No,0.1,978,0.1,1020
-2026-11-30,PICCADIL,Piccadily Agro,Fast Moving Consumer Goods,Beverages,No,19.5,842,9.2,927
-2026-11-30,GLOBUSSPR,Globus Spirits,Fast Moving Consumer Goods,Beverages,No,14.4,887,15.0,868
-2026-11-30,VBL,Varun Beverages,Fast Moving Consumer Goods,Beverages,No,49.1,498,70.4,303
-2026-11-30,GODFRYPHLP,Godfrey Phillips,Fast Moving Consumer Goods,Cigarettes & Tobacco,No,24.2,797,37.4,640
-2026-11-30,HINDUNILVR,Hind. Unilever,Fast Moving Consumer Goods,Diversified FMCG,Yes,54.6,413,75.8,247
-2026-11-30,ITC,ITC,Fast Moving Consumer Goods,Diversified FMCG,No,58.4,366,85.2,151
-2026-11-30,AVANTIFEED,Avanti Feeds,Fast Moving Consumer Goods,Food Products,No,13.2,901,18.1,836
-2026-11-30,GODREJAGRO,Godrej Agrovet,Fast Moving Consumer Goods,Food Products,Yes,48.6,509,49.8,513
-2026-11-30,KWIL,Kwality Wall's,Fast Moving Consumer Goods,Food Products,Yes,,,36.2,652
-2026-11-30,DODLA,Dodla Dairy,Fast Moving Consumer Goods,Food Products,Yes,42.9,583,53.7,473
-2026-11-30,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,Yes,82.0,126,96.0,42
-2026-11-30,VENKEYS,Venky's (India),Fast Moving Consumer Goods,Food Products,No,34.0,684,24.1,775
-2026-11-30,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,Yes,91.1,54,99.9,2
-2026-11-30,EIDPARRY,EID Parry,Fast Moving Consumer Goods,Food Products,No,17.3,863,19.9,818
-2026-11-30,MANORAMA,Manorama Indust.,Fast Moving Consumer Goods,Food Products,Yes,69.6,244,59.1,418
-2026-11-30,NESTLEIND,Nestle India,Fast Moving Consumer Goods,Food Products,Yes,43.3,579,39.3,620
-2026-11-30,BRITANNIA,Britannia Inds.,Fast Moving Consumer Goods,Food Products,Yes,37.3,645,46.6,546
-2026-11-30,ZYDUSWELL,Zydus Wellness,Fast Moving Consumer Goods,Food Products,No,38.9,630,24.9,767
-2026-11-30,BIKAJI,Bikaji Foods,Fast Moving Consumer Goods,Food Products,No,22.5,811,28.0,735
-2026-11-30,BBTC,The Bombay Burmah,Fast Moving Consumer Goods,Food Products,No,24.9,788,40.7,606
-2026-11-30,BECTORFOOD,Mrs Bectors,Fast Moving Consumer Goods,Food Products,Yes,50.6,479,47.1,540
-2026-11-30,TASTYBITE,Tasty Bite Eat.,Fast Moving Consumer Goods,Food Products,Yes,71.2,228,65.9,348
-2026-11-30,APEX,Apex Frozen Food,Fast Moving Consumer Goods,Food Products,No,13.5,894,5.8,962
-2026-11-30,JYOTHYLAB,Jyothy Labs,Fast Moving Consumer Goods,Household Products,No,32.6,705,45.2,560
-2026-11-30,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,Yes,56.5,390,72.1,286
-2026-11-30,GODREJCP,Godrej Consumer,Fast Moving Consumer Goods,Personal Products,No,38.0,638,60.0,409
-2026-11-30,DABUR,Dabur India,Fast Moving Consumer Goods,Personal Products,No,43.9,570,70.0,307
-2026-11-30,COLPAL,Colgate-Palmoliv,Fast Moving Consumer Goods,Personal Products,Yes,40.7,606,58.9,420
-2026-11-30,PGHH,P & G Hygiene,Fast Moving Consumer Goods,Personal Products,No,16.7,867,34.3,671
-2026-11-30,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,Yes,99.3,4,98.4,17
-2026-11-30,GILLETTE,Gillette India,Fast Moving Consumer Goods,Personal Products,Yes,39.5,621,55.6,454
-2026-11-30,EMAMILTD,Emami,Fast Moving Consumer Goods,Personal Products,No,50.8,473,72.5,281
-2026-11-30,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,Yes,85.4,94,82.8,176
-2026-11-30,BAJAJCON,Bajaj Consumer,Fast Moving Consumer Goods,Personal Products,No,34.6,677,20.1,816
-2026-11-30,HDFCBANK,HDFC Bank Ltd,Financial Services,Banks,Yes,64.3,308,89.7,106
-2026-11-30,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,Yes,79.1,155,88.3,120
-2026-11-30,AXISBANK,Axis Bank Ltd,Financial Services,Banks,Yes,64.7,303,81.0,195
-2026-11-30,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,Yes,80.5,142,92.2,81
-2026-11-30,IDBI,IDBI Bank Ltd,Financial Services,Banks,No,21.9,813,15.3,865
-2026-11-30,FEDERALBNK,Federal Bank Ltd,Financial Services,Banks,Yes,79.0,156,78.8,217
-2026-11-30,INDUSINDBK,IndusInd Bank Ltd,Financial Services,Banks,Yes,51.2,457,47.7,534
-2026-11-30,YESBANK,Yes Bank Ltd,Financial Services,Banks,No,17.0,865,12.3,896
-2026-11-30,IDFCFIRSTB,IDFC First Bank Ltd,Financial Services,Banks,Yes,66.6,275,71.8,289
-2026-11-30,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,Yes,65.1,298,58.6,423
-2026-11-30,BANDHANBNK,Bandhan Bank Ltd,Financial Services,Banks,No,47.0,534,55.1,458
-2026-11-30,RBLBANK,RBL Bank Ltd,Financial Services,Banks,Yes,67.0,268,66.6,342
-2026-11-30,CUB,City Union Bank Ltd,Financial Services,Banks,Yes,63.8,314,62.9,379
-2026-11-30,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,No,70.8,234,64.8,360
-2026-11-30,TMB,Tamilnad Mercantile Bank Ltd,Financial Services,Banks,Yes,66.0,285,47.1,540
-2026-11-30,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,Yes,88.2,73,93.3,69
-2026-11-30,KTKBANK,Karnataka Bank Ltd,Financial Services,Banks,Yes,72.3,219,54.4,466
-2026-11-30,CSBBANK,CSB Bank Ltd,Financial Services,Banks,No,17.8,858,24.8,768
-2026-11-30,DCBBANK,DCB Bank Ltd,Financial Services,Banks,Yes,68.5,256,67.3,334
-2026-11-30,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,Yes,80.2,147,85.6,148
-2026-11-30,SBIN,State Bank of India,Financial Services,Banks,Yes,68.6,254,80.6,199
-2026-11-30,BANKBARODA,Bank of Baroda,Financial Services,Banks,Yes,64.0,312,87.4,130
-2026-11-30,UNIONBANK,Union Bank of India,Financial Services,Banks,Yes,78.1,164,84.3,161
-2026-11-30,INDIANB,Indian Bank,Financial Services,Banks,Yes,67.0,268,77.1,235
-2026-11-30,PNB,Punjab National Bank,Financial Services,Banks,Yes,83.1,115,94.9,53
-2026-11-30,CANBK,Canara Bank,Financial Services,Banks,Yes,52.1,449,67.5,332
-2026-11-30,BANKINDIA,Bank of India,Financial Services,Banks,Yes,67.8,260,82.5,179
-2026-11-30,IOB,Indian Overseas Bank,Financial Services,Banks,No,33.8,686,45.0,562
-2026-11-30,MAHABANK,Bank of Maharashtra,Financial Services,Banks,Yes,84.3,104,86.5,139
-2026-11-30,UCOBANK,UCO Bank,Financial Services,Banks,No,36.4,658,45.5,557
-2026-11-30,CENTRALBK,Central Bank of India,Financial Services,Banks,Yes,56.5,390,78.7,218
-2026-11-30,AUBANK,AU Small Finance Bank Ltd,Financial Services,Banks,Yes,47.1,531,40.8,605
-2026-11-30,UJJIVANSFB,Ujjivan Small Finance Bank Ltd,Financial Services,Banks,No,33.1,697,15.8,860
-2026-11-30,EQUITASBNK,Equitas Small Finance Bank Ltd,Financial Services,Banks,No,10.6,923,3.1,989
-2026-11-30,UTKARSHBNK,Utkarsh Small Finance Bank Ltd,Financial Services,Banks,No,8.8,936,4.3,977
-2026-11-30,JSFB,Jana Small Finance Bank Ltd,Financial Services,Banks,No,26.3,777,8.2,937
-2026-11-30,HDFCAMC,HDFC Asset Management Company Ltd,Financial Services,Capital Markets,Yes,47.6,522,54.2,468
-2026-11-30,NAM-INDIA,Nippon Life India Asset Management Ltd,Financial Services,Capital Markets,No,36.8,654,16.5,853
-2026-11-30,ICICIAMC,ICICI Prudential Asset Management Ltd,Financial Services,Capital Markets,Yes,,,40.6,607
-2026-11-30,ABSLAMC,Aditya Birla Sun Life AMC Ltd,Financial Services,Capital Markets,Yes,52.6,438,44.8,564
-2026-11-30,UTIAMC,UTI Asset Management Company Ltd,Financial Services,Capital Markets,No,33.6,689,46.4,548
-2026-11-30,CDSL,Central Depository Services (India) Ltd,Financial Services,Capital Markets,Yes,60.2,349,66.7,341
-2026-11-30,CAMS,Computer Age Management Services Ltd,Financial Services,Capital Markets,Yes,49.2,495,58.5,424
-2026-11-30,KFINTECH,KFin Technologies Ltd,Financial Services,Capital Markets,Yes,54.2,420,61.0,399
-2026-11-30,BSE,BSE Ltd,Financial Services,Capital Markets,Yes,77.0,172,91.2,91
-2026-11-30,MCX,MCX,Financial Services,Capital Markets,Yes,90.0,59,92.1,82
-2026-11-30,IEX,Indian Energy Exchange,Financial Services,Capital Markets,No,29.4,728,35.9,655
-2026-11-30,ANANDRATHI,Anand Rathi Wealth Ltd,Financial Services,Capital Markets,Yes,85.7,91,82.4,181
-2026-11-30,GCSL,Gretex Corporate,Financial Services,Capital Markets,Yes,98.0,8,99.1,10
-2026-11-30,GROWW,Billionbrains,Financial Services,Capital Markets,Yes,78.9,157,84.8,156
-2026-11-30,MOTILALOFS,Motilal Oswal Financial Services Ltd,Financial Services,Capital Markets,Yes,84.1,106,87.8,125
-2026-11-30,360ONE,360 ONE,Financial Services,Capital Markets,Yes,66.2,283,71.6,291
-2026-11-30,NUVAMA,Nuvama Wealth,Financial Services,Capital Markets,Yes,69.6,244,63.5,373
-2026-11-30,ANGELONE,Angel One,Financial Services,Capital Markets,Yes,84.6,99,95.5,47
-2026-11-30,IIFLCAPS,IIFL Capital,Financial Services,Capital Markets,Yes,61.1,334,68.6,321
-2026-11-30,SHAREINDIA,Share India Sec.,Financial Services,Capital Markets,No,64.2,310,63.1,377
-2026-11-30,GEOJITFSL,Geojit Financial Services Ltd,Financial Services,Capital Markets,Yes,54.4,417,50.4,506
-2026-11-30,SMCGLOBAL,SMC Global Sec.,Financial Services,Capital Markets,No,71.1,231,71.5,292
-2026-11-30,PFC,Power Fin.Corpn.,Financial Services,Finance,No,37.3,645,49.7,514
-2026-11-30,IRFC,I R F C,Financial Services,Finance,No,31.9,709,56.6,443
-2026-11-30,RECLTD,REC Ltd,Financial Services,Finance,Yes,39.8,617,50.7,504
-2026-11-30,HUDCO,H U D C O,Financial Services,Finance,No,16.7,867,20.9,808
-2026-11-30,IREDA,Indian Renewable,Financial Services,Finance,Yes,56.8,388,77.8,227
-2026-11-30,IFCI,IFCI,Financial Services,Finance,No,23.7,802,2.4,997
-2026-11-30,TFCILTD,Tour. Fin. Corp.,Financial Services,Finance,Yes,96.2,16,92.6,76
-2026-11-30,BAJAJFINSV,Bajaj Finserv,Financial Services,Finance,Yes,42.8,585,45.8,554
-2026-11-30,BAJAJHLDNG,Bajaj Holdings,Financial Services,Finance,Yes,69.7,242,79.1,214
-2026-11-30,CHOICEIN,Choice Intl.,Financial Services,Finance,Yes,53.0,434,58.0,429
-2026-11-30,JMFINANCIL,JM Financial,Financial Services,Finance,No,22.7,808,22.5,791
-2026-11-30,EDELWEISS,Edelweiss.Fin.,Financial Services,Finance,Yes,52.5,443,51.1,500
-2026-11-30,RANEHOLDIN,Rane Holdings,Financial Services,Finance,Yes,60.2,349,55.1,458
-2026-11-30,BAJAJHFL,Bajaj Housing,Financial Services,Finance,No,36.7,656,49.3,518
-2026-11-30,PIRAMALFIN,Piramal Finance.,Financial Services,Finance,Yes,41.0,605,24.0,776
-2026-11-30,LICHSGFIN,LIC Housing Fin.,Financial Services,Finance,Yes,69.2,250,83.4,170
-2026-11-30,PNBHOUSING,PNB Housing,Financial Services,Finance,Yes,64.9,300,56.4,446
-2026-11-30,AADHARHFC,Aadhar Hsg. Fin.,Financial Services,Finance,No,33.3,693,38.1,632
-2026-11-30,SAMMAANCAP,Sammaan Capital,Financial Services,Finance,No,13.4,896,13.0,888
-2026-11-30,APTUS,Aptus Value Hou.,Financial Services,Finance,No,7.6,944,4.4,976
-2026-11-30,HOMEFIRST,Home First Finan,Financial Services,Finance,No,23.1,805,18.8,829
-2026-11-30,CANFINHOME,Can Fin Homes,Financial Services,Finance,Yes,42.3,592,54.3,467
-2026-11-30,AAVAS,AAVAS Financiers,Financial Services,Finance,No,20.1,832,25.1,765
-2026-11-30,REPCOHOME,Repco Home Fin,Financial Services,Finance,Yes,55.0,406,73.5,271
-2026-11-30,JIOFIN,Jio Financial,Financial Services,Finance,No,32.9,700,44.0,572
-2026-11-30,ABCAPITAL,Aditya Birla Cap,Financial Services,Finance,Yes,70.0,241,69.3,314
-2026-11-30,TATAINVEST,Tata Inv.Corpn.,Financial Services,Finance,No,31.5,713,41.9,594
-2026-11-30,CHOLAHLDNG,Chola Financial,Financial Services,Finance,No,26.4,774,36.6,648
-2026-11-30,JSWHL,JSW Holdings,Financial Services,Finance,No,28.2,750,49.4,517
-2026-11-30,RELIGARE,Religare Enterp.,Financial Services,Finance,Yes,46.1,541,57.2,438
-2026-11-30,CREDITACC,CreditAcc. Gram.,Financial Services,Finance,No,8.9,935,2.6,994
-2026-11-30,FUSION,Fusion Finance,Financial Services,Finance,No,19.7,839,7.2,948
-2026-11-30,SATIN,Satin Creditcare,Financial Services,Finance,Yes,75.6,186,73.0,276
-2026-11-30,BAJFINANCE,Bajaj Finance,Financial Services,Finance,Yes,61.1,334,62.7,381
-2026-11-30,SHRIRAMFIN,Shriram Finance,Financial Services,Finance,Yes,37.0,651,22.5,791
-2026-11-30,CHOLAFIN,Cholaman.Inv.&Fn,Financial Services,Finance,Yes,55.6,400,52.4,487
-2026-11-30,TATACAP,Tata Capital,Financial Services,Finance,Yes,47.2,528,40.2,611
-2026-11-30,MUTHOOTFIN,Muthoot Finance,Financial Services,Finance,No,10.9,920,10.4,915
-2026-11-30,LTF,L&T Finance Ltd,Financial Services,Finance,Yes,35.6,668,25.9,757
-2026-11-30,HDBFS,HDB FINANC SER,Financial Services,Finance,No,12.9,904,10.5,913
-2026-11-30,SBICARD,SBI Cards,Financial Services,Finance,No,21.2,822,27.9,736
-2026-11-30,SUNDARMFIN,Sundaram Finance,Financial Services,Finance,No,41.2,603,48.5,526
-2026-11-30,M&MFIN,M & M Fin. Serv.,Financial Services,Finance,No,19.9,834,6.8,952
-2026-11-30,AIIL,Authum Invest,Financial Services,Finance,Yes,59.1,360,60.8,401
-2026-11-30,POONAWALLA,Poonawalla Fin,Financial Services,Finance,Yes,66.8,273,74.1,265
-2026-11-30,MANAPPURAM,Manappuram Fin.,Financial Services,Finance,No,19.3,843,5.2,968
-2026-11-30,IIFL,IIFL Finance,Financial Services,Finance,Yes,51.1,463,32.9,685
-2026-11-30,CGCL,Capri Global,Financial Services,Finance,No,53.3,427,30.2,713
-2026-11-30,FIVESTAR,Five-Star Bus.Fi,Financial Services,Finance,No,16.1,877,8.5,934
-2026-11-30,SBFC,SBFC Finance,Financial Services,Finance,No,25.8,781,21.0,807
-2026-11-30,PAISALO,Paisalo Digital,Financial Services,Finance,No,87.0,78,76.8,238
-2026-11-30,FEDFINA,Fedbank Financi.,Financial Services,Finance,No,32.8,703,25.4,762
-2026-11-30,NORTHARC,Northern Arc,Financial Services,Finance,Yes,47.4,526,43.0,582
-2026-11-30,SGFIN,SG Finserve,Financial Services,Finance,No,61.5,326,37.5,638
-2026-11-30,AYE,Aye Finance,Financial Services,Finance,No,,,5.4,966
-2026-11-30,MUFIN,Mufin Green,Financial Services,Finance,Yes,57.4,379,53.0,480
-2026-11-30,UGROCAP,Ugro Capital,Financial Services,Finance,No,16.5,870,32.4,691
-2026-11-30,FEDDERSHOL,Fedders Holding,Financial Services,Finance,No,,,94.6,56
-2026-11-30,CRISIL,CRISIL Ltd,Financial Services,Finance,Yes,33.0,699,29.9,716
-2026-11-30,KISSHT,Onemi Technology,Financial Services,Finance,Yes,,,78.4,221
-2026-11-30,ALGOQUANT,Algoquant Fin,Financial Services,Finance,Yes,,,88.0,123
-2026-11-30,PAYTM,One 97,Financial Services,Fintech,Yes,82.4,122,75.4,251
-2026-11-30,POLICYBZR,PB Fintech.,Financial Services,Fintech,No,5.1,957,0.7,1014
-2026-11-30,PINELABS,Pine Labs,Financial Services,Fintech,No,44.0,569,61.2,397
-2026-11-30,CCAVENUE,AvenuesAI,Financial Services,Fintech,No,10.3,928,9.5,924
-2026-11-30,MOBIKWIK,One Mobikwik,Financial Services,Fintech,No,55.0,406,76.7,239
-2026-11-30,ICICIGI,ICICI Lombard,Financial Services,Insurance,Yes,52.2,447,79.6,209
-2026-11-30,GICRE,General Insuranc,Financial Services,Insurance,Yes,47.3,527,64.2,366
-2026-11-30,STARHEALTH,Star Health Insu,Financial Services,Insurance,Yes,61.1,334,56.9,441
-2026-11-30,NIACL,New India Assura,Financial Services,Insurance,No,26.3,777,11.4,905
-2026-11-30,GODIGIT,Go Digit General,Financial Services,Insurance,No,30.3,720,54.0,470
-2026-11-30,NIVABUPA,Niva Bupa Health,Financial Services,Insurance,Yes,38.8,631,38.7,626
-2026-11-30,MEDIASSIST,Medi Assist Healthcare Services Ltd,Financial Services,Insurance,No,10.4,927,15.9,859
-2026-11-30,LICI,Life Insurance,Financial Services,Insurance,Yes,48.6,509,57.6,433
-2026-11-30,SBILIFE,SBI Life Insuran,Financial Services,Insurance,Yes,54.2,420,74.4,262
-2026-11-30,HDFCLIFE,HDFC Life Insur.,Financial Services,Insurance,No,48.4,513,77.4,232
-2026-11-30,ICICILIFE,ICICI Pru Life,Financial Services,Insurance,No,34.9,673,50.0,511
-2026-11-30,MFSL,Max Financial,Financial Services,Insurance,No,27.1,765,35.2,661
-2026-11-30,CANHLIFE,Canara HSBC,Financial Services,Insurance,Yes,36.4,658,27.4,742
-2026-11-30,POLYMED,Poly Medicure,Healthcare,Healthcare Equipment & Supplies,No,51.4,455,43.8,574
-2026-11-30,FISCHER,Fischer Medical,Healthcare,Healthcare Equipment & Supplies,No,5.1,957,4.8,972
-2026-11-30,SYNGENE,Syngene International Ltd,Healthcare,Healthcare Services,No,53.3,427,79.8,207
-2026-11-30,INDGN,Indegene Ltd,Healthcare,Healthcare Services,Yes,81.2,136,87.9,124
-2026-11-30,SUVEN,Suven Life Sciences Ltd,Healthcare,Healthcare Services,No,50.2,486,7.8,941
-2026-11-30,LALPATHLAB,Dr Lal PathLabs Ltd,Healthcare,Healthcare Services,Yes,73.3,209,68.3,324
-2026-11-30,VIJAYA,Vijaya Diagnostic Centre Ltd,Healthcare,Healthcare Services,Yes,79.5,152,75.1,254
-2026-11-30,METROPOLIS,Metropolis Healthcare Ltd,Healthcare,Healthcare Services,Yes,67.1,267,68.2,325
-2026-11-30,THYROCARE,Thyrocare Technologies Ltd,Healthcare,Healthcare Services,No,44.3,562,24.8,768
-2026-11-30,NEPHROPLUS,Nephrocare Health Services Ltd,Healthcare,Healthcare Services,Yes,,,54.5,465
-2026-11-30,APOLLOHOSP,Apollo Hospitals Enterprise Ltd,Healthcare,Healthcare Services,Yes,66.4,279,68.0,327
-2026-11-30,MAXHEALTH,Max Healthcare Institute Ltd,Healthcare,Healthcare Services,Yes,56.1,394,72.0,287
-2026-11-30,FORTIS,Fortis Healthcare Ltd,Healthcare,Healthcare Services,Yes,35.4,669,41.0,603
-2026-11-30,ASTERDM,Aster DM Healthcare Ltd,Healthcare,Healthcare Services,Yes,60.4,344,60.9,400
-2026-11-30,NH,Narayana Hrudayalaya Ltd,Healthcare,Healthcare Services,Yes,60.2,349,72.9,277
-2026-11-30,MEDANTA,Global Health Ltd,Healthcare,Healthcare Services,Yes,64.4,307,57.4,436
-2026-11-30,KIMS,Krishna Institute of Medical Sciences Ltd,Healthcare,Healthcare Services,Yes,60.4,344,66.8,340
-2026-11-30,AGARWALEYE,Dr Agarwal's Health Care Ltd,Healthcare,Healthcare Services,Yes,81.4,133,92.0,83
-2026-11-30,RAINBOW,Rainbow Children's Medicare Ltd,Healthcare,Healthcare Services,No,37.1,649,29.3,722
-2026-11-30,PARKHOSPS,Park Mediworld Ltd,Healthcare,Healthcare Services,No,,,18.7,830
-2026-11-30,HCG,HealthCare Global Enterprises Ltd,Healthcare,Healthcare Services,Yes,37.8,640,34.4,670
-2026-11-30,JLHL,Jupiter Life Line Hospitals Ltd,Healthcare,Healthcare Services,Yes,75.1,195,81.3,192
-2026-11-30,YATHARTH,Yatharth Hospital & Trauma Care Services Ltd,Healthcare,Healthcare Services,Yes,84.4,103,84.9,155
-2026-11-30,INDRAMEDCO,Indraprastha Medical Corporation Ltd,Healthcare,Healthcare Services,No,37.7,643,56.6,443
-2026-11-30,ANTHEM,Anthem Bioscienc,Healthcare,Pharmaceuticals & Biotechnology,Yes,82.6,119,80.5,200
-2026-11-30,SUNPHARMA,Sun Pharmaceutical Industries Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,63.1,319,67.9,328
-2026-11-30,DIVISLAB,Divi's Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,95.1,24,96.6,36
-2026-11-30,TORNTPHARM,Torrent Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,71.4,225,72.5,281
-2026-11-30,LUPIN,Lupin Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,46.3,539,52.5,485
-2026-11-30,DRREDDY,Dr Reddy's Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,67.5,265,86.7,137
-2026-11-30,CIPLA,Cipla Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,57.9,372,68.1,326
-2026-11-30,ZYDUSLIFE,Zydus Lifesciences Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,66.6,275,64.6,362
-2026-11-30,MANKIND,Mankind Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,75.5,190,84.4,160
-2026-11-30,AUROPHARMA,Aurobindo Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,84.2,105,85.2,151
-2026-11-30,ALKEM,Alkem Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,50.0,489,60.4,405
-2026-11-30,GLENMARK,Glenmark Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,79.6,149,84.5,159
-2026-11-30,LAURUSLABS,Laurus Labs Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,97.5,13,97.0,32
-2026-11-30,BIOCON,Biocon Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,31.6,711,30.3,712
-2026-11-30,ABBOTINDIA,Abbott India,Healthcare,Pharmaceuticals & Biotechnology,Yes,57.5,377,70.1,306
-2026-11-30,GLAXO,GlaxoSmithKline Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,57.7,375,44.7,565
-2026-11-30,IPCALAB,Ipca Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,54.3,419,36.9,645
-2026-11-30,AJANTPHARM,Ajanta Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,60.5,343,49.5,516
-2026-11-30,ACUTAAS,Acutaas Chemical,Healthcare,Pharmaceuticals & Biotechnology,Yes,92.5,44,93.7,65
-2026-11-30,EMCURE,Emcure Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,89.6,61,93.1,71
-2026-11-30,GLAND,Gland Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,91.3,53,89.3,110
-2026-11-30,NEULANDLAB,Neuland Labs.,Healthcare,Pharmaceuticals & Biotechnology,Yes,63.3,318,38.2,631
-2026-11-30,PPLPHARMA,Piramal Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,81.8,128,84.0,164
-2026-11-30,PFIZER,Pfizer Ltd,Healthcare,Pharmaceuticals & Biotechnology,No,14.3,888,10.0,919
-2026-11-30,RUBICON,Rubicon Research,Healthcare,Pharmaceuticals & Biotechnology,Yes,84.9,97,65.3,355
-2026-11-30,WOCKPHARMA,Wockhardt Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,88.7,71,91.8,85
-2026-11-30,GRANULES,Granules India,Healthcare,Pharmaceuticals & Biotechnology,Yes,65.2,293,56.3,447
-2026-11-30,SAILIFE,Sai Life Sciences Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,93.8,33,93.2,70
-2026-11-30,ERIS,ERIS Lifescience,Healthcare,Pharmaceuticals & Biotechnology,No,46.5,538,60.1,408
-2026-11-30,ASTRAZEN,AstraZeneca Pharma India Ltd,Healthcare,Pharmaceuticals & Biotechnology,No,15.7,880,26.9,747
-2026-11-30,NATCOPHARM,Natco Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,No,33.2,694,45.1,561
-2026-11-30,CAPLIPOINT,Caplin Point Lab,Healthcare,Pharmaceuticals & Biotechnology,No,40.3,610,15.6,861
-2026-11-30,ONESOURCE,OneSource Speci.,Healthcare,Pharmaceuticals & Biotechnology,No,50.8,473,66.3,345
-2026-11-30,COHANCE,Cohance Life,Healthcare,Pharmaceuticals & Biotechnology,Yes,66.1,284,73.9,267
-2026-11-30,APLLTD,Alembic Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,81.5,132,92.3,80
-2026-11-30,JUBLPHARMA,Jubilant Pharmo,Healthcare,Pharmaceuticals & Biotechnology,Yes,54.5,416,72.6,280
-2026-11-30,ALIVUS,Alivus Life,Healthcare,Pharmaceuticals & Biotechnology,Yes,80.6,140,72.4,283
-2026-11-30,CONCORDBIO,Concord Biotech,Healthcare,Pharmaceuticals & Biotechnology,No,23.5,804,4.0,980
-2026-11-30,VIYASH,Viyash Scientific,Healthcare,Pharmaceuticals & Biotechnology,No,37.2,648,28.7,728
-2026-11-30,CORONA,Corona Remedies,Healthcare,Pharmaceuticals & Biotechnology,Yes,,,77.9,226
-2026-11-30,MARKSANS,Marksans Pharma,Healthcare,Pharmaceuticals & Biotechnology,No,52.6,438,18.4,833
-2026-11-30,SHILPAMED,Shilpa Medicare,Healthcare,Pharmaceuticals & Biotechnology,Yes,85.6,92,67.8,329
-2026-11-30,PGHL,P & G Health Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,51.2,457,58.0,429
-2026-11-30,STAR,Strides Pharma,Healthcare,Pharmaceuticals & Biotechnology,No,51.1,463,59.7,412
-2026-11-30,AKUMS,Akums Drugs,Healthcare,Pharmaceuticals & Biotechnology,Yes,75.9,183,57.5,434
-2026-11-30,SUDEEPPHRM,Sudeep Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,,,85.0,154
-2026-11-30,BLUEJET,Blue Jet Health,Healthcare,Pharmaceuticals & Biotechnology,No,45.6,550,27.7,738
-2026-11-30,SANOFI,Sanofi India,Healthcare,Pharmaceuticals & Biotechnology,No,45.7,547,69.7,310
-2026-11-30,SUPRIYA,Supriya Lifesci.,Healthcare,Pharmaceuticals & Biotechnology,No,22.0,812,16.9,848
-2026-11-30,SPARC,SPARC,Healthcare,Pharmaceuticals & Biotechnology,No,51.5,453,43.7,575
-2026-11-30,AARTIPHARM,Aarti Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,87.7,74,92.4,79
-2026-11-30,SENORES,Senores Pharma.,Healthcare,Pharmaceuticals & Biotechnology,No,42.6,588,6.3,957
-2026-11-30,INNOVACAP,Innova Captab,Healthcare,Pharmaceuticals & Biotechnology,No,64.7,303,48.8,523
-2026-11-30,BLISSGVS,Bliss GVS Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,93.6,35,87.3,131
-2026-11-30,ORCHPHARMA,Orchid Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,65.2,293,56.2,448
-2026-11-30,IOLCP,IOL Chemicals,Healthcare,Pharmaceuticals & Biotechnology,No,71.4,225,42.9,583
-2026-11-30,SMSPHARMA,SMS Pharma.,Healthcare,Pharmaceuticals & Biotechnology,Yes,87.3,77,96.7,35
-2026-11-30,EVONILE,Evonile Pharma Limited,Healthcare,Pharmaceuticals & Biotechnology,No,,,62.5,383
-2026-11-30,AARTIDRUGS,Aarti Drugs,Healthcare,Pharmaceuticals & Biotechnology,Yes,77.1,171,88.1,122
-2026-11-30,MOREPENLAB,Morepen Labs.,Healthcare,Pharmaceuticals & Biotechnology,No,65.6,289,21.3,804
-2026-11-30,DCAL,Dishman Carbogen,Healthcare,Pharmaceuticals & Biotechnology,No,0.7,977,0.4,1017
-2026-11-30,KPL,Kwality Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,,,93.0,72
-2026-11-30,SOLARA,Solara Active,Healthcare,Pharmaceuticals & Biotechnology,Yes,68.8,253,68.4,323
-2026-11-30,HIKAL,Hikal,Healthcare,Pharmaceuticals & Biotechnology,Yes,59.9,355,74.8,258
-2026-11-30,SAIPARENT,Sai Parenteral's,Healthcare,Pharmaceuticals & Biotechnology,No,,,34.1,673
-2026-11-30,INDOCO,Indoco Remedies,Healthcare,Pharmaceuticals & Biotechnology,No,51.0,466,48.7,524
-2026-11-30,SAKAR,Sakar Healthcare,Healthcare,Pharmaceuticals & Biotechnology,No,83.4,110,75.3,253
-2026-11-30,INDSWFTLAB,Ind-Swift Labs.,Healthcare,Pharmaceuticals & Biotechnology,No,69.5,248,26.1,754
-2026-11-30,WINDLAS,Windlas Biotech,Healthcare,Pharmaceuticals & Biotechnology,No,60.8,338,51.6,495
-2026-11-30,SYNCOMF,Syncom Formul.,Healthcare,Pharmaceuticals & Biotechnology,Yes,93.1,38,98.0,21
-2026-11-30,KOPRAN,Kopran,Healthcare,Pharmaceuticals & Biotechnology,Yes,94.3,30,97.2,30
-2026-11-30,SIGACHI,Sigachi Indust.,Healthcare,Pharmaceuticals & Biotechnology,No,57.6,376,42.7,585
-2026-11-30,AHCL,Anlon Healthcare,Healthcare,Pharmaceuticals & Biotechnology,No,95.3,23,99.3,8
-2026-11-30,AMANTA,Amanta Healthcar,Healthcare,Pharmaceuticals & Biotechnology,Yes,84.5,101,73.2,274
-2026-11-30,BEL,Bharat Electronics Ltd,Capital Goods,Aerospace & Defense,Yes,50.4,481,62.2,387
-2026-11-30,HAL,Hindustan Aeronautics Ltd,Capital Goods,Aerospace & Defense,Yes,71.6,222,77.3,233
-2026-11-30,BDL,Bharat Dynamics Ltd,Capital Goods,Aerospace & Defense,No,20.4,829,17.4,844
-2026-11-30,GRSE,Garden Reach Sh.,Capital Goods,Aerospace & Defense,No,21.5,818,20.3,814
-2026-11-30,DATAPATTNS,Data Patterns (India) Ltd,Capital Goods,Aerospace & Defense,Yes,57.4,379,36.7,647
-2026-11-30,ZENTEC,Zen Technologies Ltd,Capital Goods,Aerospace & Defense,Yes,61.4,328,51.5,496
-2026-11-30,AEQUS,Aequs Pvt Ltd,Capital Goods,Aerospace & Defense,No,,,34.7,667
-2026-11-30,ASTRAMICRO,Astra Microwave Products Ltd,Capital Goods,Aerospace & Defense,Yes,78.3,162,65.8,350
-2026-11-30,APOLLO,Apollo Micro Systems Ltd,Capital Goods,Aerospace & Defense,Yes,80.3,145,83.9,165
-2026-11-30,SIGMAADV,Sigma Advanced System,Capital Goods,Aerospace & Defense,Yes,98.4,6,96.4,38
-2026-11-30,PARAS,Paras Defence,Capital Goods,Aerospace & Defense,Yes,75.2,194,46.2,550
-2026-11-30,MIDHANI,Mishra Dhatu Nigam Ltd,Capital Goods,Aerospace & Defense,No,44.2,566,37.5,638
-2026-11-30,AXISCADES,AXISCADES Technologies Ltd,Capital Goods,Aerospace & Defense,Yes,73.9,203,89.5,108
-2026-11-30,UNIMECH,Unimech Aerospace & Manufacturing Ltd,Capital Goods,Aerospace & Defense,Yes,94.2,31,92.8,74
-2026-11-30,AVANTEL,Avantel Ltd,Capital Goods,Aerospace & Defense,No,41.8,596,50.3,508
-2026-11-30,ROSSTECH,Rossell Techsys Ltd,Capital Goods,Aerospace & Defense,Yes,95.1,24,97.4,28
-2026-11-30,NIBE,NIBE,Capital Goods,Aerospace & Defense,No,26.5,773,12.5,893
-2026-11-30,DCXINDIA,DCX Systems Ltd,Capital Goods,Aerospace & Defense,No,12.9,904,14.4,874
-2026-11-30,IDEAFORGE,ideaForge Technology Ltd,Capital Goods,Aerospace & Defense,Yes,71.9,221,65.6,351
-2026-11-30,KRISHNADEF,Krishna Defence and Allied Industries Ltd,Capital Goods,Aerospace & Defense,Yes,81.6,131,95.3,49
-2026-11-30,TMCV,Tata Motors Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Yes,48.1,517,33.8,676
-2026-11-30,ASHOKLEY,Ashok Leyland Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,31.3,715,24.6,770
-2026-11-30,SMLMAH,SML Mahindra Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,53.8,424,38.0,633
-2026-11-30,BEML,BEML Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Yes,82.4,122,92.5,77
-2026-11-30,ACE,Action Const.Eq.,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Yes,85.3,95,86.9,135
-2026-11-30,ESCORTS,Escorts Kubota,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,21.8,814,23.3,783
-2026-11-30,POWERINDIA,Hitachi Energy India Ltd,Capital Goods,Electrical Equipment,Yes,57.3,382,52.9,481
-2026-11-30,ABB,ABB India Ltd,Capital Goods,Electrical Equipment,Yes,61.0,337,51.4,497
-2026-11-30,BHEL,Bharat Heavy Electricals Ltd,Capital Goods,Electrical Equipment,Yes,73.5,206,70.3,304
-2026-11-30,CGPOWER,CG Power and Industrial Solutions Ltd,Capital Goods,Electrical Equipment,Yes,48.8,505,46.9,543
-2026-11-30,SIEMENS,Siemens Ltd,Capital Goods,Electrical Equipment,Yes,51.5,453,42.1,592
-2026-11-30,GVT&D,GE Vernova T&D India Ltd,Capital Goods,Electrical Equipment,No,60.6,340,63.9,369
-2026-11-30,ENRIN,Siemens Energy India Ltd,Capital Goods,Electrical Equipment,Yes,52.6,438,60.6,403
-2026-11-30,SUZLON,Suzlon Energy Ltd,Capital Goods,Electrical Equipment,No,9.3,933,9.5,924
-2026-11-30,THERMAX,Thermax Ltd,Capital Goods,Electrical Equipment,No,16.3,874,3.0,990
-2026-11-30,SCHNEIDER,Schneider Electric Infrastructure Ltd,Capital Goods,Electrical Equipment,No,49.0,501,43.1,581
-2026-11-30,TDPOWERSYS,TD Power Systems Ltd,Capital Goods,Electrical Equipment,No,58.1,370,36.0,654
-2026-11-30,INOXWIND,Inox Wind Ltd,Capital Goods,Electrical Equipment,No,2.8,966,5.6,963
-2026-11-30,AZAD,Azad Engineering Ltd,Capital Goods,Electrical Equipment,No,56.5,390,26.4,751
-2026-11-30,ATLANTAELE,Atlanta Electric Ltd,Capital Goods,Electrical Equipment,No,45.4,553,21.4,803
-2026-11-30,QPOWER,Quality Power Electrical Equipments Ltd,Capital Goods,Electrical Equipment,Yes,91.5,49,91.3,90
-2026-11-30,TARIL,TARIL Ltd,Capital Goods,Electrical Equipment,Yes,47.1,531,57.1,439
-2026-11-30,VOLTAMP,Voltamp Transformers Ltd,Capital Goods,Electrical Equipment,No,51.2,457,34.3,671
-2026-11-30,TRANSRAILL,Transrail Lighting Ltd,Capital Goods,Electrical Equipment,No,26.3,777,42.2,591
-2026-11-30,SKIPPER,Skipper Ltd,Capital Goods,Electrical Equipment,Yes,49.1,498,39.7,616
-2026-11-30,BBL,Bharat Bijlee,Capital Goods,Electrical Equipment,No,50.9,469,74.5,261
-2026-11-30,MARSONS,Marsons,Capital Goods,Electrical Equipment,Yes,,,92.5,77
-2026-11-30,JYOTISTRUC,Jyoti Structures,Capital Goods,Electrical Equipment,Yes,59.2,358,86.8,136
-2026-11-30,WAAREEENER,Waaree Energies,Capital Goods,Electrical Equipment,No,27.5,760,42.3,589
-2026-11-30,APARINDS,Apar Inds.,Capital Goods,Electrical Equipment,No,50.2,486,17.5,842
-2026-11-30,PREMIERENE,Premier Energies,Capital Goods,Electrical Equipment,No,27.8,756,19.5,822
-2026-11-30,EMMVEE,Emmvee Photovol.,Capital Goods,Electrical Equipment,No,39.3,626,17.1,847
-2026-11-30,MTARTECH,MTAR Technologies Ltd,Capital Goods,Electrical Equipment,No,46.0,543,18.9,828
-2026-11-30,DIACABS,Diamond Power,Capital Goods,Electrical Equipment,Yes,86.8,82,71.3,294
-2026-11-30,AVALON,Avalon Tech,Capital Goods,Electrical Equipment,No,67.5,265,34.5,669
-2026-11-30,UTLSOLAR,Fujiyama Power,Capital Goods,Electrical Equipment,No,40.6,607,2.1,1000
-2026-11-30,WAAREERTL,Waaree Renewab.,Capital Goods,Electrical Equipment,No,26.4,774,36.1,653
-2026-11-30,GENUSPOWER,Genus Power,Capital Goods,Electrical Equipment,No,17.4,861,6.9,951
-2026-11-30,VIKRAMSOLR,Vikram Solar,Capital Goods,Electrical Equipment,No,8.8,936,16.1,857
-2026-11-30,WEBELSOLAR,Websol Energy,Capital Goods,Electrical Equipment,No,13.7,891,12.9,889
-2026-11-30,RISHABH,Rishabh Instrum.,Capital Goods,Electrical Equipment,No,53.1,433,27.2,743
-2026-11-30,ADVAIT,Advait Energy,Capital Goods,Electrical Equipment,No,,,27.8,737
-2026-11-30,SALZERELEC,Salzer Electron.,Capital Goods,Electrical Equipment,No,28.4,745,46.5,547
-2026-11-30,CPPLUS,Aditya Infotech,Capital Goods,Industrial Manufacturing,Yes,94.8,29,91.6,87
-2026-11-30,HONAUT,Honeywell Auto,Capital Goods,Industrial Manufacturing,No,24.0,799,16.4,854
-2026-11-30,SYRMA,Syrma SGS Tech.,Capital Goods,Industrial Manufacturing,Yes,86.8,82,78.7,218
-2026-11-30,KAYNES,Kaynes Tech,Capital Goods,Industrial Manufacturing,No,6.8,949,2.5,995
-2026-11-30,JYOTICNC,Jyoti CNC Auto.,Capital Goods,Industrial Manufacturing,Yes,75.5,190,76.6,240
-2026-11-30,LMW,LMW,Capital Goods,Industrial Manufacturing,Yes,48.2,515,33.3,681
-2026-11-30,LLOYDSENGG,Lloyds Engineeri,Capital Goods,Industrial Manufacturing,No,59.0,362,38.6,627
-2026-11-30,TEGA,Tega Inds.,Capital Goods,Industrial Manufacturing,No,44.1,567,52.8,482
-2026-11-30,DYNAMATECH,Dynamatic Tech.,Capital Goods,Industrial Manufacturing,Yes,88.8,69,95.1,51
-2026-11-30,PRAJIND,Praj Industries,Capital Goods,Industrial Manufacturing,No,7.7,943,3.2,988
-2026-11-30,OMNI,Omnitech Engg.,Capital Goods,Industrial Manufacturing,No,,,58.2,427
-2026-11-30,KENNAMET,Kennametal India,Capital Goods,Industrial Manufacturing,No,,,16.6,852
-2026-11-30,SETL,Standard Engineering Technology,Capital Goods,Industrial Manufacturing,Yes,93.0,39,84.7,157
-2026-11-30,DEEDEV,DEE Development,Capital Goods,Industrial Manufacturing,No,43.4,576,4.5,975
-2026-11-30,ANUP,The Anup Enginee,Capital Goods,Industrial Manufacturing,No,40.3,610,54.8,462
-2026-11-30,RAYMOND,Raymond,Capital Goods,Industrial Manufacturing,Yes,99.4,3,100.0,1
-2026-11-30,PITTIENG,Pitti Engg.,Capital Goods,Industrial Manufacturing,No,32.9,700,15.2,866
-2026-11-30,MARINE,Marine Electric.,Capital Goods,Industrial Manufacturing,Yes,88.8,69,81.5,190
-2026-11-30,GMMPFAUDLR,GMM Pfaudler,Capital Goods,Industrial Manufacturing,Yes,80.7,139,93.6,66
-2026-11-30,JASH,Jash Engineering,Capital Goods,Industrial Manufacturing,Yes,74.1,202,78.1,224
-2026-11-30,WINDMACHIN,Windsor Machines,Capital Goods,Industrial Manufacturing,No,55.3,403,53.8,472
-2026-11-30,SPECTRUM,Spectrum Electr.,Capital Goods,Industrial Manufacturing,No,99.5,2,99.7,4
-2026-11-30,EPACKPEB,EPack PrefabTech,Capital Goods,Industrial Manufacturing,No,33.6,689,25.5,760
-2026-11-30,WALCHANNAG,Walchan. Inds.,Capital Goods,Industrial Manufacturing,No,28.6,743,13.6,882
-2026-11-30,GALAPREC,Gala Precis. Eng,Capital Goods,Industrial Manufacturing,Yes,78.8,159,78.3,222
-2026-11-30,MACPOWER,Macpower CNC,Capital Goods,Industrial Manufacturing,Yes,95.1,24,91.1,92
-2026-11-30,EIMCOELECO,Eimco Elecon(I),Capital Goods,Industrial Manufacturing,Yes,93.8,33,95.9,43
-2026-11-30,TITAGARH,Titagarh Rail,Capital Goods,Industrial Manufacturing,No,36.2,663,38.8,625
-2026-11-30,JWL,Jupiter Wagons,Capital Goods,Industrial Manufacturing,No,16.2,876,26.4,751
-2026-11-30,TEXRAIL,Texmaco Rail,Capital Goods,Industrial Manufacturing,Yes,65.2,293,82.6,178
-2026-11-30,MAZDOCK,Mazagon Dock,Capital Goods,Industrial Manufacturing,No,11.6,914,5.9,960
-2026-11-30,COCHINSHIP,Cochin Shipyard,Capital Goods,Industrial Manufacturing,No,8.3,941,6.1,959
-2026-11-30,TIMKEN,Timken India,Capital Goods,Industrial Products,No,47.6,522,61.8,390
-2026-11-30,GRINDWELL,Grindwell Norton,Capital Goods,Industrial Products,No,42.0,595,26.7,748
-2026-11-30,CARBORUNIV,Carborundum Uni.,Capital Goods,Industrial Products,No,54.9,410,44.6,566
-2026-11-30,PRECWIRE,Prec. Wires (I),Capital Goods,Industrial Products,No,50.2,486,34.9,665
-2026-11-30,VIDYAWIRES,Vidya Wires,Capital Goods,Industrial Products,No,,,17.6,841
-2026-11-30,POLYCAB,Polycab India,Capital Goods,Industrial Products,No,28.8,737,20.7,810
-2026-11-30,KEI,KEI Industries,Capital Goods,Industrial Products,No,13.3,897,2.5,995
-2026-11-30,RRKABEL,R R Kabel,Capital Goods,Industrial Products,No,36.5,657,1.2,1009
-2026-11-30,FINCABLES,Finolex Cables,Capital Goods,Industrial Products,Yes,63.5,315,47.5,536
-2026-11-30,KSHINTL,KSH Internationa,Capital Goods,Industrial Products,Yes,,,76.4,241
-2026-11-30,UNIVCABLES,Universal Cables,Capital Goods,Industrial Products,No,40.2,614,3.6,984
-2026-11-30,LASERPOWER,Laser Power,Capital Goods,Industrial Products,No,,,0.3,1018
-2026-11-30,PARACABLES,Paramount Comm.,Capital Goods,Industrial Products,Yes,65.8,288,62.5,383
-2026-11-30,AIAENG,AIA Engineering,Capital Goods,Industrial Products,No,18.0,856,10.7,912
-2026-11-30,PTCIL,PTC Industries,Capital Goods,Industrial Products,Yes,86.9,81,90.4,98
-2026-11-30,HAPPYFORGE,Happy Forgings,Capital Goods,Industrial Products,No,60.1,353,23.1,785
-2026-11-30,BALUFORGE,Balu Forge,Capital Goods,Industrial Products,No,35.7,667,19.9,818
-2026-11-30,NELCAST,Nelcast,Capital Goods,Industrial Products,Yes,77.5,168,94.3,59
-2026-11-30,CUMMINSIND,Cummins India,Capital Goods,Industrial Products,No,24.6,793,17.7,840
-2026-11-30,KIRLOSENG,Kirloskar Oil,Capital Goods,Industrial Products,No,46.3,539,22.4,793
-2026-11-30,ELGIEQUIP,Elgi Equipments,Capital Goods,Industrial Products,Yes,45.3,555,37.0,643
-2026-11-30,KSB,KSB,Capital Goods,Industrial Products,No,20.3,830,12.4,895
-2026-11-30,KIRLOSBROS,Kirl. Brothers,Capital Goods,Industrial Products,No,28.7,740,15.4,864
-2026-11-30,KIRLPNU,Kirl.Pneumatic,Capital Goods,Industrial Products,No,40.2,614,31.2,702
-2026-11-30,SHAKTIPUMP,Shakti Pumps,Capital Goods,Industrial Products,No,3.4,962,3.4,986
-2026-11-30,GREAVESCOT,Greaves Cotton,Capital Goods,Industrial Products,Yes,95.6,20,99.4,7
-2026-11-30,OSWALPUMPS,Oswal Pumps,Capital Goods,Industrial Products,No,3.2,964,5.6,963
-2026-11-30,ROTO,Roto Pumps,Capital Goods,Industrial Products,Yes,66.3,280,69.1,316
-2026-11-30,GRAPHITE,Graphite India,Capital Goods,Industrial Products,Yes,76.2,179,87.7,126
-2026-11-30,HEGAM,HEG Advanced Materials Limited,Capital Goods,Industrial Products,No,1.1,976,0.2,1019
-2026-11-30,VESUVIUS,Vesuvius India,Capital Goods,Industrial Products,No,20.2,831,30.4,711
-2026-11-30,RHIM,RHI Magnesita,Capital Goods,Industrial Products,No,28.9,736,47.9,532
-2026-11-30,RPEL,Raghav Product.,Capital Goods,Industrial Products,Yes,92.8,41,86.4,140
-2026-11-30,BORORENEW,Borosil Renew.,Capital Goods,Industrial Products,No,6.5,950,3.3,987
-2026-11-30,TRITURBINE,Triveni Turbine Ltd,Capital Goods,Industrial Products,No,18.7,850,12.7,891
-2026-11-30,ELECON,Elecon Engineering Company Ltd,Capital Goods,Industrial Products,No,50.9,469,74.6,260
-2026-11-30,HEXT,Hext Systems Ltd,Capital Goods,Industrial Products,No,29.9,725,32.0,695
-2026-11-30,APLAPOLLO,APL Apollo Tubes,Capital Goods,Industrial Products,No,17.4,861,6.5,955
-2026-11-30,WELCORP,Welspun Corp,Capital Goods,Industrial Products,No,83.3,111,62.0,389
-2026-11-30,SHYAMMETL,Shyam Metalics,Capital Goods,Industrial Products,Yes,88.9,68,94.2,60
-2026-11-30,JINDALSAW,Jindal Saw,Capital Goods,Industrial Products,No,44.7,559,10.9,909
-2026-11-30,GPIL,Godawari Power,Capital Goods,Industrial Products,No,19.8,836,22.8,788
-2026-11-30,GALLANTT,Gallantt Ispat L,Capital Goods,Industrial Products,No,33.2,694,43.2,580
-2026-11-30,USHAMART,Usha Martin,Capital Goods,Industrial Products,Yes,43.4,576,39.2,621
-2026-11-30,JAYNECOIND,Jayaswal Neco,Capital Goods,Industrial Products,No,41.8,596,30.8,706
-2026-11-30,MAHSEAMLES,Mah. Seamless,Capital Goods,Industrial Products,No,17.2,864,7.7,942
-2026-11-30,TIIL,Technocraf.Inds.,Capital Goods,Industrial Products,No,43.9,570,16.7,851
-2026-11-30,SURYAROSNI,Surya Roshni,Capital Goods,Industrial Products,No,40.4,609,53.1,479
-2026-11-30,AEROFLEX,Aeroflex,Capital Goods,Industrial Products,No,69.2,250,39.8,615
-2026-11-30,GOODLUCK,Goodluck India,Capital Goods,Industrial Products,Yes,77.8,166,88.5,118
-2026-11-30,ELECTCAST,Electrost.Cast.,Capital Goods,Industrial Products,No,19.6,840,14.7,871
-2026-11-30,SBCL,Shivalik Bimetal,Capital Goods,Industrial Products,Yes,78.4,161,57.5,434
-2026-11-30,MANINDS,Man Industries,Capital Goods,Industrial Products,No,75.9,183,61.8,390
-2026-11-30,VENUSPIPES,Venus Pipes,Capital Goods,Industrial Products,No,76.3,177,72.8,278
-2026-11-30,SAMBHV,Sambhv Steel,Capital Goods,Industrial Products,Yes,93.5,36,97.3,29
-2026-11-30,JTLIND,JTL Industries,Capital Goods,Industrial Products,No,51.0,466,40.4,608
-2026-11-30,HITECH,Hi-Tech Pipes,Capital Goods,Industrial Products,Yes,45.9,546,67.2,336
-2026-11-30,AEROENTER,Aeroflex Enter.,Capital Goods,Industrial Products,No,60.8,338,28.4,731
-2026-11-30,MANAKCOAT,Manaksia Coated,Capital Goods,Industrial Products,Yes,85.9,89,96.2,39
-2026-11-30,RATNAVEER,Ratnaveer Precis,Capital Goods,Industrial Products,Yes,97.8,10,97.6,25
-2026-11-30,HARIOMPIPE,Hariom Pipe,Capital Goods,Industrial Products,No,33.8,686,45.4,558
-2026-11-30,TEMBO,Tembo Global,Capital Goods,Industrial Products,No,13.8,890,14.0,878
-2026-11-30,KAMDHENU,Kamdhenu,Capital Goods,Industrial Products,Yes,81.8,128,73.7,269
-2026-11-30,HBLENGINE,HBL Engineering,Capital Goods,Industrial Products,No,51.1,463,76.9,236
-2026-11-30,INOXINDIA,Inox India,Capital Goods,Industrial Products,Yes,89.5,64,85.5,149
-2026-11-30,KRN,KRN Heat Exchan,Capital Goods,Industrial Products,No,32.1,708,1.3,1008
-2026-11-30,SUBROS,Subros,Capital Goods,Industrial Products,No,28.8,737,37.7,636
-2026-11-30,EPL,EPL Ltd,Capital Goods,Industrial Products,Yes,52.9,436,41.4,599
-2026-11-30,POLYPLEX,Polyplex Corpn,Capital Goods,Industrial Products,Yes,59.5,357,41.3,600
-2026-11-30,UFLEX,Uflex,Capital Goods,Industrial Products,Yes,58.2,369,35.2,661
-2026-11-30,KNACK,Knack Packaging,Capital Goods,Industrial Products,Yes,,,68.5,322
-2026-11-30,XPROINDIA,XPRO India,Capital Goods,Industrial Products,No,65.2,293,65.2,356
-2026-11-30,MOLDTKPAC,Mold-Tek Pack.,Capital Goods,Industrial Products,Yes,53.3,427,49.1,520
-2026-11-30,COMSYN,Commerl. Synbags,Capital Goods,Industrial Products,Yes,70.5,236,42.5,587
-2026-11-30,SUPREMEIND,Supreme Inds.,Capital Goods,Industrial Products,Yes,40.6,607,48.9,522
-2026-11-30,ASTRAL,Astral,Capital Goods,Industrial Products,No,21.1,824,20.8,809
-2026-11-30,GRWRHITECH,Garware Hi Tech,Capital Goods,Industrial Products,Yes,82.3,124,73.4,272
-2026-11-30,TIMETECHNO,Time Technoplast,Capital Goods,Industrial Products,Yes,68.6,254,84.1,163
-2026-11-30,FINPIPE,Finolex Inds.,Capital Goods,Industrial Products,No,24.1,798,37.2,642
-2026-11-30,PRINCEPIPE,Prince Pipes,Capital Goods,Industrial Products,Yes,51.2,457,49.9,512
-2026-11-30,APOLLOPIPE,Apollo Pipes,Capital Goods,Industrial Products,No,44.3,562,6.4,956
-2026-11-30,JISLJALEQS,Jain Irrigation,Capital Goods,Industrial Products,No,18.9,847,29.1,724
-2026-11-30,TINNARUBR,Tinna Rubber,Capital Goods,Industrial Products,No,48.9,504,28.6,729
-2026-11-30,GVPIL,GE Power India Ltd,Capital Goods,Transportation Infrastructure,No,45.4,553,33.3,681
-2026-11-30,LT,Larsen & Toubro,Construction,Construction,Yes,57.1,384,68.8,319
-2026-11-30,RVNL,Rail Vikas,Construction,Construction,No,14.0,889,25.7,759
-2026-11-30,NBCC,NBCC,Construction,Construction,No,18.8,849,27.1,745
-2026-11-30,IRB,IRB Infra.Devl.,Construction,Construction,No,24.7,791,32.6,688
-2026-11-30,KPIL,Kalpataru Proj.,Construction,Construction,Yes,55.7,398,50.4,506
-2026-11-30,CEMPRO,Cemindia Project,Construction,Construction,Yes,79.6,149,65.4,353
-2026-11-30,CMPDI,Central Mine Pla,Construction,Construction,No,,,15.6,861
-2026-11-30,KEC,KEC International,Construction,Construction,No,1.7,970,2.8,992
-2026-11-30,ENGINERSIN,Engineers India,Construction,Construction,Yes,84.9,97,90.6,96
-2026-11-30,IRCON,Ircon Intl.,Construction,Construction,No,19.6,840,33.1,683
-2026-11-30,TECHNOE,Techno Elec.Engg,Construction,Construction,No,25.3,784,36.3,651
-2026-11-30,AFCONS,Afcons Infrastr.,Construction,Construction,No,5.8,952,7.6,943
-2026-11-30,RITES,Rites,Construction,Construction,No,28.6,743,30.0,714
-2026-11-30,NCC,NCC,Construction,Construction,No,24.6,793,29.7,718
-2026-11-30,POWERMECH,Power Mech Proj.,Construction,Construction,Yes,52.5,443,54.7,463
-2026-11-30,WELENT,Welspun Enterp,Construction,Construction,Yes,75.6,186,67.0,337
-2026-11-30,DBL,Dilip Buildcon,Construction,Construction,No,39.5,621,48.6,525
-2026-11-30,CEIGALL,Ceigall India,Construction,Construction,Yes,75.4,193,80.8,197
-2026-11-30,HCC,Hind.Construct.,Construction,Construction,No,7.1,946,1.7,1004
-2026-11-30,AHLUCONT,Ahluwalia Contr.,Construction,Construction,No,11.8,913,23.8,778
-2026-11-30,PNCINFRA,PNC Infratech,Construction,Construction,No,1.3,975,0.5,1016
-2026-11-30,SWSOLAR,Sterling & Wils.,Construction,Construction,No,18.2,855,18.3,834
-2026-11-30,KNRCON,KNR Construct.,Construction,Construction,No,12.0,911,17.9,838
-2026-11-30,ASHOKA,Ashoka Buildcon,Construction,Construction,No,36.8,654,62.6,382
-2026-11-30,PSPPROJECT,PSP Projects,Construction,Construction,No,26.8,769,21.7,800
-2026-11-30,RAMKY,Ramky Infra,Construction,Construction,No,33.1,697,65.0,358
-2026-11-30,INTERARCH,Interarch Build.,Construction,Construction,No,24.6,793,38.9,624
-2026-11-30,PATELENG,Patel Engineerin,Construction,Construction,No,28.7,740,32.1,693
-2026-11-30,SIMPLEXINF,Simplex Infra,Construction,Construction,Yes,72.5,216,87.0,134
-2026-11-30,VIKRAN,Vikran Engg.,Construction,Construction,No,19.3,843,39.9,614
-2026-11-30,SOLARWORLD,Solarworld Ene.,Construction,Construction,No,5.6,955,12.2,897
-2026-11-30,SPMLINFRA,SPML Infra,Construction,Construction,No,6.2,951,5.0,970
-2026-11-30,MBEL,M & B Engineer.,Construction,Construction,No,37.8,640,64.0,368
-2026-11-30,BLKASHYAP,B.L.Kashyap,Construction,Construction,Yes,50.4,481,51.7,494
-2026-11-30,MARKOLINES,Markolines Pavem,Construction,Construction,Yes,45.7,547,45.3,559
-2026-11-30,EBGNG,GNG Electronics,Information Technology,IT - Hardware,No,65.9,286,41.5,597
-2026-11-30,RPTECH,Rashi Peripheral,Information Technology,IT - Hardware,No,60.1,353,20.0,817
-2026-11-30,MOSCHIP,Moschip Tech.,Information Technology,IT - Hardware,No,13.6,892,9.7,922
-2026-11-30,NELCO,NELCO,Information Technology,IT - Hardware,No,33.8,686,10.2,917
-2026-11-30,LTTS,L&T Technology,Information Technology,IT - Services,Yes,77.5,168,93.4,68
-2026-11-30,TATATECH,Tata Technolog.,Information Technology,IT - Services,No,47.1,531,35.0,664
-2026-11-30,IKS,Inventurus Knowl,Information Technology,IT - Services,Yes,44.5,561,43.3,579
-2026-11-30,NETWEB,Netweb Technol.,Information Technology,IT - Services,No,42.6,588,12.8,890
-2026-11-30,AFFLE,Affle 3i,Information Technology,IT - Services,Yes,54.6,413,55.3,457
-2026-11-30,SAGILITY,Sagility,Information Technology,IT - Services,Yes,57.5,377,69.8,309
-2026-11-30,AMAGI,Amagi Media Labs,Information Technology,IT - Services,Yes,,,61.6,392
-2026-11-30,BBOX,Black Box,Information Technology,IT - Services,No,76.2,179,87.2,132
-2026-11-30,E2E,E2E Networks,Information Technology,IT - Services,No,63.1,319,24.2,774
-2026-11-30,CYIENT,Cyient,Information Technology,IT - Services,Yes,75.5,190,87.1,133
-2026-11-30,EMUDHRA,eMudhra,Information Technology,IT - Services,No,5.0,959,1.1,1010
-2026-11-30,RSYSTEMS,R Systems Intl.,Information Technology,IT - Services,No,38.0,638,65.6,351
-2026-11-30,ZAGGLE,Zaggle Prepaid,Information Technology,IT - Services,No,13.0,903,24.4,772
-2026-11-30,PROTEAN,Protean eGov,Information Technology,IT - Services,Yes,68.3,257,93.8,64
-2026-11-30,DSSL,Dynacons Sys.,Information Technology,IT - Services,No,39.8,617,47.9,532
-2026-11-30,IVALUE,Ivalue Infosolut,Information Technology,IT - Services,No,28.8,737,22.3,794
-2026-11-30,GENESYS,Genesys Intl.,Information Technology,IT - Services,No,1.8,968,2.0,1001
-2026-11-30,IZMO,IZMO,Information Technology,IT - Services,No,42.5,590,45.7,555
-2026-11-30,XTRANET,Xtranet Techno.,Information Technology,IT - Services,No,,,99.0,11
-2026-11-30,TCS,Tata Consultancy Services Ltd,Information Technology,IT - Software,No,62.6,322,85.7,147
-2026-11-30,INFY,Infosys Ltd,Information Technology,IT - Software,No,53.3,427,77.2,234
-2026-11-30,HCLTECH,HCL Technologies Ltd,Information Technology,IT - Software,Yes,64.9,300,81.6,189
-2026-11-30,WIPRO,Wipro Ltd,Information Technology,IT - Software,No,51.8,452,78.5,220
-2026-11-30,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,Yes,83.5,108,91.4,89
-2026-11-30,LTM,LTIMindtree Ltd,Information Technology,IT - Software,No,44.7,559,57.7,432
-2026-11-30,PERSISTENT,Persistent Systems Ltd,Information Technology,IT - Software,Yes,73.2,211,85.9,145
-2026-11-30,MPHASIS,Mphasis Ltd,Information Technology,IT - Software,Yes,56.0,395,63.3,375
-2026-11-30,COFORGE,Coforge Ltd,Information Technology,IT - Software,Yes,80.6,140,81.8,187
-2026-11-30,TATAELXSI,Tata Elxsi Ltd,Information Technology,IT - Software,No,44.1,567,75.1,254
-2026-11-30,KPITTECH,KPIT Technologies Ltd,Information Technology,IT - Software,No,16.6,869,36.4,649
-2026-11-30,FRACTAL,Fractal Analyt.,Information Technology,IT - Software,No,,,55.8,451
-2026-11-30,ZENSARTECH,Zensar Technologies Ltd,Information Technology,IT - Software,No,55.0,406,81.1,194
-2026-11-30,BSOFT,Birlasoft Ltd,Information Technology,IT - Software,No,39.9,616,63.6,372
-2026-11-30,INTELLECT,Intellect Design Arena Ltd,Information Technology,IT - Software,No,15.0,884,18.6,831
-2026-11-30,SONATSOFTW,Sonata Software Ltd,Information Technology,IT - Software,No,13.3,897,8.0,939
-2026-11-30,NEWGEN,Newgen Software Technologies Ltd,Information Technology,IT - Software,No,13.6,892,10.3,916
-2026-11-30,RATEGAIN,RateGain Travel Technologies Ltd,Information Technology,IT - Software,No,29.3,729,3.7,983
-2026-11-30,LATENTVIEW,Latent View Analytics Ltd,Information Technology,IT - Software,No,2.8,966,5.1,969
-2026-11-30,HAPPSTMNDS,Happiest Minds Technologies Ltd,Information Technology,IT - Software,No,5.2,956,1.0,1011
-2026-11-30,MASTEK,Mastek Ltd,Information Technology,IT - Software,No,27.0,767,35.8,656
-2026-11-30,AURIONPRO,Aurionpro Solutions Ltd,Information Technology,IT - Software,No,7.6,944,13.2,886
-2026-11-30,63MOONS,63 Moons Technologies Ltd,Information Technology,IT - Software,Yes,76.1,181,80.1,204
-2026-11-30,MCLOUD,Magellanic Cloud,Information Technology,IT - Software,No,14.7,885,12.0,899
-2026-11-30,CEINSYS,Ceinsys Tech,Information Technology,IT - Software,No,,,38.3,630
-2026-11-30,INFOBEAN,InfoBeans Tech.,Information Technology,IT - Software,No,45.1,556,56.0,450
-2026-11-30,OFSS,Oracle Fin.Serv.,Information Technology,IT - Software,No,43.9,570,16.0,858
-2026-11-30,TANLA,Tanla Platforms,Information Technology,IT - Software,Yes,75.9,183,88.9,114
-2026-11-30,MAPMYINDIA,C.E. Info System,Information Technology,IT - Software,No,16.8,866,14.9,869
-2026-11-30,CAPILLARY,Capillary Tech.,Information Technology,IT - Software,No,,,61.5,394
-2026-11-30,QUICKHEAL,Quick Heal Tech,Information Technology,IT - Software,No,30.4,719,63.4,374
-2026-11-30,SUBEXLTD,Subex,Information Technology,IT - Software,Yes,89.6,61,85.1,153
-2026-11-30,GODREJIND,Godrej Industrie,Diversified,Diversified,No,47.5,525,48.5,526
-2026-11-30,3MINDIA,3M India,Diversified,Diversified,No,19.8,836,20.2,815
-2026-11-30,BALMLAWRIE,Balmer Lawrie,Diversified,Diversified,Yes,40.3,610,48.0,531
-2026-11-30,TTKHLTCARE,TTK Healthcare,Diversified,Diversified,Yes,55.0,406,50.8,503
-2026-11-30,FSL,Firstsour.Solu.,Services,Commercial Services & Supplies,No,52.6,438,65.1,357
-2026-11-30,ECLERX,eClerx Services,Services,Commercial Services & Supplies,No,18.5,853,9.0,929
-2026-11-30,RPSGVENT,RPSG Ventures,Services,Commercial Services & Supplies,No,50.9,469,53.3,477
-2026-11-30,ONEPOINT,One Point One,Services,Commercial Services & Supplies,Yes,85.1,96,96.8,34
-2026-11-30,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,Yes,86.4,85,96.9,33
-2026-11-30,IBULLSLTD,Indiabulls,Services,Commercial Services & Supplies,No,80.3,145,68.9,318
-2026-11-30,SMARTWORKS,Smartworks Cowor,Services,Commercial Services & Supplies,Yes,50.8,473,46.3,549
-2026-11-30,QUESS,Quess Corp,Services,Commercial Services & Supplies,Yes,67.0,268,33.7,677
-2026-11-30,CMSINFO,CMS Info Systems,Services,Commercial Services & Supplies,No,12.6,910,24.4,772
-2026-11-30,SANGHVIMOV,Sanghvi Movers,Services,Commercial Services & Supplies,No,49.0,501,23.8,778
-2026-11-30,AWFIS,AWFIS Space,Services,Commercial Services & Supplies,No,27.9,755,53.2,478
-2026-11-30,TEAMLEASE,Team Lease Serv.,Services,Commercial Services & Supplies,No,13.5,894,19.3,824
-2026-11-30,TEXINFRA,Texmaco Infrast.,Services,Commercial Services & Supplies,Yes,78.7,160,83.7,167
-2026-11-30,UDS,Updater Services,Services,Commercial Services & Supplies,Yes,62.0,323,52.0,491
-2026-11-30,REDINGTON,Redington,Services,Commercial Services & Supplies,No,61.5,326,41.8,595
-2026-11-30,MMTC,MMTC,Services,Commercial Services & Supplies,No,15.5,882,11.9,900
-2026-11-30,MSTCLTD,MSTC,Services,Commercial Services & Supplies,Yes,68.2,258,43.7,575
-2026-11-30,KMEW,Knowledge Marine,Services,Engineering Services,Yes,95.4,22,94.4,58
-2026-11-30,DREDGECORP,Dredging Corpn.,Services,Engineering Services,No,11.6,914,2.7,993
-2026-11-30,GMRAIRPORT,GMR Airports Ltd,Services,Transport Infrastructure,Yes,58.0,371,69.2,315
-2026-11-30,ADANIPORTS,Adani Ports,Services,Transport Infrastructure,Yes,69.6,244,79.5,210
-2026-11-30,JSWINFRA,JSW Infrast,Services,Transport Infrastructure,Yes,73.2,211,67.3,334
-2026-11-30,GPPL,Guj Pipavav Port,Services,Transport Infrastructure,Yes,61.3,329,72.2,285
-2026-11-30,BFUTILITIE,BF Utilities,Services,Transport Infrastructure,No,24.4,796,33.5,679
-2026-11-30,INDIGO,Interglobe Aviat,Services,Transport Services,Yes,67.0,268,76.1,244
-2026-11-30,CONCOR,Container Corpn.,Services,Transport Services,No,23.6,803,17.8,839
-2026-11-30,DELHIVERY,Delhivery,Services,Transport Services,Yes,59.0,362,67.6,331
-2026-11-30,SHADOWFAX,Shadowfax Technologies,Services,Transport Services,Yes,,,94.1,61
-2026-11-30,TCI,Transport Corp.,Services,Transport Services,No,11.3,916,13.1,887
-2026-11-30,TVSSCS,TVS Supply,Services,Transport Services,Yes,50.4,481,47.5,536
-2026-11-30,VRLLOG,VRL Logistics,Services,Transport Services,Yes,72.7,214,79.9,206
-2026-11-30,MAHLOG,Mahindra Logis.,Services,Transport Services,No,41.3,601,35.4,660
-2026-11-30,GATEWAY,Gateway Distri,Services,Transport Services,Yes,46.1,541,59.3,416
-2026-11-30,AGL,Allcargo Global,Services,Transport Services,No,,,29.4,721
-2026-11-30,GESHIP,GE Shipping Co,Services,Transport Services,Yes,76.4,176,88.7,116
-2026-11-30,SCI,S C I,Services,Transport Services,No,34.7,676,31.5,700
-2026-11-30,SHREEJISPG,Shreeji Ship. Gl,Services,Transport Services,Yes,98.1,7,98.2,19
-2026-11-30,BLACKBUCK,Blackbuck,Services,Transport Services,No,26.8,769,22.6,790
-2026-11-30,KERNEX,Kernex Microsys.,Services,Transport Services,No,51.2,457,24.5,771
-2026-11-30,STLTECH,Sterlite Tech.,Telecommunication,Telecom - Equipment & Accessories,No,76.8,175,53.6,474
-2026-11-30,ITI,ITI,Telecommunication,Telecom - Equipment & Accessories,No,31.9,709,40.3,610
-2026-11-30,TEJASNET,Tejas Networks,Telecommunication,Telecom - Equipment & Accessories,No,25.4,783,10.9,909
-2026-11-30,OPTIEMUS,Optiemus Infra.,Telecommunication,Telecom - Equipment & Accessories,Yes,90.7,57,95.4,48
-2026-11-30,BIRLACABLE,Birla Cable,Telecommunication,Telecom - Equipment & Accessories,No,89.6,61,82.0,185
-2026-11-30,RAILTEL,Railtel Corpn.,Telecommunication,Telecom - Services,No,20.0,833,31.9,696
-2026-11-30,ROUTE,Route Mobile,Telecommunication,Telecom - Services,No,19.3,843,20.4,813
-2026-11-30,STLNETWORK,STL Networks,Telecommunication,Telecom - Services,No,94.2,31,99.2,9
-2026-11-30,BHARTIARTL,Bharti Airtel,Telecommunication,Telecom - Services,Yes,67.8,260,83.0,174
-2026-11-30,IDEA,Vodafone Idea,Telecommunication,Telecom - Services,No,29.5,726,8.9,930
-2026-11-30,BHARTIHEXA,Bharti Hexacom,Telecommunication,Telecom - Services,Yes,45.7,547,57.0,440
-2026-11-30,TATACOMM,Tata Comm,Telecommunication,Telecom - Services,Yes,53.4,426,72.7,279
-2026-11-30,TTML,Tata Tele. Mah.,Telecommunication,Telecom - Services,No,15.7,880,26.0,756
-2026-11-30,MTNL,M T N L,Telecommunication,Telecom - Services,No,19.9,834,34.6,668
-2026-11-30,INDUSTOWER,Indus Towers,Telecommunication,Telecom - Services,Yes,44.3,562,61.1,398
-2026-11-30,HFCL,HFCL,Telecommunication,Telecom - Services,No,53.2,431,8.6,933
-2026-11-30,PACEDIGITK,Pace Digitek,Telecommunication,Telecom - Services,No,34.1,681,46.8,544
-2026-11-30,ADANIPOWER,Adani Power,Power,Power,No,56.0,395,53.9,471
-2026-11-30,TATAPOWER,Tata Power Co.,Power,Power,No,26.7,771,33.9,675
-2026-11-30,TORNTPOWER,Torrent Power,Power,Power,No,31.6,711,43.9,573
-2026-11-30,CESC,CESC,Power,Power,No,17.8,858,18.5,832
-2026-11-30,POWERGRID,Power Grid Corpn,Power,Power,Yes,55.6,400,74.3,263
-2026-11-30,ADANIENSOL,Adani Energy Solutions Ltd,Power,Power,No,43.5,574,22.0,796
-2026-11-30,NTPC,NTPC Ltd,Power,Power,Yes,48.2,515,64.3,365
-2026-11-30,ADANIGREEN,Adani Green Energy Ltd,Power,Power,No,54.7,411,55.4,456
-2026-11-30,JSWENERGY,JSW Energy Ltd,Power,Power,No,32.9,700,31.6,699
-2026-11-30,NTPCGREEN,NTPC Green Energy Ltd,Power,Power,No,29.2,732,36.8,646
-2026-11-30,NHPC,NHPC Ltd,Power,Power,Yes,57.1,384,69.5,312
-2026-11-30,NLCINDIA,NLC India Ltd,Power,Power,No,26.9,768,28.2,733
-2026-11-30,SJVN,SJVN Ltd,Power,Power,No,12.7,909,18.2,835
-2026-11-30,ACMESOLAR,ACME Solar Holdings Ltd,Power,Power,Yes,86.0,88,79.3,212
-2026-11-30,NAVA,Nava Ltd,Power,Power,No,39.5,621,43.5,577
-2026-11-30,CLEANMAX,Clean Max Enviro,Power,Power,Yes,,,80.3,202
-2026-11-30,JPPOWER,Jaiprakash Power Ventures Ltd,Power,Power,No,10.2,929,8.7,932
-2026-11-30,RPOWER,Reliance Power Ltd,Power,Power,No,4.2,960,7.1,949
-2026-11-30,KPIGREEN,KPI Green Energy,Power,Power,No,25.2,786,49.0,521
-2026-11-30,INOXGREEN,Inox Green Energy Services Ltd,Power,Power,No,1.8,968,0.8,1013
-2026-11-30,KPEL,K.P. Energy,Power,Power,No,1.4,974,2.2,999
-2026-11-30,PTC,PTC India,Power,Power,No,34.6,677,35.5,659
-2026-11-30,WABAG,Va Tech Wabag,Utilities,Other Utilities,No,51.9,450,19.4,823
-2026-11-30,IONEXCHANG,ION Exchange,Utilities,Other Utilities,No,8.8,936,5.6,963
-2026-11-30,EIEL,Enviro Infra,Utilities,Other Utilities,No,21.7,816,15.6,861
 2026-12-01,HSCL,Himadri Special,Chemicals,Chemicals & Petrochemicals,No,35.8,668,12.1,894
 2026-12-01,PCBL,PCBL Chemical,Chemicals,Chemicals & Petrochemicals,No,26.1,778,19.2,822
 2026-12-01,SRF,SRF,Chemicals,Chemicals & Petrochemicals,Yes,45.7,538,57.4,434
@@ -5054,3 +4034,989 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-04,IONEXCHANG,ION Exchange,Utilities,Other Utilities,No,7.2,942,2.9,975
 2026-12-04,EIEL,Enviro Infra,Utilities,Other Utilities,No,35.0,673,33.6,666
 2026-12-04,DENTA,Denta Water,Utilities,Other Utilities,No,22.0,805,19.8,805
+2026-12-07,HSCL,Himadri Special,Chemicals,Chemicals & Petrochemicals,No,40.9,582,22.1,769
+2026-12-07,PCBL,PCBL Chemical,Chemicals,Chemicals & Petrochemicals,No,24.9,763,18.3,807
+2026-12-07,SRF,SRF,Chemicals,Chemicals & Petrochemicals,Yes,50.1,456,61.8,378
+2026-12-07,TATACHEM,Tata Chemicals,Chemicals,Chemicals & Petrochemicals,Yes,54.6,401,76.6,232
+2026-12-07,DEEPAKFERT,Deepak Fertilisers & Petrochemicals Ltd,Chemicals,Chemicals & Petrochemicals,Yes,68.6,239,72.4,273
+2026-12-07,GNFC,G N F C,Chemicals,Chemicals & Petrochemicals,No,27.6,729,10.1,887
+2026-12-07,GUJALKALI,Gujarat Alkalies,Chemicals,Chemicals & Petrochemicals,No,38.6,614,17.3,816
+2026-12-07,GHCL,GHCL,Chemicals,Chemicals & Petrochemicals,No,44.2,535,59.4,401
+2026-12-07,CHEMPLASTS,Chemplast Sanmar,Chemicals,Chemicals & Petrochemicals,Yes,76.7,171,99.4,7
+2026-12-07,JGCHEM,J.G.Chemicals,Chemicals,Chemicals & Petrochemicals,No,53.1,424,21.0,780
+2026-12-07,ANDHRSUGAR,Andhra Sugars,Chemicals,Chemicals & Petrochemicals,Yes,52.5,430,34.6,645
+2026-12-07,INDOBORAX,Indo Borax & Ch.,Chemicals,Chemicals & Petrochemicals,No,49.9,459,3.9,949
+2026-12-07,SUDARSCHEM,Sudarshan Chem.,Chemicals,Chemicals & Petrochemicals,Yes,53.9,411,32.0,671
+2026-12-07,KIRIINDUS,Kiri Industries,Chemicals,Chemicals & Petrochemicals,No,48.3,481,42.9,564
+2026-12-07,SOLARINDS,Solar Industries,Chemicals,Chemicals & Petrochemicals,Yes,64.5,279,51.4,480
+2026-12-07,PREMEXPLN,Prem. Explosives,Chemicals,Chemicals & Petrochemicals,No,32.0,696,19.5,795
+2026-12-07,LINDEINDIA,Linde India,Chemicals,Chemicals & Petrochemicals,Yes,53.5,416,66.3,333
+2026-12-07,REFEX,Refex Industries,Chemicals,Chemicals & Petrochemicals,No,11.2,905,5.3,935
+2026-12-07,ELLEN,Ellen.Indl.Gas,Chemicals,Chemicals & Petrochemicals,No,38.5,618,33.0,661
+2026-12-07,STALLION,Stallion India,Chemicals,Chemicals & Petrochemicals,No,40.4,591,18.8,802
+2026-12-07,SWANCORP,Swan Corp,Chemicals,Chemicals & Petrochemicals,No,16.4,855,29.4,697
+2026-12-07,RAIN,Rain Industries,Chemicals,Chemicals & Petrochemicals,No,33.6,676,8.7,901
+2026-12-07,PIDILITIND,Pidilite Inds.,Chemicals,Chemicals & Petrochemicals,Yes,49.0,474,45.2,541
+2026-12-07,FLUOROCHEM,Gujarat Fluoroch,Chemicals,Chemicals & Petrochemicals,Yes,84.6,102,81.7,181
+2026-12-07,NAVINFLUOR,Navin Fluorine International Ltd,Chemicals,Chemicals & Petrochemicals,Yes,91.1,51,92.5,75
+2026-12-07,DEEPAKNTR,Deepak Nitrite Ltd,Chemicals,Chemicals & Petrochemicals,Yes,44.5,530,42.3,570
+2026-12-07,ATUL,Atul Ltd,Chemicals,Chemicals & Petrochemicals,No,13.5,890,7.8,910
+2026-12-07,AARTIIND,Aarti Industries Ltd,Chemicals,Chemicals & Petrochemicals,Yes,41.0,580,28.9,702
+2026-12-07,BASF,BASF India Ltd,Chemicals,Chemicals & Petrochemicals,No,19.7,814,12.2,867
+2026-12-07,AETHER,Aether Industries Ltd,Chemicals,Chemicals & Petrochemicals,Yes,88.2,78,80.1,197
+2026-12-07,ANURAS,Anupam Rasayan India Ltd,Chemicals,Chemicals & Petrochemicals,Yes,65.6,272,79.0,208
+2026-12-07,FINEORG,Fine Organic,Chemicals,Chemicals & Petrochemicals,Yes,82.6,121,89.0,109
+2026-12-07,PRIVISCL,Privi Speciality Chemicals Ltd,Chemicals,Chemicals & Petrochemicals,Yes,76.1,179,83.9,160
+2026-12-07,JUBLINGREA,Jubilant Ingrev.,Chemicals,Chemicals & Petrochemicals,No,35.9,652,29.7,694
+2026-12-07,ALKYLAMINE,Alkyl Amines Chemicals Ltd,Chemicals,Chemicals & Petrochemicals,No,23.1,780,6.6,922
+2026-12-07,CLEAN,Clean Science and Technology Ltd,Chemicals,Chemicals & Petrochemicals,No,18.1,836,8.6,902
+2026-12-07,ACI,Archean Chemical Industries Ltd,Chemicals,Chemicals & Petrochemicals,No,36.9,641,49.7,497
+2026-12-07,GALAXYSURF,Galaxy Surfact.,Chemicals,Chemicals & Petrochemicals,Yes,68.8,236,67.6,320
+2026-12-07,NEOGEN,Neogen Chemicals,Chemicals,Chemicals & Petrochemicals,Yes,95.2,22,96.2,38
+2026-12-07,FCL,Fineotex Chem,Chemicals,Chemicals & Petrochemicals,No,66.6,261,43.1,562
+2026-12-07,BALAMINES,Balaji Amines Ltd,Chemicals,Chemicals & Petrochemicals,No,45.4,518,9.3,895
+2026-12-07,LXCHEM,Laxmi Organic Industries Ltd,Chemicals,Chemicals & Petrochemicals,No,37.1,639,30.6,685
+2026-12-07,TATVA,Tatva Chintan,Chemicals,Chemicals & Petrochemicals,Yes,76.3,176,74.8,249
+2026-12-07,OAL,Oriental Aromat.,Chemicals,Chemicals & Petrochemicals,No,82.3,126,72.9,268
+2026-12-07,COROMANDEL,Coromandel International Ltd,Chemicals,Fertilizers & Agrochemicals,No,48.8,479,65.3,343
+2026-12-07,FACT,F A C T,Chemicals,Fertilizers & Agrochemicals,No,43.5,545,51.0,484
+2026-12-07,CHAMBLFERT,Chambal Fertilisers & Chemicals Ltd,Chemicals,Fertilizers & Agrochemicals,No,21.3,799,26.3,728
+2026-12-07,PARADEEP,Paradeep Phosph.,Chemicals,Fertilizers & Agrochemicals,Yes,47.0,499,35.4,638
+2026-12-07,RCF,Rashtriya Chemicals & Fertilizers Ltd,Chemicals,Fertilizers & Agrochemicals,No,22.8,781,33.5,657
+2026-12-07,GSFC,G S F C,Chemicals,Fertilizers & Agrochemicals,No,22.0,791,25.8,732
+2026-12-07,MBAPL,M B Agro Prod.,Chemicals,Fertilizers & Agrochemicals,Yes,92.8,38,88.9,110
+2026-12-07,KRISHANA,Krishana Phosch.,Chemicals,Fertilizers & Agrochemicals,Yes,95.3,20,93.2,68
+2026-12-07,UPL,UPL,Chemicals,Fertilizers & Agrochemicals,No,35.8,654,52.3,471
+2026-12-07,PIIND,P I Industries,Chemicals,Fertilizers & Agrochemicals,No,1.4,945,1.7,969
+2026-12-07,SUMICHEM,Sumitomo Chemical India Ltd,Chemicals,Fertilizers & Agrochemicals,No,12.5,897,2.4,963
+2026-12-07,BAYERCROP,Bayer Crop Sci.,Chemicals,Fertilizers & Agrochemicals,No,19.2,821,25.3,738
+2026-12-07,SHARDACROP,Sharda Cropchem,Chemicals,Fertilizers & Agrochemicals,No,21.1,803,29.9,692
+2026-12-07,RALLIS,Rallis India,Chemicals,Fertilizers & Agrochemicals,No,15.6,869,24.3,747
+2026-12-07,GSPCROP,GSP Crop Science,Chemicals,Fertilizers & Agrochemicals,No,,,11.7,872
+2026-12-07,IPL,India Pesticides,Chemicals,Fertilizers & Agrochemicals,No,13.1,892,20.0,790
+2026-12-07,MOL,Meghmani Organi.,Chemicals,Fertilizers & Agrochemicals,No,33.9,672,17.5,814
+2026-12-07,NACLIND,NACL Industries Ltd,Chemicals,Fertilizers & Agrochemicals,No,14.6,881,4.7,941
+2026-12-07,ULTRACEMCO,UltraTech Cem.,Construction Materials,Cement & Cement Products,Yes,57.1,359,68.3,314
+2026-12-07,GRASIM,Grasim Inds,Construction Materials,Cement & Cement Products,Yes,47.1,497,40.7,586
+2026-12-07,AMBUJACEM,Ambuja Cements Ltd,Construction Materials,Cement & Cement Products,No,22.6,785,36.6,626
+2026-12-07,SHREECEM,Shree Cement,Construction Materials,Cement & Cement Products,Yes,46.1,512,60.9,386
+2026-12-07,JKCEMENT,J K Cements,Construction Materials,Cement & Cement Products,Yes,50.5,452,65.9,337
+2026-12-07,ACC,ACC Ltd,Construction Materials,Cement & Cement Products,No,27.2,733,45.4,539
+2026-12-07,DALBHARAT,Dalmia Bharat Ltd,Construction Materials,Cement & Cement Products,No,13.6,889,13.8,851
+2026-12-07,RAMCOCEM,The Ramco Cement,Construction Materials,Cement & Cement Products,No,27.1,737,38.4,608
+2026-12-07,JSWCEMENT,JSW Cement,Construction Materials,Cement & Cement Products,Yes,54.7,397,63.5,360
+2026-12-07,NUVOCO,Nuvoco Vistas,Construction Materials,Cement & Cement Products,Yes,60.2,328,73.2,265
+2026-12-07,INDIACEM,India Cements,Construction Materials,Cement & Cement Products,No,12.7,895,14.9,840
+2026-12-07,JKLAKSHMI,JK Lakshmi Cem.,Construction Materials,Cement & Cement Products,No,37.6,633,66.8,328
+2026-12-07,MANGLMCEM,Mangalam Cement,Construction Materials,Cement & Cement Products,Yes,46.5,505,23.1,759
+2026-12-07,ARIS,Arisinfra Solu.,Construction Materials,Other Construction Materials,Yes,92.2,43,98.9,12
+2026-12-07,JKPAPER,JK Paper,Forest Materials,"Paper, Forest & Jute Products",Yes,40.8,584,33.2,660
+2026-12-07,WSTCSTPAPR,West Coast Paper,Forest Materials,"Paper, Forest & Jute Products",No,75.1,187,64.8,348
+2026-12-07,VEDL,Vedanta,Metals & Mining,Diversified Metals,No,18.7,828,39.9,594
+2026-12-07,JAINREC,Jain Resource,Metals & Mining,Diversified Metals,No,27.0,738,52.6,468
+2026-12-07,POCL,Pondy Oxides,Metals & Mining,Diversified Metals,No,8.8,918,6.1,927
+2026-12-07,IMFA,Indian Metals & Ferro Alloys Ltd,Metals & Mining,Ferrous Metals,No,10.8,908,7.7,911
+2026-12-07,JSWSTEEL,JSW Steel,Metals & Mining,Ferrous Metals,Yes,57.9,348,63.4,362
+2026-12-07,TATASTEEL,Tata Steel,Metals & Mining,Ferrous Metals,No,26.1,749,29.1,700
+2026-12-07,JINDALSTEL,Jindal Steel,Metals & Mining,Ferrous Metals,Yes,44.0,538,49.9,495
+2026-12-07,SAIL,Steel Authority of India Ltd,Metals & Mining,Ferrous Metals,No,32.3,691,16.6,823
+2026-12-07,JSL,Jindal Stainless Ltd,Metals & Mining,Ferrous Metals,Yes,42.9,552,49.8,496
+2026-12-07,SARDAEN,Sarda Energy,Metals & Mining,Ferrous Metals,No,37.2,638,44.8,545
+2026-12-07,NSLNISP,NMDC Steel Ltd,Metals & Mining,Ferrous Metals,No,21.1,803,14.4,845
+2026-12-07,LLOYDSENT,Lloyds Enterpris,Metals & Mining,Metals & Minerals Trading,No,32.9,684,16.4,825
+2026-12-07,SGMART,SG Mart,Metals & Mining,Metals & Minerals Trading,No,75.5,184,52.3,471
+2026-12-07,MWL,Mangalam World.,Metals & Mining,Metals & Minerals Trading,Yes,75.3,185,72.3,274
+2026-12-07,ADANIENT,Adani Enterp.,Metals & Mining,Metals & Minerals Trading,Yes,44.9,525,35.3,639
+2026-12-07,LLOYDSME,Lloyds Metals,Metals & Mining,Minerals & Mining,No,35.7,655,14.3,846
+2026-12-07,NMDC,NMDC,Metals & Mining,Minerals & Mining,No,18.4,832,11.0,879
+2026-12-07,GMDCLTD,G M D C,Metals & Mining,Minerals & Mining,No,14.6,881,14.2,847
+2026-12-07,GRAVITA,Gravita India,Metals & Mining,Minerals & Mining,No,25.0,761,19.0,800
+2026-12-07,ASHAPURMIN,Ashapura Minech.,Metals & Mining,Minerals & Mining,No,4.3,935,3.8,950
+2026-12-07,MOIL,MOIL,Metals & Mining,Minerals & Mining,No,25.0,761,44.0,553
+2026-12-07,HINDALCO,Hindalco Industries Ltd,Metals & Mining,Non-Ferrous Metals,No,39.9,595,38.1,611
+2026-12-07,NATIONALUM,National Aluminium Company Ltd,Metals & Mining,Non-Ferrous Metals,No,27.3,732,18.1,809
+2026-12-07,ARFIN,Arfin India,Metals & Mining,Non-Ferrous Metals,Yes,88.5,74,93.1,69
+2026-12-07,HINDCOPPER,Hindustan Copper Ltd,Metals & Mining,Non-Ferrous Metals,No,21.0,806,9.1,897
+2026-12-07,DECNGOLD,Dec.Gold Mines,Metals & Mining,Non-Ferrous Metals,No,,,4.5,943
+2026-12-07,HINDZINC,Hindustan Zinc Ltd,Metals & Mining,Non-Ferrous Metals,No,43.6,544,43.4,559
+2026-12-07,MOTHERSON,Samvardh. Mothe.,Automobile and Auto Components,Auto Components,Yes,65.6,272,59.1,404
+2026-12-07,BOSCHLTD,Bosch,Automobile and Auto Components,Auto Components,Yes,86.0,95,85.9,140
+2026-12-07,BHARATFORG,Bharat Forge,Automobile and Auto Components,Auto Components,No,41.3,572,30.8,683
+2026-12-07,UNOMINDA,Uno Minda,Automobile and Auto Components,Auto Components,Yes,71.5,215,81.2,186
+2026-12-07,SCHAEFFLER,Schaeffler India,Automobile and Auto Components,Auto Components,Yes,36.6,644,41.2,580
+2026-12-07,TIINDIA,Tube Investments,Automobile and Auto Components,Auto Components,No,15.0,876,13.9,850
+2026-12-07,SONACOMS,Sona BLW Precis.,Automobile and Auto Components,Auto Components,Yes,92.2,43,91.9,81
+2026-12-07,ENDURANCE,Endurance Tech.,Automobile and Auto Components,Auto Components,Yes,40.1,592,37.8,614
+2026-12-07,EXIDEIND,Exide Inds.,Automobile and Auto Components,Auto Components,No,37.6,633,24.7,743
+2026-12-07,ZFCVINDIA,ZF Commercial,Automobile and Auto Components,Auto Components,No,24.6,770,15.6,833
+2026-12-07,MSUMI,Motherson Wiring,Automobile and Auto Components,Auto Components,No,56.6,366,77.1,227
+2026-12-07,TENNIND,Tenneco Clean,Automobile and Auto Components,Auto Components,No,23.7,775,26.8,723
+2026-12-07,CRAFTSMAN,Craftsman Auto,Automobile and Auto Components,Auto Components,Yes,83.1,116,78.8,210
+2026-12-07,ASAHIINDIA,Asahi India Glas,Automobile and Auto Components,Auto Components,Yes,79.2,152,91.1,89
+2026-12-07,BELRISE,Belrise Industri,Automobile and Auto Components,Auto Components,Yes,67.9,247,63.9,357
+2026-12-07,SUNDRMFAST,Sundram Fasten.,Automobile and Auto Components,Auto Components,No,47.5,492,22.9,761
+2026-12-07,SANSERA,Sansera Enginee.,Automobile and Auto Components,Auto Components,Yes,96.0,17,94.8,52
+2026-12-07,SHRIPISTON,SPR Auto Technologies,Automobile and Auto Components,Auto Components,Yes,62.6,302,38.6,606
+2026-12-07,CIEINDIA,CIE Automotive,Automobile and Auto Components,Auto Components,No,41.2,576,61.9,377
+2026-12-07,GABRIEL,Gabriel India,Automobile and Auto Components,Auto Components,Yes,75.1,187,66.4,332
+2026-12-07,MINDACORP,Minda Corp,Automobile and Auto Components,Auto Components,Yes,61.6,314,57.3,422
+2026-12-07,JBMA,JBM Auto,Automobile and Auto Components,Auto Components,No,10.0,911,4.6,942
+2026-12-07,ARE&M,Amara Raja Ener.,Automobile and Auto Components,Auto Components,No,18.9,826,15.7,832
+2026-12-07,SEDEMAC,Sedemac Mechatro,Automobile and Auto Components,Auto Components,Yes,,,83.3,166
+2026-12-07,RKFORGE,Ramkrishna Forg.,Automobile and Auto Components,Auto Components,Yes,81.8,131,78.9,209
+2026-12-07,LUMAXTECH,Lumax Auto Tech.,Automobile and Auto Components,Auto Components,Yes,82.4,124,84.7,152
+2026-12-07,VARROC,Varroc Engineer,Automobile and Auto Components,Auto Components,Yes,68.5,240,54.7,448
+2026-12-07,BANCOINDIA,Banco Products,Automobile and Auto Components,Auto Components,Yes,67.4,254,83.7,162
+2026-12-07,ASKAUTOLTD,ASK Automotive,Automobile and Auto Components,Auto Components,Yes,67.2,258,51.3,481
+2026-12-07,PRICOLLTD,Pricol Ltd,Automobile and Auto Components,Auto Components,No,35.3,660,12.4,864
+2026-12-07,SJS,SJS Enterprises,Automobile and Auto Components,Auto Components,Yes,46.8,501,24.8,742
+2026-12-07,FIEMIND,Fiem Industries,Automobile and Auto Components,Auto Components,No,42.9,552,55.7,438
+2026-12-07,JAMNAAUTO,Jamna Auto Inds.,Automobile and Auto Components,Auto Components,No,54.0,410,69.7,300
+2026-12-07,SHARDAMOTR,Sharda Motor,Automobile and Auto Components,Auto Components,Yes,80.5,140,93.0,70
+2026-12-07,SANDHAR,Sandhar Tech,Automobile and Auto Components,Auto Components,No,19.3,819,7.5,913
+2026-12-07,NRBBEARING,NRB Bearings,Automobile and Auto Components,Auto Components,Yes,78.9,154,69.3,304
+2026-12-07,WHEELS,Wheels India,Automobile and Auto Components,Auto Components,Yes,95.4,19,97.0,31
+2026-12-07,ROLEXRINGS,Rolex Rings,Automobile and Auto Components,Auto Components,Yes,79.2,152,73.7,260
+2026-12-07,SSWL,Steel Str. Wheel,Automobile and Auto Components,Auto Components,No,94.5,26,92.3,77
+2026-12-07,CARRARO,Carraro India,Automobile and Auto Components,Auto Components,Yes,64.1,285,73.7,260
+2026-12-07,DIVGIITTS,Divgi Torq,Automobile and Auto Components,Auto Components,No,32.6,686,0.3,984
+2026-12-07,AUTOAXLES,Automotive Axles,Automobile and Auto Components,Auto Components,Yes,53.2,422,63.1,365
+2026-12-07,TALBROAUTO,Talbros Auto.,Automobile and Auto Components,Auto Components,Yes,72.3,209,62.9,367
+2026-12-07,MMFL,M M Forgings,Automobile and Auto Components,Auto Components,Yes,79.9,145,67.4,322
+2026-12-07,INDNIPPON,India Nipp.Elec.,Automobile and Auto Components,Auto Components,No,82.1,127,83.6,163
+2026-12-07,NDRAUTO,NDR Auto Compon.,Automobile and Auto Components,Auto Components,No,40.8,584,56.3,432
+2026-12-07,GNA,GNA Axles,Automobile and Auto Components,Auto Components,Yes,73.2,199,60.0,395
+2026-12-07,JAYBARMARU,Jay Bharat Maru.,Automobile and Auto Components,Auto Components,No,69.3,230,73.5,262
+2026-12-07,RICOAUTO,Rico Auto Inds,Automobile and Auto Components,Auto Components,No,9.8,913,3.1,956
+2026-12-07,STUDDS,Studds Accessor.,Automobile and Auto Components,Auto Components,Yes,56.7,365,77.9,218
+2026-12-07,FRONTSP,Frontier Springs,Automobile and Auto Components,Auto Components,Yes,,,86.8,131
+2026-12-07,KROSS,Kross Ltd,Automobile and Auto Components,Auto Components,Yes,89.8,61,95.7,43
+2026-12-07,ALICON,Alicon Cast.,Automobile and Auto Components,Auto Components,Yes,84.6,102,98.6,15
+2026-12-07,MENONBE,Menon Bearings,Automobile and Auto Components,Auto Components,Yes,93.6,32,85.0,149
+2026-12-07,MRF,MRF,Automobile and Auto Components,Auto Components,Yes,44.0,538,54.2,453
+2026-12-07,BALKRISIND,Balkrishna Inds,Automobile and Auto Components,Auto Components,Yes,52.1,433,58.6,409
+2026-12-07,APOLLOTYRE,Apollo Tyres,Automobile and Auto Components,Auto Components,No,41.4,571,48.3,511
+2026-12-07,CEATLTD,CEAT,Automobile and Auto Components,Auto Components,Yes,54.5,402,68.5,312
+2026-12-07,JKTYRE,JK Tyre & Indust,Automobile and Auto Components,Auto Components,No,41.2,576,62.6,370
+2026-12-07,TVSSRICHAK,TVS Srichakra,Automobile and Auto Components,Auto Components,No,38.7,611,15.6,833
+2026-12-07,BAJAJ-AUTO,Bajaj Auto Ltd,Automobile and Auto Components,Automobiles,Yes,38.8,609,19.4,796
+2026-12-07,EICHERMOT,Eicher Motors Ltd,Automobile and Auto Components,Automobiles,Yes,64.4,282,71.4,283
+2026-12-07,TVSMOTOR,TVS Motor Company Ltd,Automobile and Auto Components,Automobiles,Yes,67.3,255,66.1,335
+2026-12-07,HEROMOTOCO,Hero MotoCorp Ltd,Automobile and Auto Components,Automobiles,Yes,57.2,358,68.6,311
+2026-12-07,ATHERENERG,Ather Energy,Automobile and Auto Components,Automobiles,Yes,91.4,50,81.4,184
+2026-12-07,OLAELEC,Ola Electric,Automobile and Auto Components,Automobiles,No,26.1,749,15.1,838
+2026-12-07,MARUTI,Maruti Suzuki India Ltd,Automobile and Auto Components,Automobiles,No,51.3,442,70.5,292
+2026-12-07,M&M,Mahindra & Mahindra Ltd,Automobile and Auto Components,Automobiles,Yes,56.8,363,70.1,296
+2026-12-07,HYUNDAI,Hyundai Motor India Ltd,Automobile and Auto Components,Automobiles,Yes,35.1,663,34.2,649
+2026-12-07,TMPV,Tata Motors PVeh,Automobile and Auto Components,Automobiles,No,10.7,910,16.2,827
+2026-12-07,FORCEMOT,Force Motors Ltd,Automobile and Auto Components,Automobiles,Yes,73.2,199,93.5,65
+2026-12-07,OLECTRA,Olectra Greentech Ltd,Automobile and Auto Components,Automobiles,No,18.9,826,11.1,878
+2026-12-07,KAJARIACER,Kajaria Ceramics,Consumer Durables,Consumer Durables,Yes,59.2,336,51.3,481
+2026-12-07,SOMANYCERA,Somany Ceramics,Consumer Durables,Consumer Durables,Yes,61.0,322,49.6,498
+2026-12-07,HAVELLS,Havells India,Consumer Durables,Consumer Durables,No,31.7,699,42.5,568
+2026-12-07,DIXON,Dixon Technolog.,Consumer Durables,Consumer Durables,Yes,50.7,450,37.4,618
+2026-12-07,PGEL,PG Electroplast,Consumer Durables,Consumer Durables,Yes,51.1,445,57.1,424
+2026-12-07,IKIO,IKIO Tech,Consumer Durables,Consumer Durables,No,52.8,427,35.8,634
+2026-12-07,BATAINDIA,Bata India,Consumer Durables,Consumer Durables,No,25.5,755,32.9,663
+2026-12-07,REDTAPE,Redtape,Consumer Durables,Consumer Durables,No,28.0,725,33.8,654
+2026-12-07,CAMPUS,Campus Activewe.,Consumer Durables,Consumer Durables,No,25.1,759,39.2,600
+2026-12-07,SFL,Sheela Foam,Consumer Durables,Consumer Durables,No,30.6,709,21.4,776
+2026-12-07,RESPONIND,Responsive Ind,Consumer Durables,Consumer Durables,No,15.5,872,28.1,710
+2026-12-07,TITAN,Titan Company,Consumer Durables,Consumer Durables,Yes,50.5,452,37.3,619
+2026-12-07,KALYANKJIL,Kalyan Jewellers,Consumer Durables,Consumer Durables,Yes,86.7,85,84.8,151
+2026-12-07,THANGAMAYL,Thangamayil Jew.,Consumer Durables,Consumer Durables,No,21.2,802,2.5,962
+2026-12-07,PCJEWELLER,PC Jeweller,Consumer Durables,Consumer Durables,No,92.1,47,98.5,16
+2026-12-07,BLUESTONE,Bluestone Jewel,Consumer Durables,Consumer Durables,No,54.9,390,20.4,786
+2026-12-07,SKYGOLD,Sky Gold & Diam.,Consumer Durables,Consumer Durables,Yes,93.9,29,90.3,97
+2026-12-07,PNGJL,P N Gadgil Jewe.,Consumer Durables,Consumer Durables,No,49.3,469,52.1,473
+2026-12-07,ETHOSLTD,Ethos,Consumer Durables,Consumer Durables,Yes,54.8,392,55.0,445
+2026-12-07,SENCO,Senco Gold,Consumer Durables,Consumer Durables,No,31.8,698,24.1,749
+2026-12-07,GOLDIAM,Goldiam Intl.,Consumer Durables,Consumer Durables,No,32.6,686,17.0,819
+2026-12-07,TIMEX,Timex Group,Consumer Durables,Consumer Durables,Yes,,,88.8,111
+2026-12-07,KDDL,KDDL Ltd,Consumer Durables,Consumer Durables,Yes,88.8,70,85.2,147
+2026-12-07,SHRINGARMS,Shringar House,Consumer Durables,Consumer Durables,Yes,81.2,135,94.3,57
+2026-12-07,SHANTIGOLD,Shanti Gold,Consumer Durables,Consumer Durables,No,47.4,494,41.4,578
+2026-12-07,PNGSREVA,PNGS Reva Diamo.,Consumer Durables,Consumer Durables,No,,,62.1,375
+2026-12-07,MOTISONS,Motisons Jewel,Consumer Durables,Consumer Durables,No,26.3,746,18.5,804
+2026-12-07,RGL,Renaiss. Global,Consumer Durables,Consumer Durables,Yes,67.3,255,70.7,290
+2026-12-07,POKARNA,Pokarna,Consumer Durables,Consumer Durables,No,8.5,920,7.1,917
+2026-12-07,LGEINDIA,LG Electronics,Consumer Durables,Consumer Durables,Yes,63.1,297,69.1,306
+2026-12-07,VOLTAS,Voltas,Consumer Durables,Consumer Durables,No,43.7,543,68.2,315
+2026-12-07,BLUESTARCO,Blue Star,Consumer Durables,Consumer Durables,Yes,64.3,283,89.4,106
+2026-12-07,AMBER,Amber Enterp.,Consumer Durables,Consumer Durables,No,36.9,641,42.1,572
+2026-12-07,CROMPTON,Crompton Gr. Con,Consumer Durables,Consumer Durables,No,15.6,869,22.3,767
+2026-12-07,VGUARD,V-Guard Industri,Consumer Durables,Consumer Durables,Yes,37.4,636,31.1,680
+2026-12-07,WHIRLPOOL,Whirlpool India,Consumer Durables,Consumer Durables,No,43.5,545,60.6,389
+2026-12-07,EUREKAFORB,Eureka Forbes,Consumer Durables,Consumer Durables,No,29.2,717,44.6,547
+2026-12-07,TTKPRESTIG,TTK Prestige,Consumer Durables,Consumer Durables,No,26.6,743,20.2,787
+2026-12-07,CARYSIL,Carysil,Consumer Durables,Consumer Durables,No,19.1,823,6.3,925
+2026-12-07,EPACK,Epack Durable,Consumer Durables,Consumer Durables,No,5.1,932,8.3,905
+2026-12-07,CELLO,Cello World,Consumer Durables,Consumer Durables,No,39.6,597,66.0,336
+2026-12-07,BOROLTD,Borosil,Consumer Durables,Consumer Durables,Yes,78.6,159,92.2,78
+2026-12-07,ASIANPAINT,Asian Paints,Consumer Durables,Consumer Durables,Yes,51.1,445,62.0,376
+2026-12-07,BERGEPAINT,Berger Paints,Consumer Durables,Consumer Durables,Yes,41.3,572,48.0,514
+2026-12-07,JSWDULUX,JSW Dulux,Consumer Durables,Consumer Durables,No,21.3,799,16.3,826
+2026-12-07,INDIGOPNTS,Indigo Paints,Consumer Durables,Consumer Durables,Yes,51.8,436,47.5,519
+2026-12-07,SIRCA,Sirca Paints,Consumer Durables,Consumer Durables,No,33.7,674,41.8,574
+2026-12-07,SHALPAINTS,Shalimar Paints,Consumer Durables,Consumer Durables,Yes,96.9,13,99.1,10
+2026-12-07,SAFARI,Safari Inds.,Consumer Durables,Consumer Durables,No,37.0,640,61.3,383
+2026-12-07,VIPIND,V I P Inds.,Consumer Durables,Consumer Durables,No,5.9,930,7.2,916
+2026-12-07,CENTURYPLY,Century Plyboard,Consumer Durables,Consumer Durables,No,16.3,857,15.2,837
+2026-12-07,GREENLAM,Greenlam Industr,Consumer Durables,Consumer Durables,Yes,42.3,562,45.8,535
+2026-12-07,CERA,Cera Sanitaryware Ltd,Consumer Durables,Consumer Durables,No,35.1,663,28.5,706
+2026-12-07,DELTACORP,Delta Corp,Consumer Services,Leisure Services,Yes,84.9,101,98.3,18
+2026-12-07,INDHOTEL,Indian Hotels Co,Consumer Services,Leisure Services,Yes,81.4,133,90.4,96
+2026-12-07,ITCHOTELS,ITC Hotels,Consumer Services,Leisure Services,Yes,72.4,208,91.7,83
+2026-12-07,EIHOTEL,EIH,Consumer Services,Leisure Services,Yes,71.6,212,91.3,87
+2026-12-07,CHALET,Chalet Hotels,Consumer Services,Leisure Services,Yes,55.5,379,55.9,436
+2026-12-07,THELEELA,Leela Palaces Hotels,Consumer Services,Leisure Services,Yes,90.4,55,91.4,86
+2026-12-07,LEMONTREE,Lemon Tree Hotel,Consumer Services,Leisure Services,No,62.4,306,85.5,144
+2026-12-07,ITDC,I T D C,Consumer Services,Leisure Services,Yes,66.2,267,68.0,316
+2026-12-07,SAMHI,Samhi Hotels,Consumer Services,Leisure Services,No,43.2,549,62.2,374
+2026-12-07,JUBLFOOD,Jubilant FoodWorks - International Ltd,Consumer Services,Leisure Services,No,19.1,823,17.1,818
+2026-12-07,DEVYANI,Devyani Intl.,Consumer Services,Leisure Services,No,40.9,582,33.6,655
+2026-12-07,WESTLIFE,Westlife Food,Consumer Services,Leisure Services,Yes,76.7,171,83.1,168
+2026-12-07,SAPPHIRE,Sapphire Foods,Consumer Services,Leisure Services,No,37.7,631,30.5,686
+2026-12-07,RBA,Restaurant Brand,Consumer Services,Leisure Services,Yes,67.9,247,47.3,520
+2026-12-07,COFFEEDAY,Coffee Day Enter,Consumer Services,Leisure Services,No,40.8,584,62.4,372
+2026-12-07,IRCTC,I R C T C,Consumer Services,Leisure Services,No,26.0,752,45.9,534
+2026-12-07,TBOTEK,TBO Tek,Consumer Services,Leisure Services,Yes,47.9,485,31.7,674
+2026-12-07,BLS,BLS Internat.,Consumer Services,Leisure Services,No,33.6,676,54.3,452
+2026-12-07,IXIGO,Le Travenues,Consumer Services,Leisure Services,No,44.4,532,64.5,351
+2026-12-07,THOMASCOOK,Thomas Cook (I),Consumer Services,Leisure Services,Yes,75.3,185,91.2,88
+2026-12-07,YATRA,Yatra Online,Consumer Services,Leisure Services,No,12.3,901,7.9,909
+2026-12-07,SEIL,Shanti Educat.,Consumer Services,Other Consumer Services,Yes,,,39.2,600
+2026-12-07,PWL,Physicswallah,Consumer Services,Other Consumer Services,Yes,78.9,154,87.1,128
+2026-12-07,JARO,Jaro Institute,Consumer Services,Other Consumer Services,No,14.7,880,20.2,787
+2026-12-07,DMART,Avenue Super.,Consumer Services,Retailing,No,34.4,667,41.8,574
+2026-12-07,VMM,Vishal Mega Mart,Consumer Services,Retailing,No,9.5,916,13.0,859
+2026-12-07,EMIL,Electronics Mart,Consumer Services,Retailing,No,44.6,528,7.3,915
+2026-12-07,ETERNAL,Eternal,Consumer Services,Retailing,Yes,81.2,135,82.3,176
+2026-12-07,MEESHO,Meesho,Consumer Services,Retailing,Yes,,,92.6,74
+2026-12-07,NYKAA,FSN E-Commerce,Consumer Services,Retailing,Yes,77.3,167,74.7,250
+2026-12-07,SWIGGY,Swiggy,Consumer Services,Retailing,No,2.2,942,1.3,974
+2026-12-07,URBANCO,Urban Company,Consumer Services,Retailing,Yes,84.1,107,79.3,205
+2026-12-07,FIRSTCRY,Brainbees Solut.,Consumer Services,Retailing,No,26.2,747,52.9,465
+2026-12-07,CARTRADE,Cartrade Tech,Consumer Services,Retailing,No,46.8,501,25.1,740
+2026-12-07,NAUKRI,Info Edg.(India),Consumer Services,Retailing,Yes,51.2,444,39.7,595
+2026-12-07,INDIAMART,Indiamart Inter.,Consumer Services,Retailing,No,17.9,840,28.7,704
+2026-12-07,JUSTDIAL,Just Dial,Consumer Services,Retailing,Yes,61.1,320,58.2,413
+2026-12-07,MEDPLUS,Medplus Health Services Ltd,Consumer Services,Retailing,No,20.3,811,36.0,632
+2026-12-07,ENTERO,Entero Healthcare Solutions Ltd,Consumer Services,Retailing,Yes,74.9,189,53.9,456
+2026-12-07,TRENT,Trent,Consumer Services,Retailing,No,66.4,264,84.6,153
+2026-12-07,LENSKART,Lenskart Solut.,Consumer Services,Retailing,Yes,80.4,142,74.3,254
+2026-12-07,ABLBL,A B Lifestyle,Consumer Services,Retailing,No,27.5,730,51.5,479
+2026-12-07,V2RETAIL,V2 Retail,Consumer Services,Retailing,No,3.0,938,1.1,976
+2026-12-07,ABFRL,Aditya Bir. Fas.,Consumer Services,Retailing,No,3.1,937,5.1,937
+2026-12-07,AVL,Aditya Vision,Consumer Services,Retailing,No,43.8,541,33.6,655
+2026-12-07,ARVINDFASN,Arvind Fashions.,Consumer Services,Retailing,No,10.9,907,7.4,914
+2026-12-07,BUILDPRO,Shankara Buildpro,Consumer Services,Retailing,No,,,0.4,983
+2026-12-07,STYLEBAAZA,Baazar Style,Consumer Services,Retailing,Yes,95.3,20,97.9,22
+2026-12-07,KALAMANDIR,Sai Silks,Consumer Services,Retailing,No,46.4,507,82.0,178
+2026-12-07,NAZARA,Nazara Technolo.,"Media, Entertainment & Publication",Entertainment,Yes,78.2,161,70.3,294
+2026-12-07,PVRINOX,PVR Inox,"Media, Entertainment & Publication",Entertainment,Yes,92.6,40,96.8,33
+2026-12-07,PFOCUS,Prime Focus,"Media, Entertainment & Publication",Entertainment,No,40.1,592,20.6,783
+2026-12-07,SAREGAMA,Saregama India,"Media, Entertainment & Publication",Entertainment,Yes,88.7,72,92.1,79
+2026-12-07,TIPSMUSIC,Tips Music,"Media, Entertainment & Publication",Entertainment,Yes,85.0,99,93.3,67
+2026-12-07,SUNTV,Sun TV Network,"Media, Entertainment & Publication",Entertainment,Yes,78.8,157,97.2,29
+2026-12-07,ZEEL,Zee Entertainmen,"Media, Entertainment & Publication",Entertainment,No,10.0,911,8.1,907
+2026-12-07,JAGRAN,Jagran Prakashan,"Media, Entertainment & Publication",Media,Yes,63.6,292,76.1,237
+2026-12-07,DLF,DLF,Realty,Realty,Yes,76.5,174,84.2,157
+2026-12-07,LODHA,Lodha Developers,Realty,Realty,Yes,61.6,314,55.2,443
+2026-12-07,PHOENIXLTD,Phoenix Mills,Realty,Realty,Yes,76.1,179,81.5,183
+2026-12-07,PRESTIGE,Prestige Estates,Realty,Realty,Yes,70.7,223,77.7,221
+2026-12-07,OBEROIRLTY,Oberoi Realty,Realty,Realty,Yes,65.9,271,64.4,352
+2026-12-07,GODREJPROP,Godrej Propert.,Realty,Realty,Yes,43.5,545,41.0,582
+2026-12-07,ANANTRAJ,Anant Raj,Realty,Realty,No,12.2,902,5.5,933
+2026-12-07,BRIGADE,Brigade Enterpr.,Realty,Realty,Yes,51.7,438,44.9,544
+2026-12-07,ABREL,A B Real Estate,Realty,Realty,No,40.7,587,48.7,507
+2026-12-07,SOBHA,Sobha,Realty,Realty,Yes,49.2,471,71.7,280
+2026-12-07,SIGNATURE,SignatureGlobal,Realty,Realty,No,53.0,426,79.6,202
+2026-12-07,EMBDL,Embassy Develop,Realty,Realty,No,17.0,849,18.5,804
+2026-12-07,MAHLIFE,Mahindra Life.,Realty,Realty,No,18.3,833,15.1,838
+2026-12-07,LOTUSDEV,Sri Lotus,Realty,Realty,Yes,89.2,64,94.2,58
+2026-12-07,MAXESTATES,Max Estates,Realty,Realty,Yes,80.5,140,83.4,165
+2026-12-07,SUNTECK,Sunteck Realty,Realty,Realty,No,50.8,448,75.8,240
+2026-12-07,AGIIL,AGI Infra,Realty,Realty,No,66.5,263,88.7,112
+2026-12-07,RAYMONDREL,Raymond Realty,Realty,Realty,Yes,78.1,163,91.6,84
+2026-12-07,TARC,TARC Ltd,Realty,Realty,No,49.3,469,70.4,293
+2026-12-07,HUBTOWN,Hubtown,Realty,Realty,No,60.5,325,90.1,99
+2026-12-07,ARVSMART,Arvind SmartSp.,Realty,Realty,Yes,68.0,245,69.2,305
+2026-12-07,AJMERA,Ajmera Realty,Realty,Realty,No,67.7,252,93.6,64
+2026-12-07,ALEMBICLTD,Alembic,Realty,Realty,Yes,68.2,243,71.2,284
+2026-12-07,PAGEIND,Page Industries,Textiles,Textiles & Apparels,No,26.4,744,24.4,746
+2026-12-07,ARVIND,Arvind Ltd,Textiles,Textiles & Apparels,Yes,51.3,442,27.0,721
+2026-12-07,PGIL,Pearl Global Ind,Textiles,Textiles & Apparels,Yes,93.8,30,94.0,60
+2026-12-07,GOKEX,Gokaldas Exports,Textiles,Textiles & Apparels,Yes,55.4,383,62.3,373
+2026-12-07,KITEX,Kitex Garments,Textiles,Textiles & Apparels,No,61.4,318,96.0,40
+2026-12-07,SPAL,S P Apparels,Textiles,Textiles & Apparels,Yes,60.9,323,41.2,580
+2026-12-07,SBC,SBC Exports,Textiles,Textiles & Apparels,Yes,98.4,4,99.6,5
+2026-12-07,KPRMILL,K P R Mill Ltd,Textiles,Textiles & Apparels,Yes,66.2,267,67.7,319
+2026-12-07,VTL,Vardhman Textile,Textiles,Textiles & Apparels,No,39.5,598,33.4,658
+2026-12-07,WELSPUNLIV,Welspun Living,Textiles,Textiles & Apparels,Yes,96.8,14,97.3,28
+2026-12-07,TRIDENT,Trident,Textiles,Textiles & Apparels,No,47.7,487,59.9,396
+2026-12-07,ICIL,Indo Count Inds.,Textiles,Textiles & Apparels,Yes,97.7,9,98.4,17
+2026-12-07,NITINSPIN,Nitin Spinners,Textiles,Textiles & Apparels,Yes,89.6,63,86.9,130
+2026-12-07,JINDWORLD,Jindal Worldwide,Textiles,Textiles & Apparels,No,53.6,415,31.2,679
+2026-12-07,SANGAMIND,Sangam India,Textiles,Textiles & Apparels,Yes,88.3,76,92.4,76
+2026-12-07,BOMDYEING,Bombay Dyeing,Textiles,Textiles & Apparels,No,21.7,794,27.2,718
+2026-12-07,FILATEX,Filatex India,Textiles,Textiles & Apparels,Yes,98.2,5,99.0,11
+2026-12-07,SPORTKING,Sportking India,Textiles,Textiles & Apparels,Yes,88.1,79,80.0,198
+2026-12-07,PASHUPATI,Pashupati Cotsp.,Textiles,Textiles & Apparels,No,12.4,899,12.0,869
+2026-12-07,FAZE3Q,Faze Three,Textiles,Textiles & Apparels,Yes,63.5,294,79.7,201
+2026-12-07,CENTENKA,Century Enka,Textiles,Textiles & Apparels,No,33.5,678,8.5,903
+2026-12-07,HIMATSEIDE,Himatsing. Seide,Textiles,Textiles & Apparels,No,13.2,891,24.1,749
+2026-12-07,GHCLTEXTIL,GHCL Textiles,Textiles,Textiles & Apparels,Yes,85.7,97,75.1,247
+2026-12-07,PDSL,PDS,Textiles,Textiles & Apparels,Yes,90.0,57,96.5,36
+2026-12-07,COALINDIA,Coal India Ltd,"Oil, Gas & Consumable Fuels",Consumable Fuels,Yes,44.2,535,51.8,476
+2026-12-07,BHARATCOAL,Bharat Coking Coal Ltd,"Oil, Gas & Consumable Fuels",Consumable Fuels,No,,,32.3,668
+2026-12-07,SANDUMA,Sandur Manganese & Iron Ores Ltd,"Oil, Gas & Consumable Fuels",Consumable Fuels,No,12.4,899,14.0,849
+2026-12-07,GAIL,GAIL (India) Ltd,"Oil, Gas & Consumable Fuels",Gas,Yes,70.2,225,80.6,192
+2026-12-07,ATGL,Adani Total Gas Ltd,"Oil, Gas & Consumable Fuels",Gas,No,31.6,700,31.0,681
+2026-12-07,PETRONET,Petronet LNG Ltd,"Oil, Gas & Consumable Fuels",Gas,Yes,75.8,182,86.3,136
+2026-12-07,IGL,Indraprastha Gas Ltd,"Oil, Gas & Consumable Fuels",Gas,No,38.8,609,58.9,406
+2026-12-07,MGL,Mahanagar Gas Ltd,"Oil, Gas & Consumable Fuels",Gas,Yes,47.6,489,60.3,392
+2026-12-07,CONFIPET,Confidence Petro,"Oil, Gas & Consumable Fuels",Gas,No,44.1,537,8.8,900
+2026-12-07,IRMENERGY,IRM Energy,"Oil, Gas & Consumable Fuels",Gas,No,32.5,689,23.4,756
+2026-12-07,AEGISLOG,Aegis Logistics Ltd,"Oil, Gas & Consumable Fuels",Gas,Yes,88.9,68,81.3,185
+2026-12-07,JINDRILL,Jindal Drilling,"Oil, Gas & Consumable Fuels",Oil,No,26.9,740,10.6,882
+2026-12-07,DEEPINDS,Deep Industries,"Oil, Gas & Consumable Fuels",Oil,No,56.1,372,25.4,737
+2026-12-07,ONGC,ONGC,"Oil, Gas & Consumable Fuels",Oil,No,40.6,590,55.3,442
+2026-12-07,OIL,Oil India,"Oil, Gas & Consumable Fuels",Oil,Yes,37.8,630,31.9,672
+2026-12-07,ANTELOPUS,Antelopus Selan Energy,"Oil, Gas & Consumable Fuels",Oil,No,53.7,414,27.2,718
+2026-12-07,HINDOILEXP,Hindustan Oil Exploration,"Oil, Gas & Consumable Fuels",Oil,Yes,86.8,84,93.7,63
+2026-12-07,GNRL,Gujarat Natural Resources,"Oil, Gas & Consumable Fuels",Oil,Yes,,,82.7,172
+2026-12-07,AEGISVOPAK,Aegis Vopak Terminals Ltd,"Oil, Gas & Consumable Fuels",Oil,Yes,74.9,189,73.4,263
+2026-12-07,CASTROLIND,Castrol India Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,Yes,58.2,347,63.8,358
+2026-12-07,GANDHAR,Gandhar Oil Refinery,"Oil, Gas & Consumable Fuels",Petroleum Products,No,70.6,224,40.6,587
+2026-12-07,RELIANCE,Reliance Industries Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,Yes,48.9,477,62.7,369
+2026-12-07,IOC,Indian Oil Corporation Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,49.8,461,70.2,295
+2026-12-07,BPCL,Bharat Petroleum Corporation Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,30.9,705,36.7,625
+2026-12-07,HINDPETRO,Hindustan Petroleum Corporation Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,51.0,447,70.9,287
+2026-12-07,MRPL,Mangalore Refinery & Petrochemicals Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,46.3,510,48.1,513
+2026-12-07,CHENNPETRO,Chennai Petroleum Corporation Ltd,"Oil, Gas & Consumable Fuels",Petroleum Products,No,57.1,359,32.3,668
+2026-12-07,MARICO,Marico,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,72.6,206,80.3,195
+2026-12-07,PATANJALI,Patanjali Foods,Fast Moving Consumer Goods,Agricultural Food & other Products,No,45.2,522,82.5,174
+2026-12-07,AWL,AWL Agri Busine.,Fast Moving Consumer Goods,Agricultural Food & other Products,No,22.4,787,25.2,739
+2026-12-07,LTFOODS,L T Foods,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,46.1,512,40.9,584
+2026-12-07,KRBL,KRBL,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,60.4,326,56.4,431
+2026-12-07,GRMOVER,GRM Overseas,Fast Moving Consumer Goods,Agricultural Food & other Products,No,9.8,913,23.5,755
+2026-12-07,AEROPLANE,A C J K Exports,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,,,97.7,24
+2026-12-07,AVTNPL,AVT Natural Prod,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,89.0,67,89.8,102
+2026-12-07,REGAAL,Regaal Resources,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,80.3,143,84.4,155
+2026-12-07,BALRAMCHIN,Balrampur Chini,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,76.8,170,68.4,313
+2026-12-07,TRIVENI,Triven.Engg.Ind.,Fast Moving Consumer Goods,Agricultural Food & other Products,No,24.7,769,47.9,515
+2026-12-07,RENUKA,Sh.Renuka Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,No,24.8,766,23.3,757
+2026-12-07,BAJAJHIND,Bajaj Hindusthan,Fast Moving Consumer Goods,Agricultural Food & other Products,No,35.7,655,19.9,791
+2026-12-07,DALMIASUG,Dalmia Bharat,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,88.9,68,85.3,146
+2026-12-07,AVADHSUGAR,Avadh Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,93.5,33,86.1,138
+2026-12-07,DHAMPURSUG,Dhampur Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,86.2,92,84.5,154
+2026-12-07,UTTAMSUGAR,Uttam Sug.Mills,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,95.1,24,97.1,30
+2026-12-07,DWARKESH,Dwarikesh Sugar,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,73.1,201,72.6,271
+2026-12-07,TATACONSUM,Tata Consumer,Fast Moving Consumer Goods,Agricultural Food & other Products,Yes,56.2,369,77.3,225
+2026-12-07,CCL,CCL Products,Fast Moving Consumer Goods,Agricultural Food & other Products,No,38.0,625,35.1,641
+2026-12-07,VINCOFE,Vintage Coffee,Fast Moving Consumer Goods,Agricultural Food & other Products,No,34.4,667,21.5,775
+2026-12-07,UNITDSPR,United Spirits,Fast Moving Consumer Goods,Beverages,Yes,58.4,345,58.7,408
+2026-12-07,RADICO,Radico Khaitan,Fast Moving Consumer Goods,Beverages,Yes,76.9,169,67.2,324
+2026-12-07,UBL,United Breweries,Fast Moving Consumer Goods,Beverages,No,39.0,604,59.2,403
+2026-12-07,ABDL,Allied Blenders,Fast Moving Consumer Goods,Beverages,Yes,90.4,55,97.4,27
+2026-12-07,TI,Tilaknagar Inds.,Fast Moving Consumer Goods,Beverages,Yes,69.0,235,63.5,360
+2026-12-07,INDIAGLYCO,India Glycols,Fast Moving Consumer Goods,Beverages,No,34.4,667,85.8,141
+2026-12-07,PICCADIL,Piccadily Agro,Fast Moving Consumer Goods,Beverages,No,19.3,819,11.5,874
+2026-12-07,GLOBUSSPR,Globus Spirits,Fast Moving Consumer Goods,Beverages,No,15.3,875,12.4,864
+2026-12-07,SULA,Sula Vineyards,Fast Moving Consumer Goods,Beverages,No,29.5,716,46.0,533
+2026-12-07,VBL,Varun Beverages,Fast Moving Consumer Goods,Beverages,No,47.4,494,69.8,299
+2026-12-07,GODFRYPHLP,Godfrey Phillips,Fast Moving Consumer Goods,Cigarettes & Tobacco,No,20.0,813,27.6,715
+2026-12-07,HINDUNILVR,Hind. Unilever,Fast Moving Consumer Goods,Diversified FMCG,Yes,59.0,338,80.2,196
+2026-12-07,ITC,ITC,Fast Moving Consumer Goods,Diversified FMCG,No,56.2,369,80.5,193
+2026-12-07,AVANTIFEED,Avanti Feeds,Fast Moving Consumer Goods,Food Products,No,15.7,867,23.9,751
+2026-12-07,GODREJAGRO,Godrej Agrovet,Fast Moving Consumer Goods,Food Products,Yes,37.9,627,25.8,732
+2026-12-07,HATSUN,Hatsun Agro,Fast Moving Consumer Goods,Food Products,Yes,63.6,292,53.1,463
+2026-12-07,KWIL,Kwality Wall's,Fast Moving Consumer Goods,Food Products,No,,,33.0,661
+2026-12-07,DODLA,Dodla Dairy,Fast Moving Consumer Goods,Food Products,Yes,45.0,524,58.8,407
+2026-12-07,VADILALIND,Vadilal Inds.,Fast Moving Consumer Goods,Food Products,Yes,69.3,230,52.5,469
+2026-12-07,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,Yes,90.0,57,98.8,13
+2026-12-07,VENKEYS,Venky's (India),Fast Moving Consumer Goods,Food Products,No,34.4,667,16.1,828
+2026-12-07,SKMEGGPROD,SKM Egg Prod.,Fast Moving Consumer Goods,Food Products,No,49.8,461,35.2,640
+2026-12-07,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,Yes,92.8,38,100.0,1
+2026-12-07,EIDPARRY,EID Parry,Fast Moving Consumer Goods,Food Products,No,16.4,855,16.8,821
+2026-12-07,MANORAMA,Manorama Indust.,Fast Moving Consumer Goods,Food Products,Yes,64.0,287,51.9,475
+2026-12-07,NESTLEIND,Nestle India,Fast Moving Consumer Goods,Food Products,Yes,42.2,564,38.6,606
+2026-12-07,BRITANNIA,Britannia Inds.,Fast Moving Consumer Goods,Food Products,No,37.4,636,47.7,517
+2026-12-07,BIKAJI,Bikaji Foods,Fast Moving Consumer Goods,Food Products,No,16.9,852,21.6,774
+2026-12-07,BBTC,The Bombay Burmah,Fast Moving Consumer Goods,Food Products,No,22.6,785,29.3,698
+2026-12-07,BECTORFOOD,Mrs Bectors,Fast Moving Consumer Goods,Food Products,Yes,61.6,314,64.7,349
+2026-12-07,APEX,Apex Frozen Food,Fast Moving Consumer Goods,Food Products,No,18.6,829,14.9,840
+2026-12-07,JYOTHYLAB,Jyothy Labs,Fast Moving Consumer Goods,Household Products,No,38.4,620,58.0,415
+2026-12-07,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,Yes,55.4,383,68.9,307
+2026-12-07,GODREJCP,Godrej Consumer,Fast Moving Consumer Goods,Personal Products,No,41.1,579,65.1,345
+2026-12-07,DABUR,Dabur India,Fast Moving Consumer Goods,Personal Products,No,46.8,501,75.2,245
+2026-12-07,COLPAL,Colgate-Palmoliv,Fast Moving Consumer Goods,Personal Products,No,32.3,691,47.3,520
+2026-12-07,PGHH,P & G Hygiene,Fast Moving Consumer Goods,Personal Products,No,18.0,838,37.0,622
+2026-12-07,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,Yes,99.7,1,99.2,9
+2026-12-07,GILLETTE,Gillette India,Fast Moving Consumer Goods,Personal Products,Yes,50.0,458,66.9,327
+2026-12-07,EMAMILTD,Emami,Fast Moving Consumer Goods,Personal Products,No,55.6,377,83.0,169
+2026-12-07,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,Yes,87.3,83,85.6,143
+2026-12-07,BAJAJCON,Bajaj Consumer,Fast Moving Consumer Goods,Personal Products,No,25.5,755,6.5,923
+2026-12-07,HDFCBANK,HDFC Bank Ltd,Financial Services,Banks,Yes,64.5,279,90.0,100
+2026-12-07,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,Yes,75.7,183,83.8,161
+2026-12-07,AXISBANK,Axis Bank Ltd,Financial Services,Banks,Yes,67.3,255,81.6,182
+2026-12-07,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,Yes,79.5,148,89.2,107
+2026-12-07,IDBI,IDBI Bank Ltd,Financial Services,Banks,No,20.9,807,15.9,830
+2026-12-07,FEDERALBNK,Federal Bank Ltd,Financial Services,Banks,Yes,66.3,266,59.3,402
+2026-12-07,INDUSINDBK,IndusInd Bank Ltd,Financial Services,Banks,Yes,49.1,472,48.2,512
+2026-12-07,YESBANK,Yes Bank Ltd,Financial Services,Banks,No,14.6,881,10.0,888
+2026-12-07,IDFCFIRSTB,IDFC First Bank Ltd,Financial Services,Banks,Yes,58.8,339,55.4,441
+2026-12-07,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,Yes,58.7,340,50.7,487
+2026-12-07,BANDHANBNK,Bandhan Bank Ltd,Financial Services,Banks,No,39.5,598,53.6,458
+2026-12-07,RBLBANK,RBL Bank Ltd,Financial Services,Banks,Yes,73.3,197,74.0,257
+2026-12-07,CUB,City Union Bank Ltd,Financial Services,Banks,Yes,53.4,419,46.8,526
+2026-12-07,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,No,61.3,319,60.5,390
+2026-12-07,TMB,Tamilnad Mercantile Bank Ltd,Financial Services,Banks,No,45.3,520,18.2,808
+2026-12-07,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,Yes,80.3,143,87.7,122
+2026-12-07,KTKBANK,Karnataka Bank Ltd,Financial Services,Banks,Yes,71.3,217,56.1,434
+2026-12-07,CSBBANK,CSB Bank Ltd,Financial Services,Banks,No,17.9,840,27.4,717
+2026-12-07,DCBBANK,DCB Bank Ltd,Financial Services,Banks,Yes,63.0,298,54.8,447
+2026-12-07,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,Yes,88.7,72,95.2,48
+2026-12-07,SBIN,State Bank of India,Financial Services,Banks,Yes,64.5,279,76.9,229
+2026-12-07,BANKBARODA,Bank of Baroda,Financial Services,Banks,Yes,64.3,283,87.6,123
+2026-12-07,UNIONBANK,Union Bank of India,Financial Services,Banks,Yes,73.6,196,79.1,207
+2026-12-07,INDIANB,Indian Bank,Financial Services,Banks,Yes,58.7,340,68.7,310
+2026-12-07,PNB,Punjab National Bank,Financial Services,Banks,Yes,81.5,132,92.9,71
+2026-12-07,CANBK,Canara Bank,Financial Services,Banks,Yes,49.9,459,69.4,303
+2026-12-07,BANKINDIA,Bank of India,Financial Services,Banks,Yes,73.3,197,88.6,113
+2026-12-07,IOB,Indian Overseas Bank,Financial Services,Banks,No,29.9,714,39.5,598
+2026-12-07,MAHABANK,Bank of Maharashtra,Financial Services,Banks,Yes,82.0,128,86.6,133
+2026-12-07,UCOBANK,UCO Bank,Financial Services,Banks,No,39.3,602,56.8,427
+2026-12-07,CENTRALBK,Central Bank of India,Financial Services,Banks,Yes,53.3,421,76.2,236
+2026-12-07,AUBANK,AU Small Finance Bank Ltd,Financial Services,Banks,Yes,42.6,557,34.8,644
+2026-12-07,UJJIVANSFB,Ujjivan Small Finance Bank Ltd,Financial Services,Banks,No,33.1,680,20.9,781
+2026-12-07,EQUITASBNK,Equitas Small Finance Bank Ltd,Financial Services,Banks,No,7.7,923,1.7,969
+2026-12-07,JSFB,Jana Small Finance Bank Ltd,Financial Services,Banks,No,24.9,763,6.9,919
+2026-12-07,HDFCAMC,HDFC Asset Management Company Ltd,Financial Services,Capital Markets,Yes,54.3,406,65.0,346
+2026-12-07,NAM-INDIA,Nippon Life India Asset Management Ltd,Financial Services,Capital Markets,No,33.7,674,16.7,822
+2026-12-07,ICICIAMC,ICICI Prudential Asset Management Ltd,Financial Services,Capital Markets,Yes,,,53.2,462
+2026-12-07,ABSLAMC,Aditya Birla Sun Life AMC Ltd,Financial Services,Capital Markets,No,41.0,580,29.2,699
+2026-12-07,CDSL,Central Depository Services (India) Ltd,Financial Services,Capital Markets,Yes,58.4,345,66.2,334
+2026-12-07,CAMS,Computer Age Management Services Ltd,Financial Services,Capital Markets,Yes,49.0,474,55.5,440
+2026-12-07,KFINTECH,KFin Technologies Ltd,Financial Services,Capital Markets,Yes,56.8,363,67.3,323
+2026-12-07,BSE,BSE Ltd,Financial Services,Capital Markets,Yes,78.2,161,92.8,72
+2026-12-07,MCX,MCX,Financial Services,Capital Markets,Yes,89.1,65,89.7,103
+2026-12-07,IEX,Indian Energy Exchange,Financial Services,Capital Markets,No,32.1,694,41.4,578
+2026-12-07,ANANDRATHI,Anand Rathi Wealth Ltd,Financial Services,Capital Markets,Yes,83.0,117,77.9,218
+2026-12-07,GCSL,Gretex Corporate,Financial Services,Capital Markets,Yes,98.0,6,98.7,14
+2026-12-07,GROWW,Billionbrains,Financial Services,Capital Markets,Yes,82.4,124,89.9,101
+2026-12-07,MOTILALOFS,Motilal Oswal Financial Services Ltd,Financial Services,Capital Markets,Yes,84.2,106,86.2,137
+2026-12-07,360ONE,360 ONE,Financial Services,Capital Markets,Yes,62.2,310,67.1,325
+2026-12-07,NUVAMA,Nuvama Wealth,Financial Services,Capital Markets,Yes,62.2,310,50.8,486
+2026-12-07,ANGELONE,Angel One,Financial Services,Capital Markets,Yes,83.6,112,95.4,46
+2026-12-07,IIFLCAPS,IIFL Capital,Financial Services,Capital Markets,Yes,60.2,328,62.8,368
+2026-12-07,SHAREINDIA,Share India Sec.,Financial Services,Capital Markets,No,66.0,270,64.9,347
+2026-12-07,GEOJITFSL,Geojit Financial Services Ltd,Financial Services,Capital Markets,Yes,57.3,357,49.4,500
+2026-12-07,SMCGLOBAL,SMC Global Sec.,Financial Services,Capital Markets,No,76.0,181,76.3,235
+2026-12-07,PFC,Power Fin.Corpn.,Financial Services,Finance,No,32.0,696,45.6,537
+2026-12-07,IRFC,I R F C,Financial Services,Finance,No,30.6,709,53.8,457
+2026-12-07,RECLTD,REC Ltd,Financial Services,Finance,No,36.3,646,46.6,528
+2026-12-07,HUDCO,H U D C O,Financial Services,Finance,No,15.5,872,21.2,778
+2026-12-07,IREDA,Indian Renewable,Financial Services,Finance,Yes,55.5,379,77.2,226
+2026-12-07,IFCI,IFCI,Financial Services,Finance,No,17.9,840,0.2,985
+2026-12-07,TFCILTD,Tour. Fin. Corp.,Financial Services,Finance,Yes,93.7,31,87.9,120
+2026-12-07,BAJAJFINSV,Bajaj Finserv,Financial Services,Finance,Yes,31.2,703,28.2,709
+2026-12-07,BAJAJHLDNG,Bajaj Holdings,Financial Services,Finance,Yes,63.3,296,70.0,297
+2026-12-07,CHOICEIN,Choice Intl.,Financial Services,Finance,Yes,54.8,392,59.5,400
+2026-12-07,JMFINANCIL,JM Financial,Financial Services,Finance,No,22.7,783,19.7,793
+2026-12-07,EDELWEISS,Edelweiss.Fin.,Financial Services,Finance,Yes,49.1,472,45.5,538
+2026-12-07,RANEHOLDIN,Rane Holdings,Financial Services,Finance,Yes,58.7,340,50.4,490
+2026-12-07,BAJAJHFL,Bajaj Housing,Financial Services,Finance,No,38.3,621,50.5,489
+2026-12-07,PIRAMALFIN,Piramal Finance.,Financial Services,Finance,No,36.6,644,17.3,816
+2026-12-07,LICHSGFIN,LIC Housing Fin.,Financial Services,Finance,Yes,68.0,245,78.6,212
+2026-12-07,PNBHOUSING,PNB Housing,Financial Services,Finance,Yes,66.8,260,59.8,397
+2026-12-07,AADHARHFC,Aadhar Hsg. Fin.,Financial Services,Finance,No,27.4,731,26.4,726
+2026-12-07,SAMMAANCAP,Sammaan Capital,Financial Services,Finance,No,11.0,906,9.4,894
+2026-12-07,APTUS,Aptus Value Hou.,Financial Services,Finance,No,5.1,932,2.7,960
+2026-12-07,HOMEFIRST,Home First Finan,Financial Services,Finance,No,19.6,817,9.8,890
+2026-12-07,CANFINHOME,Can Fin Homes,Financial Services,Finance,Yes,42.6,557,54.0,454
+2026-12-07,AAVAS,AAVAS Financiers,Financial Services,Finance,No,17.8,844,20.6,783
+2026-12-07,REPCOHOME,Repco Home Fin,Financial Services,Finance,Yes,47.2,496,60.4,391
+2026-12-07,JIOFIN,Jio Financial,Financial Services,Finance,No,29.2,717,37.9,613
+2026-12-07,ABCAPITAL,Aditya Birla Cap,Financial Services,Finance,Yes,64.8,278,65.5,341
+2026-12-07,TATAINVEST,Tata Inv.Corpn.,Financial Services,Finance,Yes,45.5,517,60.1,394
+2026-12-07,CHOLAHLDNG,Chola Financial,Financial Services,Finance,No,32.1,694,41.7,576
+2026-12-07,JSWHL,JSW Holdings,Financial Services,Finance,No,26.0,752,48.6,508
+2026-12-07,RELIGARE,Religare Enterp.,Financial Services,Finance,No,35.9,652,28.9,702
+2026-12-07,CREDITACC,CreditAcc. Gram.,Financial Services,Finance,No,4.9,934,1.2,975
+2026-12-07,SATIN,Satin Creditcare,Financial Services,Finance,Yes,69.5,229,71.2,284
+2026-12-07,BAJFINANCE,Bajaj Finance,Financial Services,Finance,Yes,57.9,348,58.0,415
+2026-12-07,SHRIRAMFIN,Shriram Finance,Financial Services,Finance,No,33.0,683,23.6,754
+2026-12-07,CHOLAFIN,Cholaman.Inv.&Fn,Financial Services,Finance,Yes,48.9,477,44.4,549
+2026-12-07,TATACAP,Tata Capital,Financial Services,Finance,Yes,44.8,526,37.0,622
+2026-12-07,MUTHOOTFIN,Muthoot Finance,Financial Services,Finance,No,17.0,849,24.6,744
+2026-12-07,LTF,L&T Finance Ltd,Financial Services,Finance,No,27.2,733,17.7,812
+2026-12-07,HDBFS,HDB FINANC SER,Financial Services,Finance,No,7.4,926,4.3,945
+2026-12-07,SBICARD,SBI Cards,Financial Services,Finance,No,22.3,789,29.0,701
+2026-12-07,SUNDARMFIN,Sundaram Finance,Financial Services,Finance,No,32.6,686,34.9,642
+2026-12-07,M&MFIN,M & M Fin. Serv.,Financial Services,Finance,No,15.9,862,4.2,946
+2026-12-07,POONAWALLA,Poonawalla Fin,Financial Services,Finance,Yes,67.6,253,75.6,242
+2026-12-07,MANAPPURAM,Manappuram Fin.,Financial Services,Finance,No,24.0,772,9.5,893
+2026-12-07,IIFL,IIFL Finance,Financial Services,Finance,No,38.6,614,22.8,762
+2026-12-07,CGCL,Capri Global,Financial Services,Finance,No,43.1,551,15.8,831
+2026-12-07,FIVESTAR,Five-Star Bus.Fi,Financial Services,Finance,No,11.9,903,2.6,961
+2026-12-07,SBFC,SBFC Finance,Financial Services,Finance,No,16.2,860,11.6,873
+2026-12-07,PAISALO,Paisalo Digital,Financial Services,Finance,No,83.9,109,76.0,238
+2026-12-07,FEDFINA,Fedbank Financi.,Financial Services,Finance,No,21.3,799,12.3,866
+2026-12-07,NORTHARC,Northern Arc,Financial Services,Finance,No,28.0,725,17.0,819
+2026-12-07,SGFIN,SG Finserve,Financial Services,Finance,No,62.5,305,42.4,569
+2026-12-07,AYE,Aye Finance,Financial Services,Finance,No,,,5.8,930
+2026-12-07,MUFIN,Mufin Green,Financial Services,Finance,Yes,53.8,412,47.8,516
+2026-12-07,UGROCAP,Ugro Capital,Financial Services,Finance,No,18.0,838,34.0,652
+2026-12-07,FEDDERSHOL,Fedders Holding,Financial Services,Finance,No,,,87.4,125
+2026-12-07,CRISIL,CRISIL Ltd,Financial Services,Finance,Yes,30.9,705,19.3,797
+2026-12-07,KISSHT,Onemi Technology,Financial Services,Finance,Yes,,,73.3,264
+2026-12-07,ALGOQUANT,Algoquant Fin,Financial Services,Finance,Yes,,,84.1,158
+2026-12-07,PAYTM,One 97,Financial Services,Fintech,Yes,79.5,148,72.8,269
+2026-12-07,POLICYBZR,PB Fintech.,Financial Services,Fintech,No,7.3,927,0.9,978
+2026-12-07,PINELABS,Pine Labs,Financial Services,Fintech,No,53.1,424,72.6,271
+2026-12-07,CCAVENUE,AvenuesAI,Financial Services,Fintech,No,13.0,893,10.9,880
+2026-12-07,MOBIKWIK,One Mobikwik,Financial Services,Fintech,Yes,63.7,290,84.0,159
+2026-12-07,ICICIGI,ICICI Lombard,Financial Services,Insurance,Yes,50.3,455,76.5,233
+2026-12-07,GICRE,General Insuranc,Financial Services,Insurance,Yes,39.5,598,51.6,478
+2026-12-07,STARHEALTH,Star Health Insu,Financial Services,Insurance,Yes,71.1,218,74.1,256
+2026-12-07,NIACL,New India Assura,Financial Services,Insurance,No,24.8,766,3.4,953
+2026-12-07,GODIGIT,Go Digit General,Financial Services,Insurance,No,21.1,803,39.7,595
+2026-12-07,NIVABUPA,Niva Bupa Health,Financial Services,Insurance,No,34.2,671,31.6,675
+2026-12-07,MEDIASSIST,Medi Assist Healthcare Services Ltd,Financial Services,Insurance,No,7.8,922,10.4,884
+2026-12-07,LICI,Life Insurance,Financial Services,Insurance,Yes,49.4,467,57.7,418
+2026-12-07,SBILIFE,SBI Life Insuran,Financial Services,Insurance,Yes,49.6,465,68.8,309
+2026-12-07,HDFCLIFE,HDFC Life Insur.,Financial Services,Insurance,No,46.6,504,75.9,239
+2026-12-07,ICICILIFE,ICICI Pru Life,Financial Services,Insurance,No,30.9,705,44.2,551
+2026-12-07,MFSL,Max Financial,Financial Services,Insurance,No,26.8,741,38.3,609
+2026-12-07,CANHLIFE,Canara HSBC,Financial Services,Insurance,No,33.4,679,22.2,768
+2026-12-07,POLYMED,Poly Medicure,Healthcare,Healthcare Equipment & Supplies,Yes,48.0,484,37.1,621
+2026-12-07,FISCHER,Fischer Medical,Healthcare,Healthcare Equipment & Supplies,No,2.5,940,0.5,982
+2026-12-07,SYNGENE,Syngene International Ltd,Healthcare,Healthcare Services,No,59.4,334,85.1,148
+2026-12-07,INDGN,Indegene Ltd,Healthcare,Healthcare Services,Yes,79.8,147,82.9,170
+2026-12-07,SUVEN,Suven Life Sciences Ltd,Healthcare,Healthcare Services,No,52.6,429,9.7,891
+2026-12-07,LALPATHLAB,Dr Lal PathLabs Ltd,Healthcare,Healthcare Services,Yes,74.8,191,70.8,289
+2026-12-07,VIJAYA,Vijaya Diagnostic Centre Ltd,Healthcare,Healthcare Services,Yes,79.9,145,76.4,234
+2026-12-07,METROPOLIS,Metropolis Healthcare Ltd,Healthcare,Healthcare Services,Yes,72.7,204,74.5,252
+2026-12-07,THYROCARE,Thyrocare Technologies Ltd,Healthcare,Healthcare Services,No,49.4,467,34.9,642
+2026-12-07,SURAKSHA,Suraksha Diagnostic Ltd,Healthcare,Healthcare Services,No,39.1,603,21.8,772
+2026-12-07,APOLLOHOSP,Apollo Hospitals Enterprise Ltd,Healthcare,Healthcare Services,Yes,68.7,238,72.0,277
+2026-12-07,MAXHEALTH,Max Healthcare Institute Ltd,Healthcare,Healthcare Services,Yes,57.8,351,73.9,258
+2026-12-07,FORTIS,Fortis Healthcare Ltd,Healthcare,Healthcare Services,Yes,40.0,594,46.4,529
+2026-12-07,ASTERDM,Aster DM Healthcare Ltd,Healthcare,Healthcare Services,Yes,59.3,335,59.8,397
+2026-12-07,NH,Narayana Hrudayalaya Ltd,Healthcare,Healthcare Services,Yes,59.7,332,69.9,298
+2026-12-07,MEDANTA,Global Health Ltd,Healthcare,Healthcare Services,Yes,66.6,261,63.0,366
+2026-12-07,KIMS,Krishna Institute of Medical Sciences Ltd,Healthcare,Healthcare Services,Yes,54.7,397,60.9,386
+2026-12-07,AGARWALEYE,Dr Agarwal's Health Care Ltd,Healthcare,Healthcare Services,Yes,69.2,233,74.4,253
+2026-12-07,RAINBOW,Rainbow Children's Medicare Ltd,Healthcare,Healthcare Services,Yes,45.4,518,40.8,585
+2026-12-07,PARKHOSPS,Park Mediworld Ltd,Healthcare,Healthcare Services,No,,,23.7,753
+2026-12-07,JLHL,Jupiter Life Line Hospitals Ltd,Healthcare,Healthcare Services,Yes,70.9,220,78.1,216
+2026-12-07,YATHARTH,Yatharth Hospital & Trauma Care Services Ltd,Healthcare,Healthcare Services,Yes,81.3,134,79.9,199
+2026-12-07,INDRAMEDCO,Indraprastha Medical Corporation Ltd,Healthcare,Healthcare Services,No,38.2,622,61.5,381
+2026-12-07,ANTHEM,Anthem Bioscienc,Healthcare,Pharmaceuticals & Biotechnology,Yes,86.5,87,84.9,150
+2026-12-07,SUNPHARMA,Sun Pharmaceutical Industries Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,55.0,389,55.8,437
+2026-12-07,DIVISLAB,Divi's Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,95.2,22,95.9,41
+2026-12-07,TORNTPHARM,Torrent Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,62.4,306,56.2,433
+2026-12-07,LUPIN,Lupin Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,44.8,526,52.0,474
+2026-12-07,DRREDDY,Dr Reddy's Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,71.7,211,89.6,104
+2026-12-07,CIPLA,Cipla Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,61.1,320,71.6,281
+2026-12-07,ZYDUSLIFE,Zydus Lifesciences Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,65.3,277,64.0,356
+2026-12-07,MANKIND,Mankind Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,74.0,194,83.2,167
+2026-12-07,AUROPHARMA,Aurobindo Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,82.5,123,82.8,171
+2026-12-07,ALKEM,Alkem Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,42.6,557,53.6,458
+2026-12-07,GLENMARK,Glenmark Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,84.4,104,88.4,115
+2026-12-07,LAURUSLABS,Laurus Labs Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,97.3,11,97.5,26
+2026-12-07,BIOCON,Biocon Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,41.5,569,46.1,532
+2026-12-07,ABBOTINDIA,Abbott India,Healthcare,Pharmaceuticals & Biotechnology,Yes,60.1,330,71.9,278
+2026-12-07,GLAXO,GlaxoSmithKline Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,67.0,259,60.8,388
+2026-12-07,IPCALAB,Ipca Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,55.5,379,40.0,593
+2026-12-07,AJANTPHARM,Ajanta Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,57.7,352,46.7,527
+2026-12-07,ACUTAAS,Acutaas Chemical,Healthcare,Pharmaceuticals & Biotechnology,Yes,92.2,43,95.0,50
+2026-12-07,EMCURE,Emcure Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,83.7,110,86.4,135
+2026-12-07,GLAND,Gland Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,90.6,54,88.1,118
+2026-12-07,NEULANDLAB,Neuland Labs.,Healthcare,Pharmaceuticals & Biotechnology,Yes,67.9,247,48.5,509
+2026-12-07,PPLPHARMA,Piramal Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,84.4,104,85.7,142
+2026-12-07,RUBICON,Rubicon Research,Healthcare,Pharmaceuticals & Biotechnology,Yes,86.2,92,71.9,278
+2026-12-07,WOCKPHARMA,Wockhardt Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,90.0,57,94.7,53
+2026-12-07,GRANULES,Granules India,Healthcare,Pharmaceuticals & Biotechnology,Yes,66.2,267,58.1,414
+2026-12-07,SAILIFE,Sai Life Sciences Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,93.2,36,90.9,91
+2026-12-07,ERIS,ERIS Lifescience,Healthcare,Pharmaceuticals & Biotechnology,No,45.3,520,61.7,379
+2026-12-07,ASTRAZEN,AstraZeneca Pharma India Ltd,Healthcare,Pharmaceuticals & Biotechnology,No,15.9,862,29.5,696
+2026-12-07,NATCOPHARM,Natco Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,No,38.6,614,50.9,485
+2026-12-07,CAPLIPOINT,Caplin Point Lab,Healthcare,Pharmaceuticals & Biotechnology,No,35.4,659,4.8,940
+2026-12-07,ONESOURCE,OneSource Speci.,Healthcare,Pharmaceuticals & Biotechnology,No,35.2,661,38.9,603
+2026-12-07,COHANCE,Cohance Life,Healthcare,Pharmaceuticals & Biotechnology,Yes,76.7,171,86.0,139
+2026-12-07,APLLTD,Alembic Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,82.8,118,91.8,82
+2026-12-07,JUBLPHARMA,Jubilant Pharmo,Healthcare,Pharmaceuticals & Biotechnology,Yes,55.5,379,72.1,276
+2026-12-07,ALIVUS,Alivus Life,Healthcare,Pharmaceuticals & Biotechnology,Yes,72.6,206,56.0,435
+2026-12-07,CONCORDBIO,Concord Biotech,Healthcare,Pharmaceuticals & Biotechnology,No,16.8,853,5.0,938
+2026-12-07,VIYASH,Viyash Scientific,Healthcare,Pharmaceuticals & Biotechnology,No,36.3,646,27.5,716
+2026-12-07,CORONA,Corona Remedies,Healthcare,Pharmaceuticals & Biotechnology,Yes,,,87.8,121
+2026-12-07,MARKSANS,Marksans Pharma,Healthcare,Pharmaceuticals & Biotechnology,No,54.8,392,18.9,801
+2026-12-07,SHILPAMED,Shilpa Medicare,Healthcare,Pharmaceuticals & Biotechnology,Yes,78.0,164,50.0,494
+2026-12-07,STAR,Strides Pharma,Healthcare,Pharmaceuticals & Biotechnology,No,50.1,456,45.3,540
+2026-12-07,AKUMS,Akums Drugs,Healthcare,Pharmaceuticals & Biotechnology,Yes,86.3,90,78.1,216
+2026-12-07,SUDEEPPHRM,Sudeep Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,,,90.7,93
+2026-12-07,BLUEJET,Blue Jet Health,Healthcare,Pharmaceuticals & Biotechnology,No,37.9,627,20.1,789
+2026-12-07,SUPRIYA,Supriya Lifesci.,Healthcare,Pharmaceuticals & Biotechnology,No,23.3,778,13.1,857
+2026-12-07,SPARC,SPARC,Healthcare,Pharmaceuticals & Biotechnology,No,51.6,439,40.2,591
+2026-12-07,AARTIPHARM,Aarti Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,90.9,52,93.9,61
+2026-12-07,SENORES,Senores Pharma.,Healthcare,Pharmaceuticals & Biotechnology,No,51.4,440,13.5,854
+2026-12-07,INNOVACAP,Innova Captab,Healthcare,Pharmaceuticals & Biotechnology,No,60.0,331,36.4,628
+2026-12-07,BLISSGVS,Bliss GVS Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,78.8,157,54.4,451
+2026-12-07,ORCHPHARMA,Orchid Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,86.4,88,89.5,105
+2026-12-07,IOLCP,IOL Chemicals,Healthcare,Pharmaceuticals & Biotechnology,No,68.3,241,37.8,614
+2026-12-07,SMSPHARMA,SMS Pharma.,Healthcare,Pharmaceuticals & Biotechnology,Yes,86.2,92,94.6,54
+2026-12-07,AARTIDRUGS,Aarti Drugs,Healthcare,Pharmaceuticals & Biotechnology,Yes,80.9,137,89.1,108
+2026-12-07,MOREPENLAB,Morepen Labs.,Healthcare,Pharmaceuticals & Biotechnology,No,59.2,336,6.7,921
+2026-12-07,DCAL,Dishman Carbogen,Healthcare,Pharmaceuticals & Biotechnology,No,1.4,945,1.0,977
+2026-12-07,KPL,Kwality Pharma,Healthcare,Pharmaceuticals & Biotechnology,Yes,,,90.2,98
+2026-12-07,SOLARA,Solara Active,Healthcare,Pharmaceuticals & Biotechnology,Yes,63.8,289,54.5,450
+2026-12-07,INDOCO,Indoco Remedies,Healthcare,Pharmaceuticals & Biotechnology,Yes,44.5,530,27.9,712
+2026-12-07,SAKAR,Sakar Healthcare,Healthcare,Pharmaceuticals & Biotechnology,Yes,83.5,113,72.7,270
+2026-12-07,INDSWFTLAB,Ind-Swift Labs.,Healthcare,Pharmaceuticals & Biotechnology,No,69.8,228,28.0,711
+2026-12-07,WINDLAS,Windlas Biotech,Healthcare,Pharmaceuticals & Biotechnology,Yes,52.3,431,26.4,726
+2026-12-07,SYNCOMF,Syncom Formul.,Healthcare,Pharmaceuticals & Biotechnology,Yes,96.4,15,96.7,34
+2026-12-07,KOPRAN,Kopran,Healthcare,Pharmaceuticals & Biotechnology,Yes,94.6,25,94.4,56
+2026-12-07,SIGACHI,Sigachi Indust.,Healthcare,Pharmaceuticals & Biotechnology,No,58.7,340,44.7,546
+2026-12-07,AHCL,Anlon Healthcare,Healthcare,Pharmaceuticals & Biotechnology,No,97.2,12,99.8,3
+2026-12-07,AMANTA,Amanta Healthcar,Healthcare,Pharmaceuticals & Biotechnology,Yes,89.8,61,84.3,156
+2026-12-07,BEL,Bharat Electronics Ltd,Capital Goods,Aerospace & Defense,Yes,53.5,416,65.8,338
+2026-12-07,HAL,Hindustan Aeronautics Ltd,Capital Goods,Aerospace & Defense,Yes,77.7,166,82.0,178
+2026-12-07,BDL,Bharat Dynamics Ltd,Capital Goods,Aerospace & Defense,No,29.0,721,32.5,667
+2026-12-07,GRSE,Garden Reach Sh.,Capital Goods,Aerospace & Defense,No,26.4,744,30.0,691
+2026-12-07,DATAPATTNS,Data Patterns (India) Ltd,Capital Goods,Aerospace & Defense,Yes,62.1,312,51.1,483
+2026-12-07,ZENTEC,Zen Technologies Ltd,Capital Goods,Aerospace & Defense,Yes,70.8,221,71.1,286
+2026-12-07,AEQUS,Aequs Pvt Ltd,Capital Goods,Aerospace & Defense,Yes,,,50.1,493
+2026-12-07,ASTRAMICRO,Astra Microwave Products Ltd,Capital Goods,Aerospace & Defense,Yes,77.8,165,67.1,325
+2026-12-07,APOLLO,Apollo Micro Systems Ltd,Capital Goods,Aerospace & Defense,Yes,79.4,150,82.6,173
+2026-12-07,SIGMAADV,Sigma Advanced System,Capital Goods,Aerospace & Defense,Yes,98.0,6,95.6,44
+2026-12-07,PARAS,Paras Defence,Capital Goods,Aerospace & Defense,Yes,84.1,107,67.8,318
+2026-12-07,MIDHANI,Mishra Dhatu Nigam Ltd,Capital Goods,Aerospace & Defense,Yes,47.7,487,45.2,541
+2026-12-07,AXISCADES,AXISCADES Technologies Ltd,Capital Goods,Aerospace & Defense,No,71.0,219,77.8,220
+2026-12-07,UNIMECH,Unimech Aerospace & Manufacturing Ltd,Capital Goods,Aerospace & Defense,Yes,94.3,27,94.1,59
+2026-12-07,AVANTEL,Avantel Ltd,Capital Goods,Aerospace & Defense,No,48.1,483,56.5,430
+2026-12-07,ROSSTECH,Rossell Techsys Ltd,Capital Goods,Aerospace & Defense,Yes,93.5,33,95.1,49
+2026-12-07,NIBE,NIBE,Capital Goods,Aerospace & Defense,No,36.3,646,27.1,720
+2026-12-07,DCXINDIA,DCX Systems Ltd,Capital Goods,Aerospace & Defense,No,28.0,725,37.6,616
+2026-12-07,IDEAFORGE,ideaForge Technology Ltd,Capital Goods,Aerospace & Defense,Yes,78.9,154,82.2,177
+2026-12-07,KRISHNADEF,Krishna Defence and Allied Industries Ltd,Capital Goods,Aerospace & Defense,Yes,88.4,75,98.0,21
+2026-12-07,TMCV,Tata Motors Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Yes,50.6,451,46.2,531
+2026-12-07,ASHOKLEY,Ashok Leyland Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,33.8,673,32.6,666
+2026-12-07,SMLMAH,SML Mahindra Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,45.7,516,20.8,782
+2026-12-07,BEML,BEML Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Yes,82.7,119,87.3,126
+2026-12-07,ACE,Action Const.Eq.,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Yes,86.3,90,90.6,94
+2026-12-07,ESCORTS,Escorts Kubota,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,19.5,818,21.1,779
+2026-12-07,POWERINDIA,Hitachi Energy India Ltd,Capital Goods,Electrical Equipment,Yes,55.1,387,52.7,467
+2026-12-07,ABB,ABB India Ltd,Capital Goods,Electrical Equipment,Yes,62.6,302,56.9,426
+2026-12-07,BHEL,Bharat Heavy Electricals Ltd,Capital Goods,Electrical Equipment,Yes,72.7,204,64.6,350
+2026-12-07,CGPOWER,CG Power and Industrial Solutions Ltd,Capital Goods,Electrical Equipment,Yes,44.6,528,39.0,602
+2026-12-07,SIEMENS,Siemens Ltd,Capital Goods,Electrical Equipment,Yes,46.4,507,36.2,630
+2026-12-07,GVT&D,GE Vernova T&D India Ltd,Capital Goods,Electrical Equipment,No,52.0,434,54.6,449
+2026-12-07,ENRIN,Siemens Energy India Ltd,Capital Goods,Electrical Equipment,Yes,56.9,362,70.9,287
+2026-12-07,SUZLON,Suzlon Energy Ltd,Capital Goods,Electrical Equipment,No,7.5,925,6.8,920
+2026-12-07,THERMAX,Thermax Ltd,Capital Goods,Electrical Equipment,No,14.5,884,3.2,955
+2026-12-07,SCHNEIDER,Schneider Electric Infrastructure Ltd,Capital Goods,Electrical Equipment,No,59.7,332,49.2,502
+2026-12-07,TDPOWERSYS,TD Power Systems Ltd,Capital Goods,Electrical Equipment,Yes,63.0,298,44.5,548
+2026-12-07,INOXWIND,Inox Wind Ltd,Capital Goods,Electrical Equipment,No,2.0,944,3.7,951
+2026-12-07,AZAD,Azad Engineering Ltd,Capital Goods,Electrical Equipment,Yes,64.1,285,42.8,565
+2026-12-07,ATLANTAELE,Atlanta Electric Ltd,Capital Goods,Electrical Equipment,No,35.0,665,4.4,944
+2026-12-07,QPOWER,Quality Power Electrical Equipments Ltd,Capital Goods,Electrical Equipment,Yes,91.5,48,87.2,127
+2026-12-07,TARIL,TARIL Ltd,Capital Goods,Electrical Equipment,No,46.4,507,53.3,461
+2026-12-07,VOLTAMP,Voltamp Transformers Ltd,Capital Goods,Electrical Equipment,No,45.1,523,30.3,688
+2026-12-07,TRANSRAILL,Transrail Lighting Ltd,Capital Goods,Electrical Equipment,No,29.0,721,53.4,460
+2026-12-07,SKIPPER,Skipper Ltd,Capital Goods,Electrical Equipment,Yes,52.7,428,49.5,499
+2026-12-07,BBL,Bharat Bijlee,Capital Goods,Electrical Equipment,No,54.4,405,77.0,228
+2026-12-07,EXICOM,Exicom Tele-Sys.,Capital Goods,Electrical Equipment,No,38.7,611,11.4,875
+2026-12-07,MARSONS,Marsons,Capital Goods,Electrical Equipment,Yes,,,96.6,35
+2026-12-07,JYOTISTRUC,Jyoti Structures,Capital Goods,Electrical Equipment,Yes,55.2,386,86.5,134
+2026-12-07,SOLEX,Solex Energy,Capital Goods,Electrical Equipment,No,22.0,791,48.8,506
+2026-12-07,WAAREEENER,Waaree Energies,Capital Goods,Electrical Equipment,No,23.3,778,34.4,647
+2026-12-07,APARINDS,Apar Inds.,Capital Goods,Electrical Equipment,Yes,64.0,287,43.2,561
+2026-12-07,PREMIERENE,Premier Energies,Capital Goods,Electrical Equipment,No,24.1,771,13.1,857
+2026-12-07,EMMVEE,Emmvee Photovol.,Capital Goods,Electrical Equipment,No,38.1,624,14.1,848
+2026-12-07,MTARTECH,MTAR Technologies Ltd,Capital Goods,Electrical Equipment,Yes,70.1,226,63.7,359
+2026-12-07,DIACABS,Diamond Power,Capital Goods,Electrical Equipment,Yes,92.2,43,83.5,164
+2026-12-07,AVALON,Avalon Tech,Capital Goods,Electrical Equipment,No,66.4,264,35.5,636
+2026-12-07,UTLSOLAR,Fujiyama Power,Capital Goods,Electrical Equipment,No,40.7,587,3.0,957
+2026-12-07,WAAREERTL,Waaree Renewab.,Capital Goods,Electrical Equipment,No,17.0,849,21.3,777
+2026-12-07,GENUSPOWER,Genus Power,Capital Goods,Electrical Equipment,No,16.3,857,4.0,948
+2026-12-07,VIKRAMSOLR,Vikram Solar,Capital Goods,Electrical Equipment,No,18.1,836,26.9,722
+2026-12-07,WEBELSOLAR,Websol Energy,Capital Goods,Electrical Equipment,No,41.2,576,59.6,399
+2026-12-07,RISHABH,Rishabh Instrum.,Capital Goods,Electrical Equipment,No,42.4,561,4.1,947
+2026-12-07,SALZERELEC,Salzer Electron.,Capital Goods,Electrical Equipment,No,23.6,777,41.0,582
+2026-12-07,KECL,Kirl. Electric,Capital Goods,Electrical Equipment,No,55.1,387,43.3,560
+2026-12-07,CPPLUS,Aditya Infotech,Capital Goods,Industrial Manufacturing,Yes,85.5,98,79.8,200
+2026-12-07,HONAUT,Honeywell Auto,Capital Goods,Industrial Manufacturing,No,22.3,789,15.3,836
+2026-12-07,SYRMA,Syrma SGS Tech.,Capital Goods,Industrial Manufacturing,Yes,85.0,99,79.5,203
+2026-12-07,KAYNES,Kaynes Tech,Capital Goods,Industrial Manufacturing,No,8.0,921,5.6,932
+2026-12-07,JYOTICNC,Jyoti CNC Auto.,Capital Goods,Industrial Manufacturing,Yes,80.8,138,87.0,129
+2026-12-07,LMW,LMW,Capital Goods,Industrial Manufacturing,Yes,56.6,366,47.3,520
+2026-12-07,LLOYDSENGG,Lloyds Engineeri,Capital Goods,Industrial Manufacturing,No,70.8,221,57.2,423
+2026-12-07,TEGA,Tega Inds.,Capital Goods,Industrial Manufacturing,No,38.2,622,62.5,371
+2026-12-07,DYNAMATECH,Dynamatic Tech.,Capital Goods,Industrial Manufacturing,Yes,87.8,80,92.7,73
+2026-12-07,PRAJIND,Praj Industries,Capital Goods,Industrial Manufacturing,No,12.6,896,5.9,929
+2026-12-07,OMNI,Omnitech Engg.,Capital Goods,Industrial Manufacturing,No,,,73.1,266
+2026-12-07,KENNAMET,Kennametal India,Capital Goods,Industrial Manufacturing,No,,,4.9,939
+2026-12-07,SETL,Standard Engineering Technology,Capital Goods,Industrial Manufacturing,Yes,90.0,57,76.7,231
+2026-12-07,DEEDEV,DEE Development,Capital Goods,Industrial Manufacturing,No,42.7,555,8.4,904
+2026-12-07,ANUP,The Anup Enginee,Capital Goods,Industrial Manufacturing,No,38.7,611,47.1,523
+2026-12-07,RAYMOND,Raymond,Capital Goods,Industrial Manufacturing,Yes,99.5,3,99.9,2
+2026-12-07,PITTIENG,Pitti Engg.,Capital Goods,Industrial Manufacturing,No,32.9,684,15.4,835
+2026-12-07,MARINE,Marine Electric.,Capital Goods,Industrial Manufacturing,Yes,82.7,119,64.4,352
+2026-12-07,GMMPFAUDLR,GMM Pfaudler,Capital Goods,Industrial Manufacturing,Yes,89.1,65,96.1,39
+2026-12-07,WINDMACHIN,Windsor Machines,Capital Goods,Industrial Manufacturing,No,53.4,419,49.1,503
+2026-12-07,EPACKPEB,EPack PrefabTech,Capital Goods,Industrial Manufacturing,No,41.5,569,43.8,555
+2026-12-07,WALCHANNAG,Walchan. Inds.,Capital Goods,Industrial Manufacturing,No,32.4,690,25.6,735
+2026-12-07,MACPOWER,Macpower CNC,Capital Goods,Industrial Manufacturing,Yes,97.5,10,95.8,42
+2026-12-07,EIMCOELECO,Eimco Elecon(I),Capital Goods,Industrial Manufacturing,Yes,92.5,42,93.4,66
+2026-12-07,TITAGARH,Titagarh Rail,Capital Goods,Industrial Manufacturing,No,32.2,693,30.1,690
+2026-12-07,JWL,Jupiter Wagons,Capital Goods,Industrial Manufacturing,No,15.8,865,24.2,748
+2026-12-07,TEXRAIL,Texmaco Rail,Capital Goods,Industrial Manufacturing,Yes,62.0,313,71.6,281
+2026-12-07,MAZDOCK,Mazagon Dock,Capital Goods,Industrial Manufacturing,No,14.2,885,9.2,896
+2026-12-07,COCHINSHIP,Cochin Shipyard,Capital Goods,Industrial Manufacturing,No,9.8,913,8.0,908
+2026-12-07,TIMKEN,Timken India,Capital Goods,Industrial Products,No,36.8,643,46.9,525
+2026-12-07,GRINDWELL,Grindwell Norton,Capital Goods,Industrial Products,No,41.3,572,30.2,689
+2026-12-07,CARBORUNIV,Carborundum Uni.,Capital Goods,Industrial Products,No,53.8,412,47.0,524
+2026-12-07,PRECWIRE,Prec. Wires (I),Capital Goods,Industrial Products,No,46.0,514,17.7,812
+2026-12-07,VIDYAWIRES,Vidya Wires,Capital Goods,Industrial Products,No,,,8.9,899
+2026-12-07,POLYCAB,Polycab India,Capital Goods,Industrial Products,No,23.7,775,18.0,810
+2026-12-07,KEI,KEI Industries,Capital Goods,Industrial Products,No,11.4,904,2.9,958
+2026-12-07,RRKABEL,R R Kabel,Capital Goods,Industrial Products,No,27.2,733,0.6,981
+2026-12-07,FINCABLES,Finolex Cables,Capital Goods,Industrial Products,No,68.2,243,56.6,429
+2026-12-07,KSHINTL,KSH Internationa,Capital Goods,Industrial Products,Yes,,,88.2,117
+2026-12-07,UNIVCABLES,Universal Cables,Capital Goods,Industrial Products,No,36.0,650,1.4,973
+2026-12-07,LASERPOWER,Laser Power,Capital Goods,Industrial Products,No,,,0.8,979
+2026-12-07,PARACABLES,Paramount Comm.,Capital Goods,Industrial Products,No,54.5,402,40.5,588
+2026-12-07,AIAENG,AIA Engineering,Capital Goods,Industrial Products,No,12.5,897,6.2,926
+2026-12-07,PTCIL,PTC Industries,Capital Goods,Industrial Products,Yes,86.4,88,88.3,116
+2026-12-07,HAPPYFORGE,Happy Forgings,Capital Goods,Industrial Products,No,55.9,376,12.8,861
+2026-12-07,BALUFORGE,Balu Forge,Capital Goods,Industrial Products,No,38.9,606,30.8,683
+2026-12-07,NELCAST,Nelcast,Capital Goods,Industrial Products,Yes,85.8,96,96.3,37
+2026-12-07,CUMMINSIND,Cummins India,Capital Goods,Industrial Products,No,24.0,772,19.6,794
+2026-12-07,KIRLOSENG,Kirloskar Oil,Capital Goods,Industrial Products,No,41.3,572,12.1,868
+2026-12-07,ELGIEQUIP,Elgi Equipments,Capital Goods,Industrial Products,Yes,44.0,538,38.1,611
+2026-12-07,KSB,KSB,Capital Goods,Industrial Products,No,18.3,833,11.2,877
+2026-12-07,KIRLOSBROS,Kirl. Brothers,Capital Goods,Industrial Products,No,35.5,657,23.2,758
+2026-12-07,KIRLPNU,Kirl.Pneumatic,Capital Goods,Industrial Products,No,38.6,614,24.9,741
+2026-12-07,SHAKTIPUMP,Shakti Pumps,Capital Goods,Industrial Products,No,6.4,928,9.0,898
+2026-12-07,GREAVESCOT,Greaves Cotton,Capital Goods,Industrial Products,Yes,96.3,16,99.7,4
+2026-12-07,OSWALPUMPS,Oswal Pumps,Capital Goods,Industrial Products,No,9.1,917,18.4,806
+2026-12-07,ROTO,Roto Pumps,Capital Goods,Industrial Products,Yes,68.8,236,73.8,259
+2026-12-07,GRAPHITE,Graphite India,Capital Goods,Industrial Products,Yes,74.4,193,80.8,190
+2026-12-07,HEGAM,HEG Advanced Materials Limited,Capital Goods,Industrial Products,No,3.8,936,0.1,986
+2026-12-07,VESUVIUS,Vesuvius India,Capital Goods,Industrial Products,No,18.2,835,28.3,708
+2026-12-07,RHIM,RHI Magnesita,Capital Goods,Industrial Products,No,31.6,700,48.4,510
+2026-12-07,RPEL,Raghav Product.,Capital Goods,Industrial Products,Yes,92.6,40,85.4,145
+2026-12-07,BORORENEW,Borosil Renew.,Capital Goods,Industrial Products,No,14.9,878,13.7,852
+2026-12-07,TRITURBINE,Triveni Turbine Ltd,Capital Goods,Industrial Products,No,19.0,825,13.3,856
+2026-12-07,ELECON,Elecon Engineering Company Ltd,Capital Goods,Industrial Products,No,47.6,489,67.6,320
+2026-12-07,HEXT,Hext Systems Ltd,Capital Goods,Industrial Products,No,36.0,650,40.1,592
+2026-12-07,APLAPOLLO,APL Apollo Tubes,Capital Goods,Industrial Products,No,14.9,878,2.8,959
+2026-12-07,WELCORP,Welspun Corp,Capital Goods,Industrial Products,Yes,76.5,174,45.7,536
+2026-12-07,SHYAMMETL,Shyam Metalics,Capital Goods,Industrial Products,Yes,87.6,81,91.5,85
+2026-12-07,JINDALSAW,Jindal Saw,Capital Goods,Industrial Products,No,38.0,625,5.4,934
+2026-12-07,GPIL,Godawari Power,Capital Goods,Industrial Products,No,28.6,723,37.2,620
+2026-12-07,GALLANTT,Gallantt Ispat L,Capital Goods,Industrial Products,No,42.3,562,56.7,428
+2026-12-07,USHAMART,Usha Martin,Capital Goods,Industrial Products,Yes,37.9,627,30.4,687
+2026-12-07,JAYNECOIND,Jayaswal Neco,Capital Goods,Industrial Products,Yes,57.5,354,51.7,477
+2026-12-07,MAHSEAMLES,Mah. Seamless,Capital Goods,Industrial Products,No,16.3,857,3.5,952
+2026-12-07,TIIL,Technocraf.Inds.,Capital Goods,Industrial Products,No,42.9,552,16.5,824
+2026-12-07,SURYAROSNI,Surya Roshni,Capital Goods,Industrial Products,No,33.1,680,46.4,529
+2026-12-07,AEROFLEX,Aeroflex,Capital Goods,Industrial Products,Yes,67.9,247,40.4,589
+2026-12-07,GOODLUCK,Goodluck India,Capital Goods,Industrial Products,Yes,69.2,233,70.6,291
+2026-12-07,SBCL,Shivalik Bimetal,Capital Goods,Industrial Products,Yes,93.5,33,87.5,124
+2026-12-07,MANINDS,Man Industries,Capital Goods,Industrial Products,No,71.6,212,50.3,491
+2026-12-07,VENUSPIPES,Venus Pipes,Capital Goods,Industrial Products,No,76.3,176,74.2,255
+2026-12-07,SAMBHV,Sambhv Steel,Capital Goods,Industrial Products,Yes,94.2,28,97.8,23
+2026-12-07,JTLIND,JTL Industries,Capital Goods,Industrial Products,No,37.7,631,9.9,889
+2026-12-07,HITECH,Hi-Tech Pipes,Capital Goods,Industrial Products,No,40.7,587,64.1,354
+2026-12-07,AEROENTER,Aeroflex Enter.,Capital Goods,Industrial Products,Yes,67.9,247,44.1,552
+2026-12-07,MANAKCOAT,Manaksia Coated,Capital Goods,Industrial Products,Yes,87.4,82,96.9,32
+2026-12-07,RATNAVEER,Ratnaveer Precis,Capital Goods,Industrial Products,Yes,99.6,2,99.5,6
+2026-12-07,TEMBO,Tembo Global,Capital Goods,Industrial Products,No,22.4,787,25.7,734
+2026-12-07,HBLENGINE,HBL Engineering,Capital Goods,Industrial Products,No,54.2,408,78.5,213
+2026-12-07,INOXINDIA,Inox India,Capital Goods,Industrial Products,Yes,86.7,85,77.4,224
+2026-12-07,KRN,KRN Heat Exchan,Capital Goods,Industrial Products,No,29.8,715,1.9,968
+2026-12-07,SUBROS,Subros,Capital Goods,Industrial Products,No,25.1,759,33.9,653
+2026-12-07,EPL,EPL Ltd,Capital Goods,Industrial Products,Yes,53.2,422,50.6,488
+2026-12-07,POLYPLEX,Polyplex Corpn,Capital Goods,Industrial Products,Yes,49.0,474,23.8,752
+2026-12-07,UFLEX,Uflex,Capital Goods,Industrial Products,No,47.6,489,13.6,853
+2026-12-07,KNACK,Knack Packaging,Capital Goods,Industrial Products,Yes,,,65.6,340
+2026-12-07,COMSYN,Commerl. Synbags,Capital Goods,Industrial Products,Yes,61.5,317,18.7,803
+2026-12-07,SUPREMEIND,Supreme Inds.,Capital Goods,Industrial Products,No,29.2,717,32.2,670
+2026-12-07,ASTRAL,Astral,Capital Goods,Industrial Products,No,15.7,867,14.6,843
+2026-12-07,GRWRHITECH,Garware Hi Tech,Capital Goods,Industrial Products,Yes,74.5,192,58.4,411
+2026-12-07,TIMETECHNO,Time Technoplast,Capital Goods,Industrial Products,Yes,65.5,274,75.2,245
+2026-12-07,PRINCEPIPE,Prince Pipes,Capital Goods,Industrial Products,Yes,51.4,440,52.4,470
+2026-12-07,APOLLOPIPE,Apollo Pipes,Capital Goods,Industrial Products,No,47.1,497,12.6,863
+2026-12-07,JISLJALEQS,Jain Irrigation,Capital Goods,Industrial Products,No,19.7,814,35.5,636
+2026-12-07,TINNARUBR,Tinna Rubber,Capital Goods,Industrial Products,No,51.9,435,38.2,610
+2026-12-07,GVPIL,GE Power India Ltd,Capital Goods,Transportation Infrastructure,No,44.4,532,34.2,649
+2026-12-07,LT,Larsen & Toubro,Construction,Construction,Yes,54.7,397,65.4,342
+2026-12-07,RVNL,Rail Vikas,Construction,Construction,No,17.9,840,34.6,645
+2026-12-07,NBCC,NBCC,Construction,Construction,No,15.8,865,26.0,730
+2026-12-07,IRB,IRB Infra.Devl.,Construction,Construction,No,20.6,809,26.0,730
+2026-12-07,KPIL,Kalpataru Proj.,Construction,Construction,Yes,49.7,464,43.0,563
+2026-12-07,CEMPRO,Cemindia Project,Construction,Construction,No,72.8,202,61.4,382
+2026-12-07,CMPDI,Central Mine Pla,Construction,Construction,No,,,43.9,554
+2026-12-07,KEC,KEC International,Construction,Construction,No,1.3,947,2.2,965
+2026-12-07,ENGINERSIN,Engineers India,Construction,Construction,Yes,79.3,151,78.4,214
+2026-12-07,IRCON,Ircon Intl.,Construction,Construction,No,21.6,795,37.5,617
+2026-12-07,TECHNOE,Techno Elec.Engg,Construction,Construction,No,39.9,595,58.3,412
+2026-12-07,AFCONS,Afcons Infrastr.,Construction,Construction,No,6.4,928,7.6,912
+2026-12-07,RITES,Rites,Construction,Construction,No,30.3,712,30.9,682
+2026-12-07,NCC,NCC,Construction,Construction,No,22.7,783,27.8,713
+2026-12-07,POWERMECH,Power Mech Proj.,Construction,Construction,Yes,56.0,373,63.3,363
+2026-12-07,WELENT,Welspun Enterp,Construction,Construction,Yes,62.4,306,42.2,571
+2026-12-07,DBL,Dilip Buildcon,Construction,Construction,No,38.9,606,53.1,463
+2026-12-07,HCC,Hind.Construct.,Construction,Construction,No,10.8,908,1.7,969
+2026-12-07,AHLUCONT,Ahluwalia Contr.,Construction,Construction,No,8.6,919,17.8,811
+2026-12-07,PNCINFRA,PNC Infratech,Construction,Construction,No,0.8,949,0.7,980
+2026-12-07,SWSOLAR,Sterling & Wils.,Construction,Construction,No,21.6,795,28.6,705
+2026-12-07,HGINFRA,H.G. Infra Engg.,Construction,Construction,No,17.3,846,31.4,677
+2026-12-07,KNRCON,KNR Construct.,Construction,Construction,No,15.6,869,24.5,745
+2026-12-07,ASHOKA,Ashoka Buildcon,Construction,Construction,No,24.0,772,38.7,605
+2026-12-07,RAMKY,Ramky Infra,Construction,Construction,No,38.9,606,75.4,244
+2026-12-07,INTERARCH,Interarch Build.,Construction,Construction,No,27.2,733,42.0,573
+2026-12-07,PATELENG,Patel Engineerin,Construction,Construction,No,28.2,724,35.9,633
+2026-12-07,SIMPLEXINF,Simplex Infra,Construction,Construction,Yes,71.6,212,78.3,215
+2026-12-07,VIKRAN,Vikran Engg.,Construction,Construction,No,15.9,862,31.5,676
+2026-12-07,SOLARWORLD,Solarworld Ene.,Construction,Construction,No,2.4,941,5.2,936
+2026-12-07,SPMLINFRA,SPML Infra,Construction,Construction,No,17.3,846,19.8,792
+2026-12-07,BLKASHYAP,B.L.Kashyap,Construction,Construction,Yes,47.9,485,45.0,543
+2026-12-07,EBGNG,GNG Electronics,Information Technology,IT - Hardware,No,50.4,454,11.8,871
+2026-12-07,RPTECH,Rashi Peripheral,Information Technology,IT - Hardware,No,63.7,290,25.5,736
+2026-12-07,MOSCHIP,Moschip Tech.,Information Technology,IT - Hardware,No,12.8,894,7.0,918
+2026-12-07,NELCO,NELCO,Information Technology,IT - Hardware,No,31.6,700,8.2,906
+2026-12-07,LTTS,L&T Technology,Information Technology,IT - Services,Yes,78.4,160,92.0,80
+2026-12-07,TATATECH,Tata Technolog.,Information Technology,IT - Services,No,43.3,548,26.7,724
+2026-12-07,IKS,Inventurus Knowl,Information Technology,IT - Services,Yes,42.0,567,36.3,629
+2026-12-07,NETWEB,Netweb Technol.,Information Technology,IT - Services,No,42.5,560,22.6,764
+2026-12-07,AFFLE,Affle 3i,Information Technology,IT - Services,Yes,63.4,295,73.0,267
+2026-12-07,SAGILITY,Sagility,Information Technology,IT - Services,Yes,57.4,355,57.6,419
+2026-12-07,AMAGI,Amagi Media Labs,Information Technology,IT - Services,No,,,54.0,454
+2026-12-07,BBOX,Black Box,Information Technology,IT - Services,Yes,80.6,139,94.9,51
+2026-12-07,E2E,E2E Networks,Information Technology,IT - Services,No,54.8,392,11.3,876
+2026-12-07,CYIENT,Cyient,Information Technology,IT - Services,Yes,83.3,115,88.5,114
+2026-12-07,EMUDHRA,eMudhra,Information Technology,IT - Services,No,35.5,657,31.3,678
+2026-12-07,ZAGGLE,Zaggle Prepaid,Information Technology,IT - Services,No,26.2,747,47.6,518
+2026-12-07,PROTEAN,Protean eGov,Information Technology,IT - Services,Yes,68.3,241,95.5,45
+2026-12-07,DSSL,Dynacons Sys.,Information Technology,IT - Services,No,60.7,324,77.5,223
+2026-12-07,IVALUE,Ivalue Infosolut,Information Technology,IT - Services,No,57.4,355,72.2,275
+2026-12-07,IZMO,IZMO,Information Technology,IT - Services,No,24.9,763,12.7,862
+2026-12-07,TCS,Tata Consultancy Services Ltd,Information Technology,IT - Software,Yes,62.9,300,80.4,194
+2026-12-07,INFY,Infosys Ltd,Information Technology,IT - Software,No,54.5,402,75.5,243
+2026-12-07,HCLTECH,HCL Technologies Ltd,Information Technology,IT - Software,Yes,69.3,230,81.1,187
+2026-12-07,WIPRO,Wipro Ltd,Information Technology,IT - Software,No,56.3,368,80.9,189
+2026-12-07,TECHM,Tech Mahindra Ltd,Information Technology,IT - Software,Yes,81.9,130,86.7,132
+2026-12-07,LTM,LTIMindtree Ltd,Information Technology,IT - Software,No,47.5,492,55.6,439
+2026-12-07,PERSISTENT,Persistent Systems Ltd,Information Technology,IT - Software,Yes,71.4,216,79.2,206
+2026-12-07,MPHASIS,Mphasis Ltd,Information Technology,IT - Software,Yes,54.3,406,57.8,417
+2026-12-07,COFORGE,Coforge Ltd,Information Technology,IT - Software,Yes,82.0,128,80.8,190
+2026-12-07,TATAELXSI,Tata Elxsi Ltd,Information Technology,IT - Software,No,53.5,416,82.4,175
+2026-12-07,KPITTECH,KPIT Technologies Ltd,Information Technology,IT - Software,No,20.3,811,44.4,549
+2026-12-07,FRACTAL,Fractal Analyt.,Information Technology,IT - Software,No,,,65.2,344
+2026-12-07,ZENSARTECH,Zensar Technologies Ltd,Information Technology,IT - Software,No,65.4,275,90.5,95
+2026-12-07,BSOFT,Birlasoft Ltd,Information Technology,IT - Software,No,42.7,555,66.7,329
+2026-12-07,INTELLECT,Intellect Design Arena Ltd,Information Technology,IT - Software,No,19.2,821,26.6,725
+2026-12-07,SONATSOFTW,Sonata Software Ltd,Information Technology,IT - Software,No,17.8,844,11.9,870
+2026-12-07,NEWGEN,Newgen Software Technologies Ltd,Information Technology,IT - Software,No,15.5,872,14.7,842
+2026-12-07,RATEGAIN,RateGain Travel Technologies Ltd,Information Technology,IT - Software,No,22.8,781,2.3,964
+2026-12-07,LATENTVIEW,Latent View Analytics Ltd,Information Technology,IT - Software,No,2.2,942,3.3,954
+2026-12-07,HAPPSTMNDS,Happiest Minds Technologies Ltd,Information Technology,IT - Software,No,18.5,830,22.5,765
+2026-12-07,MASTEK,Mastek Ltd,Information Technology,IT - Software,No,25.3,758,22.0,770
+2026-12-07,63MOONS,63 Moons Technologies Ltd,Information Technology,IT - Software,Yes,77.0,168,77.6,222
+2026-12-07,MCLOUD,Magellanic Cloud,Information Technology,IT - Software,No,27.8,728,29.6,695
+2026-12-07,CEINSYS,Ceinsys Tech,Information Technology,IT - Software,No,,,41.6,577
+2026-12-07,SAKSOFT,Saksoft Ltd,Information Technology,IT - Software,No,54.9,390,68.9,307
+2026-12-07,OFSS,Oracle Fin.Serv.,Information Technology,IT - Software,No,41.9,568,10.5,883
+2026-12-07,TANLA,Tanla Platforms,Information Technology,IT - Software,Yes,83.5,113,93.8,62
+2026-12-07,MAPMYINDIA,C.E. Info System,Information Technology,IT - Software,No,16.1,861,12.9,860
+2026-12-07,QUICKHEAL,Quick Heal Tech,Information Technology,IT - Software,No,54.2,408,90.8,92
+2026-12-07,SUBEXLTD,Subex,Information Technology,IT - Software,Yes,88.3,76,81.0,188
+2026-12-07,GODREJIND,Godrej Industrie,Diversified,Diversified,No,42.1,566,36.8,624
+2026-12-07,3MINDIA,3M India,Diversified,Diversified,No,19.7,814,19.1,799
+2026-12-07,BALMLAWRIE,Balmer Lawrie,Diversified,Diversified,Yes,46.9,500,54.9,446
+2026-12-07,TTKHLTCARE,TTK Healthcare,Diversified,Diversified,Yes,52.2,432,43.6,557
+2026-12-07,FSL,Firstsour.Solu.,Services,Commercial Services & Supplies,Yes,62.8,301,74.6,251
+2026-12-07,ECLERX,eClerx Services,Services,Commercial Services & Supplies,No,26.8,741,9.6,892
+2026-12-07,RPSGVENT,RPSG Ventures,Services,Commercial Services & Supplies,No,56.0,373,61.6,380
+2026-12-07,ONEPOINT,One Point One,Services,Commercial Services & Supplies,Yes,91.5,48,98.2,19
+2026-12-07,IGIL,International Gemological Instit,Services,Commercial Services & Supplies,Yes,88.8,70,98.1,20
+2026-12-07,IBULLSLTD,Indiabulls,Services,Commercial Services & Supplies,No,82.6,121,78.7,211
+2026-12-07,SMARTWORKS,Smartworks Cowor,Services,Commercial Services & Supplies,Yes,50.8,448,42.6,567
+2026-12-07,QUESS,Quess Corp,Services,Commercial Services & Supplies,Yes,70.0,227,38.8,604
+2026-12-07,CMSINFO,CMS Info Systems,Services,Commercial Services & Supplies,No,15.0,876,27.7,714
+2026-12-07,SANGHVIMOV,Sanghvi Movers,Services,Commercial Services & Supplies,No,48.7,480,22.7,763
+2026-12-07,AWFIS,AWFIS Space,Services,Commercial Services & Supplies,No,38.5,618,68.0,316
+2026-12-07,REDINGTON,Redington,Services,Commercial Services & Supplies,No,57.6,353,32.7,665
+2026-12-07,MMTC,MMTC,Services,Commercial Services & Supplies,No,18.5,830,16.1,828
+2026-12-07,MSTCLTD,MSTC,Services,Commercial Services & Supplies,No,58.7,340,34.4,647
+2026-12-07,KMEW,Knowledge Marine,Services,Engineering Services,Yes,93.0,37,88.0,119
+2026-12-07,DREDGECORP,Dredging Corpn.,Services,Engineering Services,No,16.5,854,5.7,931
+2026-12-07,GMRAIRPORT,GMR Airports Ltd,Services,Transport Infrastructure,Yes,51.8,436,69.5,302
+2026-12-07,ADANIPORTS,Adani Ports,Services,Transport Infrastructure,Yes,71.9,210,81.8,180
+2026-12-07,JSWINFRA,JSW Infrast,Services,Transport Infrastructure,Yes,72.8,202,69.6,301
+2026-12-07,GPPL,Guj Pipavav Port,Services,Transport Infrastructure,Yes,57.9,348,66.6,330
+2026-12-07,BFUTILITIE,BF Utilities,Services,Transport Infrastructure,No,24.8,766,36.5,627
+2026-12-07,INDIGO,Interglobe Aviat,Services,Transport Services,Yes,65.4,275,76.8,230
+2026-12-07,CONCOR,Container Corpn.,Services,Transport Services,No,21.4,797,13.4,855
+2026-12-07,DELHIVERY,Delhivery,Services,Transport Services,Yes,55.4,383,60.2,393
+2026-12-07,SHADOWFAX,Shadowfax Technologies,Services,Transport Services,Yes,,,91.0,90
+2026-12-07,TCI,Transport Corp.,Services,Transport Services,No,25.9,754,40.3,590
+2026-12-07,TVSSCS,TVS Supply,Services,Transport Services,Yes,56.0,373,57.5,420
+2026-12-07,VRLLOG,VRL Logistics,Services,Transport Services,Yes,76.3,176,79.4,204
+2026-12-07,MAHLOG,Mahindra Logis.,Services,Transport Services,Yes,43.8,541,39.4,599
+2026-12-07,GATEWAY,Gateway Distri,Services,Transport Services,Yes,60.4,326,74.9,248
+2026-12-07,AGL,Allcargo Global,Services,Transport Services,No,,,34.1,651
+2026-12-07,GESHIP,GE Shipping Co,Services,Transport Services,Yes,83.7,110,94.5,55
+2026-12-07,SCI,S C I,Services,Transport Services,No,34.6,666,28.4,707
+2026-12-07,SHREEJISPG,Shreeji Ship. Gl,Services,Transport Services,Yes,97.9,8,97.6,25
+2026-12-07,BLACKBUCK,Blackbuck,Services,Transport Services,No,25.4,757,23.0,760
+2026-12-07,KERNEX,Kernex Microsys.,Services,Transport Services,No,46.0,514,29.9,692
+2026-12-07,STLTECH,Sterlite Tech.,Telecommunication,Telecom - Equipment & Accessories,No,56.2,369,21.9,771
+2026-12-07,ITI,ITI,Telecommunication,Telecom - Equipment & Accessories,No,39.0,604,52.8,466
+2026-12-07,TEJASNET,Tejas Networks,Telecommunication,Telecom - Equipment & Accessories,No,20.7,808,6.4,924
+2026-12-07,OPTIEMUS,Optiemus Infra.,Telecommunication,Telecom - Equipment & Accessories,Yes,90.8,53,95.3,47
+2026-12-07,BIRLACABLE,Birla Cable,Telecommunication,Telecom - Equipment & Accessories,No,54.8,392,10.2,886
+2026-12-07,RAILTEL,Railtel Corpn.,Telecommunication,Telecom - Services,No,20.4,810,31.8,673
+2026-12-07,ROUTE,Route Mobile,Telecommunication,Telecom - Services,No,26.1,749,32.8,664
+2026-12-07,STLNETWORK,STL Networks,Telecommunication,Telecom - Services,Yes,96.0,17,99.3,8
+2026-12-07,BHARTIARTL,Bharti Airtel,Telecommunication,Telecom - Services,Yes,62.6,302,75.7,241
+2026-12-07,IDEA,Vodafone Idea,Telecommunication,Telecom - Services,No,33.1,680,14.5,844
+2026-12-07,BHARTIHEXA,Bharti Hexacom,Telecommunication,Telecom - Services,Yes,49.5,466,61.2,384
+2026-12-07,TATACOMM,Tata Comm,Telecommunication,Telecom - Services,Yes,49.8,461,63.2,364
+2026-12-07,TTML,Tata Tele. Mah.,Telecommunication,Telecom - Services,No,14.2,885,22.4,766
+2026-12-07,MTNL,M T N L,Telecommunication,Telecom - Services,No,29.1,720,49.3,501
+2026-12-07,INDUSTOWER,Indus Towers,Telecommunication,Telecom - Services,Yes,43.2,549,57.4,421
+2026-12-07,HFCL,HFCL,Telecommunication,Telecom - Services,No,46.5,505,6.0,928
+2026-12-07,PACEDIGITK,Pace Digitek,Telecommunication,Telecom - Services,No,39.4,601,58.5,410
+2026-12-07,ADANIPOWER,Adani Power,Power,Power,No,54.7,397,48.9,505
+2026-12-07,TATAPOWER,Tata Power Co.,Power,Power,No,27.0,738,33.3,659
+2026-12-07,TORNTPOWER,Torrent Power,Power,Power,No,30.2,713,43.7,556
+2026-12-07,CESC,CESC,Power,Power,No,17.1,848,21.7,773
+2026-12-07,POWERGRID,Power Grid Corpn,Power,Power,Yes,46.3,510,59.0,405
+2026-12-07,ADANIENSOL,Adani Energy Solutions Ltd,Power,Power,No,55.6,377,50.3,491
+2026-12-07,NTPC,NTPC Ltd,Power,Power,No,44.3,534,57.0,425
+2026-12-07,ADANIGREEN,Adani Green Energy Ltd,Power,Power,No,48.2,482,43.5,558
+2026-12-07,JSWENERGY,JSW Energy Ltd,Power,Power,No,36.3,646,35.7,635
+2026-12-07,NTPCGREEN,NTPC Green Energy Ltd,Power,Power,No,31.0,704,39.6,597
+2026-12-07,NHPC,NHPC Ltd,Power,Power,Yes,57.0,361,66.5,331
+2026-12-07,NLCINDIA,NLC India Ltd,Power,Power,No,21.4,797,17.4,815
+2026-12-07,SJVN,SJVN Ltd,Power,Power,No,14.2,885,20.6,783
+2026-12-07,ACMESOLAR,ACME Solar Holdings Ltd,Power,Power,Yes,73.9,195,61.1,385
+2026-12-07,NAVA,Nava Ltd,Power,Power,No,42.2,564,49.0,504
+2026-12-07,CLEANMAX,Clean Max Enviro,Power,Power,Yes,,,64.1,354
+2026-12-07,JPPOWER,Jaiprakash Power Ventures Ltd,Power,Power,No,13.7,888,10.8,881
+2026-12-07,RPOWER,Reliance Power Ltd,Power,Power,No,5.5,931,10.3,885
+2026-12-07,GMRP&UI,GMR Power & Urban,Power,Power,No,30.5,711,55.1,444
+2026-12-07,KPIGREEN,KPI Green Energy,Power,Power,No,35.2,661,65.7,339
+2026-12-07,INOXGREEN,Inox Green Energy Services Ltd,Power,Power,No,2.7,939,2.1,966
+2026-12-07,KPEL,K.P. Energy,Power,Power,No,1.0,948,1.5,972
+2026-12-07,PTC,PTC India,Power,Power,No,37.5,635,36.1,631
+2026-12-07,WABAG,Va Tech Wabag,Utilities,Other Utilities,No,62.4,306,42.7,566
+2026-12-07,IONEXCHANG,ION Exchange,Utilities,Other Utilities,No,7.6,924,2.0,967
+2026-12-07,EIEL,Enviro Infra,Utilities,Other Utilities,No,30.8,708,26.2,729
+2026-12-07,DENTA,Denta Water,Utilities,Other Utilities,No,22.0,791,19.2,798

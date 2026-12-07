@@ -1,24 +1,4 @@
 Date,Sector,Stocks,% Within 20% of High,RS 1Y,Rank 1Y,RS 3M,Rank 3M
-2026-11-30,Textiles,26,57.7,98.0,1,100.0,1
-2026-11-30,"Media, Entertainment & Publication",9,66.7,94.0,2,95.0,2
-2026-11-30,Healthcare,98,64.3,88.0,3,85.0,4
-2026-11-30,Automobile and Auto Components,70,65.7,80.0,4,80.0,5
-2026-11-30,Realty,22,54.5,78.0,5,90.0,3
-2026-11-30,"Oil, Gas & Consumable Fuels",29,37.9,67.0,6,70.0,7
-2026-11-30,Services,39,51.3,66.0,7,55.0,10
-2026-11-30,Construction Materials,14,50.0,57.0,8,65.0,8
-2026-11-30,Financial Services,137,57.7,54.0,9,60.0,9
-2026-11-30,Capital Goods,179,40.2,52.0,10,25.0,16
-2026-11-30,Consumer Services,49,42.9,47.0,11,40.0,13
-2026-11-30,Information Technology,55,27.3,46.0,12,75.0,6
-2026-11-30,Diversified,4,50.0,40.0,13,45.0,12
-2026-11-30,Fast Moving Consumer Goods,60,51.7,38.0,14,50.0,11
-2026-11-30,Telecommunication,17,29.4,36.0,15,35.0,14
-2026-11-30,Consumer Durables,57,33.3,35.0,16,30.0,15
-2026-11-30,Chemicals,66,27.3,24.0,17,10.0,19
-2026-11-30,Power,22,22.7,21.0,18,20.0,17
-2026-11-30,Metals & Mining,27,22.2,18.0,19,5.0,20
-2026-11-30,Construction,35,28.6,11.0,20,15.0,18
 2026-12-01,Textiles,26,57.7,98.0,1,100.0,1
 2026-12-01,"Media, Entertainment & Publication",9,66.7,91.0,2,90.0,3
 2026-12-01,Healthcare,98,66.3,88.0,3,85.0,4
@@ -102,3 +82,24 @@ Date,Sector,Stocks,% Within 20% of High,RS 1Y,Rank 1Y,RS 3M,Rank 3M
 2026-12-04,Metals & Mining,27,22.2,21.0,19,9.5,20
 2026-12-04,Utilities,4,0.0,15.2,20,4.8,21
 2026-12-04,Construction,33,24.2,10.5,21,14.3,19
+2026-12-07,"Media, Entertainment & Publication",8,75.0,99.0,1,100.0,1
+2026-12-07,Textiles,24,62.5,93.3,2,95.2,2
+2026-12-07,Healthcare,91,70.3,88.6,3,81.0,5
+2026-12-07,Automobile and Auto Components,72,62.5,79.1,4,85.7,4
+2026-12-07,Realty,23,56.5,77.2,5,90.5,3
+2026-12-07,Services,36,52.8,77.1,6,76.2,6
+2026-12-07,"Oil, Gas & Consumable Fuels",27,40.7,59.1,7,52.4,11
+2026-12-07,Capital Goods,172,41.3,58.1,8,38.1,14
+2026-12-07,Consumer Services,49,44.9,57.1,9,61.9,9
+2026-12-07,Fast Moving Consumer Goods,63,49.2,56.2,10,71.4,7
+2026-12-07,Information Technology,50,32.0,54.3,11,66.7,8
+2026-12-07,Financial Services,133,51.9,51.4,12,47.6,12
+2026-12-07,Telecommunication,17,35.3,42.9,13,42.9,13
+2026-12-07,Construction Materials,14,57.1,40.0,14,57.1,10
+2026-12-07,Diversified,4,50.0,37.1,15,23.8,17
+2026-12-07,Chemicals,62,37.1,29.5,16,14.3,19
+2026-12-07,Consumer Durables,53,39.6,28.6,17,28.6,16
+2026-12-07,Power,23,17.4,22.8,18,33.3,15
+2026-12-07,Metals & Mining,27,22.2,21.9,19,9.5,20
+2026-12-07,Utilities,4,0.0,14.3,20,4.8,21
+2026-12-07,Construction,32,21.9,12.4,21,19.0,18
