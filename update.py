@@ -1,3 +1,5 @@
+import datetime
+import os
 import time
 
 import numpy as np
@@ -15,15 +17,15 @@ NEAR_HIGH_PCT = 20           # "near 52-week high" = within 20% of it
 NEAR_3M_HIGH_PCT = 20        # "near 3-month high" = within 20% of it
 HIGH_3M_DAYS = 63            # trading days in the 3-month high window
 MIN_GROUP_SIZE = 4           # sectors/industries with fewer eligible stocks are ignored
-HISTORY_DAYS = 5             # trading days of history (RS and group performance)
-SCREEN_HISTORY_DAYS = 21     # trading days of screen history (about one month)
-WEEKS_HISTORY = 5            # weeks of group ranking history (one snapshot per week)
+HISTORY_DAYS = 5             # trading days of RS and group history
+SCREEN_HISTORY_DAYS = 21     # trading days of screen and persistence history
+WEEKS_HISTORY = 5            # weeks of group ranking history
 SWING_NEAR_HIGH_PCT = 15     # swing: within this % of the 52-week high
 SWING_RS3M_MIN = 80          # swing: RS 3M at or above this
 
 # Stage 2 screen
 S2_MIN_PRICE = 20            # rupees
-S2_MIN_MCAP_CR = 200         # rupees crore (Rs 2 billion = Rs 200 crore)
+S2_MIN_MCAP_CR = 200         # rupees crore
 S2_NEAR_HIGH_PCT = 20        # within this % of the 52-week high
 S2_MIN_52W_LOW_PCT = 30      # at least this % above the 52-week low
 S2_MIN_RS1Y = 80             # RS 1Y must be above this
@@ -35,15 +37,45 @@ M1_MIN_RETURN_PCT = 20       # 1 month return above this %
 M1_MIN_VALUE_CR = 5          # rupees crore average daily value
 M1_MIN_VOLUME_RATIO = 1.5    # 5-day average volume / 50-day average, at least this
 
-MARKET_INFO_LIMIT_SEC = 2400 # stop fetching share counts after 40 minutes
+# Display flags
+EXTENDED_PCT = 25            # more than this % above the 50-day average = Extended
+ACCUM_RATIO = 1.2            # up-volume / down-volume over 50 days at or above this
+TIGHT_RATIO = 0.75           # ATR now below this share of ATR 3 months ago = Tightening
+RESULTS_DAYS = 7             # results within this many days are flagged
+CIRCUIT_TOLERANCE_PCT = 0.15 # "at circuit" if the close is within this % of the limit
+
+# Market regime rules (percent of eligible stocks, and advance/decline ratio for 1 week)
+REGIME_STRONG_ABOVE200 = 60
+REGIME_STRONG_NEAR3M = 40
+REGIME_STRONG_ADV = 1.2
+REGIME_WEAK_ABOVE200 = 40
+REGIME_WEAK_ADV = 0.9
+REGIME_NARROW_ABOVE200 = 50
+REGIME_NARROW_NEAR3M = 30
+
+# Setup score weights (must add up to 1)
+SCORE_RS = 0.50
+SCORE_NEAR_HIGH = 0.20
+SCORE_TREND = 0.15
+SCORE_GROUP = 0.15
+
+# Scorecard
+BEST_N = 20                  # picks recorded each night
+PICK_DAYS = 21               # trading days each pick is judged over
+
+MARKET_INFO_LIMIT_SEC = 1800
+RESULTS_LOOKUP_LIMIT_SEC = 1200
+CHUNK = 100                  # stocks per download batch
+CIRCUIT_FILE = "circuits.csv"
+PICKS_FILE = "picks_log.csv"
+
 WEIGHTS = {"3M": 0.40, "6M": 0.20, "9M": 0.20, "12M": 0.20}   # RS 1Y formula
 PERIODS = {"1W": 5, "1M": 21, "3M": 63, "6M": 126, "9M": 189, "12M": 252}
-GROUP_RETURNS = {"1D": 1, "1W": 5, "1M": 21, "3M": 63}          # money-flow periods
-CHUNK = 100                  # stocks per download batch
-
+GROUP_RETURNS = {"1D": 1, "1W": 5, "1M": 21, "3M": 63}
 PERIOD_LABELS = list(PERIODS.keys())
 META_COLS = ["S. No.", "Macro-Economic Sector", "Sector", "Industry",
              "Basic Industry", "Symbol", "Company Name"]
+TODAY = pd.Timestamp(datetime.date.today())
 
 BASE_STOCK_COLS = (META_COLS
                    + ["Data as of", "Price", "52W High", "% From 52W High",
@@ -55,8 +87,14 @@ TREND_COLS = ["50 DMA", "200 DMA", "Above 50 DMA", "Above 200 DMA", "50 Above 20
               "200 DMA Rising", "52W Low", "% Above 52W Low", "Volume Ratio 5D/50D",
               "Swing Setup", "RS 3M Rank"]
 SCREEN_TREND_COLS = ["150 DMA", "Market Cap (Cr)", "Stage 2 Screen", "20% Month Screen"]
-STOCK_COLS = (BASE_STOCK_COLS + TREND_COLS + SCREEN_TREND_COLS
-              + ["1D %", "3M High", "% From 3M High", "Within 20% of 3M High"])
+EXTRA_COLS = ["1D %", "3M High", "% From 3M High", "Within 20% of 3M High"]
+NEW_COLS = ["Setup Score", "% Above 50 DMA", "Extended", "Days Since 3M High",
+            "New 52W High (5D)", "Days Top RS (21D)", "Days Stage 2 (21D)",
+            "ATR % (14D)", "ATR % 3M Ago", "Tightening",
+            "Up/Down Vol (50D)", "Accumulating",
+            "Price Band %", "Upper Circuit", "Lower Circuit", "At Circuit",
+            "Next Results", "Results Soon"]
+STOCK_COLS = BASE_STOCK_COLS + TREND_COLS + SCREEN_TREND_COLS + EXTRA_COLS + NEW_COLS
 
 SCREEN_COLS = ["Symbol", "Company Name", "Sector", "Industry", "Price",
                "% From 52W High", "Within 20% of High", "RS 3M", "RS 1Y",
@@ -90,6 +128,49 @@ def positive_number(value):
     return None
 
 
+def load_circuits():
+    if not os.path.exists(CIRCUIT_FILE):
+        print("circuits.csv not found. Circuit columns will be blank.")
+        return {}
+    c = pd.read_csv(CIRCUIT_FILE, dtype=str)
+    c.columns = [x.strip() for x in c.columns]
+    bands = {}
+    for _, row in c.iterrows():
+        sym = str(row.get("Symbol", "")).strip().upper()
+        band = positive_number(str(row.get("Band %", "")).replace("%", "").strip())
+        if sym and sym != "NAN" and band:
+            bands[sym + ".NS"] = band
+    print(f"Circuit bands loaded for {len(bands)} stocks")
+    return bands
+
+
+def next_results_date(code):
+    try:
+        cal = yf.Ticker(code).calendar
+    except Exception:
+        return None
+    try:
+        if isinstance(cal, dict):
+            raw = cal.get("Earnings Date")
+        elif cal is not None and hasattr(cal, "index") and "Earnings Date" in cal.index:
+            raw = cal.loc["Earnings Date"]
+        else:
+            return None
+        if raw is None:
+            return None
+        if isinstance(raw, (str, pd.Timestamp, datetime.date)):
+            raw = [raw]
+        dates = []
+        for d in list(raw):
+            ts = pd.to_datetime(d, errors="coerce")
+            if pd.notna(ts):
+                dates.append(pd.Timestamp(ts).normalize())
+        future = [d for d in dates if d >= TODAY]
+        return min(future) if future else None
+    except Exception:
+        return None
+
+
 # ---------------------------------------------------------------------
 # 1. Read the stock list
 # ---------------------------------------------------------------------
@@ -101,6 +182,7 @@ meta["Symbol"] = meta["Symbol"].str.upper()
 meta = meta.drop_duplicates(subset="Symbol").reset_index(drop=True)
 meta["Yahoo Code"] = meta["Symbol"] + ".NS"
 codes = meta["Yahoo Code"].tolist()
+CIRCUIT = load_circuits()
 
 
 # ---------------------------------------------------------------------
@@ -150,7 +232,7 @@ print(f"Price data found for {len(price_data)} of {len(codes)} stocks")
 
 
 # ---------------------------------------------------------------------
-# 2b. Share counts and market caps (used for the market cap filter)
+# 2b. Share counts and market caps
 # ---------------------------------------------------------------------
 def fetch_market_info(code):
     try:
@@ -184,6 +266,22 @@ for code in price_data:
     time.sleep(0.2)
 print(f"Share counts for {len(SHARES)} stocks; market caps for {len(MCAP_NOW)} stocks")
 
+# ---------------------------------------------------------------------
+# 2c. Next results dates (unofficial free source, may be missing)
+# ---------------------------------------------------------------------
+RESULTS = {}
+started = time.time()
+print("Looking up next results dates")
+for code in price_data:
+    if time.time() - started > RESULTS_LOOKUP_LIMIT_SEC:
+        print("Time limit reached for results dates; the rest will be blank.")
+        break
+    found = next_results_date(code)
+    if found is not None:
+        RESULTS[code] = found
+    time.sleep(0.2)
+print(f"Results dates found for {len(RESULTS)} stocks")
+
 # Find the last trading days (days where at least half the stocks traded)
 date_counts = {}
 for df in price_data.values():
@@ -200,7 +298,7 @@ rs_dates = as_of_dates[-HISTORY_DAYS:]
 week_last = {}
 for ts in good_dates:
     iso = ts.isocalendar()
-    week_last[(iso[0], iso[1])] = ts          # good_dates is sorted, so the last day wins
+    week_last[(iso[0], iso[1])] = ts
 weekly_dates = sorted(week_last.values())[-WEEKS_HISTORY:]
 
 
@@ -230,6 +328,51 @@ def stock_row(code, df, as_of):
     vol5 = float(volume.tail(5).mean()) if len(volume) >= 5 else np.nan
     vol_ratio = vol5 / vol50 if (vol50 and vol50 > 0) else np.nan
 
+    # Days since the 3-month high (0 = the high was made on the latest day)
+    h63 = high.tail(HIGH_3M_DAYS).values
+    days_since_3m = int(len(h63) - 1 - np.argmax(h63))
+
+    # New 52-week high made in the last 5 trading days
+    if len(high) >= 257:
+        prior_52 = float(high.iloc[-257:-5].max())
+        new_high_5d = "Yes" if float(high.tail(5).max()) >= prior_52 else "No"
+    else:
+        new_high_5d = "No"
+
+    # ATR (14-day) as % of price, now and 3 months ago
+    prev_close = close.shift(1)
+    tr = pd.concat([high - low, (high - prev_close).abs(), (low - prev_close).abs()],
+                   axis=1).max(axis=1)
+    atr = tr.rolling(14).mean()
+    atr_now = float(atr.iloc[-1]) / price * 100 if pd.notna(atr.iloc[-1]) else np.nan
+    if len(atr) >= 64 and pd.notna(atr.iloc[-64]):
+        atr_past = float(atr.iloc[-64]) / float(close.iloc[-64]) * 100
+    else:
+        atr_past = np.nan
+
+    # Up-volume vs down-volume over the last 50 days
+    chg = close.diff().tail(50)
+    vol_tail = volume.tail(50)
+    up_vol = float(vol_tail[chg > 0].sum())
+    down_vol = float(vol_tail[chg < 0].sum())
+    updown = up_vol / down_vol if down_vol > 0 else np.nan
+
+    # Circuit limits from circuits.csv, applied to the previous close
+    band = CIRCUIT.get(code, np.nan)
+    prev_price = float(close.iloc[-2]) if len(close) > 1 else np.nan
+    if pd.notna(band) and pd.notna(prev_price):
+        upper = prev_price * (1 + band / 100)
+        lower = prev_price * (1 - band / 100)
+        if price >= upper * (1 - CIRCUIT_TOLERANCE_PCT / 100):
+            at_circuit = "Upper"
+        elif price <= lower * (1 + CIRCUIT_TOLERANCE_PCT / 100):
+            at_circuit = "Lower"
+        else:
+            at_circuit = "No"
+    else:
+        upper = lower = np.nan
+        at_circuit = ""
+
     shares = SHARES.get(code)
     if shares:
         mcap_cr = shares * price / 1e7
@@ -253,12 +396,22 @@ def stock_row(code, df, as_of):
         "50 DMA": round(sma50, 2),
         "150 DMA": round(sma150, 2),
         "200 DMA": round(sma200, 2),
+        "% Above 50 DMA": round((price / sma50 - 1) * 100, 2) if pd.notna(sma50) else np.nan,
         "Above 50 DMA": "Yes" if price > sma50 else "No",
         "Above 200 DMA": "Yes" if price > sma200 else "No",
         "50 Above 200": "Yes" if sma50 > sma200 else "No",
         "200 DMA Rising": "Yes" if sma200 > sma200_past else "No",
         "Volume Ratio 5D/50D": round(vol_ratio, 2),
         "Market Cap (Cr)": round(mcap_cr, 0),
+        "Days Since 3M High": days_since_3m,
+        "New 52W High (5D)": new_high_5d,
+        "ATR % (14D)": round(atr_now, 2),
+        "ATR % 3M Ago": round(atr_past, 2),
+        "Up/Down Vol (50D)": round(updown, 2),
+        "Price Band %": band,
+        "Upper Circuit": round(upper, 2),
+        "Lower Circuit": round(lower, 2),
+        "At Circuit": at_circuit,
     }
     for label, days in {**GROUP_RETURNS, **PERIODS}.items():
         if len(close) > days:
@@ -275,6 +428,14 @@ def percentile(values, mask):
     return result
 
 
+def results_soon(code, as_of):
+    d = RESULTS.get(code)
+    if d is None:
+        return False
+    days = (d - pd.Timestamp(as_of).normalize()).days
+    return 0 <= days <= RESULTS_DAYS
+
+
 def build_stocks(as_of):
     rows = []
     for code, df in price_data.items():
@@ -285,7 +446,9 @@ def build_stocks(as_of):
 
     numeric = (["Price", "52W High", "% From 52W High", "3M High", "% From 3M High",
                 "Avg Value (Cr, 20D)", "52W Low", "% Above 52W Low", "50 DMA",
-                "150 DMA", "200 DMA", "Volume Ratio 5D/50D", "Market Cap (Cr)"]
+                "150 DMA", "200 DMA", "Volume Ratio 5D/50D", "Market Cap (Cr)",
+                "% Above 50 DMA", "Days Since 3M High", "ATR % (14D)", "ATR % 3M Ago",
+                "Up/Down Vol (50D)", "Price Band %", "Upper Circuit", "Lower Circuit"]
                + [f"{p} %" for p in GROUP_RETURNS]
                + [f"{p} %" for p in PERIOD_LABELS])
     for col in numeric:
@@ -339,6 +502,14 @@ def build_stocks(as_of):
         & (t["Volume Ratio 5D/50D"] >= M1_MIN_VOLUME_RATIO),
         "Yes", "No")
 
+    # Display flags
+    t["Extended"] = np.where(t["% Above 50 DMA"] > EXTENDED_PCT, "Yes", "No")
+    t["Tightening"] = np.where(t["ATR % (14D)"] < TIGHT_RATIO * t["ATR % 3M Ago"], "Yes", "No")
+    t["Accumulating"] = np.where(t["Up/Down Vol (50D)"] >= ACCUM_RATIO, "Yes", "No")
+    t["Next Results"] = t["Yahoo Code"].map(
+        lambda c: RESULTS[c].date().isoformat() if c in RESULTS else "")
+    t["Results Soon"] = np.where([results_soon(c, as_of) for c in t["Yahoo Code"]], "Yes", "No")
+
     t["Industry Key"] = t["Sector"] + " | " + t["Industry"]
     return t, ok
 
@@ -347,7 +518,6 @@ stock_cache = {}
 
 
 def get_stocks(as_of):
-    # Each date is calculated once, then reused by the daily and weekly tables
     if as_of not in stock_cache:
         stock_cache[as_of] = build_stocks(as_of)
     return stock_cache[as_of]
@@ -385,9 +555,6 @@ def build_groups(t, ok, keys):
     return g.sort_values("RS 1Y", ascending=False).round(2)
 
 
-# ---------------------------------------------------------------------
-# 4b. Money-flow table: median returns and breadth per group
-# ---------------------------------------------------------------------
 def build_group_performance(t, ok, day):
     src = t[ok].copy()
     src["Near"] = (src["Within 20% of High"] == "Yes").astype(int)
@@ -416,13 +583,121 @@ def build_group_performance(t, ok, day):
     return out[GROUP_PERF_COLS]
 
 
+def market_regime(t, ok, day):
+    el = t[ok]
+    if el.empty:
+        return None
+    above50 = (el["Above 50 DMA"] == "Yes").mean() * 100
+    above200 = (el["Above 200 DMA"] == "Yes").mean() * 100
+    near52 = (el["Within 20% of High"] == "Yes").mean() * 100
+    near3 = (el["Within 20% of 3M High"] == "Yes").mean() * 100
+    up = int((el["1W %"] > 0).sum())
+    down = int((el["1W %"] < 0).sum())
+    adv = up / down if down else np.nan
+
+    if above200 >= REGIME_STRONG_ABOVE200 and near3 >= REGIME_STRONG_NEAR3M and adv >= REGIME_STRONG_ADV:
+        label = "Broad uptrend"
+    elif above200 < REGIME_WEAK_ABOVE200 and adv < REGIME_WEAK_ADV:
+        label = "Weak"
+    elif above200 >= REGIME_NARROW_ABOVE200 and near3 < REGIME_NARROW_NEAR3M:
+        label = "Narrowing"
+    else:
+        label = "Mixed"
+
+    return {
+        "Date": day,
+        "Regime": label,
+        "Eligible stocks": len(el),
+        "% Above 50-day": round(above50, 1),
+        "% Above 200-day": round(above200, 1),
+        "% Within 20% of 52W high": round(near52, 1),
+        "% Within 20% of 3M high": round(near3, 1),
+        "Advance/decline (1W)": round(adv, 2) if pd.notna(adv) else np.nan,
+    }
+
+
+def add_setup_score(t, ok, ind):
+    group_rs = ind.set_index("Industry Key")["RS 1Y"]
+    group_part = t["Industry Key"].map(group_rs).fillna(50)
+    rs_part = 0.5 * t["RS 1Y"] + 0.5 * t["RS 3M"]
+    near_part = (0.5 * (100 + t["% From 52W High"] * 5).clip(0, 100)
+                 + 0.5 * (100 + t["% From 3M High"] * 5).clip(0, 100))
+    trend_count = sum((t[c] == "Yes").astype(float)
+                      for c in ["Above 50 DMA", "Above 200 DMA", "50 Above 200", "200 DMA Rising"])
+    trend_part = trend_count / 4 * 100
+    score = (SCORE_RS * rs_part + SCORE_NEAR_HIGH * near_part
+             + SCORE_TREND * trend_part + SCORE_GROUP * group_part)
+    t["Setup Score"] = np.where(ok, score.round(1), np.nan)
+
+
+def forward_return(code, day):
+    df = price_data.get(code)
+    if df is None:
+        return None
+    pos = int(df.index.get_indexer([pd.Timestamp(day)])[0])
+    if pos < 0 or pos + PICK_DAYS >= len(df):
+        return None
+    start = float(df["Close"].iloc[pos])
+    end = float(df["Close"].iloc[pos + PICK_DAYS])
+    return (end / start - 1) * 100
+
+
+def update_picks_log(latest, day):
+    picks = latest.loc[latest["Setup Score"].notna()].nlargest(BEST_N, "Setup Score")
+    new = pd.DataFrame({
+        "Date": day,
+        "Symbol": picks["Symbol"].values,
+        "Company Name": picks["Company Name"].values,
+        "Setup Score": picks["Setup Score"].values,
+        "Price": picks["Price"].values,
+        "Return 21D %": np.nan,
+        "Benchmark 21D %": np.nan,
+    })
+    if os.path.exists(PICKS_FILE):
+        old = pd.read_csv(PICKS_FILE, dtype={"Date": str, "Symbol": str})
+        old = old[old["Date"] != day]
+        log = pd.concat([old, new], ignore_index=True)
+    else:
+        log = new
+
+    bench_cache = {}
+
+    def benchmark(d):
+        if d not in bench_cache:
+            vals = [forward_return(c, d) for c in price_data]
+            vals = [v for v in vals if v is not None]
+            bench_cache[d] = round(float(np.median(vals)), 2) if vals else np.nan
+        return bench_cache[d]
+
+    filled = 0
+    for idx in log.index[log["Return 21D %"].isna()]:
+        r = forward_return(f"{log.at[idx, 'Symbol']}.NS", log.at[idx, "Date"])
+        if r is not None:
+            log.at[idx, "Return 21D %"] = round(r, 2)
+            log.at[idx, "Benchmark 21D %"] = benchmark(log.at[idx, "Date"])
+            filled += 1
+    log.to_csv(PICKS_FILE, index=False)
+    print(f"Scorecard: {len(new)} picks added today; {filled} older picks judged")
+
+
 # ---------------------------------------------------------------------
-# 5. Daily history (last 5 trading days) and screen history (last month)
+# 5. Daily history, regime and persistence (last 21 trading days)
 # ---------------------------------------------------------------------
 stock_hist, sector_hist, industry_hist, screen_hist, group_hist = [], [], [], [], []
+regime_hist = []
+persist_top, persist_s2 = {}, {}
 for as_of in as_of_dates:
     t, ok = get_stocks(as_of)
     day = pd.Timestamp(as_of).date().isoformat()
+
+    reg = market_regime(t, ok, day)
+    if reg:
+        regime_hist.append(reg)
+
+    for sym in t.loc[t["Top 20% RS"] == "Yes", "Symbol"]:
+        persist_top[sym] = persist_top.get(sym, 0) + 1
+    for sym in t.loc[t["Stage 2 Screen"] == "Yes", "Symbol"]:
+        persist_s2[sym] = persist_s2.get(sym, 0) + 1
 
     any_screen = ((t["Swing Setup"] == "Yes")
                   | (t["Stage 2 Screen"] == "Yes")
@@ -478,16 +753,21 @@ for as_of in weekly_dates:
     weekly_industry_frames.append(i)
 
 # ---------------------------------------------------------------------
-# 5c. Latest day tables
+# 5c. Latest day: groups, setup score, persistence, scorecard
 # ---------------------------------------------------------------------
 latest_stocks, latest_ok = get_stocks(as_of_dates[-1])
 latest_sectors = build_groups(latest_stocks, latest_ok, ["Sector"])
 latest_industries = build_groups(latest_stocks, latest_ok, ["Industry Key", "Sector", "Industry"])
+add_setup_score(latest_stocks, latest_ok, latest_industries)
+latest_stocks["Days Top RS (21D)"] = latest_stocks["Symbol"].map(lambda s: persist_top.get(s, 0))
+latest_stocks["Days Stage 2 (21D)"] = latest_stocks["Symbol"].map(lambda s: persist_s2.get(s, 0))
+latest_day = pd.Timestamp(as_of_dates[-1]).date().isoformat()
+update_picks_log(latest_stocks, latest_day)
 
 # ---------------------------------------------------------------------
 # 6. Save the files
 # ---------------------------------------------------------------------
-latest_stocks[STOCK_COLS].sort_values("RS 1Y", ascending=False,
+latest_stocks[STOCK_COLS].sort_values("Setup Score", ascending=False,
                                       na_position="last").to_csv("stocks_rs.csv", index=False)
 latest_sectors[SECTOR_COLS].to_csv("sectors_rs.csv", index=False)
 latest_industries[INDUSTRY_COLS].to_csv("industries_rs.csv", index=False)
@@ -497,6 +777,7 @@ pd.concat(industry_hist).to_csv("history_industries.csv", index=False)
 pd.concat(screen_hist).to_csv("screen_history.csv", index=False)
 pd.concat(weekly_sector_frames).to_csv("weekly_sectors.csv", index=False)
 pd.concat(weekly_industry_frames).to_csv("weekly_industries.csv", index=False)
+pd.DataFrame(regime_hist).to_csv("market_regime.csv", index=False)
 
 group_out = pd.concat(group_hist).round(2)
 group_out = group_out.sort_values(["Date", "Level", "Group"])
@@ -506,11 +787,11 @@ no_data = meta.loc[~meta["Yahoo Code"].isin(list(price_data.keys())), "Symbol"]
 pd.DataFrame({"Symbols with no price data": no_data.values}).to_csv("failed.csv", index=False)
 
 print("Eligible stocks:", int((latest_stocks["Passes Filters"] == "Yes").sum()))
+print("Setup score available:", int(latest_stocks["Setup Score"].notna().sum()))
 print("Top 20% RS stocks:", int((latest_stocks["Top 20% RS"] == "Yes").sum()))
-print("Within 20% of 3-month high:", int((latest_stocks["Within 20% of 3M High"] == "Yes").sum()))
-print("Swing setups today:", int((latest_stocks["Swing Setup"] == "Yes").sum()))
-print("Stage 2 screen today:", int((latest_stocks["Stage 2 Screen"] == "Yes").sum()))
-print("20% in one month screen today:", int((latest_stocks["20% Month Screen"] == "Yes").sum()))
+print("Stocks at circuit limit:", int(latest_stocks["At Circuit"].isin(["Upper", "Lower"]).sum()))
+print("Results within 7 days:", int((latest_stocks["Results Soon"] == "Yes").sum()))
+print("Market regime:", regime_hist[-1]["Regime"] if regime_hist else "n/a")
 print("Weeks of ranking saved:", len(weekly_dates))
 print("Group performance rows saved:", len(group_out))
 print("Files saved.")
