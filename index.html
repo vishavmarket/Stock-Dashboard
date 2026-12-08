@@ -80,7 +80,11 @@
   .method p, .method li { font-size: 14px; line-height: 1.5; color: #2b3530; }
   .method code { background: #f3f5ef; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
   .quad { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
-  .pop { position: fixed; display: none; z-index: 200; background: #fff; border: 1px solid #cfd3c8; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.12); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; max-width: 300px; pointer-events: none; color: #1d2b24; }
+  .findout { margin-top: 10px; }
+  .findcard { border: 1px solid #dfe3d8; border-radius: 10px; padding: 12px 14px; background: #fcfdf9; }
+  .findcard h2 { margin-bottom: 2px; }
+  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 10px; }
+  .pop { position: fixed; display: none; z-index: 200; background: #fff; border: 1px solid #cfd3c8; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.12); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; max-width: 320px; pointer-events: none; color: #1d2b24; }
   .ptitle { font-weight: bold; font-size: 13.5px; margin-bottom: 2px; }
   .pline { color: #4a544e; margin: 2px 0 6px; }
   .ptier { font-size: 12px; margin: 6px 0; background: #f7f8f3; padding: 6px 8px; border-radius: 6px; line-height: 1.5; }
@@ -128,6 +132,15 @@
 <section id="flow" class="panel show">
   <div class="stats" id="breadth"></div>
   <div id="ad"></div>
+
+  <div class="box">
+    <h3>Find a stock</h3>
+    <div class="desc">Type a symbol or company name. Pick a match to see its four-tier classification, its own figures, and how its sector and industry compare.</div>
+    <input id="findBox" list="findList" placeholder="e.g. HSCL or Himadri" oninput="onFind()" autocomplete="off" style="width:320px">
+    <datalist id="findList"></datalist>
+    <div class="findout" id="findOut"></div>
+  </div>
+
   <div class="controls">
     <select id="level" onchange="renderFlow()">
       <option value="Sector">Sectors</option>
@@ -136,7 +149,7 @@
     <input id="flowSearch" placeholder="Search group name" oninput="renderFlow()">
   </div>
   <div class="wrap" id="flowTBox"></div>
-  <div class="note">Click any column heading to sort by it. Click a row to open its stocks below the table. "Above 20 DMA" and "Above 50 DMA" show the share of eligible stocks in the group trading above those averages. "Near 52W" and "Near 3M" show the share within 20% of the high.</div>
+  <div class="note">Click any column heading to sort by it. Click a row to open its stocks below the table. "Median RS" is the middle RS rating of the group's stocks (1 to 99). "Above 20 DMA" and "Above 50 DMA" show the share of eligible stocks trading above those averages. "Near 52W" and "Near 3M" show the share within 20% of the high.</div>
   <div class="drill" id="flowDrill"></div>
 </section>
 
@@ -172,7 +185,7 @@
   <div class="box">
     <h3>Best setups today</h3>
     <div class="desc">The 15 highest setup scores among eligible stocks. Hover over a symbol for its classification and strength, or over a heading for its meaning.</div>
-    <div class="wrap" id="bestTBox" style="max-height:none"></div>
+    <div class="wrap" id="bestBox" style="max-height:none"></div>
   </div>
 
   <h3 class="sec">Screens (click to combine; a stock must meet every selected screen)</h3>
@@ -186,7 +199,7 @@
     <input id="stockSearch" placeholder="Search symbol, company, sector" oninput="renderStocks()">
   </div>
   <div class="sub" id="screenInfo"></div>
-  <div class="wrap" id="stkTBox" style="margin-top:8px"></div>
+  <div class="wrap" id="stkBox" style="margin-top:8px"></div>
   <div class="note" id="stocksOut"></div>
 
   <div class="box" style="margin-top:14px">
@@ -195,7 +208,7 @@
     <div id="copyStk"></div>
   </div>
 
-  <div class="note">Hover over a symbol to see its classification, company, price and sector and industry strength. Click the symbol to open its TradingView chart. On a phone, tap the symbol to open the chart; hover cards need a computer mouse.</div>
+  <div class="note">Hover over a symbol to see its classification, company, price and sector and industry strength. Click the symbol to open its TradingView chart. On a phone, tap the symbol to open the chart; hover cards need a mouse.</div>
 </section>
 
 <!-- ===== SCORECARD ===== -->
@@ -243,39 +256,38 @@
 <section id="how" class="panel">
   <div class="method">
     <h2>How the numbers are calculated</h2>
-    <p>Every figure comes from end-of-day prices, highs, lows and volumes of the NSE stocks in your list. The data is taken from freely available public sources (Yahoo Finance). Trading days are the days the market was open.</p>
+    <p>Every figure comes from end-of-day prices, highs, lows and volumes of the NSE stocks in your list, taken from freely available public sources (Yahoo Finance). Trading days are the days the market was open.</p>
 
     <h3>1. Returns</h3>
-    <p><code>Return = (close today ÷ close N trading days ago − 1) × 100</code></p>
-    <p>N is 1 for 1D, 5 for 1W, 21 for 1M, 63 for 3M, 126 for 6M, 189 for 9M and 252 for 12M.</p>
+    <p><code>Return = (close today ÷ close N trading days ago − 1) × 100</code>. N is 1 for 1D, 5 for 1W, 21 for 1M, 63 for 3M, 126 for 6M, 189 for 9M and 252 for 12M.</p>
 
     <h3>2. Eligible stocks</h3>
     <p>A stock is used in rankings, groups and screens only if its price is at least ₹10, its 20-day average traded value is at least ₹7 crore, and its latest price is no more than 5 days old.</p>
 
     <h3>3. Highs</h3>
-    <p><code>% from 52W high = (price ÷ highest high of 252 sessions − 1) × 100</code></p>
-    <p><code>% from 3M high = (price ÷ highest high of 63 sessions − 1) × 100</code></p>
-    <p>"Days since 3M high" counts sessions since that high (0 means today). "New high (5D)" means a new 52-week high in the last 5 sessions.</p>
+    <p><code>% from 52W high = (price ÷ highest high of 252 sessions − 1) × 100</code>. <code>% from 3M high = (price ÷ highest high of 63 sessions − 1) × 100</code>. "Days since 3M high" counts sessions since that high (0 means today).</p>
 
     <h3>4. Moving averages</h3>
-    <p>The 20-day, 50-day, 150-day and 200-day averages are simple averages of the closing price. "% above 20 DMA" and "% above 50 DMA" show how far the price is above each average. In the money flow table, the group figures show the share of its eligible stocks closing above each average.</p>
+    <p>The 20-, 50-, 150- and 200-day averages are simple averages of the close. "% above 20 DMA" and "% above 50 DMA" show how far the price is above each average. In the money flow table, group figures show the share of its eligible stocks above each average.</p>
 
     <h3>5. Relative strength (1 to 99)</h3>
-    <p>Each stock gets a percentile rank for each period: the share of eligible stocks it beats. RS 3M is the percentile of its 3-month return.</p>
+    <p>Each stock gets a percentile rank for each period: the share of eligible stocks it beats.</p>
     <p><code>RS 1Y = 0.40 × RS 3M + 0.20 × RS 6M + 0.20 × RS 9M + 0.20 × RS 12M</code></p>
     <p>"Top RS days (of 21)" counts how many of the last 21 sessions the stock had RS 1Y of 80 or more.</p>
 
-    <h3>6. Setup score (0 to 100)</h3>
+    <h3>6. Median RS for groups</h3>
+    <p>"Median stock RS 3M" and "Median stock RS 1Y" are the middle RS ratings of the group's eligible stocks. They show how strong the group's stocks are overall. "Group RS 3M" and "Group RS 1Y" rank the group's median return against other groups at the same level.</p>
+
+    <h3>7. Setup score (0 to 100)</h3>
     <ul>
       <li><b>RS (50%):</b> the average of RS 1Y and RS 3M.</li>
-      <li><b>Near highs (20%):</b> for each of the 52-week and 3-month highs, 100 + (% below the high × 5), limited to 0 to 100. Then the two are averaged.</li>
+      <li><b>Near highs (20%):</b> for each of the 52-week and 3-month highs, 100 + (% below the high × 5), limited to 0 to 100, then averaged.</li>
       <li><b>Trend (15%):</b> the share of four conditions met (price above 50-day, price above 200-day, 50-day above 200-day, 200-day rising), scaled to 100.</li>
       <li><b>Industry (15%):</b> the industry's RS 1Y. A neutral 50 is used if the industry is not ranked.</li>
     </ul>
     <p>The score is a ranking aid, not a prediction. The scorecard tests whether it works.</p>
 
-    <h3>7. Market regime</h3>
-    <p>Each day the eligible stocks are checked against the share above the 200-day average, the share within 20% of the 3-month high, and the advance/decline ratio over 1 week.</p>
+    <h3>8. Market regime</h3>
     <ul>
       <li><b>Broad uptrend:</b> at least 60% above the 200-day average, at least 40% near 3-month highs, and advance/decline of 1.2 or more.</li>
       <li><b>Narrowing:</b> at least 50% above the 200-day average, but fewer than 30% near 3-month highs.</li>
@@ -283,44 +295,34 @@
       <li><b>Mixed:</b> none of the above.</li>
     </ul>
 
-    <h3>8. Narrow range and inside day</h3>
+    <h3>9. Narrow range, inside day and tightening</h3>
     <ul>
-      <li><b>NR4:</b> today's high-to-low range is the smallest of the last 4 sessions, including today.</li>
-      <li><b>NR7:</b> the same test over 7 sessions.</li>
+      <li><b>NR4 / NR7:</b> today's high-to-low range is the smallest of the last 4 or 7 sessions, including today.</li>
       <li><b>Inside day:</b> today's high is below yesterday's high and today's low is above yesterday's low.</li>
+      <li><b>Tightening:</b> the 14-day average true range as a % of price is below 75% of its level 3 months ago.</li>
     </ul>
-    <p>Narrow ranges show volatility compression. They often come before a larger move, in either direction, so they are a warning to watch, not a signal to buy.</p>
+    <p>These show volatility compression. They often come before a larger move, in either direction, so they are a warning to watch, not a buy signal.</p>
 
-    <h3>9. Volatility and volume</h3>
-    <p><code>ATR % = average true range over 14 days ÷ price × 100</code>. "Tightening" means ATR % is below 75% of its level 3 months ago.</p>
-    <p><code>Up/down volume = volume on up days ÷ volume on down days, over 50 sessions</code>. 1.2 or more is "Accumulating".</p>
-    <p><code>Volume ratio = 5-day average volume ÷ 50-day average volume</code>.</p>
-
-    <h3>10. Extended</h3>
-    <p>"Extended" means the price is more than 25% above its 50-day average. Late entries carry more risk.</p>
+    <h3>10. Volume and extension</h3>
+    <p><code>Up/down volume = volume on up days ÷ volume on down days, over 50 sessions</code>. 1.2 or more is "Accumulating". <code>Volume ratio = 5-day average volume ÷ 50-day average volume</code>. "Extended" means the price is more than 25% above its 50-day average.</p>
 
     <h3>11. Results dates</h3>
     <p>The next results date comes from a free, unofficial source, so it may be missing or wrong. "Soon" means within 7 days. Confirm the date on the company's announcement or the NSE site before trading.</p>
 
-    <h3>12. Sector and industry strength</h3>
-    <p>Each group's return is the <b>median</b> of its eligible stocks' returns. Groups need at least 4 eligible stocks. Group RS 3M and RS 1Y are the percentile ranks of the group's median return among groups of the same level. "Median stock RS" is the middle RS rating of the group's stocks.</p>
-
-    <h3>13. Relative strength tab</h3>
+    <h3>12. Relative strength tab</h3>
     <p>Each week, the last trading day of that week ranks every group on RS 1Y (rank 1 is strongest). Change = rank then − rank now, so a positive change means the group moved up.</p>
 
-    <h3>14. Screens</h3>
-    <p>Select several screens and the table shows only stocks that meet all of them. The main rules:</p>
+    <h3>13. Screens</h3>
     <ul>
       <li><b>Stage 2:</b> price above ₹20; market cap above ₹200 crore; price above the 50-day average; 50-day above 150-day, and 150-day above 200-day; 200-day rising; within 20% of the 52-week high; at least 30% above the 52-week low; RS 1Y above 80; average value at least ₹7 crore.</li>
       <li><b>20% in 1 month:</b> price above ₹5; 1-month return above 20%; price above the 200-day average; average value at least ₹5 crore; volume ratio at least 1.5.</li>
       <li><b>Swing setup:</b> price above the 50-day and 200-day averages; 50-day above 200-day; 200-day rising; within 15% of the 52-week high; RS 3M of 80 or more.</li>
     </ul>
 
-    <h3>15. Copy to your watchlist and charts</h3>
-    <p>Tick stocks, then click "Copy for TradingView" or "Copy for Dhan". TradingView gets a comma-separated list such as <code>NSE:HSCL,NSE:ABC</code>, and Dhan gets one symbol per line. Clicking a symbol opens its TradingView chart.</p>
-    <p><b>TradingView import:</b> paste into Notepad or Notes and save as <code>watchlist.txt</code>. In TradingView, open the Watchlist panel, choose Import list from its menu, and select the file.</p>
+    <h3>14. Copy to your watchlist and charts</h3>
+    <p>Tick stocks, then click "Copy for TradingView" or "Copy for Dhan". TradingView receives a comma-separated list such as <code>NSE:HSCL,NSE:ABC</code>. Dhan receives one symbol per line. Clicking a symbol opens its TradingView chart.</p>
 
-    <h3>16. Scorecard</h3>
+    <h3>15. Scorecard</h3>
     <p>Each night the top 20 setup scores are recorded. After 21 trading days, each pick's return is compared with the median 21-day return of all stocks in your list on the same day. "Excess" = pick return − benchmark. Samples under 30 picks are too small to draw conclusions.</p>
 
     <h3>Limits to keep in mind</h3>
@@ -360,16 +362,15 @@ const REGIME_TEXT = {
 
 // ---------- State ----------
 let groupRows = [], stockRows = [], stockBySym = {};
-let sectorsRS = [], industriesRS = [];
+let sectorsRS = [], industriesRS = [], rsIdx = { Sector: {}, Industry: {} };
 let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [];
 let marketRows = [], picksRows = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
-const TBL = {};     // table id -> {key, dir, cols, rows, row}
-const TIP = {};     // "tableid|colkey" -> column definition (for hover help)
-const VIS = {};     // table id -> symbols currently shown
-let flowSel = null, rsSel = null;
-let popKey = null;
+const TBL = {};
+const TIP = {};
+const VIS = {};
+let flowSel = null, rsSel = null, popKey = null;
 
 // ---------- Helpers ----------
 function num(v) {
@@ -448,7 +449,6 @@ async function loadCSV(file) {
 function showMissing(id, message) {
   document.getElementById(id).innerHTML = `<p class="note">${esc(message)}</p>`;
 }
-
 function showTab(name) {
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("show", p.id === name));
   const map = { flow: "tabFlow", rs: "tabRS", stocks: "tabStocks", score: "tabScore", rotation: "tabRot", how: "tabHow" };
@@ -466,8 +466,13 @@ function membersOf(level, key) {
     .sort((a, b) => (num(b["Setup Score"]) || 0) - (num(a["Setup Score"]) || 0));
 }
 
+// Median RS for a group row (from sectors_rs.csv or industries_rs.csv)
+function rsFor(r) {
+  const row = rsIdx[r.Level] ? (rsIdx[r.Level][r.Key] || {}) : {};
+  return { m3: num(row["Median Stock RS 3M"]), m1: num(row["Median Stock RS 1Y"]) };
+}
+
 // ---------- Sortable tables ----------
-// Each table has a box element with id "<tid>Box". Columns: {k, h, help, n (numeric), d (first sort direction), a (align), v (sort value), c (cell html)}
 function drawTable(tid, cols, rows, opts) {
   const st = TBL[tid] || (TBL[tid] = { key: opts.key, dir: opts.dir || -1 });
   if (opts.row) st.row = opts.row;
@@ -528,7 +533,7 @@ function redrawAll() {
   updatePickCounts();
 }
 
-// ---------- Ticking and copying stocks ----------
+// ---------- Ticking and copying ----------
 function togglePick(sym, on) {
   if (on) picked.add(sym); else picked.delete(sym);
   updatePickCounts();
@@ -620,7 +625,8 @@ function stockPop(sym) {
   if (!r) return "";
   const secRow = sectorsRS.find(x => x.Sector === r.Sector) || {};
   const indRow = industriesRS.find(x => x["Industry Key"] === r.Sector + " | " + r.Industry) || {};
-  const line = (label, a, b, suffix) => `<tr><td class="l">${label}</td><td>${fmtN(a, 0)}${suffix || ""}</td><td>${fmtN(b, 0)}${suffix || ""}</td></tr>`;
+  const line = (label, a, b, suffix) =>
+    `<tr><td class="l">${label}</td><td>${fmtN(a, 0)}${suffix || ""}</td><td>${fmtN(b, 0)}${suffix || ""}</td></tr>`;
   return `
     <div class="ptitle">${esc(sym)}${r["Company Name"] ? " · " + esc(r["Company Name"]) : ""}</div>
     <div class="pline">Price ₹${fmtIN(r.Price, 2)} · Setup score ${fmtN(r["Setup Score"], 0)} · 1M ${pct(r["1M %"])}</div>
@@ -659,6 +665,119 @@ document.addEventListener("mouseout", e => {
   if (e.relatedTarget && el.contains(e.relatedTarget)) return;
   hidePop();
 });
+
+// ---------- Find a stock ----------
+function findMatches(q) {
+  const t = q.trim().toLowerCase();
+  if (!t) return [];
+  const exact = stockRows.find(r => String(r.Symbol).toLowerCase() === t);
+  if (exact) return [exact];
+  return stockRows
+    .filter(r => String(r.Symbol).toLowerCase().includes(t) ||
+      String(r["Company Name"]).toLowerCase().includes(t))
+    .slice(0, 8);
+}
+
+function onFind() {
+  const q = document.getElementById("findBox").value;
+  const out = document.getElementById("findOut");
+  if (!q.trim()) { out.innerHTML = ""; return; }
+  const matches = findMatches(q);
+  if (!matches.length) {
+    out.innerHTML = '<p class="note">No stock matches that symbol or name.</p>';
+    return;
+  }
+  if (matches.length === 1) { showFind(matches[0].Symbol); return; }
+  out.innerHTML = '<div class="note">Matches (click one):</div>' +
+    matches.map(r => `<button class="btn ghost" style="margin:3px" data-find="${esc(r.Symbol)}">${esc(r.Symbol)} · ${esc(r["Company Name"])}</button>`).join("");
+}
+
+function showFind(sym) {
+  const r = stockBySym[sym];
+  const out = document.getElementById("findOut");
+  if (!r) { out.innerHTML = ""; return; }
+  document.getElementById("findBox").value = r.Symbol;
+
+  const indKey = r.Sector + " | " + r.Industry;
+  const gSec = groupRows.find(x => x.Date === latestDate && x.Level === "Sector" && x.Key === r.Sector);
+  const gInd = groupRows.find(x => x.Date === latestDate && x.Level === "Industry" && x.Key === indKey);
+  const rSec = rsIdx.Sector[r.Sector] || {};
+  const rInd = rsIdx.Industry[indKey] || {};
+
+  const G = (g, col, kind) => {
+    const n = g ? num(g[col]) : null;
+    if (n === null) return "–";
+    if (kind === "ret") return pctCell(n);
+    if (kind === "share") return n.toFixed(0) + "%";
+    return n.toFixed(0);
+  };
+  const compare = [
+    ["Median 1 day return", G(gSec, "Median 1D %", "ret"), G(gInd, "Median 1D %", "ret")],
+    ["Median 1 week return", G(gSec, "Median 1W %", "ret"), G(gInd, "Median 1W %", "ret")],
+    ["Median 1 month return", G(gSec, "Median 1M %", "ret"), G(gInd, "Median 1M %", "ret")],
+    ["Median 3 months return", G(gSec, "Median 3M %", "ret"), G(gInd, "Median 3M %", "ret")],
+    ["Above 20-day average", G(gSec, "% Above 20 DMA", "share"), G(gInd, "% Above 20 DMA", "share")],
+    ["Above 50-day average", G(gSec, "% Above 50 DMA", "share"), G(gInd, "% Above 50 DMA", "share")],
+    ["Within 20% of 52W high", G(gSec, "% Within 20% of High", "share"), G(gInd, "% Within 20% of High", "share")],
+    ["Within 20% of 3M high", G(gSec, "% Within 20% of 3M High", "share"), G(gInd, "% Within 20% of 3M High", "share")],
+    ["Median stock RS 3M", G(rSec, "Median Stock RS 3M"), G(rInd, "Median Stock RS 3M")],
+    ["Median stock RS 1Y", G(rSec, "Median Stock RS 1Y"), G(rInd, "Median Stock RS 1Y")],
+    ["Group RS 3M", G(rSec, "RS 3M"), G(rInd, "RS 3M")],
+    ["Group RS 1Y", G(rSec, "RS 1Y"), G(rInd, "RS 1Y")]
+  ].map(([l, a, b]) => `<tr><td class="l">${l}</td><td>${a}</td><td>${b}</td></tr>`).join("");
+
+  out.innerHTML = `
+    <div class="findcard">
+      <h2>${esc(r.Symbol)} <span class="sub">${esc(r["Company Name"])}</span></h2>
+      <div style="margin:6px 0">
+        <span class="chip">Price: <b>₹${fmtIN(r.Price, 2)}</b></span>
+        <span class="chip">1D: <b class="${colorClass(r["1D %"])}">${pct(r["1D %"])}</b></span>
+        <span class="chip">1W: <b class="${colorClass(r["1W %"])}">${pct(r["1W %"])}</b></span>
+        <span class="chip">1M: <b class="${colorClass(r["1M %"])}">${pct(r["1M %"])}</b></span>
+        <span class="chip">3M: <b class="${colorClass(r["3M %"])}">${pct(r["3M %"])}</b></span>
+        <span class="chip">RS 3M: <b>${fmtN(r["RS 3M"], 0)}</b></span>
+        <span class="chip">RS 1Y: <b>${fmtN(r["RS 1Y"], 0)}</b></span>
+        <span class="chip">Setup score: <b>${fmtN(r["Setup Score"], 0)}</b></span>
+        <span class="chip">From 52W high: <b class="${colorClass(r["% From 52W High"])}">${pct(r["% From 52W High"])}</b></span>
+        <span class="chip">From 3M high: <b class="${colorClass(r["% From 3M High"])}">${pct(r["% From 3M High"])}</b></span>
+      </div>
+      <div class="twocol">
+        <div>
+          <h3 class="sec">Four-tier classification</h3>
+          <table>
+            <tbody>
+              <tr><td class="l">Macro-economic sector</td><td class="l">${esc(r["Macro-Economic Sector"])}</td></tr>
+              <tr><td class="l">Sector</td><td class="l">${esc(r.Sector)}</td></tr>
+              <tr><td class="l">Industry</td><td class="l">${esc(r.Industry)}</td></tr>
+              <tr><td class="l">Basic industry</td><td class="l">${esc(r["Basic Industry"])}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 class="sec">How its group is doing</h3>
+          <div class="wrap" style="max-height:none"><table>
+            <thead><tr><th class="l"></th><th>Sector</th><th>Industry</th></tr></thead>
+            <tbody>${compare}</tbody>
+          </table></div>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <button class="btn ghost" id="findGoSec">Open sector in table</button>
+        <button class="btn ghost" id="findGoInd">Open industry in table</button>
+      </div>
+    </div>`;
+
+  document.getElementById("findGoSec").onclick = () => openGroupFromFind("Sector", r.Sector);
+  document.getElementById("findGoInd").onclick = () => openGroupFromFind("Industry", indKey);
+}
+
+function openGroupFromFind(level, key) {
+  document.getElementById("level").value = level;
+  document.getElementById("flowSearch").value = "";
+  flowSel = { level, key };
+  renderFlow();
+  document.getElementById("flowDrill").scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 // ---------- Market regime banner ----------
 function renderRegime() {
@@ -747,7 +866,7 @@ function renderAD() {
     </div>`;
 }
 
-// ---------- Stock columns (used by stock tables and drills) ----------
+// ---------- Stock columns ----------
 const yesCol = (k, h, field, help, core) => ({
   k, h, help, core: !!core, n: true, d: -1, a: "c",
   v: r => (r[field] === "Yes" ? 1 : 0),
@@ -774,7 +893,7 @@ const SC = [
     v: r => r.Symbol,
     c: r => `<span data-sym="${esc(r.Symbol)}"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></span>` },
   { k: "score", h: "Setup score", core: true, n: true, d: -1,
-    help: "Combined score from 0 to 100: relative strength (50%), nearness to the 52-week and 3-month highs (20%), trend (15%) and industry strength (15%). A ranking aid, not a prediction. See How it works.",
+    help: "Combined score from 0 to 100: relative strength (50%), nearness to the 52-week and 3-month highs (20%), trend (15%) and industry strength (15%). A ranking aid, not a prediction.",
     v: r => num(r["Setup Score"]),
     c: r => {
       const n = num(r["Setup Score"]);
@@ -788,26 +907,26 @@ const SC = [
   retCol("m1", "1M %", "1M %", "Price change over 21 trading days.", true),
   retCol("m3", "3M %", "3M %", "Price change over 63 trading days.", true),
   retCol("fh52", "% From 52W High", "% From 52W High", "How far the price is below its 52-week high. 0% means it is at the high.", true),
-  retCol("fh3", "% From 3M High", "% From 3M High", "How far the price is below its 3-month high (highest high of the last 63 sessions). 0% means it is at the high.", true),
+  retCol("fh3", "% From 3M High", "% From 3M High", "How far the price is below its 3-month high. 0% means it is at the high.", true),
   yesCol("n52", "Within 20% (52W)", "Within 20% of High", "Yes if the stock is within 20% of its 52-week high."),
   yesCol("n3", "Within 20% (3M)", "Within 20% of 3M High", "Yes if the stock is within 20% of its 3-month high."),
-  numCol("dsh", "Days Since 3M High", "Days Since 3M High", 0, "Trading days since the 3-month high was made. 0 means today. Low numbers mean the stock is recently at its high."),
+  numCol("dsh", "Days Since 3M High", "Days Since 3M High", 0, "Trading days since the 3-month high was made. 0 means today."),
   yesCol("nh5", "New High (5D)", "New 52W High (5D)", "Yes if the stock made a new 52-week high in one of the last 5 sessions."),
-  numCol("ptop", "Top RS Days (of 21)", "Days Top RS (21D)", 0, "Number of the last 21 sessions in which RS 1Y was 80 or more. High numbers mean the strength has lasted, not just spiked.", true),
+  numCol("ptop", "Top RS Days (of 21)", "Days Top RS (21D)", 0, "Number of the last 21 sessions in which RS 1Y was 80 or more. High numbers mean the strength has lasted.", true),
   numCol("s2d", "Stage 2 Days (of 21)", "Days Stage 2 (21D)", 0, "Number of the last 21 sessions the stock met every Stage 2 rule."),
   retCol("ma20", "% Above 20 DMA", "% Above 20 DMA", "How far the price is above (+) or below (−) its 20-day average."),
   retCol("ma50", "% Above 50 DMA", "% Above 50 DMA", "How far the price is above (+) or below (−) its 50-day average. Above 25% is flagged Extended."),
   yesCol("nr4", "NR4", "NR4", "NR4 (narrow range 4): today's high-to-low range is the smallest of the last 4 sessions, including today. Narrow ranges show volatility compression and often come before a larger move.", true),
   yesCol("nr7", "NR7", "NR7", "NR7 (narrow range 7): today's high-to-low range is the smallest of the last 7 sessions, including today. A stronger version of NR4.", true),
-  yesCol("ins", "Inside Day", "Inside Day", "Today's high is below yesterday's high and today's low is above yesterday's low. The session trades entirely inside the previous session's range.", true),
+  yesCol("ins", "Inside Day", "Inside Day", "Inside day: today's high is below yesterday's high and today's low is above yesterday's low. The session trades entirely inside the previous session's range.", true),
   yesCol("tight", "Tightening", "Tightening", "Tightening: the 14-day average true range (ATR) as a % of price is below 75% of its level 3 months ago. Daily swings are shrinking.", true),
-  yesCol("acc", "Accumulating", "Accumulating", "Accumulating: volume on up days divided by volume on down days, over the last 50 sessions, is 1.2 or more. Buying has been heavier than selling.", true),
-  yesCol("ext", "Extended", "Extended", "Extended: the price is more than 25% above its 50-day average. Strong stocks often pull back from this level, so a late entry carries more risk.", true),
+  yesCol("acc", "Accumulating", "Accumulating", "Accumulating: volume on up days divided by volume on down days, over 50 sessions, is 1.2 or more.", true),
+  yesCol("ext", "Extended", "Extended", "Extended: the price is more than 25% above its 50-day average. Late entries carry more pullback risk.", true),
   numCol("vr", "Volume Ratio", "Volume Ratio 5D/50D", 2, "5-day average volume divided by 50-day average volume. 1.5 or more means heavy recent trading."),
-  numCol("updn", "Up/Down Volume", "Up/Down Vol (50D)", 2, "Total volume on up days divided by total volume on down days over the last 50 sessions. Above 1.2 suggests accumulation."),
+  numCol("updn", "Up/Down Volume", "Up/Down Vol (50D)", 2, "Volume on up days divided by volume on down days over the last 50 sessions. Above 1.2 suggests accumulation."),
   numCol("atr", "ATR % (14D)", "ATR % (14D)", 1, "Average true range over 14 sessions as a % of price. Higher means more volatile."),
   numCol("atr3", "ATR % 3M Ago", "ATR % 3M Ago", 1, "The same ATR % measured 3 months ago. Compare with the current value to see whether volatility is shrinking."),
-  numCol("val", "Avg Value (Cr)", "Avg Value (Cr, 20D)", 1, "Average daily traded value over 20 sessions, in rupees crore. Eligibility for rankings needs at least ₹7 crore."),
+  numCol("val", "Avg Value (Cr)", "Avg Value (Cr, 20D)", 1, "Average daily traded value over 20 sessions, in rupees crore."),
   numCol("mcap", "Market Cap (Cr)", "Market Cap (Cr)", 0, "Approximate market value in rupees crore, from share count × price."),
   { k: "s2", h: "Stage 2", core: true, n: true, d: -1, a: "c",
     help: "<b>All of these must be true:</b><ul><li>Price above ₹20</li><li>Market cap above ₹200 crore</li><li>Price above the 50-day average</li><li>50-day above 150-day, and 150-day above 200-day</li><li>200-day average rising over the last month</li><li>Within 20% of the 52-week high</li><li>At least 30% above the 52-week low</li><li>RS 1Y above 80</li><li>Average value at least ₹7 crore</li></ul>",
@@ -829,7 +948,6 @@ const SC = [
 const SC_BY_KEY = Object.fromEntries(SC.map(c => [c.k, c]));
 const stockCols = view => SC.filter(c => view === "all" || c.core);
 
-// Flags shown in the best-setups table
 function flagList(r) {
   const f = [];
   if (r["Extended"] === "Yes") f.push(["Extended", "warn"]);
@@ -846,7 +964,7 @@ const flagsText = r => flagList(r).map(x => x[0]).join(" ");
 const flagsHtml = r => flagList(r).map(([t, c]) => `<span class="pill ${c}">${t}</span>`).join(" ");
 const FLAGS_COL = {
   k: "flags", h: "Flags", n: false,
-  help: "Warnings and confirmations for this stock: Extended (late entry risk), Accumulating, Tightening, NR4, NR7, Inside day, new high in 5 days, and results soon.",
+  help: "Warnings and confirmations: Extended (late entry risk), Accumulating, Tightening, NR4, NR7, Inside day, new high in 5 days, and results soon.",
   v: r => flagsText(r),
   c: r => flagsHtml(r)
 };
@@ -861,17 +979,23 @@ const FL_COLS = [
     help: "Number of eligible stocks in the group.",
     v: r => num(r.Stocks), c: r => fmtN(r.Stocks, 0) },
   { k: "g1d", h: "1 day", n: true, d: -1,
-    help: "<b>Median 1-day return</b> of the group's eligible stocks: today's close compared with the previous close. The median is the middle stock, so a few extreme moves do not distort it.",
+    help: "Median 1-day return of the group's eligible stocks: today's close compared with the previous close. The median is the middle stock, so a few extreme moves do not distort it.",
     v: r => num(r["Median 1D %"]), c: r => pctCell(r["Median 1D %"]) },
   { k: "g1w", h: "1 week", n: true, d: -1,
-    help: "<b>Median 1-week return</b>: close today compared with the close 5 trading days ago.",
+    help: "Median 1-week return: close today compared with the close 5 trading days ago.",
     v: r => num(r["Median 1W %"]), c: r => pctCell(r["Median 1W %"]) },
   { k: "g1m", h: "1 month", n: true, d: -1,
-    help: "<b>Median 1-month return</b>: close today compared with the close 21 trading days ago.",
+    help: "Median 1-month return: close today compared with the close 21 trading days ago.",
     v: r => num(r["Median 1M %"]), c: r => pctCell(r["Median 1M %"]) },
   { k: "g3m", h: "3 months", n: true, d: -1,
-    help: "<b>Median 3-month return</b>: close today compared with the close 63 trading days ago.",
+    help: "Median 3-month return: close today compared with the close 63 trading days ago.",
     v: r => num(r["Median 3M %"]), c: r => pctCell(r["Median 3M %"]) },
+  { k: "rs3", h: "Median RS 3M", n: true, d: -1,
+    help: "Middle RS 3M rating (1 to 99) of the group's eligible stocks. Above 80 means most of its stocks are in the top 20% on 3 months.",
+    v: r => rsFor(r).m3, c: r => fmtN(rsFor(r).m3, 0) },
+  { k: "rs1", h: "Median RS 1Y", n: true, d: -1,
+    help: "Middle RS 1Y rating (1 to 99) of the group's eligible stocks. Above 80 means most of its stocks are in the top 20% over the year.",
+    v: r => rsFor(r).m1, c: r => fmtN(rsFor(r).m1, 0) },
   { k: "ga20", h: "Above 20 DMA", n: true, d: -1,
     help: "Share of the group's eligible stocks closing above their 20-day average. High values mean short-term strength is broad.",
     v: r => num(r["% Above 20 DMA"]), c: r => pctPlain(r["% Above 20 DMA"]) },
@@ -882,7 +1006,7 @@ const FL_COLS = [
     help: "Share of the group's eligible stocks within 20% of their 52-week high.",
     v: r => num(r["% Within 20% of High"]), c: r => pctPlain(r["% Within 20% of High"]) },
   { k: "gn3", h: "Near 3M High", n: true, d: -1,
-    help: "Share of the group's eligible stocks within 20% of their 3-month high. This reacts faster than the 52-week measure.",
+    help: "Share of the group's eligible stocks within 20% of their 3-month high.",
     v: r => num(r["% Within 20% of 3M High"]), c: r => pctPlain(r["% Within 20% of 3M High"]) }
 ];
 
@@ -915,8 +1039,7 @@ function renderFlowDrill() {
     return;
   }
   const members = membersOf(flowSel.level, flowSel.key);
-  const rs = (flowSel.level === "Sector" ? sectorsRS : industriesRS)
-    .find(r => (flowSel.level === "Sector" ? r.Sector : r["Industry Key"]) === flowSel.key) || {};
+  const rs = rsFor(g);
   panel.style.display = "block";
   panel.innerHTML = `
     <h2>${esc(g.Group)}</h2>
@@ -927,8 +1050,8 @@ function renderFlowDrill() {
       <span class="chip">Above 50 DMA: <b>${pctPlain(g["% Above 50 DMA"])}</b></span>
       <span class="chip">Near 52W high: <b>${pctPlain(g["% Within 20% of High"])}</b></span>
       <span class="chip">Near 3M high: <b>${pctPlain(g["% Within 20% of 3M High"])}</b></span>
-      <span class="chip">Median stock RS 3M: <b>${fmtN(rs["Median Stock RS 3M"], 0)}</b></span>
-      <span class="chip">Median stock RS 1Y: <b>${fmtN(rs["Median Stock RS 1Y"], 0)}</b></span>
+      <span class="chip">Median RS 3M: <b>${fmtN(rs.m3, 0)}</b></span>
+      <span class="chip">Median RS 1Y: <b>${fmtN(rs.m1, 0)}</b></span>
     </div>
     <h3 class="sec">Stocks in this group (eligible, highest setup score first)</h3>
     <div class="wrap" id="dflowBox"></div>
@@ -937,7 +1060,7 @@ function renderFlowDrill() {
   drawTable("dflow", stockCols("core"), members, { key: "score", dir: -1 });
 }
 
-// ---------- Relative strength (weekly ranks and median RS, one table) ----------
+// ---------- Relative strength ----------
 function weeklyData(level) {
   const rows = level === "Sector" ? weeklySectors : weeklyIndustries;
   const keyOf = r => (level === "Sector" ? r.Sector : r["Industry Key"]);
@@ -990,24 +1113,6 @@ function improverCard(title, list, level, lookback) {
   </div>`;
 }
 
-function rsRowsFor(level, lookback) {
-  const data = weeklyData(level);
-  const src = level === "Sector" ? sectorsRS : industriesRS;
-  const by = {};
-  src.forEach(r => { by[level === "Sector" ? r.Sector : r["Industry Key"]] = r; });
-  const rows = data.groups.map(g => {
-    const s = by[g.key] || {};
-    const imp = improvement(g, data.weeks, lookback);
-    return {
-      key: g.key, name: g.name, sector: g.sector, stocks: g.stocks, ranks: g.ranks,
-      chg: imp ? imp.change : null,
-      mrs3: num(s["Median Stock RS 3M"]), mrs1: num(s["Median Stock RS 1Y"]),
-      grs3: num(s["RS 3M"]), grs1: num(s["RS 1Y"])
-    };
-  });
-  return { weeks: data.weeks, rows };
-}
-
 function populateRsGroups() {
   const level = document.getElementById("wLevel").value;
   const src = level === "Sector" ? sectorsRS : industriesRS;
@@ -1045,9 +1150,9 @@ function pickRsRow(el) {
 function renderRS() {
   const level = document.getElementById("wLevel").value;
   const lookback = Number(document.getElementById("wLookback").value);
-  const hasWeeks = weeklyData("Sector").weeks.length >= 2;
+  const data = weeklyData(level);
 
-  if (!hasWeeks) {
+  if (data.weeks.length < 2) {
     document.getElementById("improvers").innerHTML =
       '<p class="note">Not enough weekly history yet. The first nightly run after the update creates 5 weeks.</p>';
     document.getElementById("rsTBox").innerHTML = "";
@@ -1057,7 +1162,20 @@ function renderRS() {
       improverCard("Top 3 sectors", topImprovers("Sector", lookback), "Sector", lookback) +
       improverCard("Top 3 industries", topImprovers("Industry", lookback), "Industry", lookback);
 
-    const data = rsRowsFor(level, lookback);
+    const src = level === "Sector" ? sectorsRS : industriesRS;
+    const by = {};
+    src.forEach(r => { by[level === "Sector" ? r.Sector : r["Industry Key"]] = r; });
+    const rows = data.groups.map(g => {
+      const s = by[g.key] || {};
+      const imp = improvement(g, data.weeks, lookback);
+      return {
+        key: g.key, name: g.name, sector: g.sector, stocks: g.stocks, ranks: g.ranks,
+        chg: imp ? imp.change : null,
+        mrs3: num(s["Median Stock RS 3M"]), mrs1: num(s["Median Stock RS 1Y"]),
+        grs3: num(s["RS 3M"]), grs1: num(s["RS 1Y"])
+      };
+    });
+
     const cols = [
       { k: "rg", h: "Group", n: false,
         help: "Sector or industry name. For industries, the sector is shown underneath. Click a row to see its stocks.",
@@ -1073,29 +1191,29 @@ function renderRS() {
         c: r => (r.ranks[w] == null ? "–" : r.ranks[w])
       })),
       { k: "rc", h: `Change (${lookback} wk)`, n: true, d: -1,
-        help: `Rank ${lookback} week${lookback > 1 ? "s" : ""} ago minus the rank now. A positive number means the group has moved up, so bigger is more improvement.`,
+        help: `Rank ${lookback} week${lookback > 1 ? "s" : ""} ago minus the rank now. A positive number means the group has moved up.`,
         v: r => r.chg,
         c: r => (r.chg == null ? "–" : `<span class="${r.chg > 0 ? "pos" : (r.chg < 0 ? "neg" : "")}">${r.chg > 0 ? "+" : ""}${r.chg}</span>`) },
       { k: "rm3", h: "Median Stock RS 3M", n: true, d: -1,
-        help: "Middle RS 3M rating of the group's eligible stocks, on the 1 to 99 scale. Above 80 means most of its stocks are in the top 20% on 3 months.",
+        help: "Middle RS 3M rating of the group's eligible stocks (1 to 99). Above 80 means most of its stocks are in the top 20% on 3 months.",
         v: r => r.mrs3, c: r => fmtN(r.mrs3, 0) },
       { k: "rm1", h: "Median Stock RS 1Y", n: true, d: -1,
-        help: "Middle RS 1Y rating of the group's eligible stocks, on the 1 to 99 scale. Above 80 means most of its stocks are in the top 20% over the year.",
+        help: "Middle RS 1Y rating of the group's eligible stocks (1 to 99). Above 80 means most of its stocks are in the top 20% over the year.",
         v: r => r.mrs1, c: r => fmtN(r.mrs1, 0) },
       { k: "rg3", h: "Group RS 3M", n: true, d: -1,
-        help: "How the group's median 3-month return ranks among all groups at this level, on the 1 to 99 scale.",
+        help: "How the group's median 3-month return ranks among all groups at this level (1 to 99).",
         v: r => r.grs3, c: r => fmtN(r.grs3, 0) },
       { k: "rg1", h: "Group RS 1Y", n: true, d: -1,
         help: "Weighted group rating over 3, 6, 9 and 12 months (40/20/20/20) among all groups at this level.",
         v: r => r.grs1, c: r => fmtN(r.grs1, 0) }
     ];
     const st = TBL.rsT || { key: "rg1", dir: -1 };
-    drawTable("rsT", cols, data.rows, {
+    drawTable("rsT", cols, rows, {
       key: st.key, dir: st.dir,
       row: r => ` class="pick${rsSel && rsSel.key === r.key && rsSel.level === level ? " selrow" : ""}" data-key="${esc(r.key)}" data-level="${level}" onclick="pickRsRow(this)"`
     });
     document.getElementById("rsNote").textContent =
-      `${data.rows.length} ${level.toLowerCase()}s ranked each week. Click a column heading to sort. Click a row to see its stocks below.`;
+      `${rows.length} ${level.toLowerCase()}s ranked each week. Click a column heading to sort. Click a row to see its stocks below.`;
   }
   renderRsDrill();
 }
@@ -1388,7 +1506,7 @@ function renderRotation() {
 // ---------- Start ----------
 async function init() {
   try { groupRows = await loadCSV("group_performance.csv"); } catch (e) { showMissing("flowTBox", e.message); }
-  try { stockRows = await loadCSV("stocks_rs.csv"); } catch (e) { showMissing("stkTBox", e.message); }
+  try { stockRows = await loadCSV("stocks_rs.csv"); } catch (e) { showMissing("stkBox", e.message); }
   try { sectorsRS = await loadCSV("sectors_rs.csv"); } catch (e) { sectorsRS = []; }
   try { industriesRS = await loadCSV("industries_rs.csv"); } catch (e) { industriesRS = []; }
   try { histSectors = await loadCSV("history_sectors.csv"); } catch (e) { histSectors = []; }
@@ -1401,17 +1519,29 @@ async function init() {
   stockBySym = {};
   stockRows.forEach(r => { stockBySym[r.Symbol] = r; });
 
+  rsIdx = { Sector: {}, Industry: {} };
+  sectorsRS.forEach(r => { rsIdx.Sector[r.Sector] = r; });
+  industriesRS.forEach(r => { rsIdx.Industry[r["Industry Key"]] = r; });
+
+  const list = document.getElementById("findList");
+  list.innerHTML = stockRows.map(r => `<option value="${esc(r.Symbol)}">${esc(r["Company Name"])}</option>`).join("");
+
   latestDate = groupRows.reduce((m, r) => (r.Date > m ? r.Date : m), "");
   const dated = stockRows.find(r => r["Data as of"]);
   const asOf = latestDate || (dated ? dated["Data as of"] : "");
   document.getElementById("status").textContent = asOf ? "Data as of " + asOf : "No data loaded yet";
 
   document.getElementById("copyStk").innerHTML = copyBar("stk");
+  document.getElementById("findOut").addEventListener("click", e => {
+    const b = e.target.closest("[data-find]");
+    if (b) showFind(b.getAttribute("data-find"));
+  });
+
+  populateRsGroups();
   renderRegime();
   renderBreadth();
   renderAD();
   renderFlow();
-  populateRsGroups();
   renderRS();
   renderBest();
   renderCards();
