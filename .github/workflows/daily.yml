@@ -11,7 +11,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
     steps:
       - name: Get the files
         uses: actions/checkout@v4
@@ -26,6 +26,10 @@ jobs:
 
       - name: Run the update
         run: python update.py
+
+      - name: Run the breadth history
+        run: python breadth.py
+        continue-on-error: true
 
       - name: Save results back to GitHub
         run: |
