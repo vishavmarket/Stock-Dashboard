@@ -42,9 +42,8 @@ EXTENDED_PCT = 25            # more than this % above the 50-day average = Exten
 ACCUM_RATIO = 1.2            # up-volume / down-volume over 50 days at or above this
 TIGHT_RATIO = 0.75           # ATR now below this share of ATR 3 months ago = Tightening
 RESULTS_DAYS = 7             # results within this many days are flagged
-CIRCUIT_TOLERANCE_PCT = 0.15 # "at circuit" if the close is within this % of the limit
 
-# Market regime rules (percent of eligible stocks, and advance/decline ratio for 1 week)
+# Market regime rules
 REGIME_STRONG_ABOVE200 = 60
 REGIME_STRONG_NEAR3M = 40
 REGIME_STRONG_ADV = 1.2
@@ -66,7 +65,6 @@ PICK_DAYS = 21               # trading days each pick is judged over
 MARKET_INFO_LIMIT_SEC = 1800
 RESULTS_LOOKUP_LIMIT_SEC = 1200
 CHUNK = 100                  # stocks per download batch
-CIRCUIT_FILE = "circuits.csv"
 PICKS_FILE = "picks_log.csv"
 
 WEIGHTS = {"3M": 0.40, "6M": 0.20, "9M": 0.20, "12M": 0.20}   # RS 1Y formula
@@ -92,8 +90,9 @@ NEW_COLS = ["Setup Score", "% Above 50 DMA", "Extended", "Days Since 3M High",
             "New 52W High (5D)", "Days Top RS (21D)", "Days Stage 2 (21D)",
             "ATR % (14D)", "ATR % 3M Ago", "Tightening",
             "Up/Down Vol (50D)", "Accumulating",
-            "Price Band %", "Upper Circuit", "Lower Circuit", "At Circuit",
-            "Next Results", "Results Soon"]
+            "Next Results", "Results Soon",
+            "20 DMA", "% Above 20 DMA", "Above 20 DMA",
+            "NR4", "NR7", "Inside Day"]
 STOCK_COLS = BASE_STOCK_COLS + TREND_COLS + SCREEN_TREND_COLS + EXTRA_COLS + NEW_COLS
 
 SCREEN_COLS = ["Symbol", "Company Name", "Sector", "Industry", "Price",
@@ -115,7 +114,8 @@ INDUSTRY_COLS = ["Industry Key", "Sector", "Industry"] + GROUP_MID
 
 GROUP_PERF_COLS = (["Date", "Level", "Key", "Group", "Sector", "Industry", "Stocks"]
                    + [f"Median {p} %" for p in GROUP_RETURNS]
-                   + ["% Within 20% of High", "% Within 20% of 3M High"])
+                   + ["% Above 20 DMA", "% Above 50 DMA",
+                      "% Within 20% of High", "% Within 20% of 3M High"])
 
 
 def positive_number(value):
@@ -126,22 +126,6 @@ def positive_number(value):
     if np.isfinite(number) and number > 0:
         return number
     return None
-
-
-def load_circuits():
-    if not os.path.exists(CIRCUIT_FILE):
-        print("circuits.csv not found. Circuit columns will be blank.")
-        return {}
-    c = pd.read_csv(CIRCUIT_FILE, dtype=str)
-    c.columns = [x.strip() for x in c.columns]
-    bands = {}
-    for _, row in c.iterrows():
-        sym = str(row.get("Symbol", "")).strip().upper()
-        band = positive_number(str(row.get("Band %", "")).replace("%", "").strip())
-        if sym and sym != "NAN" and band:
-            bands[sym + ".NS"] = band
-    print(f"Circuit bands loaded for {len(bands)} stocks")
-    return bands
 
 
 def next_results_date(code):
@@ -182,7 +166,6 @@ meta["Symbol"] = meta["Symbol"].str.upper()
 meta = meta.drop_duplicates(subset="Symbol").reset_index(drop=True)
 meta["Yahoo Code"] = meta["Symbol"] + ".NS"
 codes = meta["Yahoo Code"].tolist()
-CIRCUIT = load_circuits()
 
 
 # ---------------------------------------------------------------------
@@ -320,6 +303,7 @@ def stock_row(code, df, as_of):
     low_52 = float(low.tail(252).min())
     value = float((close * volume).tail(VALUE_DAYS).mean())
 
+    sma20 = float(close.tail(20).mean()) if len(close) >= 20 else np.nan
     sma50 = float(close.tail(50).mean()) if len(close) >= 50 else np.nan
     sma150 = float(close.tail(150).mean()) if len(close) >= 150 else np.nan
     sma200 = float(close.tail(200).mean()) if len(close) >= 200 else np.nan
@@ -339,6 +323,16 @@ def stock_row(code, df, as_of):
     else:
         new_high_5d = "No"
 
+    # Narrow range (NR4 / NR7) and inside day
+    rng = high - low
+    today_rng = float(rng.iloc[-1])
+    nr4 = "Yes" if len(rng) >= 4 and today_rng <= float(rng.tail(4).min()) else "No"
+    nr7 = "Yes" if len(rng) >= 7 and today_rng <= float(rng.tail(7).min()) else "No"
+    inside = "No"
+    if len(high) >= 2:
+        if float(high.iloc[-1]) <= float(high.iloc[-2]) and float(low.iloc[-1]) >= float(low.iloc[-2]):
+            inside = "Yes"
+
     # ATR (14-day) as % of price, now and 3 months ago
     prev_close = close.shift(1)
     tr = pd.concat([high - low, (high - prev_close).abs(), (low - prev_close).abs()],
@@ -356,22 +350,6 @@ def stock_row(code, df, as_of):
     up_vol = float(vol_tail[chg > 0].sum())
     down_vol = float(vol_tail[chg < 0].sum())
     updown = up_vol / down_vol if down_vol > 0 else np.nan
-
-    # Circuit limits from circuits.csv, applied to the previous close
-    band = CIRCUIT.get(code, np.nan)
-    prev_price = float(close.iloc[-2]) if len(close) > 1 else np.nan
-    if pd.notna(band) and pd.notna(prev_price):
-        upper = prev_price * (1 + band / 100)
-        lower = prev_price * (1 - band / 100)
-        if price >= upper * (1 - CIRCUIT_TOLERANCE_PCT / 100):
-            at_circuit = "Upper"
-        elif price <= lower * (1 + CIRCUIT_TOLERANCE_PCT / 100):
-            at_circuit = "Lower"
-        else:
-            at_circuit = "No"
-    else:
-        upper = lower = np.nan
-        at_circuit = ""
 
     shares = SHARES.get(code)
     if shares:
@@ -393,9 +371,12 @@ def stock_row(code, df, as_of):
         "Fresh": (as_of - last_date).days <= 5,
         "52W Low": round(low_52, 2),
         "% Above 52W Low": round((price / low_52 - 1) * 100, 2),
+        "20 DMA": round(sma20, 2),
         "50 DMA": round(sma50, 2),
         "150 DMA": round(sma150, 2),
         "200 DMA": round(sma200, 2),
+        "% Above 20 DMA": round((price / sma20 - 1) * 100, 2) if pd.notna(sma20) else np.nan,
+        "Above 20 DMA": "Yes" if price > sma20 else "No",
         "% Above 50 DMA": round((price / sma50 - 1) * 100, 2) if pd.notna(sma50) else np.nan,
         "Above 50 DMA": "Yes" if price > sma50 else "No",
         "Above 200 DMA": "Yes" if price > sma200 else "No",
@@ -405,13 +386,12 @@ def stock_row(code, df, as_of):
         "Market Cap (Cr)": round(mcap_cr, 0),
         "Days Since 3M High": days_since_3m,
         "New 52W High (5D)": new_high_5d,
+        "NR4": nr4,
+        "NR7": nr7,
+        "Inside Day": inside,
         "ATR % (14D)": round(atr_now, 2),
         "ATR % 3M Ago": round(atr_past, 2),
         "Up/Down Vol (50D)": round(updown, 2),
-        "Price Band %": band,
-        "Upper Circuit": round(upper, 2),
-        "Lower Circuit": round(lower, 2),
-        "At Circuit": at_circuit,
     }
     for label, days in {**GROUP_RETURNS, **PERIODS}.items():
         if len(close) > days:
@@ -445,10 +425,10 @@ def build_stocks(as_of):
     t = meta.merge(pd.DataFrame(rows), on="Yahoo Code", how="left")
 
     numeric = (["Price", "52W High", "% From 52W High", "3M High", "% From 3M High",
-                "Avg Value (Cr, 20D)", "52W Low", "% Above 52W Low", "50 DMA",
-                "150 DMA", "200 DMA", "Volume Ratio 5D/50D", "Market Cap (Cr)",
-                "% Above 50 DMA", "Days Since 3M High", "ATR % (14D)", "ATR % 3M Ago",
-                "Up/Down Vol (50D)", "Price Band %", "Upper Circuit", "Lower Circuit"]
+                "Avg Value (Cr, 20D)", "52W Low", "% Above 52W Low", "20 DMA", "50 DMA",
+                "150 DMA", "200 DMA", "% Above 20 DMA", "% Above 50 DMA",
+                "Volume Ratio 5D/50D", "Market Cap (Cr)", "Days Since 3M High",
+                "ATR % (14D)", "ATR % 3M Ago", "Up/Down Vol (50D)"]
                + [f"{p} %" for p in GROUP_RETURNS]
                + [f"{p} %" for p in PERIOD_LABELS])
     for col in numeric:
@@ -559,10 +539,13 @@ def build_group_performance(t, ok, day):
     src = t[ok].copy()
     src["Near"] = (src["Within 20% of High"] == "Yes").astype(int)
     src["Near3"] = (src["Within 20% of 3M High"] == "Yes").astype(int)
+    src["A20"] = (src["Above 20 DMA"] == "Yes").astype(int)
+    src["A50"] = (src["Above 50 DMA"] == "Yes").astype(int)
     frames = []
     for level in ["Sector", "Industry"]:
         keys = ["Sector"] if level == "Sector" else ["Sector", "Industry"]
-        agg = {"Stocks": ("Symbol", "count"), "Near": ("Near", "sum"), "Near3": ("Near3", "sum")}
+        agg = {"Stocks": ("Symbol", "count"), "Near": ("Near", "sum"),
+               "Near3": ("Near3", "sum"), "A20": ("A20", "sum"), "A50": ("A50", "sum")}
         for p in GROUP_RETURNS:
             agg[f"Median {p} %"] = (f"{p} %", "median")
         g = src.groupby(keys).agg(**agg).reset_index()
@@ -578,6 +561,8 @@ def build_group_performance(t, ok, day):
         g["Date"] = day
         g["% Within 20% of High"] = g["Near"] / g["Stocks"] * 100
         g["% Within 20% of 3M High"] = g["Near3"] / g["Stocks"] * 100
+        g["% Above 20 DMA"] = g["A20"] / g["Stocks"] * 100
+        g["% Above 50 DMA"] = g["A50"] / g["Stocks"] * 100
         frames.append(g)
     out = pd.concat(frames, ignore_index=True)
     return out[GROUP_PERF_COLS]
@@ -789,7 +774,8 @@ pd.DataFrame({"Symbols with no price data": no_data.values}).to_csv("failed.csv"
 print("Eligible stocks:", int((latest_stocks["Passes Filters"] == "Yes").sum()))
 print("Setup score available:", int(latest_stocks["Setup Score"].notna().sum()))
 print("Top 20% RS stocks:", int((latest_stocks["Top 20% RS"] == "Yes").sum()))
-print("Stocks at circuit limit:", int(latest_stocks["At Circuit"].isin(["Upper", "Lower"]).sum()))
+print("NR4 today:", int((latest_stocks["NR4"] == "Yes").sum()))
+print("NR7 today:", int((latest_stocks["NR7"] == "Yes").sum()))
 print("Results within 7 days:", int((latest_stocks["Results Soon"] == "Yes").sum()))
 print("Market regime:", regime_hist[-1]["Regime"] if regime_hist else "n/a")
 print("Weeks of ranking saved:", len(weekly_dates))
