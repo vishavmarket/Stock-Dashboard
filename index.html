@@ -14,7 +14,7 @@
   header { padding: 16px 20px 0; }
   h1 { font-size: 22px; margin: 0 0 4px; }
   h2 { font-size: 18px; margin: 0 0 6px; }
-  h3.sec { font-size: 13px; color: #5a6058; text-transform: uppercase; letter-spacing: .05em; margin: 18px 0 6px; }
+  h3.sec { font-size: 13px; color: #5a6058; text-transform: uppercase; letter-spacing: .05em; margin: 16px 0 6px; }
   .sub { color: #6b7068; font-size: 13px; }
   nav { display: flex; gap: 8px; padding: 12px 20px; flex-wrap: wrap; align-items: center; }
   nav button { padding: 8px 14px; border: 1px solid #1f6b4f; border-radius: 6px; background: #fff; color: #1f6b4f; font-size: 14px; cursor: pointer; }
@@ -22,9 +22,9 @@
   .navright { margin-left: auto; display: flex; gap: 6px; align-items: center; }
   nav button.small { font-size: 12px; padding: 4px 9px; color: #6b7068; border-color: #cfd3c8; background: #fafaf6; }
   nav button.small.active { background: #6b7068; color: #fff; border-color: #6b7068; }
-  .controls { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 0 12px; align-items: center; }
-  select, input { padding: 7px 10px; border: 1px solid #cfd3c8; border-radius: 6px; background: #fff; font-size: 14px; max-width: 100%; }
-  .btn { padding: 7px 12px; border: 1px solid #1f6b4f; border-radius: 6px; background: #1f6b4f; color: #fff; font-size: 14px; cursor: pointer; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 0 10px; align-items: center; }
+  select, input { padding: 6px 9px; border: 1px solid #cfd3c8; border-radius: 6px; background: #fff; font-size: 13px; max-width: 100%; }
+  .btn { padding: 6px 11px; border: 1px solid #1f6b4f; border-radius: 6px; background: #1f6b4f; color: #fff; font-size: 13px; cursor: pointer; }
   .btn.ghost { background: #fff; color: #1f6b4f; }
   main { padding: 0 20px 20px; }
   .panel { display: none; }
@@ -33,26 +33,29 @@
   .rlabel { font-size: 20px; font-weight: bold; }
   .rtext { font-size: 14px; color: #2b3530; margin: 6px 0; line-height: 1.45; }
   .rstats { font-size: 13px; color: #4a544e; }
-  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
-  .stat { background: #fff; border: 1px solid #dfe3d8; border-radius: 8px; padding: 8px 12px; font-size: 13px; min-width: 150px; }
-  .stat b { display: block; font-size: 18px; }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .stat { background: #fff; border: 1px solid #dfe3d8; border-radius: 8px; padding: 7px 11px; font-size: 12px; min-width: 140px; }
+  .stat b { display: block; font-size: 17px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; }
-  .box { background: #fff; border: 1px solid #dfe3d8; border-radius: 10px; padding: 12px; margin-bottom: 16px; }
+  .box { background: #fff; border: 1px solid #dfe3d8; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
   .box h3 { margin: 0 0 2px; font-size: 14px; color: #1d2b24; }
   .desc { font-size: 12px; color: #6b7068; margin-bottom: 8px; line-height: 1.4; }
-  .row { display: grid; grid-template-columns: 1fr 44px 100px 66px 56px 56px; gap: 8px; align-items: center; padding: 6px 4px; font-size: 14px; border-bottom: 1px solid #f0f1ec; }
+  .row { display: grid; grid-template-columns: 1fr 110px 96px; gap: 8px; align-items: center; padding: 6px 4px; font-size: 14px; border-bottom: 1px solid #f0f1ec; }
   .row.pick { cursor: pointer; }
   .row.pick:hover { background: #f6f8f2; }
   .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cnt { color: #8a8f85; text-align: right; font-size: 12px; }
   .val { text-align: right; font-weight: bold; }
-  .note { font-size: 12px; color: #6b7068; margin-top: 12px; line-height: 1.5; }
+  .note { font-size: 12px; color: #6b7068; margin-top: 10px; line-height: 1.5; }
   .wrap { overflow: auto; max-height: 70vh; border: 1px solid #dfe3d8; border-radius: 8px; background: #fff; }
-  table { border-collapse: collapse; width: 100%; font-size: 13px; }
-  th, td { border-bottom: 1px solid #eceee6; padding: 6px 8px; text-align: right; white-space: nowrap; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th, td { border-bottom: 1px solid #eceee6; padding: 4px 6px; text-align: right; white-space: nowrap; }
   th.l, td.l { text-align: left; }
   th.c, td.c { text-align: center; }
   th { background: #1f4d3c; color: #fff; cursor: pointer; position: sticky; top: 0; z-index: 2; }
+  th.fz { z-index: 4; }
+  td.fz { z-index: 1; background: #fff; }
+  .fz { position: sticky; }
   tr.pick { cursor: pointer; }
   tr.pick:hover td { background: #f6f8f2; }
   tr.selrow td { background: #eef5ef; }
@@ -60,11 +63,11 @@
   .neg { color: #b03a2e; }
   .yes { color: #1f7a4f; font-weight: bold; }
   .no { color: #9aa096; }
-  .drill { display: none; background: #fff; border: 1px solid #dfe3d8; border-radius: 10px; padding: 16px; margin-top: 16px; }
-  .chip { display: inline-block; padding: 4px 8px; border-radius: 6px; background: #f3f5ef; margin: 2px 6px 2px 0; font-size: 13px; }
+  .drill { display: none; background: #fff; border: 1px solid #dfe3d8; border-radius: 10px; padding: 14px; margin-top: 14px; }
+  .chip { display: inline-block; padding: 3px 7px; border-radius: 6px; background: #f3f5ef; margin: 2px 5px 2px 0; font-size: 12px; }
   .chip b { margin-left: 2px; }
   .cards { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-  .card { background: #fff; border: 1px solid #dfe3d8; border-radius: 8px; padding: 7px 11px; font-size: 12px; cursor: pointer; min-width: 120px; user-select: none; }
+  .card { background: #fff; border: 1px solid #dfe3d8; border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; min-width: 120px; user-select: none; }
   .card:hover { border-color: #1f6b4f; }
   .card.on { background: #1f6b4f; color: #fff; border-color: #1f6b4f; }
   .card b { display: block; font-size: 16px; }
@@ -73,7 +76,7 @@
   .pill.down { background: #f9e4e2; color: #b03a2e; }
   .pill.warn { background: #fbf0d9; color: #8a5a0b; }
   .pill.good { background: #e3f3ea; color: #1f7a4f; }
-  .scorebar { display: inline-block; width: 46px; height: 7px; background: #efefe8; border-radius: 4px; vertical-align: middle; margin-right: 6px; position: relative; overflow: hidden; }
+  .scorebar { display: inline-block; width: 40px; height: 6px; background: #efefe8; border-radius: 4px; vertical-align: middle; margin-right: 5px; position: relative; overflow: hidden; }
   .scorebar i { position: absolute; left: 0; top: 0; bottom: 0; background: #1f7a4f; }
   .copyrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
   .method h3 { font-size: 15px; margin: 18px 0 4px; }
@@ -83,7 +86,7 @@
   .findout { margin-top: 10px; }
   .findcard { border: 1px solid #dfe3d8; border-radius: 10px; padding: 12px 14px; background: #fcfdf9; }
   .findcard h2 { margin-bottom: 2px; }
-  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 10px; }
+  .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 10px; }
   .pop { position: fixed; display: none; z-index: 200; background: #fff; border: 1px solid #cfd3c8; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.12); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; max-width: 320px; pointer-events: none; color: #1d2b24; }
   .ptitle { font-weight: bold; font-size: 13.5px; margin-bottom: 2px; }
   .pline { color: #4a544e; margin: 2px 0 6px; }
@@ -134,8 +137,14 @@
   <div id="ad"></div>
 
   <div class="box">
+    <h3>Stocks above their 50-day and 200-day averages (last 3 months)</h3>
+    <div class="desc">Share of listed stocks closing above each average, day by day. Rising lines mean more stocks are joining the trend. Falling lines mean participation is shrinking.</div>
+    <div id="breadthChart"></div>
+  </div>
+
+  <div class="box">
     <h3>Find a stock</h3>
-    <div class="desc">Type a symbol or company name. Pick a match to see its four-tier classification, its own figures, and how its sector and industry compare.</div>
+    <div class="desc">Type a symbol or part of a company name. Click a match, or type the full symbol, to see its four-tier classification, its figures, and how its sector and industry compare.</div>
     <input id="findBox" list="findList" placeholder="e.g. HSCL or Himadri" oninput="onFind()" autocomplete="off" style="width:320px">
     <datalist id="findList"></datalist>
     <div class="findout" id="findOut"></div>
@@ -149,7 +158,7 @@
     <input id="flowSearch" placeholder="Search group name" oninput="renderFlow()">
   </div>
   <div class="wrap" id="flowTBox"></div>
-  <div class="note">Click any column heading to sort by it. Click a row to open its stocks below the table. "Median RS" is the middle RS rating of the group's stocks (1 to 99). "Above 20 DMA" and "Above 50 DMA" show the share of eligible stocks trading above those averages. "Near 52W" and "Near 3M" show the share within 20% of the high.</div>
+  <div class="note">Click any column heading to sort. Click a row to open its stocks below the table. "Median RS" is the middle RS rating of the group's stocks (1 to 99). "Above 20 DMA" and "Above 50 DMA" show the share of eligible stocks above those averages. "Near 52W" and "Near 3M" show the share within 20% of the high.</div>
   <div class="drill" id="flowDrill"></div>
 </section>
 
@@ -270,15 +279,18 @@
     <h3>4. Moving averages</h3>
     <p>The 20-, 50-, 150- and 200-day averages are simple averages of the close. "% above 20 DMA" and "% above 50 DMA" show how far the price is above each average. In the money flow table, group figures show the share of its eligible stocks above each average.</p>
 
-    <h3>5. Relative strength (1 to 99)</h3>
+    <h3>5. Breadth chart</h3>
+    <p>Each day, the share of all listed stocks with a close above their 50-day and 200-day averages is calculated for the last 63 trading days. Stocks without enough history are left out of that day's count.</p>
+
+    <h3>6. Relative strength (1 to 99)</h3>
     <p>Each stock gets a percentile rank for each period: the share of eligible stocks it beats.</p>
     <p><code>RS 1Y = 0.40 × RS 3M + 0.20 × RS 6M + 0.20 × RS 9M + 0.20 × RS 12M</code></p>
     <p>"Top RS days (of 21)" counts how many of the last 21 sessions the stock had RS 1Y of 80 or more.</p>
 
-    <h3>6. Median RS for groups</h3>
-    <p>"Median stock RS 3M" and "Median stock RS 1Y" are the middle RS ratings of the group's eligible stocks. They show how strong the group's stocks are overall. "Group RS 3M" and "Group RS 1Y" rank the group's median return against other groups at the same level.</p>
+    <h3>7. Median RS for groups</h3>
+    <p>"Median stock RS 3M" and "Median stock RS 1Y" are the middle RS ratings of the group's eligible stocks. "Group RS 3M" and "Group RS 1Y" rank the group's median return against other groups at the same level.</p>
 
-    <h3>7. Setup score (0 to 100)</h3>
+    <h3>8. Setup score (0 to 100)</h3>
     <ul>
       <li><b>RS (50%):</b> the average of RS 1Y and RS 3M.</li>
       <li><b>Near highs (20%):</b> for each of the 52-week and 3-month highs, 100 + (% below the high × 5), limited to 0 to 100, then averaged.</li>
@@ -287,7 +299,7 @@
     </ul>
     <p>The score is a ranking aid, not a prediction. The scorecard tests whether it works.</p>
 
-    <h3>8. Market regime</h3>
+    <h3>9. Market regime</h3>
     <ul>
       <li><b>Broad uptrend:</b> at least 60% above the 200-day average, at least 40% near 3-month highs, and advance/decline of 1.2 or more.</li>
       <li><b>Narrowing:</b> at least 50% above the 200-day average, but fewer than 30% near 3-month highs.</li>
@@ -295,7 +307,7 @@
       <li><b>Mixed:</b> none of the above.</li>
     </ul>
 
-    <h3>9. Narrow range, inside day and tightening</h3>
+    <h3>10. Narrow range, inside day and tightening</h3>
     <ul>
       <li><b>NR4 / NR7:</b> today's high-to-low range is the smallest of the last 4 or 7 sessions, including today.</li>
       <li><b>Inside day:</b> today's high is below yesterday's high and today's low is above yesterday's low.</li>
@@ -303,26 +315,26 @@
     </ul>
     <p>These show volatility compression. They often come before a larger move, in either direction, so they are a warning to watch, not a buy signal.</p>
 
-    <h3>10. Volume and extension</h3>
+    <h3>11. Volume and extension</h3>
     <p><code>Up/down volume = volume on up days ÷ volume on down days, over 50 sessions</code>. 1.2 or more is "Accumulating". <code>Volume ratio = 5-day average volume ÷ 50-day average volume</code>. "Extended" means the price is more than 25% above its 50-day average.</p>
 
-    <h3>11. Results dates</h3>
+    <h3>12. Results dates</h3>
     <p>The next results date comes from a free, unofficial source, so it may be missing or wrong. "Soon" means within 7 days. Confirm the date on the company's announcement or the NSE site before trading.</p>
 
-    <h3>12. Relative strength tab</h3>
+    <h3>13. Relative strength tab</h3>
     <p>Each week, the last trading day of that week ranks every group on RS 1Y (rank 1 is strongest). Change = rank then − rank now, so a positive change means the group moved up.</p>
 
-    <h3>13. Screens</h3>
+    <h3>14. Screens</h3>
     <ul>
       <li><b>Stage 2:</b> price above ₹20; market cap above ₹200 crore; price above the 50-day average; 50-day above 150-day, and 150-day above 200-day; 200-day rising; within 20% of the 52-week high; at least 30% above the 52-week low; RS 1Y above 80; average value at least ₹7 crore.</li>
       <li><b>20% in 1 month:</b> price above ₹5; 1-month return above 20%; price above the 200-day average; average value at least ₹5 crore; volume ratio at least 1.5.</li>
       <li><b>Swing setup:</b> price above the 50-day and 200-day averages; 50-day above 200-day; 200-day rising; within 15% of the 52-week high; RS 3M of 80 or more.</li>
     </ul>
 
-    <h3>14. Copy to your watchlist and charts</h3>
+    <h3>15. Copy to your watchlist and charts</h3>
     <p>Tick stocks, then click "Copy for TradingView" or "Copy for Dhan". TradingView receives a comma-separated list such as <code>NSE:HSCL,NSE:ABC</code>. Dhan receives one symbol per line. Clicking a symbol opens its TradingView chart.</p>
 
-    <h3>15. Scorecard</h3>
+    <h3>16. Scorecard</h3>
     <p>Each night the top 20 setup scores are recorded. After 21 trading days, each pick's return is compared with the median 21-day return of all stocks in your list on the same day. "Excess" = pick return − benchmark. Samples under 30 picks are too small to draw conclusions.</p>
 
     <h3>Limits to keep in mind</h3>
@@ -364,7 +376,7 @@ const REGIME_TEXT = {
 let groupRows = [], stockRows = [], stockBySym = {};
 let sectorsRS = [], industriesRS = [], rsIdx = { Sector: {}, Industry: {} };
 let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [];
-let marketRows = [], picksRows = [], latestDate = "";
+let marketRows = [], picksRows = [], breadthRows = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
 const TBL = {};
@@ -381,6 +393,11 @@ function num(v) {
 function esc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, ch =>
     ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch]));
+}
+function colorClass(v) {
+  const n = num(v);
+  if (n === null) return "";
+  return n >= 0 ? "pos" : "neg";
 }
 function pct(v) {
   const n = num(v);
@@ -473,6 +490,17 @@ function rsFor(r) {
 }
 
 // ---------- Sortable tables ----------
+// Column flags: fz = frozen at this left offset (px), w = fixed width (px)
+function cellAttr(c) {
+  const cls = [];
+  const align = c.a || (c.n ? "" : "l");
+  if (align) cls.push(align);
+  let st = "";
+  if (c.fz !== undefined) { cls.push("fz"); st += `left:${c.fz}px;`; }
+  if (c.w) st += `width:${c.w}px;min-width:${c.w}px;max-width:${c.w}px;`;
+  return ` class="${cls.join(" ")}"${st ? ` style="${st}"` : ""}`;
+}
+
 function drawTable(tid, cols, rows, opts) {
   const st = TBL[tid] || (TBL[tid] = { key: opts.key, dir: opts.dir || -1 });
   if (opts.row) st.row = opts.row;
@@ -495,16 +523,12 @@ function drawTable(tid, cols, rows, opts) {
 
   const head = "<tr>" + cols.map((c, i) => {
     const arrow = st.key === c.k ? (st.dir > 0 ? " ▲" : " ▼") : "";
-    const align = c.a || (c.n ? "" : "l");
-    return `<th class="${align}" data-tip="${esc(tid + "|" + c.k)}" onclick="sortTbl('${tid}',${i})">${esc(c.h)}${arrow}</th>`;
+    return `<th${cellAttr(c)} data-tip="${esc(tid + "|" + c.k)}" onclick="sortTbl('${tid}',${i})">${esc(c.h)}${arrow}</th>`;
   }).join("") + "</tr>";
 
   const body = sorted.map(r => {
     const attr = st.row ? st.row(r) : "";
-    return `<tr${attr}>` + cols.map(c => {
-      const align = c.a || (c.n ? "" : "l");
-      return `<td class="${align}">${c.c(r)}</td>`;
-    }).join("") + "</tr>";
+    return `<tr${attr}>` + cols.map(c => `<td${cellAttr(c)}>${c.c(r)}</td>`).join("") + "</tr>";
   }).join("");
 
   const box = document.getElementById(tid + "Box");
@@ -670,8 +694,6 @@ document.addEventListener("mouseout", e => {
 function findMatches(q) {
   const t = q.trim().toLowerCase();
   if (!t) return [];
-  const exact = stockRows.find(r => String(r.Symbol).toLowerCase() === t);
-  if (exact) return [exact];
   return stockRows
     .filter(r => String(r.Symbol).toLowerCase().includes(t) ||
       String(r["Company Name"]).toLowerCase().includes(t))
@@ -679,15 +701,16 @@ function findMatches(q) {
 }
 
 function onFind() {
-  const q = document.getElementById("findBox").value;
+  const q = document.getElementById("findBox").value.trim();
   const out = document.getElementById("findOut");
-  if (!q.trim()) { out.innerHTML = ""; return; }
+  if (!q) { out.innerHTML = ""; return; }
+  const exact = stockRows.find(r => String(r.Symbol).toUpperCase() === q.toUpperCase());
+  if (exact) { showFind(exact.Symbol); return; }
   const matches = findMatches(q);
   if (!matches.length) {
     out.innerHTML = '<p class="note">No stock matches that symbol or name.</p>';
     return;
   }
-  if (matches.length === 1) { showFind(matches[0].Symbol); return; }
   out.innerHTML = '<div class="note">Matches (click one):</div>' +
     matches.map(r => `<button class="btn ghost" style="margin:3px" data-find="${esc(r.Symbol)}">${esc(r.Symbol)} · ${esc(r["Company Name"])}</button>`).join("");
 }
@@ -696,7 +719,6 @@ function showFind(sym) {
   const r = stockBySym[sym];
   const out = document.getElementById("findOut");
   if (!r) { out.innerHTML = ""; return; }
-  document.getElementById("findBox").value = r.Symbol;
 
   const indKey = r.Sector + " | " + r.Industry;
   const gSec = groupRows.find(x => x.Date === latestDate && x.Level === "Sector" && x.Key === r.Sector);
@@ -777,6 +799,50 @@ function openGroupFromFind(level, key) {
   flowSel = { level, key };
   renderFlow();
   document.getElementById("flowDrill").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// ---------- Breadth chart (last 3 months) ----------
+function renderBreadthChart() {
+  const el = document.getElementById("breadthChart");
+  const rows = breadthRows.filter(r => num(r["% Above 50 DMA"]) !== null || num(r["% Above 200 DMA"]) !== null);
+  if (!rows.length) {
+    el.innerHTML = '<p class="note">The breadth history appears after the next nightly run that includes breadth.py.</p>';
+    return;
+  }
+  const W = 640, H = 260, L = 40, R = 12, T = 14, B = 34;
+  const n = rows.length;
+  const x = i => L + (n <= 1 ? 0 : i / (n - 1)) * (W - L - R);
+  const y = v => T + (100 - v) / 100 * (H - T - B);
+
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  [0, 20, 40, 60, 80, 100].forEach(v => {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e6e8e0"/>`;
+    s += `<text x="${L - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#666">${v}%</text>`;
+  });
+  const line = (key, color) => {
+    const pts = rows.map((r, i) => {
+      const v = num(r[key]);
+      return v === null ? null : `${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+    }).filter(Boolean);
+    return `<polyline points="${pts.join(" ")}" fill="none" stroke="${color}" stroke-width="2"/>`;
+  };
+  s += line("% Above 200 DMA", "#c98a1b");
+  s += line("% Above 50 DMA", "#1f7a4f");
+  const step = Math.max(1, Math.round(n / 6));
+  rows.forEach((r, i) => {
+    if (i % step === 0 || i === n - 1) {
+      s += `<text x="${x(i).toFixed(1)}" y="${H - 12}" font-size="10" text-anchor="middle" fill="#666">${fmtDay(r.Date)}</text>`;
+    }
+  });
+  s += "</svg>";
+
+  const last = rows[n - 1];
+  el.innerHTML = `
+    <div class="legend">
+      <span class="pill" style="background:#1f7a4f22;color:#1f7a4f">Above 50-day: ${pctPlain(last["% Above 50 DMA"])}</span>
+      <span class="pill" style="background:#c98a1b22;color:#8a5a0b">Above 200-day: ${pctPlain(last["% Above 200 DMA"])}</span>
+      <span class="sub">as of ${fmtDay(last.Date)} · ${esc(last["Stocks counted"] || "")} stocks counted</span>
+    </div>${s}`;
 }
 
 // ---------- Market regime banner ----------
@@ -884,14 +950,18 @@ const numCol = (k, h, field, dp, help, core) => ({
 });
 
 const SC = [
+  { k: "sno", h: "S.No", core: true, n: true, d: 1, a: "c", fz: 0, w: 48,
+    help: "Serial number from your stock list.",
+    v: r => num(r["S. No."]),
+    c: r => fmtN(r["S. No."], 0) },
+  { k: "sym", h: "Symbol", core: true, n: false, fz: 48, w: 100,
+    help: "Stock symbol. Hover to see its classification, company, price, and its sector and industry strength. Click to open its TradingView chart.",
+    v: r => r.Symbol,
+    c: r => `<span data-sym="${esc(r.Symbol)}"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></span>` },
   { k: "pick", h: "Pick", core: true, n: true, d: -1, a: "c",
     help: "Tick to choose this stock for copying to TradingView or Dhan. Ticks stay when you change screens or tabs. Sort by this column to bring ticked stocks to the top.",
     v: r => (picked.has(r.Symbol) ? 1 : 0),
     c: r => `<input type="checkbox" ${picked.has(r.Symbol) ? "checked" : ""} onchange="togglePick('${esc(r.Symbol)}', this.checked)">` },
-  { k: "sym", h: "Symbol", core: true, n: false,
-    help: "Stock symbol. Hover to see its classification, company, price, and its sector and industry strength. Click to open its TradingView chart.",
-    v: r => r.Symbol,
-    c: r => `<span data-sym="${esc(r.Symbol)}"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></span>` },
   { k: "score", h: "Setup score", core: true, n: true, d: -1,
     help: "Combined score from 0 to 100: relative strength (50%), nearness to the 52-week and 3-month highs (20%), trend (15%) and industry strength (15%). A ranking aid, not a prediction.",
     v: r => num(r["Setup Score"]),
@@ -918,7 +988,7 @@ const SC = [
   retCol("ma50", "% Above 50 DMA", "% Above 50 DMA", "How far the price is above (+) or below (−) its 50-day average. Above 25% is flagged Extended."),
   yesCol("nr4", "NR4", "NR4", "NR4 (narrow range 4): today's high-to-low range is the smallest of the last 4 sessions, including today. Narrow ranges show volatility compression and often come before a larger move.", true),
   yesCol("nr7", "NR7", "NR7", "NR7 (narrow range 7): today's high-to-low range is the smallest of the last 7 sessions, including today. A stronger version of NR4.", true),
-  yesCol("ins", "Inside Day", "Inside Day", "Inside day: today's high is below yesterday's high and today's low is above yesterday's low. The session trades entirely inside the previous session's range.", true),
+  yesCol("ins", "Inside Day", "Inside Day", "Inside day: today's high is below yesterday's high and today's low is above yesterday's low.", true),
   yesCol("tight", "Tightening", "Tightening", "Tightening: the 14-day average true range (ATR) as a % of price is below 75% of its level 3 months ago. Daily swings are shrinking.", true),
   yesCol("acc", "Accumulating", "Accumulating", "Accumulating: volume on up days divided by volume on down days, over 50 sessions, is 1.2 or more.", true),
   yesCol("ext", "Extended", "Extended", "Extended: the price is more than 25% above its 50-day average. Late entries carry more pullback risk.", true),
@@ -971,7 +1041,7 @@ const FLAGS_COL = {
 
 // ---------- Money flow ----------
 const FL_COLS = [
-  { k: "g", h: "Group", n: false,
+  { k: "g", h: "Group", n: false, fz: 0,
     help: "Sector or industry name. For industries, the sector is shown underneath.",
     v: r => r.Group,
     c: r => esc(r.Group) + (r.Level === "Industry" ? `<br><span class="sub">${esc(r.Sector)}</span>` : "") },
@@ -997,10 +1067,10 @@ const FL_COLS = [
     help: "Middle RS 1Y rating (1 to 99) of the group's eligible stocks. Above 80 means most of its stocks are in the top 20% over the year.",
     v: r => rsFor(r).m1, c: r => fmtN(rsFor(r).m1, 0) },
   { k: "ga20", h: "Above 20 DMA", n: true, d: -1,
-    help: "Share of the group's eligible stocks closing above their 20-day average. High values mean short-term strength is broad.",
+    help: "Share of the group's eligible stocks closing above their 20-day average.",
     v: r => num(r["% Above 20 DMA"]), c: r => pctPlain(r["% Above 20 DMA"]) },
   { k: "ga50", h: "Above 50 DMA", n: true, d: -1,
-    help: "Share of the group's eligible stocks closing above their 50-day average. High values mean medium-term strength is broad.",
+    help: "Share of the group's eligible stocks closing above their 50-day average.",
     v: r => num(r["% Above 50 DMA"]), c: r => pctPlain(r["% Above 50 DMA"]) },
   { k: "gn52", h: "Near 52W High", n: true, d: -1,
     help: "Share of the group's eligible stocks within 20% of their 52-week high.",
@@ -1100,7 +1170,7 @@ function topImprovers(level, lookback) {
 function improverCard(title, list, level, lookback) {
   const body = list.length
     ? list.map(({ g, imp }) => `
-        <div class="row pick" data-key="${esc(g.key)}" data-level="${level}" onclick="pickRsRow(this)" style="grid-template-columns:1fr 110px 96px">
+        <div class="row pick" data-key="${esc(g.key)}" data-level="${level}" onclick="pickRsRow(this)">
           <span class="name" title="${esc(g.name)}">${esc(g.name)}${level === "Industry" ? `<br><span class="sub">${esc(g.sector)}</span>` : ""}</span>
           <span class="cnt" style="text-align:right">Rank ${imp.from} → ${imp.to}</span>
           <span class="val pos">+${imp.change} places</span>
@@ -1177,7 +1247,7 @@ function renderRS() {
     });
 
     const cols = [
-      { k: "rg", h: "Group", n: false,
+      { k: "rg", h: "Group", n: false, fz: 0,
         help: "Sector or industry name. For industries, the sector is shown underneath. Click a row to see its stocks.",
         v: r => r.name,
         c: r => esc(r.name) + (level === "Industry" ? `<br><span class="sub">${esc(r.sector)}</span>` : "") },
@@ -1515,6 +1585,7 @@ async function init() {
   try { weeklyIndustries = await loadCSV("weekly_industries.csv"); } catch (e) { weeklyIndustries = []; }
   try { marketRows = await loadCSV("market_regime.csv"); } catch (e) { marketRows = []; }
   try { picksRows = await loadCSV("picks_log.csv"); } catch (e) { picksRows = []; }
+  try { breadthRows = await loadCSV("breadth_history.csv"); } catch (e) { breadthRows = []; }
 
   stockBySym = {};
   stockRows.forEach(r => { stockBySym[r.Symbol] = r; });
@@ -1523,8 +1594,12 @@ async function init() {
   sectorsRS.forEach(r => { rsIdx.Sector[r.Sector] = r; });
   industriesRS.forEach(r => { rsIdx.Industry[r["Industry Key"]] = r; });
 
-  const list = document.getElementById("findList");
-  list.innerHTML = stockRows.map(r => `<option value="${esc(r.Symbol)}">${esc(r["Company Name"])}</option>`).join("");
+  document.getElementById("findList").innerHTML =
+    stockRows.map(r => `<option value="${esc(r.Symbol)}">${esc(r["Company Name"])}</option>`).join("");
+  document.getElementById("findOut").addEventListener("click", e => {
+    const b = e.target.closest("[data-find]");
+    if (b) showFind(b.getAttribute("data-find"));
+  });
 
   latestDate = groupRows.reduce((m, r) => (r.Date > m ? r.Date : m), "");
   const dated = stockRows.find(r => r["Data as of"]);
@@ -1532,15 +1607,11 @@ async function init() {
   document.getElementById("status").textContent = asOf ? "Data as of " + asOf : "No data loaded yet";
 
   document.getElementById("copyStk").innerHTML = copyBar("stk");
-  document.getElementById("findOut").addEventListener("click", e => {
-    const b = e.target.closest("[data-find]");
-    if (b) showFind(b.getAttribute("data-find"));
-  });
-
   populateRsGroups();
   renderRegime();
   renderBreadth();
   renderAD();
+  renderBreadthChart();
   renderFlow();
   renderRS();
   renderBest();
