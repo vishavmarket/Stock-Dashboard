@@ -87,6 +87,11 @@
   .findcard { border: 1px solid #dfe3d8; border-radius: 10px; padding: 12px 14px; background: #fcfdf9; }
   .findcard h2 { margin-bottom: 2px; }
   .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 10px; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 300; display: none; background: #fff; border-top: 1px solid #cfd3c8; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.2); padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); max-height: 78vh; overflow: auto; font-size: 13px; line-height: 1.5; color: #1d2b24; }
+  .sheet.show { display: block; }
+  .sheetbtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .sheetbtns .btn { text-decoration: none; display: inline-block; padding: 9px 14px; font-size: 14px; }
+  .btn.ghost { background: #fff; color: #1f6b4f; }
   .pop { position: fixed; display: none; z-index: 200; background: #fff; border: 1px solid #cfd3c8; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.12); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; max-width: 320px; pointer-events: none; color: #1d2b24; }
   .ptitle { font-weight: bold; font-size: 13.5px; margin-bottom: 2px; }
   .pline { color: #4a544e; margin: 2px 0 6px; }
@@ -217,7 +222,7 @@
     <div id="copyStk"></div>
   </div>
 
-  <div class="note">Hover over a symbol to see its classification, company, price and sector and industry strength. Click the symbol to open its TradingView chart. On a phone, tap the symbol to open the chart; hover cards need a mouse.</div>
+  <div class="note">On a computer, hover over a symbol to see its classification, company, price and sector and industry strength, and click it to open its TradingView chart. On a phone, tap a symbol to open the same card from the bottom of the screen, with buttons for the chart and full details.</div>
 </section>
 
 <!-- ===== SCORECARD ===== -->
@@ -295,7 +300,7 @@
       <li><b>RS (50%):</b> the average of RS 1Y and RS 3M.</li>
       <li><b>Near highs (20%):</b> for each of the 52-week and 3-month highs, 100 + (% below the high × 5), limited to 0 to 100, then averaged.</li>
       <li><b>Trend (15%):</b> the share of four conditions met (price above 50-day, price above 200-day, 50-day above 200-day, 200-day rising), scaled to 100.</li>
-      <li><b>Industry (15%):</b> the industry's RS 1Y. A neutral 50 is used if the industry is not ranked.</li>
+      <li><b>Sector and industry (15%):</b> half the sector's RS 1Y plus half the industry's RS 1Y. A neutral 50 is used for either one that is not ranked.</li>
     </ul>
     <p>The score is a ranking aid, not a prediction. The scorecard tests whether it works.</p>
 
@@ -351,10 +356,12 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
+  <div>Page version: 09 Dec 2026, tap-cards and name search.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
 <div id="pop" class="pop"></div>
+<div id="sheet" class="sheet"></div>
 
 <script>
 // ---------- Settings ----------
@@ -672,10 +679,54 @@ function stockPop(sym) {
     <div class="pline" style="margin-top:6px">This stock: ${pct(r["% From 52W High"])} from 52W high · ${pct(r["% From 3M High"])} from 3M high</div>`;
 }
 
+// Phones and tablets have no hover: tapping a symbol opens a card from the bottom instead.
+function noHover() { return window.matchMedia("(hover: none)").matches; }
+function openSheet(sym) {
+  const s = document.getElementById("sheet");
+  hidePop();
+  s.innerHTML = stockPop(sym) + `
+    <div class="sheetbtns">
+      <a class="btn" href="${chartUrl(sym)}" target="_blank" rel="noopener">Open TradingView chart</a>
+      <button class="btn ghost" onclick="sheetDetails('${esc(sym)}')">Full details</button>
+      <button class="btn ghost" onclick="closeSheet()">Close</button>
+    </div>`;
+  s.scrollTop = 0;
+  s.classList.add("show");
+}
+function closeSheet() {
+  const s = document.getElementById("sheet");
+  s.classList.remove("show");
+  s.innerHTML = "";
+}
+function sheetDetails(sym) {
+  closeSheet();
+  showTab("flow");
+  document.getElementById("findBox").value = sym;
+  showFind(sym);
+  document.getElementById("findOut").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+document.addEventListener("click", e => {
+  if (!noHover()) return;
+  const sheet = document.getElementById("sheet");
+  const s = e.target.closest ? e.target.closest("[data-sym]") : null;
+  if (s) {
+    e.preventDefault();
+    e.stopPropagation();
+    openSheet(s.getAttribute("data-sym"));
+    return;
+  }
+  if (sheet.classList.contains("show") && !sheet.contains(e.target)) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeSheet();
+  }
+}, true);
+
 document.addEventListener("mouseover", e => {
   const el = e.target.closest ? e.target.closest("[data-sym],[data-tip]") : null;
   if (!el) return;
   if (el.hasAttribute("data-sym")) {
+    if (noHover()) return;
     const sym = el.getAttribute("data-sym");
     showPop("s:" + sym, stockPop(sym), e);
   } else {
@@ -691,13 +742,39 @@ document.addEventListener("mouseout", e => {
 });
 
 // ---------- Find a stock ----------
+// Word-based matching. Company names in the list are short ("Tata Comm"), so a typed word
+// matches a name word if one starts with the other, or if it appears inside the text.
+const SEARCH_SKIP = new Set(["ltd", "limited", "pvt", "private", "co", "corp", "corporation", "company", "the", "and"]);
+function normText(s) { return " " + String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " "; }
+function queryTokens(q) {
+  const t = normText(q).trim().split(" ").filter(x => x && !SEARCH_SKIP.has(x));
+  return t.length ? t : normText(q).trim().split(" ").filter(Boolean);
+}
+function tokenHit(text, words, t) {
+  return text.includes(t) || words.some(w => w.length >= 3 && t.startsWith(w));
+}
+function matchCount(r, tokens, extra) {
+  const text = normText(r.Symbol + " " + r["Company Name"] + (extra ? " " + extra : ""));
+  const words = text.trim().split(" ");
+  let n = 0;
+  tokens.forEach(t => { if (tokenHit(text, words, t)) n++; });
+  return n;
+}
+// Returns { rows, exact } where exact=false means "closest matches"
 function findMatches(q) {
-  const t = q.trim().toLowerCase();
-  if (!t) return [];
-  return stockRows
-    .filter(r => String(r.Symbol).toLowerCase().includes(t) ||
-      String(r["Company Name"]).toLowerCase().includes(t))
-    .slice(0, 8);
+  const tokens = queryTokens(q);
+  if (!tokens.length) return { rows: [], exact: true };
+  const scored = stockRows.map(r => {
+    const sym = String(r.Symbol).toLowerCase();
+    const first = normText(r["Company Name"]).trim().split(" ")[0];
+    const bonus = sym === tokens[0] ? 3 : sym.startsWith(tokens[0]) ? 1 : 0
+      + (first.startsWith(tokens[0]) || (first.length >= 3 && tokens[0].startsWith(first)) ? 1.5 : 0);
+    return { r, n: matchCount(r, tokens), bonus };
+  }).filter(x => x.n > 0);
+  const full = scored.filter(x => x.n === tokens.length);
+  const use = full.length ? full : scored;
+  use.sort((a, b) => (b.n + b.bonus) - (a.n + a.bonus));
+  return { rows: use.slice(0, 8).map(x => x.r), exact: full.length > 0 };
 }
 
 function onFind() {
@@ -706,12 +783,13 @@ function onFind() {
   if (!q) { out.innerHTML = ""; return; }
   const exact = stockRows.find(r => String(r.Symbol).toUpperCase() === q.toUpperCase());
   if (exact) { showFind(exact.Symbol); return; }
-  const matches = findMatches(q);
+  const found = findMatches(q);
+  const matches = found.rows;
   if (!matches.length) {
-    out.innerHTML = '<p class="note">No stock matches that symbol or name.</p>';
+    out.innerHTML = '<p class="note">No stock matches that symbol or name. Company names in the list are short, so try the first word only.</p>';
     return;
   }
-  out.innerHTML = '<div class="note">Matches (click one):</div>' +
+  out.innerHTML = `<div class="note">${found.exact ? "Matches" : "Closest matches"} (tap one):</div>` +
     matches.map(r => `<button class="btn ghost" style="margin:3px" data-find="${esc(r.Symbol)}">${esc(r.Symbol)} · ${esc(r["Company Name"])}</button>`).join("");
 }
 
@@ -784,6 +862,7 @@ function showFind(sym) {
         </div>
       </div>
       <div style="margin-top:10px">
+        <a class="btn" style="text-decoration:none;display:inline-block" href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">Open TradingView chart</a>
         <button class="btn ghost" id="findGoSec">Open sector in table</button>
         <button class="btn ghost" id="findGoInd">Open industry in table</button>
       </div>
@@ -831,7 +910,7 @@ function renderBreadthChart() {
   const step = Math.max(1, Math.round(n / 6));
   rows.forEach((r, i) => {
     if (i % step === 0 || i === n - 1) {
-      s += `<text x="${x(i).toFixed(1)}" y="${H - 12}" font-size="10" text-anchor="middle" fill="#666">${fmtDay(r.Date)}</text>`;
+      s += `<text x="${x(i).toFixed(1)}" y="${H - 12}" font-size="10" text-anchor="${i === n - 1 ? "end" : "middle"}" fill="#666">${fmtDay(r.Date)}</text>`;
     }
   });
   s += "</svg>";
@@ -954,7 +1033,7 @@ const SC = [
     help: "Serial number from your stock list.",
     v: r => num(r["S. No."]),
     c: r => fmtN(r["S. No."], 0) },
-  { k: "sym", h: "Symbol", core: true, n: false, fz: 48, w: 100,
+  { k: "sym", h: "Symbol", core: true, n: false, fz: 60, w: 100,
     help: "Stock symbol. Hover to see its classification, company, price, and its sector and industry strength. Click to open its TradingView chart.",
     v: r => r.Symbol,
     c: r => `<span data-sym="${esc(r.Symbol)}"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></span>` },
@@ -963,7 +1042,7 @@ const SC = [
     v: r => (picked.has(r.Symbol) ? 1 : 0),
     c: r => `<input type="checkbox" ${picked.has(r.Symbol) ? "checked" : ""} onchange="togglePick('${esc(r.Symbol)}', this.checked)">` },
   { k: "score", h: "Setup score", core: true, n: true, d: -1,
-    help: "Combined score from 0 to 100: relative strength (50%), nearness to the 52-week and 3-month highs (20%), trend (15%) and industry strength (15%). A ranking aid, not a prediction.",
+    help: "Combined score from 0 to 100: relative strength (50%), nearness to the 52-week and 3-month highs (20%), trend (15%) and sector and industry strength (15%). A ranking aid, not a prediction.",
     v: r => num(r["Setup Score"]),
     c: r => {
       const n = num(r["Setup Score"]);
@@ -1375,12 +1454,12 @@ function clearScreens() {
 }
 
 function renderStocks() {
-  const q = document.getElementById("stockSearch").value.trim().toLowerCase();
+  const tokens = queryTokens(document.getElementById("stockSearch").value);
   const active = SCREENS.filter(s => selScreens.has(s.id));
   const rows = stockRows.filter(r =>
     r["Passes Filters"] === "Yes" &&
     active.every(s => s.fn(r)) &&
-    (!q || (r.Symbol + " " + r["Company Name"] + " " + r.Sector + " " + r.Industry).toLowerCase().includes(q)));
+    (!tokens.length || matchCount(r, tokens, r.Sector + " " + r.Industry + " " + r["Basic Industry"]) === tokens.length));
 
   document.getElementById("screenInfo").textContent = active.length
     ? `${active.length} screen${active.length > 1 ? "s" : ""} selected: ${active.map(s => s.label).join(" + ")}`
