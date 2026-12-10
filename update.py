@@ -601,9 +601,13 @@ def market_regime(t, ok, day):
     }
 
 
-def add_setup_score(t, ok, ind):
-    group_rs = ind.set_index("Industry Key")["RS 1Y"]
-    group_part = t["Industry Key"].map(group_rs).fillna(50)
+def add_setup_score(t, ok, ind, sec):
+    # Group part = half sector RS 1Y + half industry RS 1Y.
+    # Either one is taken as a neutral 50 if that group is not ranked.
+    ind_rs = ind.set_index("Industry Key")["RS 1Y"]
+    sec_rs = sec.set_index("Sector")["RS 1Y"]
+    group_part = (0.5 * t["Sector"].map(sec_rs).fillna(50)
+                  + 0.5 * t["Industry Key"].map(ind_rs).fillna(50))
     rs_part = 0.5 * t["RS 1Y"] + 0.5 * t["RS 3M"]
     near_part = (0.5 * (100 + t["% From 52W High"] * 5).clip(0, 100)
                  + 0.5 * (100 + t["% From 3M High"] * 5).clip(0, 100))
@@ -743,7 +747,7 @@ for as_of in weekly_dates:
 latest_stocks, latest_ok = get_stocks(as_of_dates[-1])
 latest_sectors = build_groups(latest_stocks, latest_ok, ["Sector"])
 latest_industries = build_groups(latest_stocks, latest_ok, ["Industry Key", "Sector", "Industry"])
-add_setup_score(latest_stocks, latest_ok, latest_industries)
+add_setup_score(latest_stocks, latest_ok, latest_industries, latest_sectors)
 latest_stocks["Days Top RS (21D)"] = latest_stocks["Symbol"].map(lambda s: persist_top.get(s, 0))
 latest_stocks["Days Stage 2 (21D)"] = latest_stocks["Symbol"].map(lambda s: persist_s2.get(s, 0))
 latest_day = pd.Timestamp(as_of_dates[-1]).date().isoformat()
