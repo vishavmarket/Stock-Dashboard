@@ -58,14 +58,33 @@ SCORE_NEAR_HIGH = 0.20
 SCORE_TREND = 0.15
 SCORE_GROUP = 0.15
 
+# Narrow-range box (NR4 / NR7)
+# Box = highest high and lowest low of the last N sessions (day 0 = the first of them).
+# It is "narrow" if its width is at most ATR_MULT x the stock's normal daily range (ATR %,
+# measured just before day 0) and at most MAX_PCT % of the price.
+# A window containing a day with no range at all (high = low, i.e. price locked in a
+# circuit or no trading) is never flagged.
+NR_RULES = {4: {"atr_mult": 1.0, "max_pct": 8.0},
+            7: {"atr_mult": 1.3, "max_pct": 10.0}}
+
 # Scorecard
 BEST_N = 20                  # picks recorded each night
 PICK_DAYS = 21               # trading days each pick is judged over
+BACKFILL_DAYS = 20           # past days replayed once, so results show sooner
+# Scorecard 2: sector-leader narrow-range picks
+SC2_MIN_STOCK_RS1Y = 80      # stock RS 1Y at or above this (top 20%)
+SC2_MIN_INDUSTRY_RS1Y = 70   # industry RS 1Y at or above this
+SC2_MIN_SECTOR_RS1Y = 50     # sector RS 1Y at or above this
+SC2_NEAR_HIGH_PCT = 20       # within this % of the 52-week high
+SC2_MAX_PICKS = 20           # at most this many picks a day
 
 MARKET_INFO_LIMIT_SEC = 1800
 RESULTS_LOOKUP_LIMIT_SEC = 1200
 CHUNK = 100                  # stocks per download batch
 PICKS_FILE = "picks_log.csv"
+BACKFILL_FILE = "backfill_done.csv"
+PICK_COLS = ["Date", "Symbol", "Company Name", "Setup Score", "Price",
+             "Return 21D %", "Benchmark 21D %", "Scorecard", "Source"]
 
 WEIGHTS = {"3M": 0.40, "6M": 0.20, "9M": 0.20, "12M": 0.20}   # RS 1Y formula
 PERIODS = {"1W": 5, "1M": 21, "3M": 63, "6M": 126, "9M": 189, "12M": 252}
@@ -288,6 +307,23 @@ weekly_dates = sorted(week_last.values())[-WEEKS_HISTORY:]
 # ---------------------------------------------------------------------
 # 3. Calculate each stock as on a given date
 # ---------------------------------------------------------------------
+def narrow_range_flag(high, low, atr_pct, price, n):
+    """Yes if the last n sessions stayed inside a narrow box (see NR_RULES)."""
+    if len(high) < n + 15:
+        return "No"
+    h = high.tail(n)
+    l = low.tail(n)
+    if ((h - l) <= 0).any():          # a locked / no-range day: not a real consolidation
+        return "No"
+    box_pct = (float(h.max()) - float(l.min())) / price * 100
+    before = atr_pct.iloc[-(n + 1)]   # normal daily range just before day 0
+    if pd.isna(before) or before <= 0:
+        return "No"
+    rule = NR_RULES[n]
+    limit = min(rule["atr_mult"] * float(before), rule["max_pct"])
+    return "Yes" if box_pct <= limit else "No"
+
+
 def stock_row(code, df, as_of):
     d = df[df.index <= as_of]
     if len(d) < 30:
@@ -323,26 +359,25 @@ def stock_row(code, df, as_of):
     else:
         new_high_5d = "No"
 
-    # Narrow range (NR4 / NR7) and inside day
-    rng = high - low
-    today_rng = float(rng.iloc[-1])
-    nr4 = "Yes" if len(rng) >= 4 and today_rng <= float(rng.tail(4).min()) else "No"
-    nr7 = "Yes" if len(rng) >= 7 and today_rng <= float(rng.tail(7).min()) else "No"
-    inside = "No"
-    if len(high) >= 2:
-        if float(high.iloc[-1]) <= float(high.iloc[-2]) and float(low.iloc[-1]) >= float(low.iloc[-2]):
-            inside = "Yes"
-
     # ATR (14-day) as % of price, now and 3 months ago
     prev_close = close.shift(1)
     tr = pd.concat([high - low, (high - prev_close).abs(), (low - prev_close).abs()],
                    axis=1).max(axis=1)
     atr = tr.rolling(14).mean()
+    atr_pct_series = atr / close * 100
     atr_now = float(atr.iloc[-1]) / price * 100 if pd.notna(atr.iloc[-1]) else np.nan
     if len(atr) >= 64 and pd.notna(atr.iloc[-64]):
         atr_past = float(atr.iloc[-64]) / float(close.iloc[-64]) * 100
     else:
         atr_past = np.nan
+
+    # Narrow-range box (NR4 / NR7) and inside day
+    nr4 = narrow_range_flag(high, low, atr_pct_series, price, 4)
+    nr7 = narrow_range_flag(high, low, atr_pct_series, price, 7)
+    inside = "No"
+    if len(high) >= 2 and float(high.iloc[-1]) > float(low.iloc[-1]):
+        if float(high.iloc[-1]) <= float(high.iloc[-2]) and float(low.iloc[-1]) >= float(low.iloc[-2]):
+            inside = "Yes"
 
     # Up-volume vs down-volume over the last 50 days
     chg = close.diff().tail(50)
@@ -631,9 +666,27 @@ def forward_return(code, day):
     return (end / start - 1) * 100
 
 
-def update_picks_log(latest, day):
-    picks = latest.loc[latest["Setup Score"].notna()].nlargest(BEST_N, "Setup Score")
-    new = pd.DataFrame({
+def make_picks(t, ok, ind, sec, kind):
+    """Picks for one day. kind = 'Setup' (best setup scores) or 'Sector NR'."""
+    cand = t.loc[t["Setup Score"].notna()].copy()
+    if kind == "Sector NR":
+        ind_rs = ind.set_index("Industry Key")["RS 1Y"]
+        sec_rs = sec.set_index("Sector")["RS 1Y"]
+        cand["Ind RS"] = cand["Industry Key"].map(ind_rs)
+        cand["Sec RS"] = cand["Sector"].map(sec_rs)
+        cand = cand[((cand["NR4"] == "Yes") | (cand["NR7"] == "Yes"))
+                    & (cand["RS 1Y"] >= SC2_MIN_STOCK_RS1Y)
+                    & (cand["% From 52W High"] >= -SC2_NEAR_HIGH_PCT)
+                    & (cand["Ind RS"] >= SC2_MIN_INDUSTRY_RS1Y)
+                    & (cand["Sec RS"] >= SC2_MIN_SECTOR_RS1Y)]
+        n = SC2_MAX_PICKS
+    else:
+        n = BEST_N
+    return cand.nlargest(n, "Setup Score")
+
+
+def pick_frame(picks, day, kind, source):
+    return pd.DataFrame({
         "Date": day,
         "Symbol": picks["Symbol"].values,
         "Company Name": picks["Company Name"].values,
@@ -641,13 +694,65 @@ def update_picks_log(latest, day):
         "Price": picks["Price"].values,
         "Return 21D %": np.nan,
         "Benchmark 21D %": np.nan,
+        "Scorecard": kind,
+        "Source": source,
     })
-    if os.path.exists(PICKS_FILE):
-        old = pd.read_csv(PICKS_FILE, dtype={"Date": str, "Symbol": str})
-        old = old[old["Date"] != day]
-        log = pd.concat([old, new], ignore_index=True)
-    else:
-        log = new
+
+
+def load_picks_log():
+    if not os.path.exists(PICKS_FILE):
+        return pd.DataFrame(columns=PICK_COLS)
+    log = pd.read_csv(PICKS_FILE, dtype={"Date": str, "Symbol": str})
+    if "Scorecard" not in log.columns:
+        log["Scorecard"] = "Setup"
+    if "Source" not in log.columns:
+        log["Source"] = "live"
+    log["Scorecard"] = log["Scorecard"].fillna("Setup")
+    log["Source"] = log["Source"].fillna("live")
+    return log
+
+
+def put_picks(log, new, day, kind):
+    """Replace that day's rows of one scorecard with the new rows."""
+    keep = log[~((log["Date"] == day) & (log["Scorecard"] == kind))]
+    return pd.concat([keep, new], ignore_index=True) if len(new) else keep
+
+
+def update_picks_log(latest, day, ind, sec):
+    log = load_picks_log()
+    for kind in ["Setup", "Sector NR"]:
+        picks = make_picks(latest, latest_ok, ind, sec, kind)
+        log = put_picks(log, pick_frame(picks, day, kind, "live"), day, kind)
+        print(f"Scorecard '{kind}': {len(picks)} picks today")
+
+    # Replay past days once, so the scorecard has results before a month has passed.
+    # Uses today's stock list and today's price history (see the How it works tab).
+    done = set()
+    if os.path.exists(BACKFILL_FILE):
+        done = set(pd.read_csv(BACKFILL_FILE, dtype=str)["Date"])
+    start = len(good_dates) - 1 - PICK_DAYS
+    added = 0
+    for k in range(BACKFILL_DAYS):
+        if start - k < 260:
+            break
+        past = good_dates[start - k]
+        pday = pd.Timestamp(past).date().isoformat()
+        if pday in done:
+            continue
+        t_p, ok_p = build_stocks(past)
+        sec_p = build_groups(t_p, ok_p, ["Sector"])
+        ind_p = build_groups(t_p, ok_p, ["Industry Key", "Sector", "Industry"])
+        add_setup_score(t_p, ok_p, ind_p, sec_p)
+        for kind in ["Setup", "Sector NR"]:
+            have = log[(log["Date"] == pday) & (log["Scorecard"] == kind)]
+            if len(have):
+                continue
+            picks = make_picks(t_p, ok_p, ind_p, sec_p, kind)
+            log = put_picks(log, pick_frame(picks, pday, kind, "backfill"), pday, kind)
+            added += len(picks)
+        done.add(pday)
+        del t_p, ok_p
+    pd.DataFrame({"Date": sorted(done)}).to_csv(BACKFILL_FILE, index=False)
 
     bench_cache = {}
 
@@ -665,8 +770,9 @@ def update_picks_log(latest, day):
             log.at[idx, "Return 21D %"] = round(r, 2)
             log.at[idx, "Benchmark 21D %"] = benchmark(log.at[idx, "Date"])
             filled += 1
-    log.to_csv(PICKS_FILE, index=False)
-    print(f"Scorecard: {len(new)} picks added today; {filled} older picks judged")
+    log = log.sort_values(["Scorecard", "Date", "Setup Score"], ascending=[True, True, False])
+    log[PICK_COLS].to_csv(PICKS_FILE, index=False)
+    print(f"Scorecard: {added} backfill picks added; {filled} picks judged")
 
 
 # ---------------------------------------------------------------------
@@ -751,7 +857,7 @@ add_setup_score(latest_stocks, latest_ok, latest_industries, latest_sectors)
 latest_stocks["Days Top RS (21D)"] = latest_stocks["Symbol"].map(lambda s: persist_top.get(s, 0))
 latest_stocks["Days Stage 2 (21D)"] = latest_stocks["Symbol"].map(lambda s: persist_s2.get(s, 0))
 latest_day = pd.Timestamp(as_of_dates[-1]).date().isoformat()
-update_picks_log(latest_stocks, latest_day)
+update_picks_log(latest_stocks, latest_day, latest_industries, latest_sectors)
 
 # ---------------------------------------------------------------------
 # 6. Save the files
