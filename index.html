@@ -128,6 +128,7 @@
   <button id="tabRS" onclick="showTab('rs')">Relative strength</button>
   <button id="tabStocks" onclick="showTab('stocks')">Stocks and screens</button>
   <button id="tabScore" onclick="showTab('score')">Scorecard</button>
+  <button id="tabFii" onclick="showTab('fii')">FII / DII</button>
   <div class="navright">
     <button id="tabRot" class="small" onclick="showTab('rotation')">Sector rotation</button>
     <button id="tabHow" class="small" onclick="showTab('how')">How it works</button>
@@ -227,8 +228,25 @@
 
 <!-- ===== SCORECARD ===== -->
 <section id="score" class="panel">
-  <div class="desc" style="margin-bottom:12px">Each night the top setup scores are recorded. After 21 trading days, each pick's return is compared with the median return of all stocks in your list on the same day. This shows whether high scores really lead to better results.</div>
+  <div class="controls">
+    <select id="scSel" onchange="renderScorecard()">
+      <option value="Setup">Scorecard 1: best setup scores</option>
+      <option value="Sector NR">Scorecard 2: sector-leader narrow-range picks</option>
+    </select>
+    <select id="scSrc" onchange="renderScorecard()">
+      <option value="all">Live and replayed days</option>
+      <option value="live">Live nightly picks only</option>
+      <option value="backfill">Replayed past days only</option>
+    </select>
+  </div>
+  <div class="desc" id="scDesc" style="margin-bottom:12px"></div>
   <div id="scoreOut"></div>
+</section>
+
+<!-- ===== FII / DII ===== -->
+<section id="fii" class="panel">
+  <div class="desc">Net buying and selling by foreign investors (FII/FPI) and domestic institutions (DII) in the cash market, in rupees crore, as published by NSE. Positive = net buying. NSE publishes figures for the latest day only, so this history grows by one day each night.</div>
+  <div id="fiiOut"></div>
 </section>
 
 <!-- ===== SECTOR ROTATION ===== -->
@@ -314,8 +332,8 @@
 
     <h3>10. Narrow range, inside day and tightening</h3>
     <ul>
-      <li><b>NR4 / NR7:</b> today's high-to-low range is the smallest of the last 4 or 7 sessions, including today.</li>
-      <li><b>Inside day:</b> today's high is below yesterday's high and today's low is above yesterday's low.</li>
+      <li><b>NR4 / NR7 (narrow-range box):</b> take the last 4 (or 7) sessions, with day 0 as the first of them. The box is the highest high to the lowest low of those sessions. It counts as narrow when its width is no more than 1.0 times (NR4) or 1.3 times (NR7) the stock's normal daily range (14-day average true range, measured just before day 0), and no more than 8% (NR4) or 10% (NR7) of the price. A window with any day where the high equals the low is never flagged: that is price locked in a circuit, or no trading. This replaces the textbook rule (today's range is the smallest of the last 4 or 7 days), which wrongly flagged stocks locked in circuits because their daily range was zero.</li>
+      <li><b>Inside day:</b> today's high is not above yesterday's high and today's low is not below yesterday's low, and today has some range (a locked day does not count).</li>
       <li><b>Tightening:</b> the 14-day average true range as a % of price is below 75% of its level 3 months ago.</li>
     </ul>
     <p>These show volatility compression. They often come before a larger move, in either direction, so they are a warning to watch, not a buy signal.</p>
@@ -340,7 +358,12 @@
     <p>Tick stocks, then click "Copy for TradingView" or "Copy for Dhan". TradingView receives a comma-separated list such as <code>NSE:HSCL,NSE:ABC</code>. Dhan receives one symbol per line. Clicking a symbol opens its TradingView chart.</p>
 
     <h3>16. Scorecard</h3>
-    <p>Each night the top 20 setup scores are recorded. After 21 trading days, each pick's return is compared with the median 21-day return of all stocks in your list on the same day. "Excess" = pick return − benchmark. Samples under 30 picks are too small to draw conclusions.</p>
+    <p><b>Scorecard 1 (setup scores):</b> each night the top 20 setup scores are recorded. After 21 trading days, each pick's return is compared with the median 21-day return of all stocks in your list on the same day. "Excess" = pick return − benchmark.</p>
+    <p><b>Scorecard 2 (sector-leader narrow-range picks):</b> each night, up to 20 stocks that pass all of these are recorded, best setup score first: NR4 or NR7 is Yes; stock RS 1Y is 80 or more; within 20% of the 52-week high; industry RS 1Y is 70 or more; sector RS 1Y is 50 or more. The numbers are set at the top of update.py and can be changed.</p>
+    <p><b>Replayed days:</b> so that results do not take a month to appear, the first nightly run after this update replays the 20 trading days that already have a 21-day result, using today's stock list and today's price history. They are marked "Replayed". They are useful for a first look, but stocks that were later delisted or renamed are missing and the group rankings are rebuilt from today's classification, so they flatter the results a little. Live nightly picks are the clean test. Picks on neighbouring days overlap heavily, so 20 days of picks are far fewer than 20 independent tests. Samples under 30 picks are too small to draw conclusions.</p>
+
+    <h3>17. FII / DII tab</h3>
+    <p>Daily net buying and selling in the cash market by foreign portfolio investors (FII/FPI) and domestic institutions (DII), in rupees crore, from NSE's website data feed. NSE gives only the latest day, so the history starts with the first successful night and grows from there. It is an unofficial route and can fail on some nights; missing days stay missing.</p>
 
     <h3>Limits to keep in mind</h3>
     <ul>
@@ -356,7 +379,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 09 Dec 2026, tap-cards and name search.</div>
+  <div>Page version: 11 Dec 2026, NR box, scorecard 2, FII / DII.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -383,7 +406,7 @@ const REGIME_TEXT = {
 let groupRows = [], stockRows = [], stockBySym = {};
 let sectorsRS = [], industriesRS = [], rsIdx = { Sector: {}, Industry: {} };
 let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [];
-let marketRows = [], picksRows = [], breadthRows = [], latestDate = "";
+let marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
 const TBL = {};
@@ -475,11 +498,12 @@ function showMissing(id, message) {
 }
 function showTab(name) {
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("show", p.id === name));
-  const map = { flow: "tabFlow", rs: "tabRS", stocks: "tabStocks", score: "tabScore", rotation: "tabRot", how: "tabHow" };
+  const map = { flow: "tabFlow", rs: "tabRS", stocks: "tabStocks", score: "tabScore", fii: "tabFii", rotation: "tabRot", how: "tabHow" };
   Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === name));
   hidePop();
   if (name === "rotation") renderRotation();
   if (name === "score") renderScorecard();
+  if (name === "fii") renderFii();
 }
 
 // Eligible stocks in a group, highest setup score first
@@ -1065,8 +1089,8 @@ const SC = [
   numCol("s2d", "Stage 2 Days (of 21)", "Days Stage 2 (21D)", 0, "Number of the last 21 sessions the stock met every Stage 2 rule."),
   retCol("ma20", "% Above 20 DMA", "% Above 20 DMA", "How far the price is above (+) or below (−) its 20-day average."),
   retCol("ma50", "% Above 50 DMA", "% Above 50 DMA", "How far the price is above (+) or below (−) its 50-day average. Above 25% is flagged Extended."),
-  yesCol("nr4", "NR4", "NR4", "NR4 (narrow range 4): today's high-to-low range is the smallest of the last 4 sessions, including today. Narrow ranges show volatility compression and often come before a larger move.", true),
-  yesCol("nr7", "NR7", "NR7", "NR7 (narrow range 7): today's high-to-low range is the smallest of the last 7 sessions, including today. A stronger version of NR4.", true),
+  yesCol("nr4", "NR4", "NR4", "NR4 (narrow range 4): the last 4 sessions stayed inside a narrow box (highest high to lowest low no wider than the stock's normal daily range, and at most 8% of price). Locked or circuit days never count. Narrow ranges show volatility compression and often come before a larger move.", true),
+  yesCol("nr7", "NR7", "NR7", "NR7 (narrow range 7): the last 7 sessions stayed inside a narrow box (no wider than 1.3 times the normal daily range, and at most 10% of price). Locked or circuit days never count. A longer version of NR4.", true),
   yesCol("ins", "Inside Day", "Inside Day", "Inside day: today's high is below yesterday's high and today's low is above yesterday's low.", true),
   yesCol("tight", "Tightening", "Tightening", "Tightening: the 14-day average true range (ATR) as a % of price is below 75% of its level 3 months ago. Daily swings are shrinking.", true),
   yesCol("acc", "Accumulating", "Accumulating", "Accumulating: volume on up days divided by volume on down days, over 50 sessions, is 1.2 or more.", true),
@@ -1474,13 +1498,20 @@ function renderStocks() {
 // ---------- Scorecard ----------
 function renderScorecard() {
   const out = document.getElementById("scoreOut");
-  if (!picksRows.length) {
-    out.innerHTML = '<p class="note">No picks recorded yet. The log starts with the first nightly run after the update.</p>';
+  const kind = document.getElementById("scSel").value;
+  const src = document.getElementById("scSrc").value;
+  document.getElementById("scDesc").textContent = kind === "Setup"
+    ? "Each night the 20 highest setup scores are recorded. After 21 trading days, each pick's return is compared with the median return of all stocks in your list on the same day. This shows whether high scores really lead to better results."
+    : "Each night, stocks are picked that are in a narrow-range box (NR4 or NR7), have RS 1Y of 80 or more, are within 20% of their 52-week high, and sit in a strong industry (RS 1Y 70+) and sector (RS 1Y 50+). Up to 20 are recorded, best setup score first. Judged after 21 trading days, like scorecard 1. Few stocks pass on most days.";
+  const all = picksRows.filter(r => (r.Scorecard || "Setup") === kind);
+  const rows = all.filter(r => src === "all" || (r.Source || "live") === src);
+  if (!rows.length) {
+    out.innerHTML = '<p class="note">No picks recorded for this choice yet. Replayed days appear after the next nightly run with the new update.py; live picks start with that run.</p>';
     return;
   }
-  const matured = picksRows.filter(r => num(r["Return 21D %"]) !== null);
+  const matured = rows.filter(r => num(r["Return 21D %"]) !== null);
   if (!matured.length) {
-    out.innerHTML = `<p class="note">${picksRows.length} picks recorded so far. Results appear 21 trading days after each pick (about one month). Come back then.</p>`;
+    out.innerHTML = `<p class="note">${rows.length} picks recorded so far. Results appear 21 trading days after each pick (about one month). Come back then.</p>`;
     return;
   }
   const withBench = matured.filter(r => num(r["Benchmark 21D %"]) !== null);
@@ -1490,7 +1521,9 @@ function renderScorecard() {
   const excess = withBench.map(r => num(r["Return 21D %"]) - num(r["Benchmark 21D %"]));
   const excessAvg = avg(excess);
   const beat = excess.length ? (excess.filter(x => x > 0).length / excess.length * 100).toFixed(0) + "%" : "–";
-  const small = matured.length < 30;
+  const stocksN = new Set(matured.map(r => r.Symbol)).size;
+  const daysN = new Set(matured.map(r => r.Date)).size;
+  const small = matured.length < 30 || stocksN < 15;
 
   const bands = [
     ["Score 80+", s => s >= 80],
@@ -1509,7 +1542,7 @@ function renderScorecard() {
       <td>${hit}</td></tr>`;
   }).join("");
 
-  const recent = [...matured].sort((a, b) => b.Date.localeCompare(a.Date)).slice(0, 40);
+  const recent = [...matured].sort((a, b) => b.Date.localeCompare(a.Date) || (num(b["Setup Score"]) || 0) - (num(a["Setup Score"]) || 0)).slice(0, 40);
   const recentRows = recent.map(r => {
     const ret = num(r["Return 21D %"]);
     const bench = num(r["Benchmark 21D %"]);
@@ -1520,19 +1553,23 @@ function renderScorecard() {
       <td>${fmtN(r["Setup Score"], 0)}</td>
       <td>${pctCell(ret)}</td>
       <td>${bench === null ? "–" : pct(bench)}</td>
-      <td class="l">${beatIt}</td></tr>`;
+      <td class="l">${beatIt}</td>
+      <td class="l">${(r.Source || "live") === "backfill" ? "Replayed" : "Live"}</td></tr>`;
   }).join("");
 
+  const replayed = rows.some(r => (r.Source || "live") === "backfill");
   out.innerHTML = `
     <div class="stats">
-      <div class="stat"><b>${picksRows.length}</b>Picks recorded</div>
+      <div class="stat"><b>${rows.length}</b>Picks recorded</div>
       <div class="stat"><b>${matured.length}</b>Matured (21 days)</div>
+      <div class="stat"><b>${stocksN}</b>Different stocks (${daysN} days)</div>
       <div class="stat"><b>${pickAvg === null ? "–" : pct(pickAvg)}</b>Average pick return</div>
       <div class="stat"><b>${benchAvg === null ? "–" : pct(benchAvg)}</b>Average benchmark</div>
       <div class="stat"><b>${excessAvg === null ? "–" : pct(excessAvg)}</b>Average excess return</div>
       <div class="stat"><b>${beat}</b>Picks beating benchmark</div>
     </div>
-    ${small ? '<p class="note"><b>Small sample.</b> Fewer than 30 matured picks, so treat these numbers as early.</p>' : ""}
+    ${small ? '<p class="note"><b>Small sample.</b> Fewer than 30 matured picks or 15 different stocks, so treat these numbers as early.</p>' : ""}
+    <p class="note"><b>Read with care.</b> Picks from neighbouring days overlap: the same stock can appear on many days and the 21-day windows share most of their days. The number of picks is therefore much larger than the number of independent results.${replayed ? " Replayed days were rebuilt afterwards from today's stock list and today's price history (stocks that were later delisted or renamed are missing), so they flatter the results a little. Only live nightly picks are a clean test." : ""}</p>
     <h3 class="sec">Does a higher score lead to better results?</h3>
     <div class="wrap" style="max-height:none"><table>
       <thead><tr><th class="l">Score band</th><th>Picks</th><th>Average excess return</th><th>Beat benchmark</th></tr></thead>
@@ -1541,7 +1578,7 @@ function renderScorecard() {
     <div class="note">Excess return = pick return minus the median 21-day return of all stocks in your list on the same day. If the top band does not beat the lower bands over time, the score is not adding value.</div>
     <h3 class="sec">Recent matured picks (latest 40)</h3>
     <div class="wrap"><table>
-      <thead><tr><th class="l">Pick date</th><th class="l">Symbol</th><th>Score</th><th>Return 21D</th><th>Benchmark</th><th class="l">Result</th></tr></thead>
+      <thead><tr><th class="l">Pick date</th><th class="l">Symbol</th><th>Score</th><th>Return 21D</th><th>Benchmark</th><th class="l">Result</th><th class="l">Type</th></tr></thead>
       <tbody>${recentRows}</tbody>
     </table></div>`;
 }
@@ -1652,6 +1689,83 @@ function renderRotation() {
     `${all.length} ${level.toLowerCase()}s with 5-day history. Leading ${counts.Leading}, Improving ${counts.Improving}, Weakening ${counts.Weakening}, Lagging ${counts.Lagging}.`;
 }
 
+// ---------- FII / DII ----------
+function fiiSigned(v) {
+  const n = num(v);
+  if (n === null) return "–";
+  return `<span class="${n < 0 ? "neg" : (n > 0 ? "pos" : "")}">${n > 0 ? "+" : ""}${fmtIN(n, 0)}</span>`;
+}
+function renderFii() {
+  const out = document.getElementById("fiiOut");
+  const rows = fiiRows.filter(r => r.Date && (num(r["FII Net"]) !== null || num(r["DII Net"]) !== null))
+    .sort((a, b) => a.Date.localeCompare(b.Date));
+  if (!rows.length) {
+    out.innerHTML = '<p class="note">No FII/DII data yet. It appears after the first nightly run in which NSE\'s feed can be read. NSE sometimes blocks automated requests from cloud servers; if this stays empty after a few nights, tell Claude.</p>';
+    return;
+  }
+  const last = rows[rows.length - 1];
+  const sumLast = (key, n) => rows.slice(-n).reduce((s, r) => s + (num(r[key]) || 0), 0);
+  const card = (label, v) => `<div class="stat"><b>${fiiSigned(v)}</b>${label}</div>`;
+  const n5 = Math.min(5, rows.length), n20 = Math.min(20, rows.length);
+
+  const shown = rows.slice(-40);
+  const W = 640, H = 260, L = 52, R = 10, T = 12, B = 30;
+  const vals = shown.flatMap(r => [num(r["FII Net"]) || 0, num(r["DII Net"]) || 0]);
+  const top = Math.max(1, ...vals), bot = Math.min(-1, ...vals);
+  const span = top - bot;
+  const y = v => T + (top - v) / span * (H - T - B);
+  const slot = (W - L - R) / shown.length;
+  const bw = Math.max(2, Math.min(14, slot / 2.4));
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  const step = Math.pow(10, Math.floor(Math.log10(span / 4)));
+  const unit = [1, 2, 5, 10].map(m => m * step).find(u => span / u <= 6) || step * 10;
+  for (let v = Math.ceil(bot / unit) * unit; v <= top; v += unit) {
+    s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "#8a9088" : "#e6e8e0"}"/>`;
+    s += `<text x="${L - 5}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="#666">${fmtIN(v, 0)}</text>`;
+  }
+  shown.forEach((r, i) => {
+    const cx = L + slot * (i + 0.5);
+    [["FII Net", "#1f7a4f", -1], ["DII Net", "#c98a1b", 0]].forEach(([k, col, off]) => {
+      const v = num(r[k]) || 0;
+      const y0 = y(0), y1 = y(v);
+      s += `<rect x="${(cx + off * bw).toFixed(1)}" y="${Math.min(y0, y1).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, Math.abs(y1 - y0)).toFixed(1)}" fill="${col}"><title>${esc(fmtDay(r.Date))} ${k.slice(0, 3)} net ${fmtIN(v, 0)} cr</title></rect>`;
+    });
+    const every = Math.max(1, Math.round(shown.length / 7));
+    if ((i % every === 0 && shown.length - 1 - i >= every) || i === shown.length - 1) {
+      s += `<text x="${cx.toFixed(1)}" y="${H - 10}" font-size="10" text-anchor="${i === shown.length - 1 ? "end" : "middle"}" fill="#666">${fmtDay(r.Date)}</text>`;
+    }
+  });
+  s += "</svg>";
+
+  const tableRows = [...rows].reverse().slice(0, 120).map(r => `<tr>
+      <td class="l">${fmtDay(r.Date)}</td>
+      <td>${fmtIN(r["FII Buy"], 0)}</td><td>${fmtIN(r["FII Sell"], 0)}</td><td>${fiiSigned(r["FII Net"])}</td>
+      <td>${fmtIN(r["DII Buy"], 0)}</td><td>${fmtIN(r["DII Sell"], 0)}</td><td>${fiiSigned(r["DII Net"])}</td>
+      <td>${fiiSigned((num(r["FII Net"]) || 0) + (num(r["DII Net"]) || 0))}</td></tr>`).join("");
+
+  out.innerHTML = `
+    <div class="stats">
+      ${card("FII net, " + fmtDay(last.Date) + " (₹ cr)", last["FII Net"])}
+      ${card("DII net, " + fmtDay(last.Date) + " (₹ cr)", last["DII Net"])}
+      ${card("FII net, last " + n5 + " days (₹ cr)", sumLast("FII Net", n5))}
+      ${card("DII net, last " + n5 + " days (₹ cr)", sumLast("DII Net", n5))}
+      ${card("FII net, last " + n20 + " days (₹ cr)", sumLast("FII Net", n20))}
+      ${card("DII net, last " + n20 + " days (₹ cr)", sumLast("DII Net", n20))}
+    </div>
+    <div class="legend">
+      <span class="pill" style="background:#1f7a4f22;color:#1f7a4f">FII / FPI net</span>
+      <span class="pill" style="background:#c98a1b22;color:#8a5a0b">DII net</span>
+      <span class="sub">daily net, ₹ crore, last ${shown.length} days (${rows.length} saved)</span>
+    </div>
+    ${s}
+    <h3 class="sec">Daily figures (₹ crore, newest first)</h3>
+    <div class="wrap"><table>
+      <thead><tr><th class="l">Date</th><th>FII buy</th><th>FII sell</th><th>FII net</th><th>DII buy</th><th>DII sell</th><th>DII net</th><th>FII + DII net</th></tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table></div>
+    <div class="note">Source: NSE cash-market provisional figures, read from NSE's website data feed. This is an unofficial route and can fail or change without notice. Days on which the nightly run could not read it are missing. FII/FPI = foreign portfolio investors; DII = domestic institutions such as mutual funds and insurers.</div>`;
+}
+
 // ---------- Start ----------
 async function init() {
   try { groupRows = await loadCSV("group_performance.csv"); } catch (e) { showMissing("flowTBox", e.message); }
@@ -1665,6 +1779,7 @@ async function init() {
   try { marketRows = await loadCSV("market_regime.csv"); } catch (e) { marketRows = []; }
   try { picksRows = await loadCSV("picks_log.csv"); } catch (e) { picksRows = []; }
   try { breadthRows = await loadCSV("breadth_history.csv"); } catch (e) { breadthRows = []; }
+  try { fiiRows = await loadCSV("fiidii_history.csv"); } catch (e) { fiiRows = []; }
 
   stockBySym = {};
   stockRows.forEach(r => { stockBySym[r.Symbol] = r; });
