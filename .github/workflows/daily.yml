@@ -22,13 +22,17 @@ jobs:
           python-version: "3.11"
 
       - name: Install tools
-        run: pip install yfinance pandas numpy
+        run: pip install yfinance pandas numpy requests
 
       - name: Run the update
         run: python update.py
 
       - name: Run the breadth history
         run: python breadth.py
+        continue-on-error: true
+
+      - name: Run the FII and DII history
+        run: python fiidii.py
         continue-on-error: true
 
       - name: Save results back to GitHub
