@@ -1,61 +1,497 @@
-Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %
-2026-12-07,SBC,SBC Exports,97.8,73.7,,
-2026-12-07,ICIL,Indo Count Inds.,96.7,688.3,,
-2026-12-07,GCSL,Gretex Corporate,96.2,881.7,,
-2026-12-07,LAURUSLABS,Laurus Labs Ltd,96.2,2752.0,,
-2026-12-07,PGIL,Pearl Global Ind,95.4,1545.0,,
-2026-12-07,DIVISLAB,Divi's Laboratories Ltd,95.3,12875.0,,
-2026-12-07,SYNCOMF,Syncom Formul.,94.8,30.53,,
-2026-12-07,WELSPUNLIV,Welspun Living,94.5,284.95,,
-2026-12-07,ACUTAAS,Acutaas Chemical,94.5,4337.0,,
-2026-12-07,SANGAMIND,Sangam India,94.3,740.75,,
-2026-12-07,PVRINOX,PVR Inox,94.0,1695.6,,
-2026-12-07,RAYMOND,Raymond,93.8,1383.4,,
-2026-12-07,SANSERA,Sansera Enginee.,93.6,5132.6,,
-2026-12-07,FILATEX,Filatex India,93.4,116.76,,
-2026-12-07,SAILIFE,Sai Life Sciences Ltd,93.4,1982.3,,
-2026-12-07,NITINSPIN,Nitin Spinners,92.7,748.55,,
-2026-12-07,AARTIPHARM,Aarti Pharma,92.4,1134.6,,
-2026-12-07,CUPID,Cupid,92.2,453.75,,
-2026-12-07,MACPOWER,Macpower CNC,92.1,2626.2,,
-2026-12-07,SANATHAN,Sanathan Textile,91.9,600.25,,
-2026-12-08,SBC,SBC Exports,97.1,73.56,,
-2026-12-08,LAURUSLABS,Laurus Labs Ltd,96.0,2750.0,,
-2026-12-08,GCSL,Gretex Corporate,95.8,886.75,,
-2026-12-08,ROSSTECH,Rossell Techsys Ltd,95.5,1709.8,,
-2026-12-08,WELSPUNLIV,Welspun Living,95.4,287.35,,
-2026-12-08,ICIL,Indo Count Inds.,95.2,677.45,,
-2026-12-08,PGIL,Pearl Global Ind,94.1,1533.5,,
-2026-12-08,SAILIFE,Sai Life Sciences Ltd,94.1,2007.7,,
-2026-12-08,DIVISLAB,Divi's Laboratories Ltd,93.7,12705.0,,
-2026-12-08,SANSERA,Sansera Enginee.,93.1,5187.8,,
-2026-12-08,RAYMOND,Raymond,93.0,1403.7,,
-2026-12-08,MCX,MCX,92.8,4116.0,,
-2026-12-08,ACUTAAS,Acutaas Chemical,92.8,4295.2,,
-2026-12-08,FILATEX,Filatex India,92.0,115.22,,
-2026-12-08,PVRINOX,PVR Inox,91.9,1669.9,,
-2026-12-08,UTTAMSUGAR,Uttam Sug.Mills,91.4,416.4,,
-2026-12-08,ATHERENERG,Ather Energy,91.0,2032.9,,
-2026-12-08,SHARDAMOTR,Sharda Motor,90.9,1166.4,,
-2026-12-08,AARTIDRUGS,Aarti Drugs,90.7,541.8,,
-2026-12-08,SUDEEPPHRM,Sudeep Pharma,90.5,1513.4,,
-2026-12-09,ICIL,Indo Count Inds.,98.3,697.5,,
-2026-12-09,SBC,SBC Exports,97.8,74.07,,
-2026-12-09,WELSPUNLIV,Welspun Living,97.1,291.9,,
-2026-12-09,GCSL,Gretex Corporate,95.3,885.45,,
-2026-12-09,PGIL,Pearl Global Ind,95.1,1539.3,,
-2026-12-09,LAURUSLABS,Laurus Labs Ltd,94.7,2715.5,,
-2026-12-09,FILATEX,Filatex India,94.6,118.11,,
-2026-12-09,SANSERA,Sansera Enginee.,94.4,5391.8,,
-2026-12-09,ACUTAAS,Acutaas Chemical,94.4,4350.0,,
-2026-12-09,PVRINOX,PVR Inox,94.1,1699.3,,
-2026-12-09,DIVISLAB,Divi's Laboratories Ltd,93.2,12628.0,,
-2026-12-09,SAILIFE,Sai Life Sciences Ltd,93.1,2004.2,,
-2026-12-09,ROSSTECH,Rossell Techsys Ltd,93.1,1692.7,,
-2026-12-09,SANATHAN,Sanathan Textile,92.4,604.5,,
-2026-12-09,GLENMARK,Glenmark Pharmaceuticals Ltd,92.4,3058.0,,
-2026-12-09,MCX,MCX,92.1,4146.9,,
-2026-12-09,UNIMECH,Unimech Aerospace & Manufacturing Ltd,92.1,1955.1,,
-2026-12-09,SONACOMS,Sona BLW Precis.,92.0,983.8,,
-2026-12-09,ONEPOINT,One Point One,91.9,86.09,,
-2026-12-09,SUDEEPPHRM,Sudeep Pharma,91.4,1614.2,,
+Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecard,Source
+2026-10-09,PGIL,Pearl Global Ind,88.1,1276.44,8.64,0.54,Sector NR,backfill
+2026-10-09,ANTELOPUS,Antelopus Selan Energy,78.4,1101.5,-24.07,0.54,Sector NR,backfill
+2026-10-09,KAPSTON,Kapston Services,76.8,107.86,0.96,0.54,Sector NR,backfill
+2026-10-09,COMSYN,Commerl. Synbags,71.4,261.15,-6.12,0.54,Sector NR,backfill
+2026-10-12,ANTELOPUS,Antelopus Selan Energy,77.4,1108.9,-23.92,0.66,Sector NR,backfill
+2026-10-13,SYRMA,Syrma SGS Tech.,83.6,1694.0,-11.21,-0.18,Sector NR,backfill
+2026-10-13,MANINDS,Man Industries,81.5,890.6,-7.76,-0.18,Sector NR,backfill
+2026-10-14,MARINE,Marine Electric.,92.9,470.2,-10.04,-2.1,Sector NR,backfill
+2026-10-14,SYRMA,Syrma SGS Tech.,84.0,1692.2,-14.02,-2.1,Sector NR,backfill
+2026-10-14,MANINDS,Man Industries,82.4,899.05,-15.85,-2.1,Sector NR,backfill
+2026-10-14,MARKSANS,Marksans Pharma,72.1,314.15,-1.58,-2.1,Sector NR,backfill
+2026-10-15,INDORAMA,Indo Rama Synth.,81.8,94.56,-18.85,-1.41,Sector NR,backfill
+2026-10-15,MARKSANS,Marksans Pharma,70.9,307.85,-0.57,-1.41,Sector NR,backfill
+2026-10-16,FILATEX,Filatex India,90.6,106.63,3.54,-2.57,Sector NR,backfill
+2026-10-19,MANINDS,Man Industries,80.5,884.5,-13.57,-0.9,Sector NR,backfill
+2026-10-19,KAPSTON,Kapston Services,74.7,108.5,-1.03,-0.9,Sector NR,backfill
+2026-10-19,MARKSANS,Marksans Pharma,69.6,303.05,-1.32,-0.9,Sector NR,backfill
+2026-10-21,SYNCOMF,Syncom Formul.,73.5,22.07,-0.77,0.74,Sector NR,backfill
+2026-10-21,KAPSTON,Kapston Services,71.9,106.03,2.08,0.74,Sector NR,backfill
+2026-10-22,SYNCOMF,Syncom Formul.,74.5,22.08,3.67,1.05,Sector NR,backfill
+2026-10-22,SAILIFE,Sai Life Sciences Ltd,66.5,1395.9,29.6,1.05,Sector NR,backfill
+2026-10-30,CHENNPETRO,Chennai Petroleum Corporation Ltd,84.0,1511.5,-15.92,3.71,Sector NR,backfill
+2026-10-30,CPPLUS,Aditya Infotech,73.1,3811.5,12.14,3.71,Sector NR,backfill
+2026-10-30,EIMCOELECO,Eimco Elecon(I),71.2,2134.3,29.27,3.71,Sector NR,backfill
+2026-11-02,EIMCOELECO,Eimco Elecon(I),71.1,2145.2,29.48,2.27,Sector NR,backfill
+2026-11-03,TIPSMUSIC,Tips Music,88.7,787.25,3.25,1.71,Sector NR,backfill
+2026-11-03,NAZARA,Nazara Technolo.,87.7,399.2,-2.72,1.71,Sector NR,backfill
+2026-11-03,IPCALAB,Ipca Laboratories Ltd,85.0,1950.1,-7.26,1.71,Sector NR,backfill
+2026-11-03,EIMCOELECO,Eimco Elecon(I),73.8,2184.0,31.77,1.71,Sector NR,backfill
+2026-11-04,TIPSMUSIC,Tips Music,89.0,786.55,2.88,0.05,Sector NR,backfill
+2026-11-04,IPCALAB,Ipca Laboratories Ltd,86.9,1972.0,-8.78,0.05,Sector NR,backfill
+2026-12-09,WELSPUNLIV,Welspun Living,97.3,291.9,,,Sector NR,live
+2026-12-09,PGIL,Pearl Global Ind,95.3,1539.3,,,Sector NR,live
+2026-12-09,PVRINOX,PVR Inox,93.8,1699.3,,,Sector NR,live
+2026-12-09,GLAND,Gland Pharma Ltd,90.8,3489.9,,,Sector NR,live
+2026-12-09,GHCLTEXTIL,GHCL Textiles,83.6,152.87,,,Sector NR,live
+2026-10-09,SBC,SBC Exports,94.1,62.43,9.74,0.54,Setup,backfill
+2026-10-09,FILATEX,Filatex India,93.3,109.06,-8.22,0.54,Setup,backfill
+2026-10-09,SHREEJISPG,Shreeji Ship. Gl,92.5,811.8,8.55,0.54,Setup,backfill
+2026-10-09,STLTECH,Sterlite Tech.,92.2,1015.2,-30.61,0.54,Setup,backfill
+2026-10-09,RATNAVEER,Ratnaveer Precis,91.9,343.6,7.84,0.54,Setup,backfill
+2026-10-09,ONEPOINT,One Point One,91.8,80.36,-7.32,0.54,Setup,backfill
+2026-10-09,GANDHAR,Gandhar Oil Refinery,91.7,296.55,-11.29,0.54,Setup,backfill
+2026-10-09,PREMIERPOL,Premier Polyfilm,91.1,102.85,-11.43,0.54,Setup,backfill
+2026-10-09,LAURUSLABS,Laurus Labs Ltd,90.9,2035.73,19.32,0.54,Setup,backfill
+2026-10-09,PTCIL,PTC Industries,90.6,24535.0,-1.69,0.54,Setup,backfill
+2026-10-09,AVADHSUGAR,Avadh Sugar,89.4,945.75,-12.43,0.54,Setup,backfill
+2026-10-09,SKYGOLD,Sky Gold & Diam.,89.3,921.0,6.78,0.54,Setup,backfill
+2026-10-09,DPABHUSHAN,D.P. Abhushan,89.0,2363.8,-17.41,0.54,Setup,backfill
+2026-10-09,DIACABS,Diamond Power,89.0,380.95,-0.93,0.54,Setup,backfill
+2026-10-09,MARINE,Marine Electric.,88.9,455.65,-9.21,0.54,Setup,backfill
+2026-10-09,CUPID,Cupid,88.8,366.1,-3.31,0.54,Setup,backfill
+2026-10-09,SHANTIGOLD,Shanti Gold,88.6,380.55,-28.24,0.54,Setup,backfill
+2026-10-09,GCSL,Gretex Corporate,88.5,701.0,12.1,0.54,Setup,backfill
+2026-10-09,SHILPAMED,Shilpa Medicare,88.5,1021.7,-8.57,0.54,Setup,backfill
+2026-10-09,FCL,Fineotex Chem,88.2,57.94,-11.11,0.54,Setup,backfill
+2026-10-12,SBC,SBC Exports,96.3,64.18,8.32,0.66,Setup,backfill
+2026-10-12,AVADHSUGAR,Avadh Sugar,92.9,987.25,-15.66,0.66,Setup,backfill
+2026-10-12,WELCORP,Welspun Corp,92.8,2793.9,-22.84,0.66,Setup,backfill
+2026-10-12,LAURUSLABS,Laurus Labs Ltd,92.7,2068.32,16.04,0.66,Setup,backfill
+2026-10-12,PTCIL,PTC Industries,92.6,25715.0,-6.28,0.66,Setup,backfill
+2026-10-12,GANDHAR,Gandhar Oil Refinery,92.3,308.0,-14.42,0.66,Setup,backfill
+2026-10-12,STLTECH,Sterlite Tech.,92.1,1014.15,-29.85,0.66,Setup,backfill
+2026-10-12,PGIL,Pearl Global Ind,92.0,1326.56,3.29,0.66,Setup,backfill
+2026-10-12,PREMIERPOL,Premier Polyfilm,91.9,114.91,-22.57,0.66,Setup,backfill
+2026-10-12,FILATEX,Filatex India,91.8,107.78,-5.38,0.66,Setup,backfill
+2026-10-12,SHREEJISPG,Shreeji Ship. Gl,91.8,823.5,7.7,0.66,Setup,backfill
+2026-10-12,ONEPOINT,One Point One,91.6,83.53,-12.52,0.66,Setup,backfill
+2026-10-12,MARINE,Marine Electric.,91.2,464.65,-5.54,0.66,Setup,backfill
+2026-10-12,KMEW,Knowledge Marine,90.8,669.14,6.55,0.66,Setup,backfill
+2026-10-12,PVRINOX,PVR Inox,90.7,1401.3,17.93,0.66,Setup,backfill
+2026-10-12,DYNAMATECH,Dynamatic Tech.,90.7,14125.86,-6.55,0.66,Setup,backfill
+2026-10-12,SKYGOLD,Sky Gold & Diam.,90.6,968.25,8.45,0.66,Setup,backfill
+2026-10-12,TDPOWERSYS,TD Power Systems Ltd,90.5,824.79,-24.19,0.66,Setup,backfill
+2026-10-12,WSTCSTPAPR,West Coast Paper,90.3,873.15,-17.5,0.66,Setup,backfill
+2026-10-12,LOKESHMACH,Lokesh Mach.,90.3,463.35,-19.88,0.66,Setup,backfill
+2026-10-13,SBC,SBC Exports,95.9,64.15,9.59,-0.18,Setup,backfill
+2026-10-13,MARINE,Marine Electric.,93.6,474.55,-10.05,-0.18,Setup,backfill
+2026-10-13,AVADHSUGAR,Avadh Sugar,93.3,998.2,-13.22,-0.18,Setup,backfill
+2026-10-13,FINCABLES,Finolex Cables,92.6,1474.5,-13.87,-0.18,Setup,backfill
+2026-10-13,RATNAVEER,Ratnaveer Precis,92.1,341.35,6.74,-0.18,Setup,backfill
+2026-10-13,ONEPOINT,One Point One,92.1,85.16,-15.04,-0.18,Setup,backfill
+2026-10-13,UNIMECH,Unimech Aerospace & Manufacturing Ltd,91.7,1833.1,5.71,-0.18,Setup,backfill
+2026-10-13,LAURUSLABS,Laurus Labs Ltd,91.3,2058.52,17.75,-0.18,Setup,backfill
+2026-10-13,FILATEX,Filatex India,91.1,106.34,-5.31,-0.18,Setup,backfill
+2026-10-13,PTCIL,PTC Industries,91.1,25500.0,-4.45,-0.18,Setup,backfill
+2026-10-13,SKYGOLD,Sky Gold & Diam.,90.9,978.25,4.48,-0.18,Setup,backfill
+2026-10-13,RPEL,Raghav Product.,90.8,1855.1,4.91,-0.18,Setup,backfill
+2026-10-13,WELCORP,Welspun Corp,90.6,2730.0,-18.3,-0.18,Setup,backfill
+2026-10-13,SHANTIGOLD,Shanti Gold,90.5,390.45,-32.65,-0.18,Setup,backfill
+2026-10-13,PVRINOX,PVR Inox,90.4,1404.5,16.85,-0.18,Setup,backfill
+2026-10-13,SHREEJISPG,Shreeji Ship. Gl,90.3,824.8,10.43,-0.18,Setup,backfill
+2026-10-13,GANDHAR,Gandhar Oil Refinery,90.2,301.9,-12.37,-0.18,Setup,backfill
+2026-10-13,CPPLUS,Aditya Infotech,90.1,4376.5,-5.22,-0.18,Setup,backfill
+2026-10-13,UTTAMSUGAR,Uttam Sug.Mills,90.0,374.15,0.15,-0.18,Setup,backfill
+2026-10-13,MAWANASUG,Mawana Sugars,89.9,174.71,-13.94,-0.18,Setup,backfill
+2026-10-14,CUBEXTUB,Cubex Tubings,96.6,200.87,3.11,-2.1,Setup,backfill
+2026-10-14,FILATEX,Filatex India,95.5,111.8,-7.45,-2.1,Setup,backfill
+2026-10-14,SBC,SBC Exports,94.2,64.11,9.76,-2.1,Setup,backfill
+2026-10-14,GANDHAR,Gandhar Oil Refinery,93.6,310.95,-15.06,-2.1,Setup,backfill
+2026-10-14,JGCHEM,J.G.Chemicals,93.4,681.7,-16.31,-2.1,Setup,backfill
+2026-10-14,BLUSPRING,Bluspring Enter.,93.1,166.25,-5.31,-2.1,Setup,backfill
+2026-10-14,MARINE,Marine Electric.,92.9,470.2,-10.04,-2.1,Setup,backfill
+2026-10-14,DYNAMATECH,Dynamatic Tech.,92.7,14421.81,-10.59,-2.1,Setup,backfill
+2026-10-14,KABRAEXTRU,Kabra Extrusion,92.4,838.65,-15.26,-2.1,Setup,backfill
+2026-10-14,AVADHSUGAR,Avadh Sugar,92.1,996.15,-14.17,-2.1,Setup,backfill
+2026-10-14,TBZ,T B Z,92.0,688.6,-10.95,-2.1,Setup,backfill
+2026-10-14,RPEL,Raghav Product.,91.4,1865.5,5.99,-2.1,Setup,backfill
+2026-10-14,FCL,Fineotex Chem,91.2,59.86,-17.39,-2.1,Setup,backfill
+2026-10-14,NAZARA,Nazara Technolo.,90.5,405.2,6.22,-2.1,Setup,backfill
+2026-10-14,ONEPOINT,One Point One,90.5,85.14,-12.38,-2.1,Setup,backfill
+2026-10-14,SHREEJISPG,Shreeji Ship. Gl,90.3,826.45,10.7,-2.1,Setup,backfill
+2026-10-14,WHEELS,Wheels India,90.2,2409.3,-3.64,-2.1,Setup,backfill
+2026-10-14,FINCABLES,Finolex Cables,90.1,1446.3,-13.23,-2.1,Setup,backfill
+2026-10-14,EIMCOELECO,Eimco Elecon(I),90.0,2454.2,6.54,-2.1,Setup,backfill
+2026-10-14,UNIMECH,Unimech Aerospace & Manufacturing Ltd,89.9,1800.2,3.99,-2.1,Setup,backfill
+2026-10-15,CUBEXTUB,Cubex Tubings,96.7,210.91,0.16,-1.41,Setup,backfill
+2026-10-15,SBC,SBC Exports,93.9,64.21,7.44,-1.41,Setup,backfill
+2026-10-15,TBZ,T B Z,92.3,723.0,-16.77,-1.41,Setup,backfill
+2026-10-15,NAZARA,Nazara Technolo.,91.1,406.7,3.76,-1.41,Setup,backfill
+2026-10-15,WHEELS,Wheels India,90.2,2399.5,-2.52,-1.41,Setup,backfill
+2026-10-15,TATVA,Tatva Chintan,90.0,1940.7,-14.42,-1.41,Setup,backfill
+2026-10-15,AVADHSUGAR,Avadh Sugar,89.6,970.25,-13.04,-1.41,Setup,backfill
+2026-10-15,SHREEJISPG,Shreeji Ship. Gl,89.4,835.15,9.0,-1.41,Setup,backfill
+2026-10-15,FILATEX,Filatex India,89.3,105.98,2.36,-1.41,Setup,backfill
+2026-10-15,KABRAEXTRU,Kabra Extrusion,89.3,814.7,-10.59,-1.41,Setup,backfill
+2026-10-15,SKYGOLD,Sky Gold & Diam.,89.2,1001.45,-3.15,-1.41,Setup,backfill
+2026-10-15,GANDHAR,Gandhar Oil Refinery,89.2,299.1,-11.41,-1.41,Setup,backfill
+2026-10-15,LAURUSLABS,Laurus Labs Ltd,89.2,2017.64,15.88,-1.41,Setup,backfill
+2026-10-15,PTCIL,PTC Industries,89.2,25045.0,-4.37,-1.41,Setup,backfill
+2026-10-15,ONEPOINT,One Point One,89.0,84.77,-10.5,-1.41,Setup,backfill
+2026-10-15,FCL,Fineotex Chem,88.9,57.9,-18.64,-1.41,Setup,backfill
+2026-10-15,OAL,Oriental Aromat.,88.5,579.15,-23.09,-1.41,Setup,backfill
+2026-10-15,KRISHANA,Krishana Phosch.,88.5,211.95,14.61,-1.41,Setup,backfill
+2026-10-15,PVRINOX,PVR Inox,88.5,1381.9,21.38,-1.41,Setup,backfill
+2026-10-15,RATNAVEER,Ratnaveer Precis,88.4,328.4,9.39,-1.41,Setup,backfill
+2026-10-16,CUBEXTUB,Cubex Tubings,96.7,221.45,-2.7,-2.57,Setup,backfill
+2026-10-16,OAL,Oriental Aromat.,95.1,629.55,-31.11,-2.57,Setup,backfill
+2026-10-16,SBC,SBC Exports,93.0,63.33,7.45,-2.57,Setup,backfill
+2026-10-16,NAZARA,Nazara Technolo.,92.8,418.15,-0.61,-2.57,Setup,backfill
+2026-10-16,WHEELS,Wheels India,92.6,2452.7,-6.44,-2.57,Setup,backfill
+2026-10-16,TBZ,T B Z,92.4,759.15,-21.86,-2.57,Setup,backfill
+2026-10-16,RATNAVEER,Ratnaveer Precis,92.4,342.9,8.05,-2.57,Setup,backfill
+2026-10-16,AVADHSUGAR,Avadh Sugar,91.6,995.4,-18.65,-2.57,Setup,backfill
+2026-10-16,SAMBHV,Sambhv Steel,91.5,172.47,-6.62,-2.57,Setup,backfill
+2026-10-16,SHANTIGOLD,Shanti Gold,91.0,423.3,-42.25,-2.57,Setup,backfill
+2026-10-16,PVRINOX,PVR Inox,90.8,1401.0,22.37,-2.57,Setup,backfill
+2026-10-16,FILATEX,Filatex India,90.6,106.63,3.54,-2.57,Setup,backfill
+2026-10-16,LAURUSLABS,Laurus Labs Ltd,90.4,2059.22,12.79,-2.57,Setup,backfill
+2026-10-16,SKYGOLD,Sky Gold & Diam.,90.1,1060.6,-12.93,-2.57,Setup,backfill
+2026-10-16,SSWL,Steel Str. Wheel,89.7,416.91,30.9,-2.57,Setup,backfill
+2026-10-16,ONWARDTEC,Onward Technolog,89.3,427.4,-19.07,-2.57,Setup,backfill
+2026-10-16,SANATHAN,Sanathan Textile,89.2,556.65,5.94,-2.57,Setup,backfill
+2026-10-16,TATVA,Tatva Chintan,89.1,1944.0,-15.18,-2.57,Setup,backfill
+2026-10-16,SHREEJISPG,Shreeji Ship. Gl,89.0,840.0,7.27,-2.57,Setup,backfill
+2026-10-16,PGIL,Pearl Global Ind,88.6,1284.51,10.14,-2.57,Setup,backfill
+2026-10-19,CUBEXTUB,Cubex Tubings,96.5,232.52,-5.48,-0.9,Setup,backfill
+2026-10-19,SBC,SBC Exports,95.1,64.5,6.19,-0.9,Setup,backfill
+2026-10-19,RATNAVEER,Ratnaveer Precis,94.0,350.3,4.8,-0.9,Setup,backfill
+2026-10-19,OAL,Oriental Aromat.,93.3,624.4,-31.04,-0.9,Setup,backfill
+2026-10-19,WHEELS,Wheels India,92.4,2439.4,-8.77,-0.9,Setup,backfill
+2026-10-19,PVRINOX,PVR Inox,90.9,1402.1,21.16,-0.9,Setup,backfill
+2026-10-19,LAURUSLABS,Laurus Labs Ltd,90.8,2068.12,11.5,-0.9,Setup,backfill
+2026-10-19,TBZ,T B Z,90.6,768.2,-25.08,-0.9,Setup,backfill
+2026-10-19,AVADHSUGAR,Avadh Sugar,89.7,987.55,-13.83,-0.9,Setup,backfill
+2026-10-19,NAZARA,Nazara Technolo.,89.2,404.2,5.28,-0.9,Setup,backfill
+2026-10-19,SSWL,Steel Str. Wheel,88.9,410.87,33.47,-0.9,Setup,backfill
+2026-10-19,PTCIL,PTC Industries,88.4,25045.0,-4.79,-0.9,Setup,backfill
+2026-10-19,PCJEWELLER,PC Jeweller,88.3,18.13,-20.02,-0.9,Setup,backfill
+2026-10-19,PGIL,Pearl Global Ind,87.8,1273.05,10.29,-0.9,Setup,backfill
+2026-10-19,KMEW,Knowledge Marine,87.8,664.8,9.57,-0.9,Setup,backfill
+2026-10-19,KRISHANA,Krishana Phosch.,87.7,212.89,13.73,-0.9,Setup,backfill
+2026-10-19,FILATEX,Filatex India,87.3,103.13,7.94,-0.9,Setup,backfill
+2026-10-19,SHYAMMETL,Shyam Metalics,87.2,1226.6,5.49,-0.9,Setup,backfill
+2026-10-19,SAMBHV,Sambhv Steel,87.1,166.13,-2.8,-0.9,Setup,backfill
+2026-10-19,ONEPOINT,One Point One,87.1,83.89,-14.05,-0.9,Setup,backfill
+2026-10-21,PVRINOX,PVR Inox,93.1,1417.9,16.52,0.74,Setup,backfill
+2026-10-21,SBC,SBC Exports,92.8,62.94,8.99,0.74,Setup,backfill
+2026-10-21,OAL,Oriental Aromat.,89.6,604.5,-14.52,0.74,Setup,backfill
+2026-10-21,RATNAVEER,Ratnaveer Precis,88.9,335.1,10.49,0.74,Setup,backfill
+2026-10-21,NAZARA,Nazara Technolo.,88.6,398.9,3.92,0.74,Setup,backfill
+2026-10-21,UTTAMSUGAR,Uttam Sug.Mills,88.6,388.85,-8.5,0.74,Setup,backfill
+2026-10-21,PTCIL,PTC Industries,88.6,25115.0,-3.96,0.74,Setup,backfill
+2026-10-21,LAURUSLABS,Laurus Labs Ltd,88.5,2011.64,14.07,0.74,Setup,backfill
+2026-10-21,SKYGOLD,Sky Gold & Diam.,88.0,1045.6,-16.33,0.74,Setup,backfill
+2026-10-21,PCJEWELLER,PC Jeweller,87.6,18.51,-24.1,0.74,Setup,backfill
+2026-10-21,KRISHANA,Krishana Phosch.,86.4,209.5,17.5,0.74,Setup,backfill
+2026-10-21,CUBEXTUB,Cubex Tubings,86.1,220.9,-1.95,0.74,Setup,backfill
+2026-10-21,AVADHSUGAR,Avadh Sugar,85.7,946.55,-10.08,0.74,Setup,backfill
+2026-10-21,TBZ,T B Z,85.0,730.3,-24.76,0.74,Setup,backfill
+2026-10-21,DIVISLAB,Divi's Laboratories Ltd,84.6,9190.0,21.66,0.74,Setup,backfill
+2026-10-21,SAMBHV,Sambhv Steel,84.4,162.42,-2.68,0.74,Setup,backfill
+2026-10-21,TECHM,Tech Mahindra Ltd,83.8,909.83,-4.04,0.74,Setup,backfill
+2026-10-21,FILATEX,Filatex India,83.7,99.18,11.75,0.74,Setup,backfill
+2026-10-21,SHYAMMETL,Shyam Metalics,83.7,1195.6,9.93,0.74,Setup,backfill
+2026-10-21,GCSL,Gretex Corporate,83.6,711.45,19.24,0.74,Setup,backfill
+2026-10-22,PVRINOX,PVR Inox,91.8,1419.9,19.71,1.05,Setup,backfill
+2026-10-22,SBC,SBC Exports,91.0,62.12,9.58,1.05,Setup,backfill
+2026-10-22,LAURUSLABS,Laurus Labs Ltd,88.7,2001.65,18.44,1.05,Setup,backfill
+2026-10-22,SKYGOLD,Sky Gold & Diam.,87.4,1043.05,-21.44,1.05,Setup,backfill
+2026-10-22,PTCIL,PTC Industries,87.4,24745.0,-1.29,1.05,Setup,backfill
+2026-10-22,OAL,Oriental Aromat.,86.8,589.4,-10.32,1.05,Setup,backfill
+2026-10-22,RATNAVEER,Ratnaveer Precis,86.7,326.3,23.6,1.05,Setup,backfill
+2026-10-22,NAZARA,Nazara Technolo.,85.9,387.95,5.67,1.05,Setup,backfill
+2026-10-22,SHYAMMETL,Shyam Metalics,85.8,1200.0,6.35,1.05,Setup,backfill
+2026-10-22,GANDHAR,Gandhar Oil Refinery,85.7,295.0,-15.91,1.05,Setup,backfill
+2026-10-22,GCSL,Gretex Corporate,85.3,723.8,17.34,1.05,Setup,backfill
+2026-10-22,KINGFA,Kingfa Science,84.9,6532.0,-5.74,1.05,Setup,backfill
+2026-10-22,DIVISLAB,Divi's Laboratories Ltd,84.8,9162.0,22.28,1.05,Setup,backfill
+2026-10-22,CUBEXTUB,Cubex Tubings,84.7,216.49,-2.4,1.05,Setup,backfill
+2026-10-22,ONWARDTEC,Onward Technolog,84.5,459.75,-26.43,1.05,Setup,backfill
+2026-10-22,MANOMAY,Manomay Tex Indi,84.0,242.17,12.52,1.05,Setup,backfill
+2026-10-22,SOUTHBANK,South Indian Bank Ltd,83.9,55.75,5.6,1.05,Setup,backfill
+2026-10-22,TIPSMUSIC,Tips Music,83.8,723.25,11.33,1.05,Setup,backfill
+2026-10-22,SAMBHV,Sambhv Steel,83.6,160.07,10.51,1.05,Setup,backfill
+2026-10-22,TECHM,Tech Mahindra Ltd,83.4,907.05,-2.02,1.05,Setup,backfill
+2026-10-23,SSWL,Steel Str. Wheel,94.4,467.41,5.73,3.33,Setup,backfill
+2026-10-23,NAZARA,Nazara Technolo.,90.7,402.15,-6.14,3.33,Setup,backfill
+2026-10-23,PVRINOX,PVR Inox,90.0,1395.7,22.47,3.33,Setup,backfill
+2026-10-23,SBC,SBC Exports,89.5,61.05,11.83,3.33,Setup,backfill
+2026-10-23,SKYGOLD,Sky Gold & Diam.,88.1,1046.85,-23.36,3.33,Setup,backfill
+2026-10-23,LAURUSLABS,Laurus Labs Ltd,88.0,1969.16,24.93,3.33,Setup,backfill
+2026-10-23,RATNAVEER,Ratnaveer Precis,87.5,330.7,22.33,3.33,Setup,backfill
+2026-10-23,KROSS,Kross Ltd,86.7,306.55,-12.54,3.33,Setup,backfill
+2026-10-23,GCSL,Gretex Corporate,86.1,726.2,17.39,3.33,Setup,backfill
+2026-10-23,MANOMAY,Manomay Tex Indi,85.8,243.91,15.26,3.33,Setup,backfill
+2026-10-23,PGIL,Pearl Global Ind,85.4,1219.55,18.28,3.33,Setup,backfill
+2026-10-23,IPCALAB,Ipca Laboratories Ltd,84.2,1953.3,-6.29,3.33,Setup,backfill
+2026-10-23,KMEW,Knowledge Marine,84.1,629.94,8.55,3.33,Setup,backfill
+2026-10-23,OAL,Oriental Aromat.,83.8,577.45,-8.81,3.33,Setup,backfill
+2026-10-23,KINGFA,Kingfa Science,83.4,6450.0,-4.34,3.33,Setup,backfill
+2026-10-23,ORIENTHOT,Oriental Hotels,83.1,151.76,18.31,3.33,Setup,backfill
+2026-10-23,CYIENT,Cyient,82.4,1220.49,-5.68,3.33,Setup,backfill
+2026-10-23,TECHM,Tech Mahindra Ltd,82.2,895.0,0.63,3.33,Setup,backfill
+2026-10-23,SAMBHV,Sambhv Steel,81.7,157.23,9.18,3.33,Setup,backfill
+2026-10-23,COFORGE,Coforge Ltd,81.6,1900.5,8.39,3.33,Setup,backfill
+2026-10-26,SBC,SBC Exports,93.3,63.71,7.28,3.36,Setup,backfill
+2026-10-26,LAURUSLABS,Laurus Labs Ltd,92.5,2058.02,21.72,3.36,Setup,backfill
+2026-10-26,OAL,Oriental Aromat.,92.0,628.05,-19.68,3.36,Setup,backfill
+2026-10-26,SSWL,Steel Str. Wheel,90.2,530.73,-10.64,3.36,Setup,backfill
+2026-10-26,PVRINOX,PVR Inox,89.3,1404.7,16.62,3.36,Setup,backfill
+2026-10-26,NAZARA,Nazara Technolo.,89.2,400.25,-4.75,3.36,Setup,backfill
+2026-10-26,KMEW,Knowledge Marine,88.5,656.5,5.68,3.36,Setup,backfill
+2026-10-26,RATNAVEER,Ratnaveer Precis,86.9,332.6,21.77,3.36,Setup,backfill
+2026-10-26,GCSL,Gretex Corporate,86.8,733.0,16.04,3.36,Setup,backfill
+2026-10-26,MANOMAY,Manomay Tex Indi,86.4,246.32,14.55,3.36,Setup,backfill
+2026-10-26,SHREEJISPG,Shreeji Ship. Gl,86.2,811.5,12.22,3.36,Setup,backfill
+2026-10-26,CYIENT,Cyient,86.1,1230.28,-6.6,3.36,Setup,backfill
+2026-10-26,ANTELOPUS,Antelopus Selan Energy,86.0,1188.8,-33.21,3.36,Setup,backfill
+2026-10-26,COFORGE,Coforge Ltd,86.0,1993.0,0.35,3.36,Setup,backfill
+2026-10-26,PASHUPATI,Pashupati Cotsp.,84.8,43.92,-28.48,3.36,Setup,backfill
+2026-10-26,ORIENTHOT,Oriental Hotels,84.7,154.52,15.1,3.36,Setup,backfill
+2026-10-26,TFCILTD,Tour. Fin. Corp.,83.9,154.31,13.37,3.36,Setup,backfill
+2026-10-26,EBGNG,GNG Electronics,83.8,708.6,-29.83,3.36,Setup,backfill
+2026-10-26,CHENNPETRO,Chennai Petroleum Corporation Ltd,83.7,1496.24,-8.13,3.36,Setup,backfill
+2026-10-26,GANDHAR,Gandhar Oil Refinery,83.6,300.25,-18.98,3.36,Setup,backfill
+2026-10-27,SBC,SBC Exports,96.3,66.17,2.92,2.33,Setup,backfill
+2026-10-27,LAURUSLABS,Laurus Labs Ltd,94.0,2141.09,16.97,2.33,Setup,backfill
+2026-10-27,PVRINOX,PVR Inox,93.1,1464.0,14.69,2.33,Setup,backfill
+2026-10-27,RATNAVEER,Ratnaveer Precis,91.8,347.25,14.7,2.33,Setup,backfill
+2026-10-27,GANDHAR,Gandhar Oil Refinery,91.7,314.9,-20.01,2.33,Setup,backfill
+2026-10-27,DIVISLAB,Divi's Laboratories Ltd,90.6,9505.5,21.61,2.33,Setup,backfill
+2026-10-27,OAL,Oriental Aromat.,90.3,625.7,-22.06,2.33,Setup,backfill
+2026-10-27,NAZARA,Nazara Technolo.,90.2,401.3,-6.03,2.33,Setup,backfill
+2026-10-27,SSWL,Steel Str. Wheel,89.6,527.39,-7.33,2.33,Setup,backfill
+2026-10-27,SHREEJISPG,Shreeji Ship. Gl,89.4,838.95,10.1,2.33,Setup,backfill
+2026-10-27,PASHUPATI,Pashupati Cotsp.,89.0,46.2,-28.63,2.33,Setup,backfill
+2026-10-27,GCSL,Gretex Corporate,88.8,747.7,13.89,2.33,Setup,backfill
+2026-10-27,KINGFA,Kingfa Science,88.8,6820.5,-8.45,2.33,Setup,backfill
+2026-10-27,ACUTAAS,Acutaas Chemical,88.4,3793.3,7.43,2.33,Setup,backfill
+2026-10-27,SAMBHV,Sambhv Steel,88.3,168.57,5.18,2.33,Setup,backfill
+2026-10-27,SONACOMS,Sona BLW Precis.,87.7,851.85,3.19,2.33,Setup,backfill
+2026-10-27,CHENNPETRO,Chennai Petroleum Corporation Ltd,87.4,1547.77,-12.62,2.33,Setup,backfill
+2026-10-27,ATHERENERG,Ather Energy,86.9,1674.0,12.81,2.33,Setup,backfill
+2026-10-27,MANOMAY,Manomay Tex Indi,86.4,248.03,13.63,2.33,Setup,backfill
+2026-10-27,GLAND,Gland Pharma Ltd,86.3,2960.3,13.57,2.33,Setup,backfill
+2026-10-28,SBC,SBC Exports,95.8,65.48,7.06,2.61,Setup,backfill
+2026-10-28,LAURUSLABS,Laurus Labs Ltd,93.1,2180.97,18.01,2.61,Setup,backfill
+2026-10-28,PASHUPATI,Pashupati Cotsp.,91.9,48.6,-28.8,2.61,Setup,backfill
+2026-10-28,SONACOMS,Sona BLW Precis.,91.3,879.45,4.49,2.61,Setup,backfill
+2026-10-28,DIVISLAB,Divi's Laboratories Ltd,91.2,9558.5,27.2,2.61,Setup,backfill
+2026-10-28,RATNAVEER,Ratnaveer Precis,90.8,345.1,12.46,2.61,Setup,backfill
+2026-10-28,SSWL,Steel Str. Wheel,90.6,525.1,-3.73,2.61,Setup,backfill
+2026-10-28,OAL,Oriental Aromat.,90.3,622.7,-27.65,2.61,Setup,backfill
+2026-10-28,TIPSMUSIC,Tips Music,90.0,793.9,-3.48,2.61,Setup,backfill
+2026-10-28,NAZARA,Nazara Technolo.,89.9,400.0,-2.46,2.61,Setup,backfill
+2026-10-28,NITINSPIN,Nitin Spinners,89.8,639.0,12.75,2.61,Setup,backfill
+2026-10-28,GLAND,Gland Pharma Ltd,89.8,3049.0,13.77,2.61,Setup,backfill
+2026-10-28,GCSL,Gretex Corporate,89.6,751.35,13.64,2.61,Setup,backfill
+2026-10-28,PPLPHARMA,Piramal Pharma,89.5,232.8,3.06,2.61,Setup,backfill
+2026-10-28,KINGFA,Kingfa Science,89.0,6852.0,-6.62,2.61,Setup,backfill
+2026-10-28,SHREEJISPG,Shreeji Ship. Gl,89.0,840.3,9.79,2.61,Setup,backfill
+2026-10-28,PVRINOX,PVR Inox,88.8,1445.3,13.82,2.61,Setup,backfill
+2026-10-28,SMSPHARMA,SMS Pharma.,88.0,475.45,1.37,2.61,Setup,backfill
+2026-10-28,KRISHANA,Krishana Phosch.,87.0,217.47,10.56,2.61,Setup,backfill
+2026-10-28,ALIVUS,Alivus Life,86.8,1399.4,2.52,2.61,Setup,backfill
+2026-10-29,SBC,SBC Exports,97.4,66.52,8.03,2.47,Setup,backfill
+2026-10-29,LAURUSLABS,Laurus Labs Ltd,94.6,2243.04,12.32,2.47,Setup,backfill
+2026-10-29,INDSWFTLAB,Ind-Swift Labs.,94.6,409.8,-22.47,2.47,Setup,backfill
+2026-10-29,RATNAVEER,Ratnaveer Precis,92.9,352.85,26.05,2.47,Setup,backfill
+2026-10-29,PASHUPATI,Pashupati Cotsp.,92.4,51.09,-35.67,2.47,Setup,backfill
+2026-10-29,PVRINOX,PVR Inox,92.1,1490.3,10.78,2.47,Setup,backfill
+2026-10-29,DIVISLAB,Divi's Laboratories Ltd,91.9,9664.0,25.56,2.47,Setup,backfill
+2026-10-29,ACUTAAS,Acutaas Chemical,91.8,3976.7,3.48,2.47,Setup,backfill
+2026-10-29,NAZARA,Nazara Technolo.,91.2,405.4,-4.63,2.47,Setup,backfill
+2026-10-29,NITINSPIN,Nitin Spinners,91.0,648.05,13.58,2.47,Setup,backfill
+2026-10-29,SMSPHARMA,SMS Pharma.,90.3,485.8,2.25,2.47,Setup,backfill
+2026-10-29,SSWL,Steel Str. Wheel,90.2,524.3,-14.44,2.47,Setup,backfill
+2026-10-29,GCSL,Gretex Corporate,89.9,761.75,12.24,2.47,Setup,backfill
+2026-10-29,GLAND,Gland Pharma Ltd,89.9,3074.5,14.06,2.47,Setup,backfill
+2026-10-29,KINGFA,Kingfa Science,89.8,6889.0,-8.51,2.47,Setup,backfill
+2026-10-29,SONACOMS,Sona BLW Precis.,89.7,873.6,7.89,2.47,Setup,backfill
+2026-10-29,BLISSGVS,Bliss GVS Pharma,89.2,680.9,-4.84,2.47,Setup,backfill
+2026-10-29,TIPSMUSIC,Tips Music,88.7,791.35,-1.71,2.47,Setup,backfill
+2026-10-29,SHREEJISPG,Shreeji Ship. Gl,88.7,832.6,11.03,2.47,Setup,backfill
+2026-10-29,TFCILTD,Tour. Fin. Corp.,87.5,159.66,9.53,2.47,Setup,backfill
+2026-10-30,SBC,SBC Exports,96.7,66.15,9.43,3.71,Setup,backfill
+2026-10-30,LAURUSLABS,Laurus Labs Ltd,95.8,2404.47,6.94,3.71,Setup,backfill
+2026-10-30,ACUTAAS,Acutaas Chemical,93.2,4003.6,3.28,3.71,Setup,backfill
+2026-10-30,RATNAVEER,Ratnaveer Precis,93.1,360.25,25.54,3.71,Setup,backfill
+2026-10-30,PVRINOX,PVR Inox,92.7,1495.1,11.69,3.71,Setup,backfill
+2026-10-30,NITINSPIN,Nitin Spinners,92.5,651.2,14.73,3.71,Setup,backfill
+2026-10-30,PASHUPATI,Pashupati Cotsp.,92.0,53.8,-41.95,3.71,Setup,backfill
+2026-10-30,DIVISLAB,Divi's Laboratories Ltd,92.0,9780.0,27.3,3.71,Setup,backfill
+2026-10-30,SMSPHARMA,SMS Pharma.,91.7,511.35,-2.48,3.71,Setup,backfill
+2026-10-30,GLAND,Gland Pharma Ltd,91.0,3095.9,11.21,3.71,Setup,backfill
+2026-10-30,PPLPHARMA,Piramal Pharma,90.8,238.91,3.57,3.71,Setup,backfill
+2026-10-30,SHREEJISPG,Shreeji Ship. Gl,90.5,843.3,10.25,3.71,Setup,backfill
+2026-10-30,ATHERENERG,Ather Energy,90.2,1756.0,11.05,3.71,Setup,backfill
+2026-10-30,GCSL,Gretex Corporate,89.9,767.45,12.14,3.71,Setup,backfill
+2026-10-30,NAZARA,Nazara Technolo.,89.2,398.8,-2.68,3.71,Setup,backfill
+2026-10-30,TIPSMUSIC,Tips Music,88.6,782.05,-0.04,3.71,Setup,backfill
+2026-10-30,SONACOMS,Sona BLW Precis.,88.5,890.5,5.46,3.71,Setup,backfill
+2026-10-30,ZYDUSLIFE,Zydus Lifesciences Ltd,88.4,1245.5,-3.73,3.71,Setup,backfill
+2026-10-30,KINGFA,Kingfa Science,88.1,6783.0,-8.76,3.71,Setup,backfill
+2026-10-30,ALIVUS,Alivus Life,88.0,1415.3,-0.77,3.71,Setup,backfill
+2026-11-02,WELSPUNLIV,Welspun Living,96.8,242.34,20.1,2.27,Setup,backfill
+2026-11-02,SBC,SBC Exports,95.6,65.34,9.26,2.27,Setup,backfill
+2026-11-02,PASHUPATI,Pashupati Cotsp.,94.0,56.61,-47.59,2.27,Setup,backfill
+2026-11-02,PVRINOX,PVR Inox,93.2,1512.7,10.11,2.27,Setup,backfill
+2026-11-02,NITINSPIN,Nitin Spinners,92.6,664.3,11.6,2.27,Setup,backfill
+2026-11-02,RATNAVEER,Ratnaveer Precis,92.3,379.2,19.57,2.27,Setup,backfill
+2026-11-02,DIVISLAB,Divi's Laboratories Ltd,91.9,9945.5,27.5,2.27,Setup,backfill
+2026-11-02,SHREEJISPG,Shreeji Ship. Gl,91.2,873.65,6.05,2.27,Setup,backfill
+2026-11-02,LAURUSLABS,Laurus Labs Ltd,90.9,2347.0,8.78,2.27,Setup,backfill
+2026-11-02,ATHERENERG,Ather Energy,90.4,1774.6,11.46,2.27,Setup,backfill
+2026-11-02,ACUTAAS,Acutaas Chemical,90.0,3892.6,7.64,2.27,Setup,backfill
+2026-11-02,PPLPHARMA,Piramal Pharma,89.9,239.92,5.26,2.27,Setup,backfill
+2026-11-02,GCSL,Gretex Corporate,89.8,770.65,12.7,2.27,Setup,backfill
+2026-11-02,GLAND,Gland Pharma Ltd,89.6,3066.6,13.21,2.27,Setup,backfill
+2026-11-02,SMSPHARMA,SMS Pharma.,89.3,504.15,-0.22,2.27,Setup,backfill
+2026-11-02,SONACOMS,Sona BLW Precis.,89.2,905.95,6.96,2.27,Setup,backfill
+2026-11-02,ALIVUS,Alivus Life,88.8,1447.6,-2.25,2.27,Setup,backfill
+2026-11-02,TIPSMUSIC,Tips Music,88.6,784.95,2.2,2.27,Setup,backfill
+2026-11-02,MENONBE,Menon Bearings,88.5,311.1,13.48,2.27,Setup,backfill
+2026-11-02,THELEELA,Leela Palaces Hotels,88.2,671.05,2.82,2.27,Setup,backfill
+2026-11-03,SBC,SBC Exports,97.1,66.71,6.52,1.71,Setup,backfill
+2026-11-03,WELSPUNLIV,Welspun Living,96.6,253.09,12.17,1.71,Setup,backfill
+2026-11-03,PASHUPATI,Pashupati Cotsp.,94.1,59.44,-52.58,1.71,Setup,backfill
+2026-11-03,PVRINOX,PVR Inox,93.2,1524.0,10.3,1.71,Setup,backfill
+2026-11-03,GLAND,Gland Pharma Ltd,93.2,3158.9,8.85,1.71,Setup,backfill
+2026-11-03,SMSPHARMA,SMS Pharma.,92.5,514.15,-1.18,1.71,Setup,backfill
+2026-11-03,RATNAVEER,Ratnaveer Precis,92.3,379.4,26.53,1.71,Setup,backfill
+2026-11-03,DIVISLAB,Divi's Laboratories Ltd,91.8,10064.0,27.59,1.71,Setup,backfill
+2026-11-03,MENONBE,Menon Bearings,91.2,321.5,5.26,1.71,Setup,backfill
+2026-11-03,ALIVUS,Alivus Life,91.1,1481.3,-5.46,1.71,Setup,backfill
+2026-11-03,ATHERENERG,Ather Energy,90.9,1795.0,8.47,1.71,Setup,backfill
+2026-11-03,ACUTAAS,Acutaas Chemical,90.5,3904.0,7.07,1.71,Setup,backfill
+2026-11-03,MACPOWER,Macpower CNC,90.2,2136.7,17.07,1.71,Setup,backfill
+2026-11-03,GCSL,Gretex Corporate,90.1,773.35,12.68,1.71,Setup,backfill
+2026-11-03,LAURUSLABS,Laurus Labs Ltd,90.0,2322.01,11.63,1.71,Setup,backfill
+2026-11-03,ICIL,Indo Count Inds.,88.9,466.85,45.98,1.71,Setup,backfill
+2026-11-03,TFCILTD,Tour. Fin. Corp.,88.9,161.89,7.85,1.71,Setup,backfill
+2026-11-03,TIPSMUSIC,Tips Music,88.7,787.25,3.25,1.71,Setup,backfill
+2026-11-03,SONACOMS,Sona BLW Precis.,87.9,900.0,6.5,1.71,Setup,backfill
+2026-11-03,PGIL,Pearl Global Ind,87.8,1262.49,19.56,1.71,Setup,backfill
+2026-11-04,WELSPUNLIV,Welspun Living,96.4,264.57,7.7,0.05,Setup,backfill
+2026-11-04,SBC,SBC Exports,96.0,67.16,9.74,0.05,Setup,backfill
+2026-11-04,PVRINOX,PVR Inox,94.7,1577.3,7.5,0.05,Setup,backfill
+2026-11-04,SMSPHARMA,SMS Pharma.,93.6,525.5,-4.22,0.05,Setup,backfill
+2026-11-04,GLAND,Gland Pharma Ltd,93.1,3159.0,9.28,0.05,Setup,backfill
+2026-11-04,MACPOWER,Macpower CNC,93.1,2204.0,19.16,0.05,Setup,backfill
+2026-11-04,ICIL,Indo Count Inds.,92.6,525.35,31.02,0.05,Setup,backfill
+2026-11-04,NAZARA,Nazara Technolo.,92.5,421.05,-6.7,0.05,Setup,backfill
+2026-11-04,RATNAVEER,Ratnaveer Precis,92.5,380.5,24.86,0.05,Setup,backfill
+2026-11-04,DIVISLAB,Divi's Laboratories Ltd,91.9,10037.5,28.27,0.05,Setup,backfill
+2026-11-04,PGIL,Pearl Global Ind,91.3,1315.1,17.48,0.05,Setup,backfill
+2026-11-04,SSWL,Steel Str. Wheel,91.0,536.9,-19.54,0.05,Setup,backfill
+2026-11-04,GCSL,Gretex Corporate,91.0,784.5,12.39,0.05,Setup,backfill
+2026-11-04,SHREEJISPG,Shreeji Ship. Gl,90.9,871.15,6.74,0.05,Setup,backfill
+2026-11-04,SAREGAMA,Saregama India,90.3,636.8,-7.45,0.05,Setup,backfill
+2026-11-04,ALIVUS,Alivus Life,90.3,1520.7,-7.69,0.05,Setup,backfill
+2026-11-04,MENONBE,Menon Bearings,89.9,319.85,7.63,0.05,Setup,backfill
+2026-11-04,LAURUSLABS,Laurus Labs Ltd,89.9,2322.81,18.48,0.05,Setup,backfill
+2026-11-04,ATHERENERG,Ather Energy,89.7,1840.0,5.26,0.05,Setup,backfill
+2026-11-04,NITINSPIN,Nitin Spinners,89.6,675.85,10.76,0.05,Setup,backfill
+2026-11-05,SBC,SBC Exports,96.0,66.79,10.14,-1.16,Setup,backfill
+2026-11-05,MACPOWER,Macpower CNC,95.1,2291.6,13.35,-1.16,Setup,backfill
+2026-11-05,WELSPUNLIV,Welspun Living,92.5,253.33,13.43,-1.16,Setup,backfill
+2026-11-05,PGIL,Pearl Global Ind,92.2,1333.93,14.96,-1.16,Setup,backfill
+2026-11-05,DIVISLAB,Divi's Laboratories Ltd,92.2,10140.5,25.29,-1.16,Setup,backfill
+2026-11-05,PVRINOX,PVR Inox,92.0,1581.4,5.6,-1.16,Setup,backfill
+2026-11-05,GLAND,Gland Pharma Ltd,91.5,3145.2,8.86,-1.16,Setup,backfill
+2026-11-05,EIMCOELECO,Eimco Elecon(I),91.5,2517.1,13.58,-1.16,Setup,backfill
+2026-11-05,ROLEXRINGS,Rolex Rings,91.1,205.67,-2.02,-1.16,Setup,backfill
+2026-11-05,SMSPHARMA,SMS Pharma.,91.1,516.7,-2.56,-1.16,Setup,backfill
+2026-11-05,GCSL,Gretex Corporate,91.0,782.75,13.29,-1.16,Setup,backfill
+2026-11-05,LAURUSLABS,Laurus Labs Ltd,90.9,2345.0,17.27,-1.16,Setup,backfill
+2026-11-05,NAZARA,Nazara Technolo.,90.7,417.6,-7.64,-1.16,Setup,backfill
+2026-11-05,RATNAVEER,Ratnaveer Precis,90.4,373.15,27.39,-1.16,Setup,backfill
+2026-11-05,WHEELS,Wheels India,90.1,2404.4,-3.63,-1.16,Setup,backfill
+2026-11-05,LUMAXTECH,Lumax Auto Tech.,90.0,2255.8,3.7,-1.16,Setup,backfill
+2026-11-05,SSWL,Steel Str. Wheel,89.9,531.35,-20.18,-1.16,Setup,backfill
+2026-11-05,TCPLPACK,TCPL Packaging,89.9,4558.6,-0.3,-1.16,Setup,backfill
+2026-11-05,SHREEJISPG,Shreeji Ship. Gl,89.7,863.85,7.18,-1.16,Setup,backfill
+2026-11-05,EMCURE,Emcure Pharmaceuticals Ltd,89.3,2245.0,-1.27,-1.16,Setup,backfill
+2026-11-06,SBC,SBC Exports,97.3,68.7,7.82,-0.49,Setup,backfill
+2026-11-06,DIVISLAB,Divi's Laboratories Ltd,93.3,10320.5,22.36,-0.49,Setup,backfill
+2026-11-06,SAILIFE,Sai Life Sciences Ltd,92.8,1785.1,12.27,-0.49,Setup,backfill
+2026-11-06,SHREEJISPG,Shreeji Ship. Gl,92.6,884.55,4.9,-0.49,Setup,backfill
+2026-11-06,GLAND,Gland Pharma Ltd,92.4,3169.3,10.12,-0.49,Setup,backfill
+2026-11-06,MACPOWER,Macpower CNC,92.0,2299.0,14.69,-0.49,Setup,backfill
+2026-11-06,PVRINOX,PVR Inox,91.8,1565.6,8.54,-0.49,Setup,backfill
+2026-11-06,LUMAXTECH,Lumax Auto Tech.,91.4,2327.4,-0.5,-0.49,Setup,backfill
+2026-11-06,GCSL,Gretex Corporate,91.3,786.05,12.65,-0.49,Setup,backfill
+2026-11-06,SSWL,Steel Str. Wheel,91.2,540.25,-20.09,-0.49,Setup,backfill
+2026-11-06,PGIL,Pearl Global Ind,91.1,1333.93,15.4,-0.49,Setup,backfill
+2026-11-06,LAURUSLABS,Laurus Labs Ltd,90.9,2340.0,16.05,-0.49,Setup,backfill
+2026-11-06,NAZARA,Nazara Technolo.,89.5,412.1,-7.4,-0.49,Setup,backfill
+2026-11-06,ATHERENERG,Ather Energy,89.4,1821.7,10.12,-0.49,Setup,backfill
+2026-11-06,AUROPHARMA,Aurobindo Pharma Ltd,89.3,1793.21,5.96,-0.49,Setup,backfill
+2026-11-06,SHYAMMETL,Shyam Metalics,88.8,1300.6,4.49,-0.49,Setup,backfill
+2026-11-06,MCX,MCX,88.5,3528.0,17.54,-0.49,Setup,backfill
+2026-11-06,TFCILTD,Tour. Fin. Corp.,88.4,160.5,10.07,-0.49,Setup,backfill
+2026-11-06,EMCURE,Emcure Pharmaceuticals Ltd,88.4,2212.8,-0.62,-0.49,Setup,backfill
+2026-11-06,PPLPHARMA,Piramal Pharma,88.2,239.32,7.76,-0.49,Setup,backfill
+2026-12-07,SBC,SBC Exports,97.8,73.7,,,Setup,live
+2026-12-07,ICIL,Indo Count Inds.,96.7,688.3,,,Setup,live
+2026-12-07,GCSL,Gretex Corporate,96.2,881.7,,,Setup,live
+2026-12-07,LAURUSLABS,Laurus Labs Ltd,96.2,2752.0,,,Setup,live
+2026-12-07,PGIL,Pearl Global Ind,95.4,1545.0,,,Setup,live
+2026-12-07,DIVISLAB,Divi's Laboratories Ltd,95.3,12875.0,,,Setup,live
+2026-12-07,SYNCOMF,Syncom Formul.,94.8,30.53,,,Setup,live
+2026-12-07,WELSPUNLIV,Welspun Living,94.5,284.95,,,Setup,live
+2026-12-07,ACUTAAS,Acutaas Chemical,94.5,4337.0,,,Setup,live
+2026-12-07,SANGAMIND,Sangam India,94.3,740.75,,,Setup,live
+2026-12-07,PVRINOX,PVR Inox,94.0,1695.6,,,Setup,live
+2026-12-07,RAYMOND,Raymond,93.8,1383.4,,,Setup,live
+2026-12-07,SANSERA,Sansera Enginee.,93.6,5132.6,,,Setup,live
+2026-12-07,FILATEX,Filatex India,93.4,116.76,,,Setup,live
+2026-12-07,SAILIFE,Sai Life Sciences Ltd,93.4,1982.3,,,Setup,live
+2026-12-07,NITINSPIN,Nitin Spinners,92.7,748.55,,,Setup,live
+2026-12-07,AARTIPHARM,Aarti Pharma,92.4,1134.6,,,Setup,live
+2026-12-07,CUPID,Cupid,92.2,453.75,,,Setup,live
+2026-12-07,MACPOWER,Macpower CNC,92.1,2626.2,,,Setup,live
+2026-12-07,SANATHAN,Sanathan Textile,91.9,600.25,,,Setup,live
+2026-12-08,SBC,SBC Exports,97.1,73.56,,,Setup,live
+2026-12-08,LAURUSLABS,Laurus Labs Ltd,96.0,2750.0,,,Setup,live
+2026-12-08,GCSL,Gretex Corporate,95.8,886.75,,,Setup,live
+2026-12-08,ROSSTECH,Rossell Techsys Ltd,95.5,1709.8,,,Setup,live
+2026-12-08,WELSPUNLIV,Welspun Living,95.4,287.35,,,Setup,live
+2026-12-08,ICIL,Indo Count Inds.,95.2,677.45,,,Setup,live
+2026-12-08,PGIL,Pearl Global Ind,94.1,1533.5,,,Setup,live
+2026-12-08,SAILIFE,Sai Life Sciences Ltd,94.1,2007.7,,,Setup,live
+2026-12-08,DIVISLAB,Divi's Laboratories Ltd,93.7,12705.0,,,Setup,live
+2026-12-08,SANSERA,Sansera Enginee.,93.1,5187.8,,,Setup,live
+2026-12-08,RAYMOND,Raymond,93.0,1403.7,,,Setup,live
+2026-12-08,MCX,MCX,92.8,4116.0,,,Setup,live
+2026-12-08,ACUTAAS,Acutaas Chemical,92.8,4295.2,,,Setup,live
+2026-12-08,FILATEX,Filatex India,92.0,115.22,,,Setup,live
+2026-12-08,PVRINOX,PVR Inox,91.9,1669.9,,,Setup,live
+2026-12-08,UTTAMSUGAR,Uttam Sug.Mills,91.4,416.4,,,Setup,live
+2026-12-08,ATHERENERG,Ather Energy,91.0,2032.9,,,Setup,live
+2026-12-08,SHARDAMOTR,Sharda Motor,90.9,1166.4,,,Setup,live
+2026-12-08,AARTIDRUGS,Aarti Drugs,90.7,541.8,,,Setup,live
+2026-12-08,SUDEEPPHRM,Sudeep Pharma,90.5,1513.4,,,Setup,live
+2026-12-09,ICIL,Indo Count Inds.,98.5,697.5,,,Setup,live
+2026-12-09,SBC,SBC Exports,98.0,74.07,,,Setup,live
+2026-12-09,WELSPUNLIV,Welspun Living,97.3,291.9,,,Setup,live
+2026-12-09,PGIL,Pearl Global Ind,95.3,1539.3,,,Setup,live
+2026-12-09,FILATEX,Filatex India,94.8,118.11,,,Setup,live
+2026-12-09,LAURUSLABS,Laurus Labs Ltd,94.7,2715.5,,,Setup,live
+2026-12-09,ACUTAAS,Acutaas Chemical,94.4,4350.0,,,Setup,live
+2026-12-09,SANSERA,Sansera Enginee.,94.3,5391.8,,,Setup,live
+2026-12-09,PVRINOX,PVR Inox,93.8,1699.3,,,Setup,live
+2026-12-09,DIVISLAB,Divi's Laboratories Ltd,93.2,12628.0,,,Setup,live
+2026-12-09,SAILIFE,Sai Life Sciences Ltd,93.1,2004.2,,,Setup,live
+2026-12-09,GCSL,Gretex Corporate,93.0,885.45,,,Setup,live
+2026-12-09,SANATHAN,Sanathan Textile,92.6,604.5,,,Setup,live
+2026-12-09,GLENMARK,Glenmark Pharmaceuticals Ltd,92.4,3058.0,,,Setup,live
+2026-12-09,ONEPOINT,One Point One,92.1,86.09,,,Setup,live
+2026-12-09,SONACOMS,Sona BLW Precis.,91.9,983.8,,,Setup,live
+2026-12-09,CUPID,Cupid,91.9,469.5,,,Setup,live
+2026-12-09,SUDEEPPHRM,Sudeep Pharma,91.4,1614.2,,,Setup,live
+2026-12-09,SHREEJISPG,Shreeji Ship. Gl,91.0,927.9,,,Setup,live
+2026-12-09,GLAND,Gland Pharma Ltd,90.8,3489.9,,,Setup,live
