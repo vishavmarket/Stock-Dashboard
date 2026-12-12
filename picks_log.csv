@@ -36,6 +36,10 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-12-09,PVRINOX,PVR Inox,93.8,1699.3,,,Sector NR,live
 2026-12-09,GLAND,Gland Pharma Ltd,90.8,3489.9,,,Sector NR,live
 2026-12-09,GHCLTEXTIL,GHCL Textiles,83.6,152.87,,,Sector NR,live
+2026-12-10,PGIL,Pearl Global Ind,96.3,1550.7,,,Sector NR,live
+2026-12-10,WELSPUNLIV,Welspun Living,96.3,290.95,,,Sector NR,live
+2026-12-10,PVRINOX,PVR Inox,92.7,1677.0,,,Sector NR,live
+2026-12-10,AVADHSUGAR,Avadh Sugar,81.0,956.55,,,Sector NR,live
 2026-12-11,PGIL,Pearl Global Ind,96.8,1555.2,,,Sector NR,live
 2026-12-11,WELSPUNLIV,Welspun Living,94.3,285.4,,,Sector NR,live
 2026-12-11,AVADHSUGAR,Avadh Sugar,81.9,957.4,,,Sector NR,live
@@ -521,6 +525,26 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-12-09,SUDEEPPHRM,Sudeep Pharma,91.4,1614.2,,,Setup,live
 2026-12-09,SHREEJISPG,Shreeji Ship. Gl,91.0,927.9,,,Setup,live
 2026-12-09,GLAND,Gland Pharma Ltd,90.8,3489.9,,,Setup,live
+2026-12-10,SBC,SBC Exports,97.5,74.56,,,Setup,live
+2026-12-10,PGIL,Pearl Global Ind,96.3,1550.7,,,Setup,live
+2026-12-10,WELSPUNLIV,Welspun Living,96.3,290.95,,,Setup,live
+2026-12-10,LAURUSLABS,Laurus Labs Ltd,95.4,2740.0,,,Setup,live
+2026-12-10,SANSERA,Sansera Enginee.,93.8,5363.5,,,Setup,live
+2026-12-10,KAPSTON,Kapston Services,93.8,152.15,,,Setup,live
+2026-12-10,SAILIFE,Sai Life Sciences Ltd,93.7,2031.9,,,Setup,live
+2026-12-10,DIVISLAB,Divi's Laboratories Ltd,93.6,12733.0,,,Setup,live
+2026-12-10,ICIL,Indo Count Inds.,93.1,679.5,,,Setup,live
+2026-12-10,PVRINOX,PVR Inox,92.7,1677.0,,,Setup,live
+2026-12-10,FILATEX,Filatex India,92.7,115.3,,,Setup,live
+2026-12-10,AARTIPHARM,Aarti Pharma,92.6,1165.0,,,Setup,live
+2026-12-10,ACUTAAS,Acutaas Chemical,92.3,4277.0,,,Setup,live
+2026-12-10,ATHERENERG,Ather Energy,92.1,2035.0,,,Setup,live
+2026-12-10,ONEPOINT,One Point One,92.0,86.79,,,Setup,live
+2026-12-10,GCSL,Gretex Corporate,91.9,884.2,,,Setup,live
+2026-12-10,AKUMS,Akums Drugs,91.7,909.95,,,Setup,live
+2026-12-10,SANGAMIND,Sangam India,91.2,730.0,,,Setup,live
+2026-12-10,CUPID,Cupid,91.2,470.1,,,Setup,live
+2026-12-10,SONACOMS,Sona BLW Precis.,91.0,974.1,,,Setup,live
 2026-12-11,SBC,SBC Exports,98.7,75.15,,,Setup,live
 2026-12-11,PGIL,Pearl Global Ind,96.8,1555.2,,,Setup,live
 2026-12-11,ICIL,Indo Count Inds.,95.6,696.1,,,Setup,live
