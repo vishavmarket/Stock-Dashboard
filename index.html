@@ -67,6 +67,9 @@
   .chip { display: inline-block; padding: 3px 7px; border-radius: 6px; background: #f3f5ef; margin: 2px 5px 2px 0; font-size: 12px; }
   .chip b { margin-left: 2px; }
   .cards { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; color: #6b7068; padding: 0 2px 9px; line-height: 1.5; }
+  .chips b { color: #1d2b24; }
+  .stale { background: #fff4d6; border: 1px solid #e3c25a; color: #5c4400; padding: 9px 14px; margin: 10px 20px 0; border-radius: 6px; font-size: 13px; line-height: 1.45; display: none; }
   .card { background: #fff; border: 1px solid #dfe3d8; border-radius: 8px; padding: 6px 10px; font-size: 12px; cursor: pointer; min-width: 120px; user-select: none; }
   .card:hover { border-color: #1f6b4f; }
   .card.on { background: #1f6b4f; color: #fff; border-color: #1f6b4f; }
@@ -121,6 +124,7 @@
   <div class="sub" id="status">Loading data...</div>
 </header>
 
+<div id="stale" class="stale"></div>
 <div id="regime"></div>
 
 <nav>
@@ -176,15 +180,19 @@
       <option value="Industry">Industries</option>
     </select>
     <select id="wLookback" onchange="renderRS()">
-      <option value="4">Improvement over 4 weeks (full 5-week view)</option>
-      <option value="3">Improvement over 3 weeks</option>
-      <option value="2">Improvement over 2 weeks</option>
-      <option value="1">Improvement over last week</option>
+      <option value="4">Change over 4 weeks (full 5-week view)</option>
+      <option value="3">Change over 3 weeks</option>
+      <option value="2">Change over 2 weeks</option>
+      <option value="1">Change over last week</option>
+    </select>
+    <select id="wDir" onchange="renderRS()">
+      <option value="up">Biggest rises in rank</option>
+      <option value="down">Biggest falls in rank</option>
     </select>
     <select id="wGroup" onchange="pickRsGroup(this.value)"></select>
   </div>
 
-  <h3 class="sec">Most improved</h3>
+  <h3 class="sec">Biggest rank movers</h3>
   <div class="grid" id="improvers"></div>
 
   <h3 class="sec">Weekly ranks and median RS by group</h3>
@@ -345,6 +353,7 @@
     <p>The next results date comes from a free, unofficial source, so it may be missing or wrong. "Soon" means within 7 days. Confirm the date on the company's announcement or the NSE site before trading.</p>
 
     <h3>13. Relative strength tab</h3>
+    <p><b>Biggest rank movers:</b> the 3 sectors, 3 industries and 3 stocks with the biggest rise (or fall) in rank over 1 to 4 weeks. Sectors and industries are ranked by group RS 1Y; stocks by RS 1Y among eligible stocks. Under each group are the counts of its eligible stocks with RS 3M of 80+, RS 1Y of 80+, within 20% of the 3-month high and within 20% of the 52-week high. Under each stock are its own RS values and whether it is within 20% of those highs. A stock that was not eligible at the start of the period is left out.</p>
     <p>Each week, the last trading day of that week ranks every group on RS 1Y (rank 1 is strongest). Change = rank then − rank now, so a positive change means the group moved up.</p>
 
     <h3>14. Screens</h3>
@@ -379,7 +388,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 11 Dec 2026, NR box, scorecard 2, FII / DII.</div>
+  <div>Page version: 12 Dec 2026, rank movers, freshness warning.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -406,7 +415,7 @@ const REGIME_TEXT = {
 let groupRows = [], stockRows = [], stockBySym = {};
 let sectorsRS = [], industriesRS = [], rsIdx = { Sector: {}, Industry: {} };
 let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [];
-let marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], latestDate = "";
+let marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
 const TBL = {};
@@ -704,7 +713,11 @@ function stockPop(sym) {
 }
 
 // Phones and tablets have no hover: tapping a symbol opens a card from the bottom instead.
+let lastPointer = "";
+document.addEventListener("pointerdown", e => { lastPointer = e.pointerType || ""; }, true);
 function noHover() { return window.matchMedia("(hover: none)").matches; }
+// Touch use (phone, tablet, or a finger on a touch laptop) gets the tap card; a mouse gets hover.
+function useTapCard() { return lastPointer === "touch" || (lastPointer === "" && noHover()); }
 function openSheet(sym) {
   const s = document.getElementById("sheet");
   hidePop();
@@ -730,7 +743,7 @@ function sheetDetails(sym) {
   document.getElementById("findOut").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 document.addEventListener("click", e => {
-  if (!noHover()) return;
+  if (!useTapCard()) return;
   const sheet = document.getElementById("sheet");
   const s = e.target.closest ? e.target.closest("[data-sym]") : null;
   if (s) {
@@ -750,7 +763,7 @@ document.addEventListener("mouseover", e => {
   const el = e.target.closest ? e.target.closest("[data-sym],[data-tip]") : null;
   if (!el) return;
   if (el.hasAttribute("data-sym")) {
-    if (noHover()) return;
+    if (useTapCard()) return;
     const sym = el.getAttribute("data-sym");
     showPop("s:" + sym, stockPop(sym), e);
   } else {
@@ -1260,28 +1273,96 @@ function improvement(g, weeks, lookback) {
   return { from, to, change: from - to };
 }
 
-function topImprovers(level, lookback) {
+function topImprovers(level, lookback, dir) {
   const data = weeklyData(level);
   if (data.weeks.length < 2) return [];
+  const down = dir === "down";
   return data.groups
     .map(g => ({ g, imp: improvement(g, data.weeks, lookback) }))
-    .filter(x => x.imp && x.imp.change > 0)
-    .sort((a, b) => b.imp.change - a.imp.change || a.imp.to - b.imp.to)
+    .filter(x => x.imp && (down ? x.imp.change < 0 : x.imp.change > 0))
+    .sort((a, b) => (down ? a.imp.change - b.imp.change : b.imp.change - a.imp.change) || a.imp.to - b.imp.to)
     .slice(0, 3);
 }
-
-function improverCard(title, list, level, lookback) {
+// How many of a group's eligible stocks are strong: RS 3M and RS 1Y of 80+, near 3M and 52W highs
+function groupCounts(level, key) {
+  const rows = stockRows.filter(r => r["Passes Filters"] === "Yes" &&
+    (level === "Sector" ? r.Sector === key : (r.Sector + " | " + r.Industry) === key));
+  const c = f => rows.filter(f).length;
+  return {
+    n: rows.length,
+    rs3: c(r => num(r["RS 3M"]) >= 80),
+    rs1: c(r => num(r["RS 1Y"]) >= 80),
+    h3: c(r => r["Within 20% of 3M High"] === "Yes"),
+    h52: c(r => r["Within 20% of High"] === "Yes")
+  };
+}
+function chipsFor(level, key) {
+  const k = groupCounts(level, key);
+  return `<div class="chips">
+    <span>RS 3M 80+: <b>${k.rs3}</b> of ${k.n}</span>
+    <span>RS 1Y 80+: <b>${k.rs1}</b> of ${k.n}</span>
+    <span>Within 20% of 3M high: <b>${k.h3}</b></span>
+    <span>Within 20% of 52W high: <b>${k.h52}</b></span>
+  </div>`;
+}
+function moveText(change) {
+  return change > 0 ? `<span class="val pos">+${change} places</span>` : `<span class="val neg">${change} places</span>`;
+}
+function improverCard(title, list, level, lookback, dir) {
+  const down = dir === "down";
   const body = list.length
     ? list.map(({ g, imp }) => `
         <div class="row pick" data-key="${esc(g.key)}" data-level="${level}" onclick="pickRsRow(this)">
           <span class="name" title="${esc(g.name)}">${esc(g.name)}${level === "Industry" ? `<br><span class="sub">${esc(g.sector)}</span>` : ""}</span>
           <span class="cnt" style="text-align:right">Rank ${imp.from} → ${imp.to}</span>
-          <span class="val pos">+${imp.change} places</span>
-        </div>`).join("")
-    : '<p class="note">No group moved up over this period.</p>';
+          ${moveText(imp.change)}
+        </div>${chipsFor(level, g.key)}`).join("")
+    : `<p class="note">No group moved ${down ? "down" : "up"} over this period.</p>`;
   return `<div class="box">
     <h3>${title}</h3>
-    <div class="desc">Biggest rise in rank over the last ${lookback} week${lookback > 1 ? "s" : ""}. Rank 1 is the strongest. Click a group to see its stocks below the table.</div>
+    <div class="desc">Biggest ${down ? "fall" : "rise"} in rank over the last ${lookback} week${lookback > 1 ? "s" : ""}. Rank 1 is the strongest. Counts are eligible stocks in the group. Click a group to see its stocks below the table.</div>
+    ${body}
+  </div>`;
+}
+function topStockMovers(lookback, dir) {
+  const down = dir === "down";
+  const col = `Rank 1Y ${lookback}W ago`;
+  const bySym = {};
+  stockRows.forEach(r => { bySym[r.Symbol] = r; });
+  return stockRanks
+    .map(r => {
+      const from = num(r[col]), to = num(r["Rank 1Y"]);
+      return { s: bySym[r.Symbol], from, to, change: from === null || to === null ? null : from - to };
+    })
+    .filter(x => x.s && x.change !== null && (down ? x.change < 0 : x.change > 0))
+    .sort((a, b) => (down ? a.change - b.change : b.change - a.change) || a.to - b.to)
+    .slice(0, 3);
+}
+function stockMoverCard(lookback, dir) {
+  const down = dir === "down";
+  const list = stockRanks.length ? topStockMovers(lookback, dir) : [];
+  const tick = ok => (ok ? "✓" : "✗");
+  const body = list.length
+    ? list.map(({ s, from, to, change }) => {
+        const r3 = num(s["RS 3M"]), r1 = num(s["RS 1Y"]);
+        return `
+        <div class="row">
+          <span class="name"><span data-sym="${esc(s.Symbol)}"><a href="${chartUrl(s.Symbol)}" target="_blank" rel="noopener">${esc(s.Symbol)}</a></span>
+            <br><span class="sub">${esc(s.Sector)} · ${esc(s.Industry)}</span></span>
+          <span class="cnt" style="text-align:right">Rank ${from} → ${to}</span>
+          ${moveText(change)}
+        </div>
+        <div class="chips">
+          <span>RS 3M <b>${fmtN(r3, 0)}</b> ${tick(r3 >= 80)}</span>
+          <span>RS 1Y <b>${fmtN(r1, 0)}</b> ${tick(r1 >= 80)}</span>
+          <span>Within 20% of 3M high: <b>${s["Within 20% of 3M High"] === "Yes" ? "Yes" : "No"}</b></span>
+          <span>Within 20% of 52W high: <b>${s["Within 20% of High"] === "Yes" ? "Yes" : "No"}</b></span>
+        </div>`;
+      }).join("")
+    : `<p class="note">${stockRanks.length ? `No stock moved ${down ? "down" : "up"} over this period.` : "Stock rank history appears after the next nightly run with the new update."}</p>`;
+  return `<div class="box">
+    <h3>Top 3 stocks</h3>
+    <div class="desc">Biggest ${down ? "fall" : "rise"} in RS 1Y rank (among eligible stocks) over the last ${lookback} week${lookback > 1 ? "s" : ""}. Rank 1 is the strongest. A tick means RS of 80 or more.</div>
     ${body}
   </div>`;
 }
@@ -1331,9 +1412,11 @@ function renderRS() {
     document.getElementById("rsTBox").innerHTML = "";
     document.getElementById("rsNote").textContent = "";
   } else {
+    const dir = document.getElementById("wDir").value;
     document.getElementById("improvers").innerHTML =
-      improverCard("Top 3 sectors", topImprovers("Sector", lookback), "Sector", lookback) +
-      improverCard("Top 3 industries", topImprovers("Industry", lookback), "Industry", lookback);
+      improverCard("Top 3 sectors", topImprovers("Sector", lookback, dir), "Sector", lookback, dir) +
+      improverCard("Top 3 industries", topImprovers("Industry", lookback, dir), "Industry", lookback, dir) +
+      stockMoverCard(lookback, dir);
 
     const src = level === "Sector" ? sectorsRS : industriesRS;
     const by = {};
@@ -1689,6 +1772,24 @@ function renderRotation() {
     `${all.length} ${level.toLowerCase()}s with 5-day history. Leading ${counts.Leading}, Improving ${counts.Improving}, Weakening ${counts.Weakening}, Lagging ${counts.Lagging}.`;
 }
 
+// ---------- Data freshness ----------
+// The nightly run starts at 8 PM IST. Data for a day is expected by about 2 AM IST the next day.
+function expectedTradingDay() {
+  const ist = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+  const ref = new Date(ist.getTime() - 26 * 3600 * 1000);
+  const d = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate());
+  while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() - 1);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function showStaleBanner(asOf) {
+  const box = document.getElementById("stale");
+  const expected = expectedTradingDay();
+  if (!asOf || asOf >= expected) { box.style.display = "none"; return; }
+  const run = lastRun.length ? lastRun[0]["Run finished (IST)"] : "";
+  box.innerHTML = `<b>This data is not the latest.</b> It is as of ${esc(fmtDay(asOf))}, but the market closed on ${esc(fmtDay(expected))} and the nightly update has not delivered that day yet${run ? ` (last update run finished ${esc(run)} IST)` : ""}. If ${esc(fmtDay(expected))} was a market holiday, ignore this.`;
+  box.style.display = "block";
+}
+
 // ---------- FII / DII ----------
 function fiiSigned(v) {
   const n = num(v);
@@ -1780,6 +1881,8 @@ async function init() {
   try { picksRows = await loadCSV("picks_log.csv"); } catch (e) { picksRows = []; }
   try { breadthRows = await loadCSV("breadth_history.csv"); } catch (e) { breadthRows = []; }
   try { fiiRows = await loadCSV("fiidii_history.csv"); } catch (e) { fiiRows = []; }
+  try { stockRanks = await loadCSV("stock_ranks.csv"); } catch (e) { stockRanks = []; }
+  try { lastRun = await loadCSV("last_run.csv"); } catch (e) { lastRun = []; }
 
   stockBySym = {};
   stockRows.forEach(r => { stockBySym[r.Symbol] = r; });
@@ -1799,6 +1902,7 @@ async function init() {
   const dated = stockRows.find(r => r["Data as of"]);
   const asOf = latestDate || (dated ? dated["Data as of"] : "");
   document.getElementById("status").textContent = asOf ? "Data as of " + asOf : "No data loaded yet";
+  showStaleBanner(asOf);
 
   document.getElementById("copyStk").innerHTML = copyBar("stk");
   populateRsGroups();
