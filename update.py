@@ -1,6 +1,7 @@
 import datetime
 import os
 import time
+from datetime import timedelta, timezone
 
 import numpy as np
 import pandas as pd
@@ -18,6 +19,9 @@ NEAR_3M_HIGH_PCT = 20        # "near 3-month high" = within 20% of it
 HIGH_3M_DAYS = 63            # trading days in the 3-month high window
 MIN_GROUP_SIZE = 4           # sectors/industries with fewer eligible stocks are ignored
 HISTORY_DAYS = 5             # trading days of RS and group history
+MARKET_CLOSED_IST_HOUR = 17.5  # a price bar dated today is only trusted after 5:30 PM IST
+FRESH_WAIT_MIN = 20          # minutes to wait between checks for the newest trading day
+FRESH_WAIT_TRIES = 3         # how many times to wait before going on with older data
 SCREEN_HISTORY_DAYS = 21     # trading days of screen and persistence history
 WEEKS_HISTORY = 5            # weeks of group ranking history
 SWING_NEAR_HIGH_PCT = 15     # swing: within this % of the 52-week high
@@ -190,13 +194,64 @@ codes = meta["Yahoo Code"].tolist()
 # ---------------------------------------------------------------------
 # 2. Download two years of daily prices
 # ---------------------------------------------------------------------
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def ist_now():
+    return datetime.datetime.now(IST)
+
+
+def last_expected_trading_day():
+    """Most recent weekday whose market close has passed (holidays are not known)."""
+    now = ist_now()
+    day = now.date()
+    if now.hour + now.minute / 60 < MARKET_CLOSED_IST_HOUR:
+        day -= timedelta(days=1)
+    while day.weekday() >= 5:      # Saturday = 5, Sunday = 6
+        day -= timedelta(days=1)
+    return pd.Timestamp(day)
+
+
 def clean(df):
     df = df.copy()
     idx = pd.to_datetime(df.index)
     if getattr(idx, "tz", None) is not None:
         idx = idx.tz_localize(None)
     df.index = idx.normalize()
-    return df.dropna(subset=["Close"])
+    df = df.dropna(subset=["Close"])
+    # A bar dated today, before the market has closed, is a half-finished day: drop it
+    now = ist_now()
+    if now.hour + now.minute / 60 < MARKET_CLOSED_IST_HOUR:
+        df = df[df.index < pd.Timestamp(now.date())]
+    return df
+
+
+def wait_for_fresh_data():
+    """Check a few big stocks. If Yahoo does not yet have the newest trading day, wait a bit."""
+    probe = ["RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "INFY.NS", "ICICIBANK.NS"]
+    expected = last_expected_trading_day()
+    newest = None
+    for attempt in range(FRESH_WAIT_TRIES + 1):
+        try:
+            raw = yf.download(probe, period="7d", interval="1d", auto_adjust=True,
+                              group_by="ticker", threads=True, progress=False)
+            dates = [clean(raw[c]).index.max() for c in probe]
+            dates = [d for d in dates if pd.notna(d)]
+            newest = max(dates) if dates else None
+        except Exception as error:
+            print("Freshness check failed:", error)
+        if newest is not None and newest >= expected:
+            print(f"Yahoo has {newest.date()} (expected {expected.date()}). Going on.")
+            return
+        shown = newest.date() if newest is not None else "nothing"
+        print(f"Yahoo newest day is {shown}, expected {expected.date()}.")
+        if attempt < FRESH_WAIT_TRIES:
+            print(f"Waiting {FRESH_WAIT_MIN} minutes and checking again.")
+            time.sleep(FRESH_WAIT_MIN * 60)
+    print("Still not there (a market holiday or a Yahoo delay). Going on with the newest data.")
+
+
+wait_for_fresh_data()
 
 
 price_data = {}
@@ -873,6 +928,25 @@ pd.concat(screen_hist).to_csv("screen_history.csv", index=False)
 pd.concat(weekly_sector_frames).to_csv("weekly_sectors.csv", index=False)
 pd.concat(weekly_industry_frames).to_csv("weekly_industries.csv", index=False)
 pd.DataFrame(regime_hist).to_csv("market_regime.csv", index=False)
+
+# Stock rank history: RS 1Y rank among eligible stocks now and 1 to 4 weeks (5 sessions each) ago
+rank_cols = {"": 0, " 1W ago": 5, " 2W ago": 10, " 3W ago": 15, " 4W ago": 20}
+rank_out = latest_stocks.loc[latest_ok, ["Symbol", "RS 1Y Rank"]].set_index("Symbol")
+rank_out = rank_out.rename(columns={"RS 1Y Rank": "Rank 1Y"})
+for label, back in rank_cols.items():
+    if label == "":
+        continue
+    pos = len(as_of_dates) - 1 - back
+    if pos < 0:
+        rank_out["Rank 1Y" + label] = pd.NA
+        continue
+    t_k, _ = get_stocks(as_of_dates[pos])
+    rank_out["Rank 1Y" + label] = t_k.set_index("Symbol")["RS 1Y Rank"].reindex(rank_out.index)
+rank_out.reset_index().to_csv("stock_ranks.csv", index=False)
+
+# When this run finished and which trading day it covers (the page warns if this is old)
+pd.DataFrame([{"Run finished (IST)": ist_now().strftime("%Y-%m-%d %H:%M"),
+               "Data as of": latest_day}]).to_csv("last_run.csv", index=False)
 
 group_out = pd.concat(group_hist).round(2)
 group_out = group_out.sort_values(["Date", "Level", "Group"])
