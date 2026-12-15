@@ -388,7 +388,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 12 Dec 2026, rank movers, freshness warning.</div>
+  <div>Page version: 15 Dec 2026, S.No from 1.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -566,9 +566,11 @@ function drawTable(tid, cols, rows, opts) {
     return `<th${cellAttr(c)} data-tip="${esc(tid + "|" + c.k)}" onclick="sortTbl('${tid}',${i})">${esc(c.h)}${arrow}</th>`;
   }).join("") + "</tr>";
 
+  let n = 0;
   const body = sorted.map(r => {
     const attr = st.row ? st.row(r) : "";
-    return `<tr${attr}>` + cols.map(c => `<td${cellAttr(c)}>${c.c(r)}</td>`).join("") + "</tr>";
+    n += 1;
+    return `<tr${attr}>` + cols.map(c => `<td${cellAttr(c)}>${c.c(r, n)}</td>`).join("") + "</tr>";
   }).join("");
 
   const box = document.getElementById(tid + "Box");
@@ -1067,9 +1069,9 @@ const numCol = (k, h, field, dp, help, core) => ({
 
 const SC = [
   { k: "sno", h: "S.No", core: true, n: true, d: 1, a: "c", fz: 0, w: 48,
-    help: "Serial number from your stock list.",
+    help: "Row number in the list shown: always 1, 2, 3 and so on from the top, whatever the sort or filter. Click the heading to put the list back in your stock-list order.",
     v: r => num(r["S. No."]),
-    c: r => fmtN(r["S. No."], 0) },
+    c: (r, n) => n },
   { k: "sym", h: "Symbol", core: true, n: false, fz: 60, w: 100,
     help: "Stock symbol. Hover to see its classification, company, price, and its sector and industry strength. Click to open its TradingView chart.",
     v: r => r.Symbol,
