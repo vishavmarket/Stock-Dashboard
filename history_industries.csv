@@ -1,50 +1,4 @@
 Date,Industry Key,Sector,Industry,Stocks,% Within 20% of High,RS 1Y,Rank 1Y,RS 3M,Rank 3M
-2026-12-07,"Media, Entertainment & Publication | Entertainment","Media, Entertainment & Publication",Entertainment,7,71.4,99.6,1,100.0,1
-2026-12-07,Textiles | Textiles & Apparels,Textiles,Textiles & Apparels,26,65.4,94.4,2,97.8,2
-2026-12-07,Healthcare | Pharmaceuticals & Biotechnology,Healthcare,Pharmaceuticals & Biotechnology,69,71.0,85.6,3,71.7,14
-2026-12-07,Capital Goods | Aerospace & Defense,Capital Goods,Aerospace & Defense,20,70.0,84.8,4,89.1,6
-2026-12-07,Financial Services | Capital Markets,Financial Services,Capital Markets,21,76.2,82.2,5,84.8,8
-2026-12-07,Healthcare | Healthcare Services,Healthcare,Healthcare Services,22,72.7,79.5,6,91.3,5
-2026-12-07,Fast Moving Consumer Goods | Agricultural Food & other Products,Fast Moving Consumer Goods,Agricultural Food & other Products,21,66.7,76.1,7,82.6,9
-2026-12-07,Automobile and Auto Components | Auto Components,Automobile and Auto Components,Auto Components,61,63.9,74.3,8,73.9,13
-2026-12-07,Realty | Realty,Realty,Realty,24,54.2,72.6,9,95.7,3
-2026-12-07,Financial Services | Banks,Financial Services,Banks,35,68.6,66.5,10,65.2,17
-2026-12-07,Services | Commercial Services & Supplies,Services,Commercial Services & Supplies,15,46.7,66.1,11,41.3,28
-2026-12-07,Metals & Mining | Metals & Minerals Trading,Metals & Mining,Metals & Minerals Trading,4,50.0,63.5,12,45.7,26
-2026-12-07,Capital Goods | Industrial Manufacturing,Capital Goods,Industrial Manufacturing,30,40.0,62.6,13,54.3,22
-2026-12-07,Services | Transport Infrastructure,Services,Transport Infrastructure,5,80.0,62.2,14,80.4,10
-2026-12-07,Information Technology | IT - Services,Information Technology,IT - Services,16,50.0,60.0,15,58.7,20
-2026-12-07,Services | Transport Services,Services,Transport Services,15,60.0,60.0,15,60.9,19
-2026-12-07,Consumer Services | Leisure Services,Consumer Services,Leisure Services,21,52.4,60.0,15,67.4,16
-2026-12-07,Automobile and Auto Components | Automobiles,Automobile and Auto Components,Automobiles,12,66.7,58.7,18,76.1,12
-2026-12-07,Financial Services | Fintech,Financial Services,Fintech,5,40.0,57.8,19,93.5,4
-2026-12-07,"Oil, Gas & Consumable Fuels | Oil","Oil, Gas & Consumable Fuels",Oil,8,50.0,55.2,20,47.8,25
-2026-12-07,"Oil, Gas & Consumable Fuels | Gas","Oil, Gas & Consumable Fuels",Gas,8,50.0,53.9,21,63.0,18
-2026-12-07,"Capital Goods | Agricultural, Commercial & Construction Vehicles",Capital Goods,"Agricultural, Commercial & Construction Vehicles",6,50.0,52.6,22,32.6,32
-2026-12-07,"Oil, Gas & Consumable Fuels | Petroleum Products","Oil, Gas & Consumable Fuels",Petroleum Products,9,22.2,51.7,23,52.2,23
-2026-12-07,Fast Moving Consumer Goods | Personal Products,Fast Moving Consumer Goods,Personal Products,9,33.3,50.0,24,87.0,7
-2026-12-07,Information Technology | IT - Software,Information Technology,IT - Software,30,30.0,49.6,25,78.3,11
-2026-12-07,Information Technology | IT - Hardware,Information Technology,IT - Hardware,4,0.0,47.8,26,2.2,46
-2026-12-07,Telecommunication | Telecom - Equipment & Accessories,Telecommunication,Telecom - Equipment & Accessories,5,20.0,47.4,27,6.5,44
-2026-12-07,Chemicals | Chemicals & Petrochemicals,Chemicals,Chemicals & Petrochemicals,44,45.5,45.6,28,21.7,37
-2026-12-07,Capital Goods | Electrical Equipment,Capital Goods,Electrical Equipment,40,32.5,43.5,29,34.8,31
-2026-12-07,Fast Moving Consumer Goods | Beverages,Fast Moving Consumer Goods,Beverages,10,40.0,40.9,30,69.6,15
-2026-12-07,Fast Moving Consumer Goods | Food Products,Fast Moving Consumer Goods,Food Products,18,55.6,40.4,31,23.9,36
-2026-12-07,Consumer Durables | Consumer Durables,Consumer Durables,Consumer Durables,55,41.8,39.6,32,39.1,29
-2026-12-07,Telecommunication | Telecom - Services,Telecommunication,Telecom - Services,12,41.7,39.5,33,56.5,21
-2026-12-07,Capital Goods | Industrial Products,Capital Goods,Industrial Products,79,32.9,38.7,34,15.2,40
-2026-12-07,Consumer Services | Retailing,Consumer Services,Retailing,25,36.0,37.8,35,30.4,33
-2026-12-07,Diversified | Diversified,Diversified,Diversified,4,50.0,36.1,36,28.3,34
-2026-12-07,Construction Materials | Cement & Cement Products,Construction Materials,Cement & Cement Products,13,53.8,35.7,37,43.5,27
-2026-12-07,Financial Services | Insurance,Financial Services,Insurance,13,38.5,32.6,38,50.0,24
-2026-12-07,Metals & Mining | Non-Ferrous Metals,Metals & Mining,Non-Ferrous Metals,6,16.7,29.1,39,13.0,41
-2026-12-07,Financial Services | Finance,Financial Services,Finance,59,37.3,26.1,40,26.1,35
-2026-12-07,Power | Power,Power,Power,23,21.7,25.2,41,37.0,30
-2026-12-07,Metals & Mining | Ferrous Metals,Metals & Mining,Ferrous Metals,8,37.5,21.3,42,19.6,38
-2026-12-07,Utilities | Other Utilities,Utilities,Other Utilities,4,0.0,17.4,43,8.7,43
-2026-12-07,Construction | Construction,Construction,Construction,32,21.9,11.3,44,17.4,39
-2026-12-07,Chemicals | Fertilizers & Agrochemicals,Chemicals,Fertilizers & Agrochemicals,18,16.7,9.1,45,10.9,42
-2026-12-07,Metals & Mining | Minerals & Mining,Metals & Mining,Minerals & Mining,6,0.0,5.2,46,4.3,45
 2026-12-08,"Media, Entertainment & Publication | Entertainment","Media, Entertainment & Publication",Entertainment,7,71.4,99.1,1,100.0,1
 2026-12-08,Textiles | Textiles & Apparels,Textiles,Textiles & Apparels,24,70.8,95.2,2,97.8,2
 2026-12-08,Healthcare | Pharmaceuticals & Biotechnology,Healthcare,Pharmaceuticals & Biotechnology,68,70.6,87.4,3,71.7,14
@@ -228,3 +182,47 @@ Date,Industry Key,Sector,Industry,Stocks,% Within 20% of High,RS 1Y,Rank 1Y,RS 3
 2026-12-11,Chemicals | Fertilizers & Agrochemicals,Chemicals,Fertilizers & Agrochemicals,17,23.5,8.9,43,11.1,41
 2026-12-11,Construction | Construction,Construction,Construction,30,20.0,8.4,44,13.3,40
 2026-12-11,Metals & Mining | Minerals & Mining,Metals & Mining,Minerals & Mining,6,0.0,7.1,45,4.4,44
+2026-12-14,"Media, Entertainment & Publication | Entertainment","Media, Entertainment & Publication",Entertainment,7,71.4,98.2,1,97.7,2
+2026-12-14,Textiles | Textiles & Apparels,Textiles,Textiles & Apparels,24,75.0,98.2,1,100.0,1
+2026-12-14,Automobile and Auto Components | Auto Components,Automobile and Auto Components,Auto Components,57,66.7,90.9,3,95.5,3
+2026-12-14,Healthcare | Pharmaceuticals & Biotechnology,Healthcare,Pharmaceuticals & Biotechnology,68,72.1,89.1,4,79.5,10
+2026-12-14,Financial Services | Capital Markets,Financial Services,Capital Markets,23,78.3,81.4,5,84.1,8
+2026-12-14,Capital Goods | Aerospace & Defense,Capital Goods,Aerospace & Defense,21,57.1,80.0,6,70.5,14
+2026-12-14,Healthcare | Healthcare Services,Healthcare,Healthcare Services,21,71.4,77.7,7,88.6,6
+2026-12-14,"Oil, Gas & Consumable Fuels | Gas","Oil, Gas & Consumable Fuels",Gas,7,57.1,74.1,8,72.7,13
+2026-12-14,Fast Moving Consumer Goods | Agricultural Food & other Products,Fast Moving Consumer Goods,Agricultural Food & other Products,21,66.7,71.4,9,81.8,9
+2026-12-14,Realty | Realty,Realty,Realty,26,53.8,70.9,10,93.2,4
+2026-12-14,Capital Goods | Industrial Manufacturing,Capital Goods,Industrial Manufacturing,31,41.9,68.6,11,56.8,20
+2026-12-14,Services | Commercial Services & Supplies,Services,Commercial Services & Supplies,14,35.7,66.3,12,47.7,24
+2026-12-14,Financial Services | Banks,Financial Services,Banks,35,68.6,63.2,13,63.6,17
+2026-12-14,Consumer Services | Leisure Services,Consumer Services,Leisure Services,20,50.0,62.7,14,68.2,15
+2026-12-14,Services | Transport Infrastructure,Services,Transport Infrastructure,4,100.0,62.3,15,65.9,16
+2026-12-14,Information Technology | IT - Services,Information Technology,IT - Services,20,45.0,61.6,16,61.4,18
+2026-12-14,Automobile and Auto Components | Automobiles,Automobile and Auto Components,Automobiles,12,66.7,60.9,17,77.3,11
+2026-12-14,Information Technology | IT - Software,Information Technology,IT - Software,31,29.0,56.8,18,90.9,5
+2026-12-14,"Oil, Gas & Consumable Fuels | Petroleum Products","Oil, Gas & Consumable Fuels",Petroleum Products,9,33.3,54.1,19,59.1,19
+2026-12-14,Services | Transport Services,Services,Transport Services,15,53.3,52.3,20,50.0,23
+2026-12-14,"Capital Goods | Agricultural, Commercial & Construction Vehicles",Capital Goods,"Agricultural, Commercial & Construction Vehicles",6,50.0,51.8,21,31.8,31
+2026-12-14,Consumer Services | Retailing,Consumer Services,Retailing,25,40.0,50.9,22,45.5,25
+2026-12-14,"Oil, Gas & Consumable Fuels | Oil","Oil, Gas & Consumable Fuels",Oil,7,42.9,47.7,23,15.9,38
+2026-12-14,Fast Moving Consumer Goods | Personal Products,Fast Moving Consumer Goods,Personal Products,9,33.3,46.4,24,86.4,7
+2026-12-14,Capital Goods | Industrial Products,Capital Goods,Industrial Products,81,28.4,45.0,25,22.7,35
+2026-12-14,Chemicals | Chemicals & Petrochemicals,Chemicals,Chemicals & Petrochemicals,43,41.9,45.0,25,25.0,34
+2026-12-14,Fast Moving Consumer Goods | Food Products,Fast Moving Consumer Goods,Food Products,17,41.2,43.2,27,36.4,29
+2026-12-14,Capital Goods | Electrical Equipment,Capital Goods,Electrical Equipment,39,30.8,42.3,28,20.5,36
+2026-12-14,Telecommunication | Telecom - Services,Telecommunication,Telecom - Services,12,33.3,40.4,29,54.5,21
+2026-12-14,Fast Moving Consumer Goods | Beverages,Fast Moving Consumer Goods,Beverages,10,40.0,39.5,30,75.0,12
+2026-12-14,Telecommunication | Telecom - Equipment & Accessories,Telecommunication,Telecom - Equipment & Accessories,4,0.0,37.3,31,6.8,42
+2026-12-14,Financial Services | Insurance,Financial Services,Insurance,13,38.5,36.4,32,52.3,22
+2026-12-14,Consumer Durables | Consumer Durables,Consumer Durables,Consumer Durables,47,36.2,35.9,33,43.2,26
+2026-12-14,Construction Materials | Cement & Cement Products,Construction Materials,Cement & Cement Products,12,58.3,35.9,33,40.9,27
+2026-12-14,Financial Services | Fintech,Financial Services,Fintech,5,40.0,35.5,35,38.6,28
+2026-12-14,Financial Services | Finance,Financial Services,Finance,55,32.7,34.6,36,34.1,30
+2026-12-14,Consumer Services | Other Consumer Services,Consumer Services,Other Consumer Services,4,50.0,28.2,37,27.3,33
+2026-12-14,Metals & Mining | Non-Ferrous Metals,Metals & Mining,Non-Ferrous Metals,6,16.7,24.6,38,9.1,41
+2026-12-14,Power | Power,Power,Power,23,21.7,24.3,39,29.5,32
+2026-12-14,Metals & Mining | Ferrous Metals,Metals & Mining,Ferrous Metals,8,25.0,20.9,40,11.4,40
+2026-12-14,Utilities | Other Utilities,Utilities,Other Utilities,4,0.0,16.4,41,2.3,44
+2026-12-14,Chemicals | Fertilizers & Agrochemicals,Chemicals,Fertilizers & Agrochemicals,17,23.5,12.3,42,18.2,37
+2026-12-14,Construction | Construction,Construction,Construction,30,16.7,8.1,43,13.6,39
+2026-12-14,Metals & Mining | Minerals & Mining,Metals & Mining,Minerals & Mining,6,0.0,6.8,44,4.5,43
