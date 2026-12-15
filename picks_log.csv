@@ -33,6 +33,8 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-11-09,TIPSMUSIC,Tips Music,91.0,789.3,-2.14,-2.02,Sector NR,backfill
 2026-11-11,TIPSMUSIC,Tips Music,87.5,775.15,-1.24,-3.28,Sector NR,backfill
 2026-11-12,TIPSMUSIC,Tips Music,88.9,785.55,0.69,-4.08,Sector NR,backfill
+2026-11-13,NITINSPIN,Nitin Spinners,89.3,670.75,11.05,-3.98,Sector NR,backfill
+2026-11-13,PPLPHARMA,Piramal Pharma,87.2,244.54,11.54,-3.98,Sector NR,backfill
 2026-12-09,WELSPUNLIV,Welspun Living,97.3,291.9,,,Sector NR,live
 2026-12-09,PGIL,Pearl Global Ind,95.3,1539.3,,,Sector NR,live
 2026-12-09,PVRINOX,PVR Inox,93.8,1699.3,,,Sector NR,live
@@ -509,6 +511,26 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-11-12,SOUTHBANK,South Indian Bank Ltd,90.7,61.32,-9.87,-4.08,Setup,backfill
 2026-11-12,ACUTAAS,Acutaas Chemical,90.5,3996.1,7.15,-4.08,Setup,backfill
 2026-11-12,EIMCOELECO,Eimco Elecon(I),90.5,2626.8,9.06,-4.08,Setup,backfill
+2026-11-13,SBC,SBC Exports,96.3,70.3,15.86,-3.98,Setup,backfill
+2026-11-13,GCSL,Gretex Corporate,94.8,822.95,8.65,-3.98,Setup,backfill
+2026-11-13,KOPRAN,Kopran,94.8,289.07,3.63,-3.98,Setup,backfill
+2026-11-13,PVRINOX,PVR Inox,94.6,1641.2,1.93,-3.98,Setup,backfill
+2026-11-13,SHREEJISPG,Shreeji Ship. Gl,94.5,910.8,-1.37,-3.98,Setup,backfill
+2026-11-13,SAILIFE,Sai Life Sciences Ltd,93.9,1928.8,7.65,-3.98,Setup,backfill
+2026-11-13,SSWL,Steel Str. Wheel,93.1,567.4,-19.85,-3.98,Setup,backfill
+2026-11-13,SAREGAMA,Saregama India,93.0,653.45,-13.73,-3.98,Setup,backfill
+2026-11-13,TIPSMUSIC,Tips Music,92.9,816.45,-4.48,-3.98,Setup,backfill
+2026-11-13,ICIL,Indo Count Inds.,92.9,547.4,24.77,-3.98,Setup,backfill
+2026-11-13,LAURUSLABS,Laurus Labs Ltd,92.9,2424.0,16.6,-3.98,Setup,backfill
+2026-11-13,MSTCLTD,MSTC,92.7,783.35,-21.93,-3.98,Setup,backfill
+2026-11-13,KMEW,Knowledge Marine,92.7,720.9,-2.87,-3.98,Setup,backfill
+2026-11-13,NAZARA,Nazara Technolo.,92.6,425.4,-12.12,-3.98,Setup,backfill
+2026-11-13,EIMCOELECO,Eimco Elecon(I),92.6,2714.6,5.42,-3.98,Setup,backfill
+2026-11-13,MENONBE,Menon Bearings,92.1,366.3,5.04,-3.98,Setup,backfill
+2026-11-13,ACUTAAS,Acutaas Chemical,92.1,4039.1,3.73,-3.98,Setup,backfill
+2026-11-13,RPEL,Raghav Product.,91.8,1946.2,7.73,-3.98,Setup,backfill
+2026-11-13,DIVISLAB,Divi's Laboratories Ltd,91.7,11442.0,12.92,-3.98,Setup,backfill
+2026-11-13,APOLLO,Apollo Micro Systems Ltd,91.2,475.6,-11.79,-3.98,Setup,backfill
 2026-12-07,SBC,SBC Exports,97.8,73.7,,,Setup,live
 2026-12-07,ICIL,Indo Count Inds.,96.7,688.3,,,Setup,live
 2026-12-07,GCSL,Gretex Corporate,96.2,881.7,,,Setup,live
@@ -629,3 +651,23 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-12-14,SAILIFE,Sai Life Sciences Ltd,91.5,2029.5,,,Setup,live
 2026-12-14,ONEPOINT,One Point One,91.4,94.26,,,Setup,live
 2026-12-14,RATNAVEER,Ratnaveer Precis,91.3,513.6,,,Setup,live
+2026-12-15,LAURUSLABS,Laurus Labs Ltd,97.1,2826.5,,,Setup,live
+2026-12-15,SBC,SBC Exports,96.2,81.45,,,Setup,live
+2026-12-15,DIVISLAB,Divi's Laboratories Ltd,95.8,12920.0,,,Setup,live
+2026-12-15,WELSPUNLIV,Welspun Living,94.3,291.1,,,Setup,live
+2026-12-15,SAILIFE,Sai Life Sciences Ltd,94.3,2076.3,,,Setup,live
+2026-12-15,SANSERA,Sansera Enginee.,94.2,5413.1,,,Setup,live
+2026-12-15,MENONBE,Menon Bearings,94.1,384.75,,,Setup,live
+2026-12-15,PPLPHARMA,Piramal Pharma,93.3,272.76,,,Setup,live
+2026-12-15,SANATHAN,Sanathan Textile,92.7,619.2,,,Setup,live
+2026-12-15,SYNCOMF,Syncom Formul.,92.7,29.52,,,Setup,live
+2026-12-15,ATHERENERG,Ather Energy,92.6,2061.0,,,Setup,live
+2026-12-15,ICIL,Indo Count Inds.,92.6,683.0,,,Setup,live
+2026-12-15,GLENMARK,Glenmark Pharmaceuticals Ltd,92.6,3083.1,,,Setup,live
+2026-12-15,RKFORGE,Ramkrishna Forg.,92.4,913.7,,,Setup,live
+2026-12-15,AARTIPHARM,Aarti Pharma,92.4,1186.3,,,Setup,live
+2026-12-15,SONACOMS,Sona BLW Precis.,92.3,999.0,,,Setup,live
+2026-12-15,STYLEBAAZA,Baazar Style,92.1,695.2,,,Setup,live
+2026-12-15,PVRINOX,PVR Inox,92.0,1672.8,,,Setup,live
+2026-12-15,GCSL,Gretex Corporate,91.9,894.1,,,Setup,live
+2026-12-15,LUMAXTECH,Lumax Auto Tech.,91.7,2487.3,,,Setup,live

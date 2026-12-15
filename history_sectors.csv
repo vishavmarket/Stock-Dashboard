@@ -1,25 +1,4 @@
 Date,Sector,Stocks,% Within 20% of High,RS 1Y,Rank 1Y,RS 3M,Rank 3M
-2026-12-08,"Media, Entertainment & Publication",8,75.0,98.1,1,100.0,1
-2026-12-08,Textiles,24,70.8,96.2,2,95.2,2
-2026-12-08,Healthcare,92,70.7,87.6,3,81.0,5
-2026-12-08,Automobile and Auto Components,72,65.3,81.9,4,85.7,4
-2026-12-08,Services,37,54.1,76.2,5,76.2,6
-2026-12-08,Realty,24,58.3,75.2,6,90.5,3
-2026-12-08,Fast Moving Consumer Goods,62,51.6,58.1,7,71.4,7
-2026-12-08,"Oil, Gas & Consumable Fuels",27,44.4,57.1,8,52.4,11
-2026-12-08,Information Technology,52,32.7,56.2,9,66.7,8
-2026-12-08,Capital Goods,180,39.4,54.3,10,38.1,14
-2026-12-08,Consumer Services,49,44.9,50.5,11,47.6,12
-2026-12-08,Financial Services,132,52.3,47.6,12,42.9,13
-2026-12-08,Construction Materials,14,57.1,41.9,13,61.9,9
-2026-12-08,Telecommunication,16,37.5,40.9,14,57.1,10
-2026-12-08,Chemicals,62,38.7,40.9,14,19.0,18
-2026-12-08,Diversified,4,50.0,39.1,16,28.6,16
-2026-12-08,Consumer Durables,51,41.2,30.5,17,33.3,15
-2026-12-08,Metals & Mining,27,18.5,23.8,18,14.3,19
-2026-12-08,Power,23,17.4,21.0,19,23.8,17
-2026-12-08,Utilities,4,25.0,14.3,20,4.8,21
-2026-12-08,Construction,30,23.3,8.6,21,9.5,20
 2026-12-09,Textiles,24,75.0,99.0,1,100.0,1
 2026-12-09,"Media, Entertainment & Publication",8,75.0,95.2,2,95.2,2
 2026-12-09,Healthcare,93,69.9,87.6,3,81.0,5
@@ -101,3 +80,22 @@ Date,Sector,Stocks,% Within 20% of High,RS 1Y,Rank 1Y,RS 3M,Rank 3M
 2026-12-14,Metals & Mining,26,11.5,23.0,17,10.0,19
 2026-12-14,Utilities,4,0.0,19.0,19,5.0,20
 2026-12-14,Construction,30,16.7,9.0,20,15.0,18
+2026-12-15,Textiles,25,72.0,98.9,1,100.0,1
+2026-12-15,"Media, Entertainment & Publication",8,75.0,94.7,2,94.7,2
+2026-12-15,Automobile and Auto Components,69,65.2,86.3,3,89.5,3
+2026-12-15,Healthcare,89,71.9,86.3,3,84.2,4
+2026-12-15,Information Technology,53,32.1,61.1,5,73.7,6
+2026-12-15,Realty,26,50.0,61.0,6,78.9,5
+2026-12-15,Services,34,52.9,60.0,7,42.1,12
+2026-12-15,Consumer Services,49,44.9,55.8,8,57.9,9
+2026-12-15,Fast Moving Consumer Goods,62,43.5,54.7,9,68.4,7
+2026-12-15,Financial Services,130,50.8,50.5,10,52.6,10
+2026-12-15,Capital Goods,178,35.4,50.5,10,26.3,15
+2026-12-15,"Oil, Gas & Consumable Fuels",26,38.5,49.5,12,36.8,13
+2026-12-15,Telecommunication,16,31.2,42.1,13,63.2,8
+2026-12-15,Construction Materials,13,61.5,40.0,14,47.4,11
+2026-12-15,Chemicals,61,36.1,30.5,15,10.5,18
+2026-12-15,Consumer Durables,49,34.7,26.3,16,31.6,14
+2026-12-15,Power,22,22.7,21.1,17,21.1,16
+2026-12-15,Metals & Mining,27,14.8,21.1,17,5.3,19
+2026-12-15,Construction,29,20.7,9.5,19,15.8,17
