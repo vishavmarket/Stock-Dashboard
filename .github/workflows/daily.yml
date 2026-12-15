@@ -1,9 +1,16 @@
 name: Daily stock update
 
+# Times are UTC. IST = UTC + 5:30.
+# GitHub can delay or silently skip a scheduled run, so the update is attempted several
+# times each evening. Every attempt first checks whether today's data is already saved and,
+# if so, stops after a few seconds. Only the first attempt that works does the full update.
 on:
   schedule:
-    - cron: "30 14 * * 1-5"
-    - cron: "30 17 * * 1-5"
+    - cron: "37 14 * * 1-5"   # 8:07 PM IST
+    - cron: "23 16 * * 1-5"   # 9:53 PM IST
+    - cron: "11 18 * * 1-5"   # 11:41 PM IST
+    - cron: "47 20 * * 1-5"   # 2:17 AM IST next day
+    - cron: "23 0 * * 2-6"    # 5:53 AM IST next day
   workflow_dispatch:
 
 permissions:
@@ -21,29 +28,72 @@ jobs:
       - name: Get the files
         uses: actions/checkout@v4
 
+      - name: Check whether an update is needed
+        id: check
+        run: |
+          python3 - <<'PY'
+          import csv, datetime, os
+          IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+          now = datetime.datetime.now(IST)
+          day = now.date()
+          if now.hour + now.minute / 60 < 17.5:
+              day -= datetime.timedelta(days=1)
+          while day.weekday() >= 5:
+              day -= datetime.timedelta(days=1)
+          expected = day.isoformat()
+          needed = True
+          reason = "no earlier run found"
+          if os.environ.get("GITHUB_EVENT_NAME") != "schedule":
+              reason = "started by hand, always runs"
+          else:
+              try:
+                  row = next(csv.DictReader(open("last_run.csv", encoding="utf-8")))
+                  data_day = row["Data as of"]
+                  finished = row["Run finished (IST)"]
+                  if data_day >= expected:
+                      needed, reason = False, f"data for {data_day} is already saved"
+                  elif finished >= expected + " 20:00":
+                      needed, reason = False, f"a run finished {finished} IST and {expected} was not available (holiday or data delay)"
+                  else:
+                      reason = f"saved data is from {data_day}, expected {expected}"
+              except Exception as error:
+                  reason = f"could not read last_run.csv ({error})"
+          print("Expected trading day:", expected)
+          print("Update needed:", needed, "-", reason)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("needed=" + ("true" if needed else "false") + "\n")
+          PY
+
       - name: Set up Python
+        if: steps.check.outputs.needed == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Install tools
+        if: steps.check.outputs.needed == 'true'
         run: pip install yfinance pandas numpy requests
 
       - name: Run the update
+        if: steps.check.outputs.needed == 'true'
         run: python update.py
 
       - name: Run the breadth history
+        if: steps.check.outputs.needed == 'true'
         run: python breadth.py
         continue-on-error: true
 
       - name: Run the FII and DII history
+        if: steps.check.outputs.needed == 'true'
         run: python fiidii.py
         continue-on-error: true
 
       - name: Save results back to GitHub
+        if: steps.check.outputs.needed == 'true'
         run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
           git add *.csv
           git commit -m "Daily update" || echo "No changes to save"
+          git pull --rebase origin ${{ github.ref_name }} || true
           git push
