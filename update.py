@@ -20,8 +20,11 @@ HIGH_3M_DAYS = 63            # trading days in the 3-month high window
 MIN_GROUP_SIZE = 4           # sectors/industries with fewer eligible stocks are ignored
 HISTORY_DAYS = 5             # trading days of RS and group history
 MARKET_CLOSED_IST_HOUR = 17.5  # a price bar dated today is only trusted after 5:30 PM IST
-FRESH_WAIT_MIN = 20          # minutes to wait between checks for the newest trading day
-FRESH_WAIT_TRIES = 3         # how many times to wait before going on with older data
+FRESH_WAIT_MIN = 10          # minutes to wait between checks for the newest trading day
+FRESH_WAIT_TRIES = 1         # waits before going on (the workflow retries several times a night)
+NSE_FALLBACK = True          # if Yahoo is late, add the newest day from NSE's own daily file
+NSE_FALLBACK_BELOW = 0.90    # ...used only when Yahoo has the newest day for fewer than this share
+NSE_MAX_MOVE_PCT = 0.5       # ...and only for a stock whose NSE previous close matches Yahoo within this %
 SCREEN_HISTORY_DAYS = 21     # trading days of screen and persistence history
 WEEKS_HISTORY = 5            # weeks of group ranking history
 SWING_NEAR_HIGH_PCT = 15     # swing: within this % of the 52-week high
@@ -82,8 +85,9 @@ SC2_MIN_SECTOR_RS1Y = 50     # sector RS 1Y at or above this
 SC2_NEAR_HIGH_PCT = 20       # within this % of the 52-week high
 SC2_MAX_PICKS = 20           # at most this many picks a day
 
-MARKET_INFO_LIMIT_SEC = 1800
-RESULTS_LOOKUP_LIMIT_SEC = 1200
+MARKET_INFO_LIMIT_SEC = 600      # share counts and market caps refreshed each night (stalest first)
+RESULTS_LOOKUP_LIMIT_SEC = 420   # next-results dates refreshed each night (stalest first)
+INFO_CACHE_FILE = "market_info_cache.csv"
 CHUNK = 100                  # stocks per download batch
 PICKS_FILE = "picks_log.csv"
 BACKFILL_FILE = "backfill_done.csv"
@@ -212,6 +216,10 @@ def last_expected_trading_day():
     return pd.Timestamp(day)
 
 
+RUN_STARTED = ist_now()
+EXPECTED_DAY = last_expected_trading_day()
+
+
 def clean(df):
     df = df.copy()
     idx = pd.to_datetime(df.index)
@@ -288,6 +296,99 @@ for code in codes:
 print(f"Price data found for {len(price_data)} of {len(codes)} stocks")
 
 
+def fetch_nse_daily_file(day):
+    """NSE's own end-of-day file for one day (unofficial use of a public download; may fail)."""
+    import io
+    import requests
+    url = f"https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{day:%d%m%Y}.csv"
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                       "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"),
+        "Accept": "*/*", "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.nseindia.com/"})
+    try:
+        session.get("https://www.nseindia.com", timeout=20)
+    except Exception:
+        pass
+    for attempt in range(3):
+        try:
+            reply = session.get(url, timeout=40)
+            if reply.status_code == 404:
+                print(f"NSE has not published the {day} file (holiday or not ready yet).")
+                return None
+            if reply.status_code == 200 and len(reply.content) > 10000:
+                table = pd.read_csv(io.StringIO(reply.text), skipinitialspace=True, index_col=False)
+                table.columns = [str(c).strip().upper() for c in table.columns]
+                need = {"SYMBOL", "SERIES", "DATE1", "PREV_CLOSE", "OPEN_PRICE", "HIGH_PRICE",
+                        "LOW_PRICE", "CLOSE_PRICE", "TTL_TRD_QNTY"}
+                if not need.issubset(table.columns):
+                    print("NSE file has unexpected columns:", list(table.columns)[:12])
+                    return None
+                return table
+            print(f"NSE file request gave status {reply.status_code}")
+        except Exception as error:
+            print("NSE file request failed:", error)
+        time.sleep(5)
+    return None
+
+
+def add_nse_final_bars(data, expected):
+    """If Yahoo is late with the newest day, add it from NSE's own file. Never stops the run."""
+    have = sum(1 for df in data.values() if df.index.max() >= expected)
+    print(f"Yahoo has the {expected.date()} price for {have} of {len(data)} stocks")
+    if not NSE_FALLBACK or have >= NSE_FALLBACK_BELOW * max(len(data), 1):
+        return have, 0
+    try:
+        table = fetch_nse_daily_file(expected)
+        if table is None:
+            return have, 0
+        for col in ["SYMBOL", "SERIES"]:
+            table[col] = table[col].astype(str).str.strip().str.upper()
+        table["DAY"] = pd.to_datetime(table["DATE1"].astype(str).str.strip(),
+                                      format="%d-%b-%Y", errors="coerce")
+        table = table[table["SERIES"].isin(["EQ", "BE", "BZ"]) & (table["DAY"] == expected)].copy()
+        if table.empty:
+            print("NSE file has no rows for the expected day; not used.")
+            return have, 0
+        for col in ["PREV_CLOSE", "OPEN_PRICE", "HIGH_PRICE", "LOW_PRICE", "CLOSE_PRICE", "TTL_TRD_QNTY"]:
+            table[col] = pd.to_numeric(table[col], errors="coerce")
+        table["PRI"] = table["SERIES"].map({"EQ": 0, "BE": 1, "BZ": 2})
+        table = table.sort_values("PRI").drop_duplicates("SYMBOL").set_index("SYMBOL")
+        added = skipped = 0
+        for code in list(data.keys()):
+            df = data[code]
+            if df.index.max() >= expected:
+                continue
+            sym = code[:-3]
+            if sym not in table.index:
+                continue
+            r = table.loc[sym]
+            last_close = float(df["Close"].iloc[-1])
+            vals = [r["OPEN_PRICE"], r["HIGH_PRICE"], r["LOW_PRICE"], r["CLOSE_PRICE"]]
+            if (not np.isfinite(r["PREV_CLOSE"]) or r["PREV_CLOSE"] <= 0 or last_close <= 0
+                    or abs(r["PREV_CLOSE"] / last_close - 1) * 100 > NSE_MAX_MOVE_PCT
+                    or not all(np.isfinite(v) and v > 0 for v in vals)
+                    or r["HIGH_PRICE"] < r["LOW_PRICE"]
+                    or not np.isfinite(r["TTL_TRD_QNTY"])):
+                skipped += 1
+                continue
+            row = {c: np.nan for c in df.columns}
+            row.update({"Open": r["OPEN_PRICE"], "High": r["HIGH_PRICE"], "Low": r["LOW_PRICE"],
+                        "Close": r["CLOSE_PRICE"], "Volume": r["TTL_TRD_QNTY"]})
+            data[code] = pd.concat([df, pd.DataFrame(row, index=[expected])])
+            added += 1
+        print(f"Added the {expected.date()} price from NSE's file for {added} stocks "
+              f"({skipped} left out because the previous close did not match Yahoo)")
+        return have, added
+    except Exception as error:
+        print("NSE fallback failed (ignored):", error)
+        return have, 0
+
+
+YAHOO_HAD_LATEST, NSE_ADDED = add_nse_final_bars(price_data, EXPECTED_DAY)
+
+
 # ---------------------------------------------------------------------
 # 2b. Share counts and market caps
 # ---------------------------------------------------------------------
@@ -309,35 +410,105 @@ def fetch_market_info(code):
 
 
 SHARES, MCAP_NOW = {}, {}
-started = time.time()
-print("Fetching share counts and market caps")
+RESULTS = {}
+CACHE_COLS = ["Yahoo Code", "Shares", "Market Cap", "Info Fetched", "Next Results", "Results Fetched"]
+OLD = "2000-01-01"
+today_text = ist_now().date().isoformat()
+
+
+def load_info_cache():
+    """Share counts and results dates change slowly, so they are kept between runs."""
+    try:
+        cache = pd.read_csv(INFO_CACHE_FILE, dtype=str).fillna("")
+        for col in CACHE_COLS:
+            if col not in cache.columns:
+                cache[col] = ""
+        return cache[CACHE_COLS].set_index("Yahoo Code").to_dict("index")
+    except Exception:
+        pass
+    seeded = {}
+    try:   # first time only: start from the last saved stock table
+        old = pd.read_csv("stocks_rs.csv")
+        for _, r in old.iterrows():
+            code = str(r["Symbol"]).upper() + ".NS"
+            mcap = positive_number(r.get("Market Cap (Cr)"))
+            price = positive_number(r.get("Price"))
+            shares = mcap * 1e7 / price if mcap and price else None
+            nxt = str(r.get("Next Results", "") or "")
+            seeded[code] = {"Shares": f"{shares:.0f}" if shares else "",
+                            "Market Cap": f"{mcap * 1e7:.0f}" if mcap else "",
+                            "Info Fetched": OLD, "Next Results": nxt if nxt != "nan" else "",
+                            "Results Fetched": OLD}
+    except Exception:
+        pass
+    return seeded
+
+
+info_cache = load_info_cache()
 for code in price_data:
+    info_cache.setdefault(code, {"Shares": "", "Market Cap": "", "Info Fetched": "",
+                                 "Next Results": "", "Results Fetched": ""})
+
+started = time.time()
+print("Fetching share counts and market caps (stalest first)")
+order = sorted(price_data.keys(), key=lambda c: info_cache[c].get("Info Fetched", "") or "")
+done = 0
+for code in order:
     if time.time() - started > MARKET_INFO_LIMIT_SEC:
-        print("Time limit reached for market data; the rest will be left blank.")
+        print("Time limit reached for market data; the rest keep their saved values.")
         break
     shares, mcap = fetch_market_info(code)
-    if shares:
-        SHARES[code] = shares
-    if mcap:
-        MCAP_NOW[code] = mcap
+    if shares or mcap:
+        info_cache[code]["Shares"] = f"{shares:.0f}" if shares else info_cache[code].get("Shares", "")
+        info_cache[code]["Market Cap"] = f"{mcap:.0f}" if mcap else info_cache[code].get("Market Cap", "")
+        info_cache[code]["Info Fetched"] = today_text
+        done += 1
     time.sleep(0.2)
-print(f"Share counts for {len(SHARES)} stocks; market caps for {len(MCAP_NOW)} stocks")
+print(f"Refreshed share counts for {done} stocks")
 
 # ---------------------------------------------------------------------
 # 2c. Next results dates (unofficial free source, may be missing)
 # ---------------------------------------------------------------------
-RESULTS = {}
+def results_priority(code):
+    c = info_cache[code]
+    nxt = c.get("Next Results", "")
+    out_of_date = (not nxt) or nxt < today_text
+    return (0 if out_of_date else 1, c.get("Results Fetched", "") or "")
+
+
 started = time.time()
-print("Looking up next results dates")
-for code in price_data:
+print("Looking up next results dates (stalest first)")
+done = 0
+for code in sorted(price_data.keys(), key=results_priority):
     if time.time() - started > RESULTS_LOOKUP_LIMIT_SEC:
-        print("Time limit reached for results dates; the rest will be blank.")
+        print("Time limit reached for results dates; the rest keep their saved values.")
         break
     found = next_results_date(code)
+    info_cache[code]["Results Fetched"] = today_text
     if found is not None:
-        RESULTS[code] = found
+        info_cache[code]["Next Results"] = found.date().isoformat()
+        done += 1
     time.sleep(0.2)
-print(f"Results dates found for {len(RESULTS)} stocks")
+print(f"Refreshed results dates for {done} stocks")
+
+for code in price_data:
+    c = info_cache[code]
+    shares = positive_number(c.get("Shares"))
+    mcap = positive_number(c.get("Market Cap"))
+    if shares:
+        SHARES[code] = shares
+    if mcap:
+        MCAP_NOW[code] = mcap
+    nxt = pd.to_datetime(c.get("Next Results") or None, errors="coerce")
+    if pd.notna(nxt) and nxt >= TODAY:
+        RESULTS[code] = pd.Timestamp(nxt).normalize()
+try:
+    cache_out = pd.DataFrame([{"Yahoo Code": k, **v} for k, v in info_cache.items()])
+    cache_out[CACHE_COLS].sort_values("Yahoo Code").to_csv(INFO_CACHE_FILE, index=False)
+except Exception as error:
+    print("Could not save", INFO_CACHE_FILE, ":", error)
+print(f"Share counts for {len(SHARES)} stocks; market caps for {len(MCAP_NOW)} stocks; "
+      f"results dates for {len(RESULTS)} stocks")
 
 # Find the last trading days (days where at least half the stocks traded)
 date_counts = {}
@@ -945,8 +1116,34 @@ for label, back in rank_cols.items():
 rank_out.reset_index().to_csv("stock_ranks.csv", index=False)
 
 # When this run finished and which trading day it covers (the page warns if this is old)
+try:
+    previous_run = pd.read_csv("last_run.csv", dtype=str).iloc[0].to_dict()
+except Exception:
+    previous_run = {}
+expected_text = EXPECTED_DAY.date().isoformat()
+try:
+    attempts = int(float(previous_run.get("Attempts", 0))) + 1 if previous_run.get("Expected day") == expected_text else 1
+except Exception:
+    attempts = 1
+latest_ts = pd.Timestamp(latest_day)
+with_latest = sum(1 for df in price_data.values() if df.index.max() >= latest_ts)
+coverage = round(100 * with_latest / max(len(price_data), 1), 1)
+if latest_day >= expected_text:
+    run_note = "OK" if coverage >= 90 else f"Only {coverage}% of stocks have {latest_day} so far"
+else:
+    run_note = (f"No {expected_text} prices yet: Yahoo had {YAHOO_HAD_LATEST} stocks, "
+                f"NSE file added {NSE_ADDED} (market holiday or data delay)")
+print("Run summary:", run_note)
 pd.DataFrame([{"Run finished (IST)": ist_now().strftime("%Y-%m-%d %H:%M"),
-               "Data as of": latest_day}]).to_csv("last_run.csv", index=False)
+               "Data as of": latest_day,
+               "Run started (IST)": RUN_STARTED.strftime("%Y-%m-%d %H:%M"),
+               "Expected day": expected_text,
+               "Attempts": attempts,
+               "Coverage %": coverage,
+               "Yahoo had expected day": YAHOO_HAD_LATEST,
+               "Added from NSE": NSE_ADDED,
+               "Trigger": os.environ.get("GITHUB_EVENT_NAME", "local"),
+               "Note": run_note}]).to_csv("last_run.csv", index=False)
 
 group_out = pd.concat(group_hist).round(2)
 group_out = group_out.sort_values(["Date", "Level", "Group"])
