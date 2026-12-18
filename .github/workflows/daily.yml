@@ -32,7 +32,12 @@ jobs:
     timeout-minutes: 150
     steps:
       - name: Get the files
+        # ref + fetch-depth: a run that waited in the queue must start from the NEWEST saved
+        # files, not from the files as they were when the run was created.
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 20
 
       - name: Check whether an update is needed
         id: check
@@ -111,7 +116,8 @@ jobs:
           git add *.csv
           git commit -m "Daily update" || echo "No changes to save"
           for try in 1 2 3 4; do
-            git pull --rebase origin ${{ github.ref_name }} && git push && exit 0
+            # -X theirs: if a saved file differs, keep the freshly calculated one from this run
+            git pull --rebase -X theirs origin ${{ github.ref_name }} && git push && exit 0
             echo "Save attempt $try did not work, trying again"
             git rebase --abort 2>/dev/null || true
             sleep 15
