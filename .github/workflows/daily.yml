@@ -1,16 +1,22 @@
 name: Daily stock update
 
 # Times are UTC. IST = UTC + 5:30.
-# GitHub can delay or silently skip a scheduled run, so the update is attempted several
-# times each evening. Every attempt first checks whether today's data is already saved and,
-# if so, stops after a few seconds. Only the first attempt that works does the full update.
+# Why so many times: GitHub may start a scheduled run late or skip it, and Yahoo sometimes
+# publishes the day's final prices hours late. So an attempt is made about every 1.5 to 2.5
+# hours from 8:07 PM IST until the next morning. Each attempt first checks last_run.csv:
+#   - if the newest trading day is already saved for (almost) all stocks, it stops in seconds;
+#   - if a run finished less than 50 minutes ago, it stops (avoids back-to-back repeats);
+#   - after 7 tries for the same day (market holiday), it stops.
+# Otherwise it does the full update. Run workflow by hand always does the full update.
 on:
   schedule:
-    - cron: "37 14 * * 1-5"   # 8:07 PM IST
-    - cron: "23 16 * * 1-5"   # 9:53 PM IST
-    - cron: "11 18 * * 1-5"   # 11:41 PM IST
-    - cron: "47 20 * * 1-5"   # 2:17 AM IST next day
-    - cron: "23 0 * * 2-6"    # 5:53 AM IST next day
+    - cron: "37 14 * * 1-5"   #  8:07 PM IST
+    - cron: "53 15 * * 1-5"   #  9:23 PM IST
+    - cron: "19 17 * * 1-5"   # 10:49 PM IST
+    - cron: "7 19 * * 1-5"    # 12:37 AM IST next day
+    - cron: "23 21 * * 1-5"   #  2:53 AM IST next day
+    - cron: "41 0 * * 2-6"    #  6:11 AM IST next day
+    - cron: "17 3 * * 2-6"    #  8:47 AM IST next day
   workflow_dispatch:
 
 permissions:
@@ -23,7 +29,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 150
     steps:
       - name: Get the files
         uses: actions/checkout@v4
@@ -33,6 +39,9 @@ jobs:
         run: |
           python3 - <<'PY'
           import csv, datetime, os
+          MAX_ATTEMPTS = 7        # tries per trading day before giving up (market holiday)
+          MIN_GAP_MIN = 50        # minutes to leave after a finished run
+          MIN_COVERAGE = 90       # % of stocks that must have the newest day
           IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
           now = datetime.datetime.now(IST)
           day = now.date()
@@ -48,16 +57,22 @@ jobs:
           else:
               try:
                   row = next(csv.DictReader(open("last_run.csv", encoding="utf-8")))
-                  data_day = row["Data as of"]
-                  finished = row["Run finished (IST)"]
-                  if data_day >= expected:
-                      needed, reason = False, f"data for {data_day} is already saved"
-                  elif finished >= expected + " 20:00":
-                      needed, reason = False, f"a run finished {finished} IST and {expected} was not available (holiday or data delay)"
+                  data_day = row.get("Data as of") or ""
+                  finished = datetime.datetime.strptime(row["Run finished (IST)"], "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+                  coverage = float(row.get("Coverage %") or 100)
+                  tries = int(float(row.get("Attempts") or 0)) if row.get("Expected day") == expected else 0
+                  gap = (now - finished).total_seconds() / 60
+                  if data_day >= expected and coverage >= MIN_COVERAGE:
+                      needed, reason = False, f"data for {data_day} is already saved ({coverage}% of stocks)"
+                  elif tries >= MAX_ATTEMPTS:
+                      needed, reason = False, f"already tried {tries} times for {expected}; probably a market holiday"
+                  elif 0 <= gap < MIN_GAP_MIN:
+                      needed, reason = False, f"a run finished {gap:.0f} minutes ago; waiting before trying again"
                   else:
-                      reason = f"saved data is from {data_day}, expected {expected}"
+                      reason = f"saved data is from {data_day} ({coverage}% of stocks), expected {expected}, tries so far {tries}"
               except Exception as error:
                   reason = f"could not read last_run.csv ({error})"
+          print("Now (IST):", now.strftime("%Y-%m-%d %H:%M"))
           print("Expected trading day:", expected)
           print("Update needed:", needed, "-", reason)
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
@@ -95,5 +110,11 @@ jobs:
           git config user.email "daily-bot@users.noreply.github.com"
           git add *.csv
           git commit -m "Daily update" || echo "No changes to save"
-          git pull --rebase origin ${{ github.ref_name }} || true
-          git push
+          for try in 1 2 3 4; do
+            git pull --rebase origin ${{ github.ref_name }} && git push && exit 0
+            echo "Save attempt $try did not work, trying again"
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "Could not save the results"
+          exit 1
