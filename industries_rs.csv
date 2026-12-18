@@ -1,44 +1,45 @@
 Industry Key,Sector,Industry,Stocks,Median 1W %,Median 1M %,Median 3M %,Median 6M %,Median 9M %,Median 12M %,Median % From 52W High,Within 20% of High (count),% Within 20% of High,Within 20% of 3M High (count),% Within 20% of 3M High,Top 20% RS (count),RS 1W,RS 1M,RS 3M,RS 6M,RS 9M,RS 12M,RS 1Y,Median Stock RS 3M,Median Stock RS 1Y,Top 20% Group,Rank,RS 3M Rank
-Textiles | Textiles & Apparels,Textiles,Textiles & Apparels,25,1.33,9.86,12.89,28.85,52.7,32.53,-11.8,18,72.0,22,88.0,12,100.0,100.0,100.0,100.0,100.0,93.0,98.6,80.8,78.5,Yes,1,1
-"Media, Entertainment & Publication | Entertainment","Media, Entertainment & Publication",Entertainment,7,-4.01,-7.96,7.21,17.15,48.37,46.35,-17.59,4,57.1,4,57.1,1,18.6,2.3,93.0,95.3,95.3,100.0,95.3,72.2,71.7,Yes,2,4
-Healthcare | Pharmaceuticals & Biotechnology,Healthcare,Pharmaceuticals & Biotechnology,67,-0.21,4.91,4.8,20.27,47.08,34.57,-9.29,48,71.6,55,82.1,20,86.0,95.3,83.7,97.7,93.0,95.3,90.7,67.5,68.2,Yes,3,8
-Healthcare | Healthcare Services,Healthcare,Healthcare Services,20,-0.43,4.24,6.35,10.52,26.6,23.24,-7.25,15,75.0,18,90.0,2,81.4,90.7,90.7,88.4,76.7,88.4,87.0,70.45,65.6,Yes,4,5
-Automobile and Auto Components | Auto Components,Automobile and Auto Components,Auto Components,57,0.52,4.03,5.12,13.98,26.22,18.73,-13.65,36,63.2,47,82.5,15,95.3,88.4,86.0,93.0,74.4,83.7,84.6,67.8,63.85,Yes,5,7
-Capital Goods | Aerospace & Defense,Capital Goods,Aerospace & Defense,21,-4.18,3.78,4.66,3.98,36.04,38.2,-14.2,13,61.9,18,85.7,7,14.0,83.7,81.4,60.5,88.4,97.7,81.9,67.1,71.4,Yes,6,9
-Financial Services | Capital Markets,Financial Services,Capital Markets,23,-0.47,1.58,3.03,6.44,19.22,16.73,-10.17,18,78.3,20,87.0,6,79.1,74.4,74.4,74.4,72.1,76.7,74.4,63.7,60.65,No,7,12
-Realty | Realty,Realty,Realty,26,1.01,3.96,8.01,7.44,15.5,-9.09,-18.96,14,53.8,21,80.8,3,97.7,86.0,97.7,76.7,62.8,27.9,72.6,73.35,62.15,No,8,2
-Services | Transport Services,Services,Transport Services,13,-2.66,-5.74,7.52,-2.3,10.86,16.44,-11.78,7,53.8,8,61.5,1,46.5,11.6,95.3,46.5,46.5,74.4,71.6,72.7,49.25,No,9,3
-Information Technology | IT - Services,Information Technology,IT - Services,20,-2.92,5.48,3.45,4.65,28.74,0.85,-21.44,8,40.0,17,85.0,5,39.5,97.7,79.1,65.1,86.0,44.2,70.7,64.2,52.6,No,10,10
-Consumer Services | Leisure Services,Consumer Services,Leisure Services,20,-0.17,-1.58,1.87,13.58,17.75,-6.64,-18.88,10,50.0,20,100.0,2,90.7,48.8,72.1,90.7,69.8,39.5,68.8,60.8,53.35,No,11,13
-Capital Goods | Industrial Manufacturing,Capital Goods,Industrial Manufacturing,32,-2.54,0.84,-1.38,8.27,27.84,15.29,-23.86,14,43.8,19,59.4,11,51.2,69.8,53.5,79.1,83.7,67.4,67.4,54.5,53.2,No,12,21
-Services | Commercial Services & Supplies,Services,Commercial Services & Supplies,13,-4.36,-3.24,-8.58,9.1,36.77,18.18,-26.15,4,30.8,8,61.5,3,11.6,37.2,34.9,86.0,90.7,79.1,65.1,38.8,50.8,No,13,29
-"Oil, Gas & Consumable Fuels | Gas","Oil, Gas & Consumable Fuels",Gas,7,-4.09,-0.27,-0.28,-0.07,16.35,16.09,-11.7,4,57.1,5,71.4,0,16.3,62.8,62.8,51.2,65.1,69.8,62.3,56.8,54.6,No,14,17
-Automobile and Auto Components | Automobiles,Automobile and Auto Components,Automobiles,12,0.08,-1.74,3.1,5.96,8.82,-7.17,-13.73,8,66.7,10,83.3,2,93.0,46.5,76.7,72.1,44.2,37.2,61.4,63.65,50.45,No,15,11
-Financial Services | Banks,Financial Services,Banks,35,-3.52,-4.71,0.0,5.21,7.78,14.32,-15.83,22,62.9,27,77.1,2,27.9,27.9,65.1,67.4,41.9,65.1,60.9,57.5,57.1,No,16,16
-Services | Transport Infrastructure,Services,Transport Infrastructure,4,-5.54,-6.1,-1.11,5.44,14.0,8.8,-14.67,4,100.0,4,100.0,0,4.7,7.0,58.1,69.8,51.2,60.5,59.5,55.15,54.6,No,17,19
-"Capital Goods | Agricultural, Commercial & Construction Vehicles",Capital Goods,"Agricultural, Commercial & Construction Vehicles",7,-1.85,2.75,-4.78,8.54,5.39,16.13,-17.79,4,57.1,6,85.7,2,60.5,81.4,44.2,81.4,37.2,72.1,55.8,47.4,46.5,No,18,25
-Fast Moving Consumer Goods | Agricultural Food & other Products,Fast Moving Consumer Goods,Agricultural Food & other Products,20,-3.17,1.68,-1.33,4.53,14.35,5.1,-17.64,11,55.0,15,75.0,4,37.2,76.7,55.8,62.8,53.5,51.2,55.8,55.0,57.1,No,18,20
-Consumer Services | Retailing,Consumer Services,Retailing,25,-2.85,0.6,-5.73,8.76,27.58,-17.64,-27.16,9,36.0,17,68.0,3,44.2,67.4,41.9,83.7,81.4,11.6,52.1,45.6,43.3,No,20,26
-Fast Moving Consumer Goods | Food Products,Fast Moving Consumer Goods,Food Products,17,-0.18,4.42,-3.88,-3.51,15.14,7.7,-21.91,7,41.2,15,88.2,2,88.4,93.0,46.5,44.2,58.1,58.1,50.7,49.2,47.45,No,21,24
-Fast Moving Consumer Goods | Personal Products,Fast Moving Consumer Goods,Personal Products,9,-0.32,1.55,5.43,-4.28,-7.86,-17.47,-23.07,3,33.3,8,88.9,2,83.7,72.1,88.4,39.5,20.9,16.3,50.7,68.6,46.4,No,21,6
-"Oil, Gas & Consumable Fuels | Oil","Oil, Gas & Consumable Fuels",Oil,7,-3.43,-3.45,-12.99,2.36,26.7,27.4,-22.88,3,42.9,4,57.1,1,30.2,34.9,11.6,55.8,79.1,90.7,49.8,28.7,39.6,No,23,39
-Capital Goods | Industrial Products,Capital Goods,Industrial Products,80,-1.66,-1.54,-9.06,-5.41,17.03,22.54,-26.78,25,31.2,49,61.3,10,65.1,51.2,30.2,34.9,67.4,86.0,49.7,37.7,44.6,No,24,31
-"Oil, Gas & Consumable Fuels | Petroleum Products","Oil, Gas & Consumable Fuels",Petroleum Products,9,-3.91,-2.7,-2.45,-0.92,6.01,2.47,-22.74,2,22.2,6,66.7,0,20.9,41.9,51.2,48.8,39.5,46.5,47.4,52.3,47.5,No,25,22
-Information Technology | IT - Software,Information Technology,IT - Software,31,-5.37,-0.23,1.63,0.18,1.26,-21.88,-28.32,8,25.8,22,71.0,4,7.0,65.1,69.8,53.5,32.6,7.0,46.5,60.5,47.7,No,26,14
-Financial Services | Insurance,Financial Services,Insurance,11,-0.73,-1.29,-0.92,-3.91,-8.13,-10.59,-21.4,5,45.5,9,81.8,0,74.4,55.8,60.5,41.9,15.1,23.3,40.3,55.7,37.6,No,27,18
-Capital Goods | Electrical Equipment,Capital Goods,Electrical Equipment,38,-2.49,-1.36,-10.62,-12.0,15.13,18.62,-26.65,10,26.3,24,63.2,2,58.1,53.5,23.3,16.3,55.8,81.4,40.0,34.25,46.85,No,28,34
-Telecommunication | Telecom - Services,Telecommunication,Telecom - Services,12,-0.84,-6.01,-2.54,-6.34,3.13,-7.27,-27.99,4,33.3,8,66.7,1,72.1,9.3,48.8,30.2,34.9,34.9,39.5,52.05,43.35,No,29,23
-Chemicals | Chemicals & Petrochemicals,Chemicals,Chemicals & Petrochemicals,45,-3.22,-0.57,-12.07,-4.66,15.26,7.41,-26.4,16,35.6,24,53.3,6,34.9,60.5,18.6,37.2,60.5,55.8,38.1,30.3,48.5,No,30,36
-Fast Moving Consumer Goods | Beverages,Fast Moving Consumer Goods,Beverages,10,-3.78,-4.79,0.4,-9.58,-11.52,-16.37,-25.6,4,40.0,8,80.0,1,25.6,22.1,67.4,20.9,7.0,20.9,36.7,58.05,39.75,No,31,15
-Telecommunication | Telecom - Equipment & Accessories,Telecommunication,Telecom - Equipment & Accessories,4,-3.8,-7.38,-16.66,-15.55,49.42,6.92,-31.66,0,0.0,1,25.0,1,23.3,4.7,4.7,14.0,97.7,53.5,34.9,26.1,40.15,No,32,42
-Consumer Durables | Consumer Durables,Consumer Durables,Consumer Durables,49,-0.49,-3.18,-6.77,-7.16,0.21,-8.46,-25.32,18,36.7,34,69.4,4,76.7,39.5,39.5,27.9,30.2,32.6,33.9,43.1,42.9,No,33,27
-Construction Materials | Cement & Cement Products,Construction Materials,Cement & Cement Products,12,-2.86,-4.79,-7.0,-5.83,-0.96,-9.01,-16.9,7,58.3,10,83.3,0,41.9,22.1,37.2,32.6,27.9,30.2,33.0,42.8,48.75,No,34,28
-Metals & Mining | Ferrous Metals,Metals & Mining,Ferrous Metals,10,-2.53,-3.62,-10.0,-9.14,-4.89,4.62,-24.25,3,30.0,8,80.0,1,53.5,32.6,27.9,23.3,23.3,48.8,30.2,35.25,38.45,No,35,32
-Metals & Mining | Non-Ferrous Metals,Metals & Mining,Non-Ferrous Metals,6,-4.48,-5.7,-12.68,-8.29,-8.09,12.88,-29.53,1,16.7,4,66.7,1,9.3,14.0,14.0,25.6,18.6,62.8,27.0,30.15,41.2,No,36,38
-Power | Power,Power,Power,23,-1.77,-4.15,-8.76,-18.96,-10.11,-5.1,-30.65,5,21.7,17,73.9,0,62.8,30.2,32.6,7.0,9.3,41.9,24.7,38.0,33.3,No,37,30
-Financial Services | Finance,Financial Services,Finance,53,-1.28,-5.63,-10.05,-9.7,-3.9,-9.1,-24.19,17,32.1,37,69.8,2,69.8,16.3,25.6,18.6,25.6,25.6,24.2,36.0,31.2,No,38,33
-Consumer Services | Other Consumer Services,Consumer Services,Other Consumer Services,4,-7.81,1.98,-14.1,-16.74,12.13,-17.6,-25.26,2,50.0,2,50.0,0,2.3,79.1,9.3,11.6,48.8,14.0,18.6,28.75,24.4,No,39,40
-Financial Services | Fintech,Financial Services,Fintech,5,-2.62,-2.29,-21.72,3.04,-8.13,-30.56,-37.15,2,40.0,2,40.0,0,48.8,44.2,2.3,58.1,15.1,2.3,16.0,13.2,23.1,No,40,43
-Chemicals | Fertilizers & Agrochemicals,Chemicals,Fertilizers & Agrochemicals,15,-1.39,-1.24,-11.28,-16.77,-8.79,-20.11,-29.46,4,26.7,10,66.7,2,67.4,58.1,20.9,9.3,11.6,9.3,14.4,32.2,22.3,No,41,35
-Construction | Construction,Construction,Construction,29,-2.5,-5.05,-12.12,-21.17,-16.16,-26.19,-33.56,5,17.2,19,65.5,1,55.8,18.6,16.3,4.7,2.3,4.7,8.9,30.2,19.2,No,42,37
-Metals & Mining | Minerals & Mining,Metals & Mining,Minerals & Mining,6,-3.42,-4.76,-16.6,-22.75,-15.9,-16.4,-35.42,0,0.0,4,66.7,0,32.6,25.6,7.0,2.3,4.7,18.6,7.9,21.4,23.1,No,43,41
+Textiles | Textiles & Apparels,Textiles,Textiles & Apparels,24,2.13,10.71,23.9,35.0,55.1,34.76,-8.57,18,75.0,22,91.7,14,100.0,100.0,100.0,100.0,100.0,93.2,98.6,88.5,84.35,Yes,1,1
+"Media, Entertainment & Publication | Entertainment","Media, Entertainment & Publication",Entertainment,7,-0.86,-10.26,17.19,20.52,48.87,45.97,-16.61,5,71.4,5,71.4,2,63.6,2.3,97.7,95.5,95.5,100.0,97.3,81.7,69.9,Yes,2,2
+Healthcare | Pharmaceuticals & Biotechnology,Healthcare,Pharmaceuticals & Biotechnology,67,1.13,6.8,9.05,26.26,47.6,35.15,-7.38,48,71.6,55,82.1,22,95.5,97.7,90.9,97.7,93.2,95.5,93.6,69.8,71.7,Yes,3,5
+Capital Goods | Aerospace & Defense,Capital Goods,Aerospace & Defense,21,-0.89,5.87,10.86,3.93,35.75,35.76,-12.54,13,61.9,18,85.7,7,61.4,93.2,95.5,65.9,90.9,97.7,89.1,72.8,74.2,Yes,4,3
+Automobile and Auto Components | Auto Components,Automobile and Auto Components,Auto Components,55,1.15,2.03,6.86,16.21,29.6,22.23,-14.17,37,67.3,47,85.5,14,97.7,86.4,84.1,93.2,86.4,88.6,87.3,66.3,65.2,Yes,5,8
+Healthcare | Healthcare Services,Healthcare,Healthcare Services,19,0.72,6.14,8.86,14.23,25.99,19.31,-7.42,16,84.2,18,94.7,1,90.9,95.5,88.6,90.9,75.0,84.1,85.4,69.2,66.5,Yes,6,6
+Financial Services | Capital Markets,Financial Services,Capital Markets,23,0.82,1.01,7.37,6.88,21.71,17.64,-10.5,17,73.9,20,87.0,6,93.2,70.5,86.4,79.5,72.7,79.5,80.9,66.9,61.75,Yes,7,7
+Realty | Realty,Realty,Realty,26,0.1,1.99,10.7,7.92,16.47,-7.26,-17.87,15,57.7,21,80.8,3,84.1,84.1,93.2,86.4,61.4,38.6,74.6,72.35,60.7,No,8,4
+Capital Goods | Industrial Manufacturing,Capital Goods,Industrial Manufacturing,31,-1.24,0.88,5.13,-1.97,28.91,14.89,-24.38,13,41.9,18,58.1,12,50.0,68.2,79.5,54.5,81.8,70.5,73.2,61.9,56.0,No,9,10
+"Oil, Gas & Consumable Fuels | Gas","Oil, Gas & Consumable Fuels",Gas,7,-3.65,0.01,4.26,-4.23,19.81,15.19,-9.3,4,57.1,5,71.4,0,11.4,65.9,70.5,45.5,70.5,75.0,66.4,60.6,52.3,No,10,14
+Services | Transport Services,Services,Transport Services,13,-1.21,-3.33,5.14,-4.02,10.69,13.17,-12.19,7,53.8,8,61.5,1,52.3,40.9,81.8,47.7,47.7,65.9,65.0,62.0,44.35,No,11,9
+Services | Transport Infrastructure,Services,Transport Infrastructure,4,-3.54,-5.2,2.04,5.38,17.24,7.7,-13.38,4,100.0,4,100.0,0,13.6,13.6,65.9,70.5,65.9,54.5,64.5,55.3,56.15,No,12,16
+Fast Moving Consumer Goods | Agricultural Food & other Products,Fast Moving Consumer Goods,Agricultural Food & other Products,20,-4.22,1.92,4.89,2.72,16.25,1.05,-17.87,11,55.0,17,85.0,3,9.1,81.8,77.3,61.4,59.1,45.5,64.1,61.8,58.8,No,13,11
+Consumer Services | Leisure Services,Consumer Services,Leisure Services,21,-0.19,-0.24,3.93,11.85,15.65,-7.47,-18.17,12,57.1,21,100.0,2,79.5,63.6,68.2,88.6,54.5,36.4,63.2,59.9,60.6,No,14,15
+Automobile and Auto Components | Automobiles,Automobile and Auto Components,Automobiles,12,-0.27,-1.72,4.48,4.85,11.74,-6.19,-14.42,8,66.7,9,75.0,2,77.3,47.7,75.0,68.2,50.0,43.2,62.3,60.8,49.6,No,15,12
+Financial Services | Banks,Financial Services,Banks,35,-2.66,-4.31,0.87,5.74,8.11,14.9,-13.89,22,62.9,27,77.1,1,19.3,25.0,59.1,72.7,43.2,72.7,61.4,53.4,57.5,No,16,19
+Information Technology | IT - Services,Information Technology,IT - Services,20,-2.34,3.68,-0.4,1.45,28.2,1.28,-21.61,9,45.0,17,85.0,4,27.3,88.6,52.3,59.1,77.3,47.7,57.7,50.8,53.1,No,17,22
+Services | Commercial Services & Supplies,Services,Commercial Services & Supplies,13,-3.33,-3.41,-9.03,5.81,34.79,15.89,-25.58,5,38.5,8,61.5,3,15.9,38.6,22.7,75.0,88.6,77.3,57.3,33.1,48.3,No,18,35
+"Capital Goods | Agricultural, Commercial & Construction Vehicles",Capital Goods,"Agricultural, Commercial & Construction Vehicles",7,-0.79,1.81,-1.76,7.11,6.17,13.75,-16.62,4,57.1,6,85.7,2,65.9,79.5,45.5,81.8,38.6,68.2,55.9,49.2,48.9,No,19,25
+"Oil, Gas & Consumable Fuels | Oil","Oil, Gas & Consumable Fuels",Oil,7,-2.66,-2.29,-11.35,2.79,29.1,30.24,-22.82,3,42.9,4,57.1,1,19.3,43.2,13.6,63.6,84.1,90.9,53.2,26.1,42.1,No,20,39
+"Oil, Gas & Consumable Fuels | Petroleum Products","Oil, Gas & Consumable Fuels",Petroleum Products,9,-1.84,-3.43,0.7,-0.98,6.93,2.17,-23.33,2,22.2,6,66.7,0,36.4,36.4,56.8,56.8,40.9,50.0,52.3,53.0,46.4,No,21,20
+Fast Moving Consumer Goods | Food Products,Fast Moving Consumer Goods,Food Products,16,0.19,4.04,-0.76,-2.69,15.42,8.19,-21.51,5,31.2,14,87.5,2,88.6,90.9,47.7,50.0,52.3,56.8,50.9,50.7,49.9,No,22,24
+Capital Goods | Electrical Equipment,Capital Goods,Electrical Equipment,36,-0.92,1.36,-5.59,-11.84,16.92,19.4,-24.94,13,36.1,24,66.7,2,59.1,72.7,38.6,18.2,63.6,86.4,49.1,40.05,47.2,No,23,28
+Capital Goods | Industrial Products,Capital Goods,Industrial Products,81,-0.27,-1.35,-7.65,-6.42,17.64,17.92,-27.05,25,30.9,48,59.3,9,75.0,52.3,29.5,36.4,68.2,81.8,49.1,35.8,44.85,No,23,32
+Consumer Services | Retailing,Consumer Services,Retailing,25,-1.51,-0.9,-5.97,5.94,28.31,-21.04,-25.65,9,36.0,17,68.0,3,45.5,56.8,36.4,77.3,79.5,9.1,47.7,39.3,38.6,No,25,29
+Fast Moving Consumer Goods | Personal Products,Fast Moving Consumer Goods,Personal Products,8,-0.54,1.39,4.42,-4.62,-5.24,-13.19,-24.36,3,37.5,7,87.5,2,70.5,75.0,72.7,43.2,25.0,22.7,47.3,60.65,43.45,No,26,13
+Information Technology | IT - Software,Information Technology,IT - Software,31,-6.05,-1.15,1.56,-2.43,0.32,-21.92,-30.57,9,29.0,23,74.2,3,2.3,54.5,61.4,52.3,31.8,6.8,42.7,54.5,41.1,No,27,18
+Chemicals | Chemicals & Petrochemicals,Chemicals,Chemicals & Petrochemicals,45,-1.95,-0.53,-8.65,-4.94,15.72,10.12,-23.61,18,40.0,26,57.8,6,34.1,59.1,27.3,40.9,56.8,59.1,42.3,33.7,46.6,No,28,33
+Telecommunication | Telecom - Services,Telecommunication,Telecom - Services,12,-0.51,-4.47,-0.63,-7.12,3.9,-6.94,-28.76,4,33.3,8,66.7,1,72.7,22.7,50.0,31.8,36.4,40.9,41.8,50.65,43.35,No,29,23
+Telecommunication | Telecom - Equipment & Accessories,Telecommunication,Telecom - Equipment & Accessories,4,-4.36,-5.78,-14.02,-16.24,54.68,12.66,-32.36,0,0.0,1,25.0,1,6.8,9.1,9.1,15.9,97.7,61.4,38.6,25.3,39.8,No,30,41
+Fast Moving Consumer Goods | Beverages,Fast Moving Consumer Goods,Beverages,10,-2.53,-3.92,1.98,-10.24,-9.12,-14.72,-24.43,4,40.0,7,70.0,1,22.7,29.5,63.6,20.5,13.6,20.5,36.4,55.2,41.75,No,31,17
+Construction Materials | Cement & Cement Products,Construction Materials,Cement & Cement Products,11,-2.14,-6.29,-1.99,-5.93,-1.74,-10.36,-17.85,6,54.5,9,81.8,0,31.8,4.5,43.2,38.6,29.5,27.3,36.4,48.1,48.2,No,31,26
+Financial Services | Insurance,Financial Services,Insurance,12,0.15,-0.41,-0.37,-7.29,-9.27,-13.18,-23.33,5,41.7,10,83.3,0,86.4,61.4,54.5,29.5,9.1,25.0,34.5,51.3,37.45,No,33,21
+Metals & Mining | Ferrous Metals,Metals & Mining,Ferrous Metals,10,-0.58,-4.68,-7.48,-8.12,-6.72,6.64,-23.85,3,30.0,8,80.0,1,68.2,20.5,31.8,25.0,20.5,52.3,32.3,35.7,38.25,No,34,31
+Consumer Durables | Consumer Durables,Consumer Durables,Consumer Durables,50,-0.13,-3.7,-6.14,-7.33,0.73,-8.71,-26.0,16,32.0,34,68.0,4,81.8,34.1,34.1,27.3,34.1,31.8,32.3,39.05,38.25,No,34,30
+Metals & Mining | Non-Ferrous Metals,Metals & Mining,Non-Ferrous Metals,6,-1.3,-5.14,-9.66,-6.46,-6.8,13.04,-28.92,1,16.7,4,66.7,1,47.7,18.2,18.2,34.1,18.2,63.6,30.5,31.2,43.4,No,36,37
+Power | Power,Power,Power,23,-1.11,-4.14,-5.19,-18.2,-9.17,-7.8,-31.79,5,21.7,18,78.3,0,54.5,27.3,40.9,9.1,11.4,34.1,27.3,40.7,32.9,No,37,27
+Financial Services | Finance,Financial Services,Finance,53,-1.07,-5.81,-9.14,-9.95,-3.8,-10.29,-25.11,18,34.0,38,71.7,1,56.8,6.8,20.5,22.7,27.3,29.5,24.1,32.6,30.5,No,38,36
+Financial Services | Fintech,Financial Services,Fintech,5,-1.74,-3.86,-16.73,7.52,-5.81,-33.5,-35.91,2,40.0,2,40.0,0,38.6,31.8,2.3,84.1,22.7,2.3,22.7,16.8,26.8,No,39,44
+Consumer Services | Other Consumer Services,Consumer Services,Other Consumer Services,4,-4.69,1.52,-12.6,-20.52,10.43,-19.01,-26.5,2,50.0,2,50.0,0,4.5,77.3,11.4,6.8,45.5,13.6,17.7,25.65,20.8,No,40,40
+Chemicals | Fertilizers & Agrochemicals,Chemicals,Fertilizers & Agrochemicals,16,-2.38,-1.62,-10.1,-17.61,-11.34,-20.13,-28.24,4,25.0,11,68.8,2,25.0,50.0,15.9,13.6,6.8,11.4,12.7,29.4,22.7,No,41,38
+Construction | Construction,Construction,Construction,28,-1.6,-5.3,-8.74,-20.54,-16.26,-26.55,-36.08,4,14.3,19,67.9,1,40.9,11.4,25.0,4.5,2.3,4.5,12.3,33.2,19.5,No,42,34
+Utilities | Other Utilities,Utilities,Other Utilities,4,-2.28,-1.72,-14.1,-17.68,-8.21,-16.42,-36.79,1,25.0,2,50.0,0,29.5,45.5,6.8,11.4,15.9,15.9,11.4,21.45,29.55,No,43,42
+Metals & Mining | Minerals & Mining,Metals & Mining,Minerals & Mining,6,-1.56,-5.15,-15.28,-22.8,-16.04,-15.75,-35.4,0,0.0,4,66.7,0,43.2,15.9,4.5,2.3,4.5,18.2,6.8,19.2,22.05,No,44,43
