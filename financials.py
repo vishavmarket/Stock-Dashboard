@@ -42,7 +42,7 @@ BATCH_NEW = 1500             # stocks processed for the first time per run (time
 BATCH_REFRESH = 150          # old records refreshed per run
 REFRESH_AFTER_DAYS = 75      # a saved record older than this is refreshed
 NO_DATA_RETRY_DAYS = 30      # a stock NSE had nothing for is tried again after this
-TIME_LIMIT_SEC = 60 * 60     # stop fetching after this long (what is done is still saved)
+TIME_LIMIT_SEC = 110 * 60    # stop fetching after this long (what is done is still saved)
 PAUSE_SEC = 0.4              # pause between requests (NSE is rate limited)
 MAX_QUARTERS_KEPT = 8
 STOP_AFTER_FAILS = 15         # stop early when NSE refuses this many stocks in a row
@@ -318,7 +318,6 @@ def local(tag):
     return str(tag).rsplit("}", 1)[-1].split(":")[-1]
 
 
-ROUNDING_TO_CRORE = [("lakh", 0.01), ("crore", 1.0), ("million", 0.1), ("thousand", 1e-4), ("actual", 1e-7), ("unit", 1e-7)]
 
 
 def parse_xbrl(content, qe):
@@ -389,11 +388,7 @@ def parse_xbrl(content, qe):
             if "basicearnings" in k and not np.isnan(to_float(low[k])):
                 eps = to_float(low[k])
                 break
-    factor = 0.01
-    for word, f in ROUNDING_TO_CRORE:
-        if word in rounding.lower():
-            factor = f
-            break
+    factor = 1e-7      # NSE's XBRL files hold full rupees whatever 'level of rounding' says (checked on real files)
     out = {"income": income * factor if not np.isnan(income) else np.nan,
            "profit": profit * factor if not np.isnan(profit) else np.nan, "eps": eps}
     info["extracted"] = {k: (None if pd.isna(v) else round(float(v), 4)) for k, v in out.items()}
