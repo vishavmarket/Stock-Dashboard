@@ -133,6 +133,7 @@
   <button id="tabStocks" onclick="showTab('stocks')">Stocks and screens</button>
   <button id="tabScore" onclick="showTab('score')">Scorecard</button>
   <button id="tabFii" onclick="showTab('fii')">FII / DII</button>
+  <button id="tabFin" onclick="showTab('fin')">Financials</button>
   <div class="navright">
     <button id="tabRot" class="small" onclick="showTab('rotation')">Sector rotation</button>
     <button id="tabHow" class="small" onclick="showTab('how')">How it works</button>
@@ -257,6 +258,47 @@
   <div id="fiiOut"></div>
 </section>
 
+<!-- ===== FINANCIALS ===== -->
+<section id="fin" class="panel">
+  <div class="desc">Latest quarterly results (income, net profit and EPS, with growth against the same quarter last year and the previous quarter) for the stocks in your list, and the results meetings coming up. Source: NSE's website data feeds. This is an unofficial route and can be incomplete or change without notice, so check the company's filing before acting on a number.</div>
+  <div class="sub" id="finStatus" style="margin-bottom:8px"></div>
+  <div class="controls">
+    <select id="finView" onchange="finViewChanged()">
+      <option value="latest">Latest reported quarter</option>
+      <option value="upcoming">Results coming up (next 30 days)</option>
+    </select>
+    <select id="finQtr" onchange="renderFin()"></select>
+    <select id="finProfit" onchange="renderFin()">
+      <option value="">Profit growth: any</option>
+      <option value="0">Profit up (YoY)</option>
+      <option value="10">Profit up 10%+</option>
+      <option value="25">Profit up 25%+</option>
+      <option value="50">Profit up 50%+</option>
+      <option value="100">Profit up 100%+</option>
+    </select>
+    <select id="finSales" onchange="renderFin()">
+      <option value="">Income growth: any</option>
+      <option value="0">Income up (YoY)</option>
+      <option value="10">Income up 10%+</option>
+      <option value="20">Income up 20%+</option>
+      <option value="30">Income up 30%+</option>
+    </select>
+    <select id="finUniv" onchange="renderFin()">
+      <option value="elig">Eligible stocks only</option>
+      <option value="all">All stocks in the list</option>
+    </select>
+    <input id="finSearch" placeholder="Search symbol, company, sector" oninput="renderFin()">
+  </div>
+  <div class="sub" id="finInfo"></div>
+  <div class="wrap" id="finBox" style="margin-top:8px"></div>
+  <div class="box" style="margin-top:14px">
+    <h3>Copy ticked stocks</h3>
+    <div class="desc">Tick stocks in the table, then copy them for TradingView or Dhan. If nothing is ticked, every stock currently shown is copied.</div>
+    <div id="finCopy"></div>
+  </div>
+  <div class="note">Income is the total income NSE shows for the quarter (sales plus other income), in rupees crore. Growth is computed here from NSE's last few quarters: YoY compares with the same quarter a year earlier, QoQ with the previous quarter. Growth is left blank when the earlier figure was zero or a loss; those cases are labelled Turnaround, Fell to loss or Loss. Banks and some financial companies report in a different layout, so their figures may be blank or differ. Consolidated figures are used when NSE provides them, otherwise standalone.</div>
+</section>
+
 <!-- ===== SECTOR ROTATION ===== -->
 <section id="rotation" class="panel">
   <div class="controls">
@@ -374,6 +416,9 @@
     <h3>17. FII / DII tab</h3>
     <p>Daily net buying and selling in the cash market by foreign portfolio investors (FII/FPI) and domestic institutions (DII), in rupees crore, from NSE's website data feed. NSE gives only the latest day, so the history starts with the first successful night and grows from there. It is an unofficial route and can fail on some nights; missing days stay missing.</p>
 
+    <h3>18. Financials tab</h3>
+    <p>Quarterly income, net profit and EPS for your stocks, with growth against the same quarter a year earlier (YoY) and the previous quarter (QoQ). Growth = (this quarter ÷ comparison quarter − 1) × 100, and is left blank when the comparison figure was zero or a loss (shown as Turnaround, Fell to loss or Loss instead). The data comes from NSE's website feeds, which are an unofficial route. A separate nightly job reads NSE's results calendar, fetches new results for stocks whose results meeting has just happened, fills in the rest of the list over several nights and refreshes old records every few weeks. Amounts are converted from lakh to crore. It does not change any price, ranking or screen elsewhere on this page.</p>
+
     <h3>Limits to keep in mind</h3>
     <ul>
       <li>Free end-of-day data sometimes misses or renames a symbol. Those stocks are left out until fixed.</li>
@@ -388,7 +433,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 15 Dec 2026, S.No from 1.</div>
+  <div>Page version: 20 Dec 2026, Financials tab added.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -507,12 +552,13 @@ function showMissing(id, message) {
 }
 function showTab(name) {
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("show", p.id === name));
-  const map = { flow: "tabFlow", rs: "tabRS", stocks: "tabStocks", score: "tabScore", fii: "tabFii", rotation: "tabRot", how: "tabHow" };
+  const map = { flow: "tabFlow", rs: "tabRS", stocks: "tabStocks", score: "tabScore", fii: "tabFii", fin: "tabFin", rotation: "tabRot", how: "tabHow" };
   Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === name));
   hidePop();
   if (name === "rotation") renderRotation();
   if (name === "score") renderScorecard();
   if (name === "fii") renderFii();
+  if (name === "fin") renderFin();
 }
 
 // Eligible stocks in a group, highest setup score first
@@ -1869,6 +1915,155 @@ function renderFii() {
     <div class="note">Source: NSE cash-market provisional figures, read from NSE's website data feed. This is an unofficial route and can fail or change without notice. Days on which the nightly run could not read it are missing. FII/FPI = foreign portfolio investors; DII = domestic institutions such as mutual funds and insurers.</div>`;
 }
 
+// ---------- Financials ----------
+let finRows = [], calRows = [], finStatus = [], finQtrReady = false;
+
+function qLabel(iso) {
+  if (!iso) return "–";
+  return new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { month: "short", year: "2-digit" });
+}
+function dayNum(iso) { return iso ? Date.parse(iso + "T00:00:00") : null; }
+function todayIso() { return new Date().toLocaleDateString("en-CA"); }
+
+function growthCell(r, field) {
+  const v = num(r[field]);
+  if (v !== null) return pctCell(v);
+  const note = r["Profit Note"];
+  return note ? `<span class="pill ${note === "Turnaround" ? "good" : "warn"}">${esc(note)}</span>` : "–";
+}
+const profitYoYValue = r => {
+  const v = num(r["Profit YoY %"]);
+  return v !== null ? v : (r["Profit Note"] === "Turnaround" ? 9999 : null);
+};
+
+const FIN_TEXT = {
+  co: { k: "co", h: "Company", n: false, help: "Company name from your stock list.",
+        v: r => r["Company Name"] || "", c: r => esc(r["Company Name"] || "") },
+  ind: { k: "ind", h: "Industry", n: false, help: "Industry from your four-tier classification.",
+         v: r => r.Industry || "", c: r => `<span class="sub">${esc(r.Industry || "")}</span>` }
+};
+const FIN_COLS = [
+  SC_BY_KEY.sno, SC_BY_KEY.sym, SC_BY_KEY.pick, FIN_TEXT.co,
+  { k: "qe", h: "Quarter", n: true, d: -1,
+    help: "The quarter these results are for (the month the quarter ended).",
+    v: r => dayNum(r["Quarter End"]), c: r => qLabel(r["Quarter End"]) },
+  { k: "rd", h: "Results date", n: true, d: -1,
+    help: "Date of the board meeting on which the results were announced, when NSE's calendar showed it. Blank for older results saved before this was tracked.",
+    v: r => dayNum(r["Result Date"]), c: r => (r["Result Date"] ? fmtDay(r["Result Date"]) : "–") },
+  { k: "inc", h: "Income (₹ cr)", n: true, d: -1,
+    help: "Total income for the quarter in rupees crore, as in NSE's results summary.",
+    v: r => num(r["Income (Cr)"]), c: r => fmtIN(r["Income (Cr)"], 0) },
+  retCol("iy", "Income YoY", "Income YoY %", "Income growth against the same quarter a year earlier."),
+  retCol("iq", "Income QoQ", "Income QoQ %", "Income growth against the previous quarter."),
+  { k: "pat", h: "Net profit (₹ cr)", n: true, d: -1,
+    help: "Net profit for the quarter in rupees crore. Negative means a loss.",
+    v: r => num(r["Net Profit (Cr)"]), c: r => fmtIN(r["Net Profit (Cr)"], 0) },
+  { k: "py", h: "Profit YoY", n: true, d: -1,
+    help: "Net profit growth against the same quarter a year earlier. Blank growth is shown as Turnaround (loss to profit), Fell to loss, or Loss (loss in both quarters).",
+    v: profitYoYValue, c: r => growthCell(r, "Profit YoY %") },
+  retCol("pq", "Profit QoQ", "Profit QoQ %", "Net profit growth against the previous quarter."),
+  { k: "eps", h: "EPS (₹)", n: true, d: -1,
+    help: "Earnings per share for the quarter, in rupees.",
+    v: r => num(r["EPS"]), c: r => fmtN(r["EPS"], 2) },
+  retCol("ey", "EPS YoY", "EPS YoY %", "EPS growth against the same quarter a year earlier."),
+  SC_BY_KEY.rs1, SC_BY_KEY.score, FIN_TEXT.ind
+];
+const UP_COLS = [
+  SC_BY_KEY.sno, SC_BY_KEY.sym, SC_BY_KEY.pick, FIN_TEXT.co,
+  { k: "md", h: "Meeting date", n: true, d: 1,
+    help: "Board meeting date that includes financial results, from NSE's calendar. Dates can be changed by the company.",
+    v: r => dayNum(r["Meeting Date"]), c: r => fmtDay(r["Meeting Date"]) },
+  { k: "dg", h: "Days to go", n: true, d: 1,
+    help: "Days from today to the meeting. 0 means today.",
+    v: r => daysTo(r["Meeting Date"]), c: r => String(daysTo(r["Meeting Date"])) },
+  { k: "pu", h: "Purpose", n: false, help: "Purpose of the meeting as given to NSE.",
+    v: r => r.Purpose || "", c: r => `<span class="sub">${esc(r.Purpose || "")}</span>` },
+  { k: "lq", h: "Last quarter", n: true, d: -1,
+    help: "The latest quarter already saved for this stock.",
+    v: r => dayNum(r["Quarter End"]), c: r => qLabel(r["Quarter End"]) },
+  { k: "lpy", h: "Last profit YoY", n: true, d: -1,
+    help: "Net profit growth (year on year) in the latest quarter already reported, to compare with what comes next.",
+    v: profitYoYValue, c: r => growthCell(r, "Profit YoY %") },
+  SC_BY_KEY.rs1, SC_BY_KEY.score, FIN_TEXT.ind
+];
+function daysTo(iso) { return Math.round((dayNum(iso) - dayNum(todayIso())) / 86400000); }
+
+function finViewChanged() {
+  delete TBL.fin;
+  const up = document.getElementById("finView").value === "upcoming";
+  ["finQtr", "finProfit", "finSales"].forEach(id => { document.getElementById(id).style.display = up ? "none" : ""; });
+  renderFin();
+}
+
+function renderFin() {
+  const st = finStatus[0];
+  const okRows = finRows.filter(r => r.Status === "OK" && r["Quarter End"]);
+  const statusEl = document.getElementById("finStatus");
+  if (!okRows.length && !calRows.length) {
+    statusEl.innerHTML = "";
+    document.getElementById("finBox").innerHTML = "";
+    document.getElementById("finCopy").innerHTML = "";
+    document.getElementById("finInfo").innerHTML = '<p class="note">No financial results saved yet. They appear after the first successful run of the Financial results update (GitHub Actions). ' +
+      (st ? "Last run: " + esc(st["Run finished (IST)"]) + " IST. " + esc(st.Note || "") : "No run has finished yet.") + "</p>";
+    return;
+  }
+  statusEl.innerHTML = st
+    ? `${okRows.length} stocks have results saved · ${calRows.length} results meetings on the calendar · last run ${esc(st["Run finished (IST)"])} IST` +
+      (st.Note ? ` · <span class="neg">${esc(st.Note)}</span>` : "")
+    : `${okRows.length} stocks have results saved.`;
+
+  const view = document.getElementById("finView").value;
+  const univ = document.getElementById("finUniv").value;
+  const tokens = queryTokens(document.getElementById("finSearch").value);
+  const withStock = r => Object.assign({}, stockBySym[r.Symbol] || {}, r);
+  const passUniv = r => univ === "all" || r["Passes Filters"] === "Yes";
+  const passText = r => !tokens.length || matchCount(r, tokens, (r.Sector || "") + " " + (r.Industry || "") + " " + (r["Basic Industry"] || "")) === tokens.length;
+
+  let rows, cols, info, key, dir;
+  if (view === "upcoming") {
+    const finBy = Object.fromEntries(finRows.map(r => [r.Symbol, r]));
+    rows = calRows.filter(r => r["Meeting Date"] && daysTo(r["Meeting Date"]) >= 0 && daysTo(r["Meeting Date"]) <= 30)
+      .map(r => withStock(Object.assign({}, finBy[r.Symbol] || {}, r)))
+      .filter(r => passUniv(r) && passText(r));
+    cols = UP_COLS; key = "md"; dir = 1;
+    info = `${rows.length} results meetings in the next 30 days.`;
+  } else {
+    // quarter choices
+    const qSel = document.getElementById("finQtr");
+    const counts = {};
+    okRows.forEach(r => { counts[r["Quarter End"]] = (counts[r["Quarter End"]] || 0) + 1; });
+    const qs = Object.keys(counts).sort().reverse();
+    if (!finQtrReady || qSel.options.length !== qs.length + 1) {
+      const keep = finQtrReady ? qSel.value : (qs.find(q => counts[q] >= 30) || "");
+      qSel.innerHTML = '<option value="">All quarters</option>' + qs.map(q => `<option value="${q}">${qLabel(q)} (${counts[q]} stocks)</option>`).join("");
+      qSel.value = keep;
+      finQtrReady = true;
+    }
+    const qv = qSel.value;
+    const pMin = document.getElementById("finProfit").value;
+    const sMin = document.getElementById("finSales").value;
+    const passP = r => {
+      if (pMin === "") return true;
+      const v = num(r["Profit YoY %"]);
+      if (v === null) return pMin === "0" && r["Profit Note"] === "Turnaround";
+      return v > Number(pMin) || (pMin !== "0" && v >= Number(pMin));
+    };
+    const passS = r => {
+      if (sMin === "") return true;
+      const v = num(r["Income YoY %"]);
+      return v !== null && (v > Number(sMin) || (sMin !== "0" && v >= Number(sMin)));
+    };
+    rows = okRows.map(withStock)
+      .filter(r => (!qv || r["Quarter End"] === qv) && passUniv(r) && passP(r) && passS(r) && passText(r));
+    cols = FIN_COLS; key = "py"; dir = -1;
+    info = `Showing ${rows.length} stocks.`;
+  }
+  const cur = TBL.fin;
+  drawTable("fin", cols, rows, { key: cur ? cur.key : key, dir: cur ? cur.dir : dir });
+  document.getElementById("finInfo").textContent = info;
+  document.getElementById("finCopy").innerHTML = copyBar("fin");
+}
+
 // ---------- Start ----------
 async function init() {
   try { groupRows = await loadCSV("group_performance.csv"); } catch (e) { showMissing("flowTBox", e.message); }
@@ -1883,6 +2078,9 @@ async function init() {
   try { picksRows = await loadCSV("picks_log.csv"); } catch (e) { picksRows = []; }
   try { breadthRows = await loadCSV("breadth_history.csv"); } catch (e) { breadthRows = []; }
   try { fiiRows = await loadCSV("fiidii_history.csv"); } catch (e) { fiiRows = []; }
+  try { finRows = await loadCSV("financials.csv"); } catch (e) { finRows = []; }
+  try { calRows = await loadCSV("results_calendar.csv"); } catch (e) { calRows = []; }
+  try { finStatus = await loadCSV("financials_status.csv"); } catch (e) { finStatus = []; }
   try { stockRanks = await loadCSV("stock_ranks.csv"); } catch (e) { stockRanks = []; }
   try { lastRun = await loadCSV("last_run.csv"); } catch (e) { lastRun = []; }
 
