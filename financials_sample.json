@@ -170,8 +170,8 @@
      "ComprehensiveIncomeForThePeriodAttributableToOwnersOfParentNonControllingInterests": "9860000"
     },
     "extracted": {
-     "income": 10010783000.0,
-     "profit": 3278002000.0,
+     "income": 10010.783,
+     "profit": 3278.002,
      "eps": 80.87
     }
    },
@@ -259,8 +259,8 @@
      "FaceValueOfEquityShareCapital": "10"
     },
     "extracted": {
-     "income": 8694816000.0,
-     "profit": 2824840000.0,
+     "income": 8694.816,
+     "profit": 2824.84,
      "eps": 69.72
     }
    },
@@ -348,8 +348,8 @@
      "ComprehensiveIncomeForThePeriodAttributableToOwnersOfParentNonControllingInterests": "9000000"
     },
     "extracted": {
-     "income": 7332588000.0,
-     "profit": 2411659000.0,
+     "income": 7332.588,
+     "profit": 2411.659,
      "eps": 60.29
     }
    },
@@ -437,8 +437,8 @@
      "DilutedEarningsLossPerShareFromDiscontinuedOperations": "0"
     },
     "extracted": {
-     "income": 415280000.0,
-     "profit": 59832000.0,
+     "income": 415.28,
+     "profit": 59.832,
      "eps": 19.45
     }
    },
