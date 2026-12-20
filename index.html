@@ -1916,7 +1916,7 @@ function renderFii() {
 }
 
 // ---------- Financials ----------
-let finRows = [], calRows = [], finStatus = [], finQtrReady = false;
+let finRows = [], calRows = [], finStatus = [], finQtrReady = false, finAutoSwitched = false;
 
 function qLabel(iso) {
   if (!iso) return "–";
@@ -2007,6 +2007,12 @@ function renderFin() {
       (st ? "Last run: " + esc(st["Run finished (IST)"]) + " IST. " + esc(st.Note || "") : "No run has finished yet.") + "</p>";
     return;
   }
+  if (!okRows.length && calRows.length && !finAutoSwitched) {
+    finAutoSwitched = true;
+    document.getElementById("finView").value = "upcoming";
+    finViewChanged();
+    return;
+  }
   statusEl.innerHTML = st
     ? `${okRows.length} stocks have results saved · ${calRows.length} results meetings on the calendar · last run ${esc(st["Run finished (IST)"])} IST` +
       (st.Note ? ` · <span class="neg">${esc(st.Note)}</span>` : "")
@@ -2056,7 +2062,7 @@ function renderFin() {
     rows = okRows.map(withStock)
       .filter(r => (!qv || r["Quarter End"] === qv) && passUniv(r) && passP(r) && passS(r) && passText(r));
     cols = FIN_COLS; key = "py"; dir = -1;
-    info = `Showing ${rows.length} stocks.`;
+    info = okRows.length ? `Showing ${rows.length} stocks.` : "Quarterly figures are not available yet. Use \"Results coming up\" to see the results calendar.";
   }
   const cur = TBL.fin;
   drawTable("fin", cols, rows, { key: cur ? cur.key : key, dir: cur ? cur.dir : dir });

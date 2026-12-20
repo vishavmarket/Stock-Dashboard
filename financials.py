@@ -42,6 +42,10 @@ NO_DATA_RETRY_DAYS = 30      # a stock NSE had nothing for is tried again after 
 TIME_LIMIT_SEC = 45 * 60     # stop fetching after this long (what is done is still saved)
 PAUSE_SEC = 0.4              # pause between requests (NSE is rate limited)
 MAX_QUARTERS_KEPT = 8
+# PAUSED: NSE's older per-stock results feed (results-comparision) stopped at Dec 2024, so the
+# figures it returns are out of date. Quarterly figures stay off until the newer filing feed
+# (integrated filings with XBRL) is built. The results calendar keeps working.
+FETCH_QUARTERLY_FIGURES = False
 STOP_AFTER_FAILS = 15        # this many failures in a row = NSE is blocking us; stop politely
 
 SUMMARY_COLS = ["Symbol", "Status", "Checked On", "Quarter End", "Result Date", "Basis",
@@ -406,6 +410,9 @@ def main():
             new.append(sym)
     refresh = [s for _, s in sorted(refresh, reverse=True)][:BATCH_REFRESH]
     plan, seen = [], set()
+    if not FETCH_QUARTERLY_FIGURES:
+        due, new, refresh = [], [], []
+        status["Note"] += "Quarterly figures are paused (NSE's older results feed is out of date); only the results calendar is updated. "
     for sym in due + new[:BATCH_NEW] + refresh:
         if sym not in seen:
             seen.add(sym)
