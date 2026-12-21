@@ -1,15 +1,16 @@
 """Quarterly financial results for the stocks in stocks.csv, read from NSE's public website feeds.
 
 This is a SEPARATE job from update.py. It only writes these files:
-  financials.csv           one line per stock: latest quarter, income, net profit, EPS and growth
-  financials_quarters.csv  the quarters each stock's growth is worked out from
+  financials.csv           one line per stock: latest quarter, sales, net profit, EPS, OPM and growth
+  fin/hist_A.csv ...       every quarter and year found for each stock (split by first letter of the symbol)
   results_calendar.csv     board meetings about financial results: recent and upcoming
   financials_status.csv    what this run did (also shown at the top of the Financials tab)
   financials_sample.json   a few raw records from NSE, so field names can be checked
 
 How the figures are found (NSE "integrated filings", 2025 onwards):
   1. one call lists a company's results filings (quarter, consolidated or standalone, link to XBRL file)
-  2. the XBRL file of the newest quarter, the quarter before it and the same quarter a year earlier are read
+  2. a few XBRL files are read (newest quarter, then every second quarter back, plus March quarters). Each file
+     holds its own quarter, the quarter before, the same quarter a year earlier and the previous full year
   3. growth = this quarter / comparison quarter - 1
 Which stocks are processed each run: stocks that filed in the last RECENT_DAYS days first, then stocks
 never processed (eligible, most traded first), then a slice of the oldest saved ones.
@@ -44,17 +45,27 @@ REFRESH_AFTER_DAYS = 75      # a saved record older than this is refreshed
 NO_DATA_RETRY_DAYS = 30      # a stock NSE had nothing for is tried again after this
 TIME_LIMIT_SEC = 110 * 60    # stop fetching after this long (what is done is still saved)
 PAUSE_SEC = 0.4              # pause between requests (NSE is rate limited)
-MAX_QUARTERS_KEPT = 8
 STOP_AFTER_FAILS = 15         # stop early when NSE refuses this many stocks in a row
 FETCH_QUARTERLY_FIGURES = True
 FILINGS_PATH = "/api/integrated-filing-results"
 FILING_TYPE = "Integrated Filing- Financials"
+DATA_VER = "2"               # bump this to make every stock be read again (new definitions or new columns)
+FIN_DIR = "fin"              # history files, split by first letter of the symbol (fin/hist_A.csv ...)
+FILES_EVERY_OTHER = 4        # newest quarter's file, then every second quarter back: at most this many files ...
+EXTRA_MARCH_FILES = 2        # ... plus up to this many March-quarter files (they carry the full-year figures)
 
+# "Income (Cr)" in the summary means SALES (revenue from operations) since DATA_VER 2; "Net Profit (Cr)" means
+# profit attributable to the owners of the company. Screener uses the same two definitions.
 SUMMARY_COLS = ["Symbol", "Status", "Checked On", "Quarter End", "Result Date", "Basis",
                 "Income (Cr)", "Income YoY %", "Income QoQ %",
                 "Net Profit (Cr)", "Profit YoY %", "Profit QoQ %", "Profit Note",
-                "EPS", "EPS YoY %", "Quarters"]
-QUARTER_COLS = ["Symbol", "Quarter End", "Basis", "Income (Cr)", "Net Profit (Cr)", "EPS", "Filed"]
+                "EPS", "EPS YoY %", "Quarters",
+                "EPS QoQ %", "OPM %", "Data Ver"]
+HIST_COLS = ["Symbol", "Basis", "Type", "Period End", "Sales (Cr)", "Expenses (Cr)", "Operating Profit (Cr)",
+             "Other Income (Cr)", "Interest (Cr)", "Depreciation (Cr)", "PBT (Cr)", "Tax (Cr)",
+             "Net Profit (Cr)", "EPS", "Source QE", "Filed", "Result Date", "Ver"]
+NUM_HIST = ["Sales (Cr)", "Expenses (Cr)", "Operating Profit (Cr)", "Other Income (Cr)", "Interest (Cr)",
+            "Depreciation (Cr)", "PBT (Cr)", "Tax (Cr)", "Net Profit (Cr)", "EPS"]
 CAL_COLS = ["Symbol", "Meeting Date", "Purpose", "Details", "Status"]
 STATUS_COLS = ["Run finished (IST)", "Host", "Meetings read", "Results meetings in your list",
                "Fetched this run", "With data", "No data", "Errors", "Stopped early",
@@ -297,31 +308,110 @@ def norm_filing(r):
             "stamp": max(stamps) if stamps else pd.NaT, "filed": filed, "xbrl": r.get("xbrl") or ""}
 
 
-def choose_filings(filings):
-    """Newest quarter L, the quarter before it, and the same quarter a year earlier - one basis for all."""
+def stamp_of(f):
+    return f["stamp"] if pd.notna(f["stamp"]) else pd.Timestamp(0)
+
+
+def choose_files(filings):
+    """Which results files to download for one company.
+
+    Each NSE results file holds the quarter it is for, the quarter before it, the same quarter a year
+    earlier, and the previous full year. So the newest file and then every second quarter back (plus the
+    March-quarter files, which carry full-year figures) give about 12 quarters and 3 years.
+    One basis (consolidated preferred) is used for all files."""
     good = [f for f in filings if pd.notna(f["qe"]) and f["xbrl"]]
     if not good:
-        return []
+        return [], ""
     newest = max(f["qe"] for f in good)
     bases = {f["basis"] for f in good if f["qe"] == newest}
     basis = "Consolidated" if "Consolidated" in bases else ("Standalone" if "Standalone" in bases else sorted(bases)[0])
-    chosen = []
-    for low, high in ((0, 0), (80, 100), (350, 380)):
-        pool = [f for f in good if low <= (newest - f["qe"]).days <= high]
-        same = [f for f in pool if f["basis"] == basis] or pool
-        if same:
-            chosen.append(max(same, key=lambda f: (f["stamp"] if pd.notna(f["stamp"]) else pd.Timestamp(0))))
-    return chosen
+    by_q = {}
+    for f in good:
+        if f["basis"] != basis:
+            continue
+        cur = by_q.get(f["qe"])
+        if cur is None or stamp_of(f) > stamp_of(cur):      # a revised filing replaces the original
+            by_q[f["qe"]] = f
+    qes = sorted(by_q, reverse=True)
+    picked = set(qes[0:len(qes):2][:FILES_EVERY_OTHER])
+    extra = [q for q in qes[:8] if q.month == 3 and q not in picked][:EXTRA_MARCH_FILES]
+    picked |= set(extra)
+    return [by_q[q] for q in sorted(picked, reverse=True)], basis
 
 
 def local(tag):
     return str(tag).rsplit("}", 1)[-1].split(":")[-1]
 
 
+# XBRL element names (lower case) for each figure we keep. First name found wins.
+TAGS = {
+    "sales": ["revenuefromoperations"],
+    "other": ["otherincome"],
+    "income": ["income", "totalincome"],
+    "expenses": ["expenses", "totalexpenses"],
+    "finance": ["financecosts"],
+    "dep": ["depreciationdepletionandamortisationexpense"],
+    "pbt": ["profitbeforetax"],
+    "tax": ["taxexpense"],
+    "np_total": ["profitlossforperiod", "profitloss", "profitlossforperiodfromcontinuingoperations",
+                 "profitlossfromcontinuingoperations", "netprofitloss"],
+    "np_owner": ["profitorlossattributabletoownersofparent", "profitlossattributabletoownersofparent"],
+}
+EPS_TAGS = ["basicearningslosspersharefromcontinuinganddiscontinuedoperations",
+            "basicearningslosspersharefromcontinuingoperations"]
+CRORE = 1e-7      # NSE's XBRL files hold full rupees whatever 'level of rounding' says (checked on real files)
 
 
-def parse_xbrl(content, qe):
-    """XBRL file -> (values in rupees crore, debug info). Looks for the 3-month context ending on qe."""
+def period_values(low):
+    """One period's facts (dict of lower-case element name -> text) -> figures in rupees crore."""
+    def first(names):
+        for n in names:
+            if n in low and not np.isnan(to_float(low[n])):
+                return to_float(low[n])
+        return np.nan
+
+    v = {k: first(names) for k, names in TAGS.items()}
+    if np.isnan(v["np_owner"]):                      # fallback: any 'profit ... attributable to owners of parent' element
+        for k in low:
+            if "attributabletoownersofparent" in k and "profit" in k and "comprehensive" not in k \
+                    and not np.isnan(to_float(low[k])):
+                v["np_owner"] = to_float(low[k])
+                break
+    if np.isnan(v["np_total"]):
+        for k in low:
+            if k.startswith("profitloss") and "tax" not in k and "before" not in k and not np.isnan(to_float(low[k])):
+                v["np_total"] = to_float(low[k])
+                break
+    eps = first(EPS_TAGS)
+    if np.isnan(eps):
+        for k in low:
+            if "basicearnings" in k and not np.isnan(to_float(low[k])):
+                eps = to_float(low[k])
+                break
+    total_income = v["income"]
+    if np.isnan(total_income) and not np.isnan(v["sales"]):
+        total_income = v["sales"] + (0 if np.isnan(v["other"]) else v["other"])
+    sales = v["sales"]
+    if np.isnan(sales) and not np.isnan(total_income):      # banks and other formats: total income stands in for sales
+        sales = total_income
+    net = v["np_owner"] if not np.isnan(v["np_owner"]) else v["np_total"]
+    # Screener-style operating figures: expenses without interest and depreciation, operating profit = sales - expenses
+    op_exp = op_profit = np.nan
+    if not np.isnan(v["expenses"]) and not np.isnan(v["sales"]):
+        op_exp = v["expenses"] - (0 if np.isnan(v["finance"]) else v["finance"]) - (0 if np.isnan(v["dep"]) else v["dep"])
+        op_profit = v["sales"] - op_exp
+    out = {"sales": sales, "expenses": op_exp, "op": op_profit, "other": v["other"], "interest": v["finance"],
+           "dep": v["dep"], "pbt": v["pbt"], "tax": v["tax"], "net": net}
+    out = {k: (x * CRORE if not np.isnan(x) else np.nan) for k, x in out.items()}
+    out["eps"] = eps
+    return out
+
+
+def parse_xbrl(content):
+    """XBRL file -> (list of periods, debug info).
+
+    A period is a 3-month ('Q') or 12-month ('Y') stretch with no extra dimensions; its figures are in rupees crore.
+    One file usually holds several: this quarter, the one before, the same quarter last year, the previous year."""
     root = ET.fromstring(content)
     contexts = {}
     for el in root.iter():
@@ -348,53 +438,31 @@ def parse_xbrl(content, qe):
         ref = el.get("contextRef")
         if ref:
             facts.setdefault(ref, {}).setdefault(name, text)
-    candidates = []
+    periods, seen = [], {}
     for cid, (start, end, dims) in contexts.items():
-        if dims or end is None or pd.isna(end) or end != pd.Timestamp(qe) or start is None or pd.isna(start):
+        if dims or end is None or pd.isna(end) or start is None or pd.isna(start):
             continue
         days = (end - start).days
-        if 70 <= days <= 105:
-            candidates.append((abs(days - 91), cid))
-    info = {"rounding": rounding, "contexts": len(contexts), "quarter_context": None}
-    if not candidates:
-        return None, info
-    cid = min(candidates)[1]
-    info["quarter_context"] = cid
-    low = {k.lower(): v for k, v in facts.get(cid, {}).items()}
-    info["facts"] = dict(list(facts.get(cid, {}).items())[:70])
-
-    def first(names):
-        for n in names:
-            if n in low and not np.isnan(to_float(low[n])):
-                return to_float(low[n])
-        return np.nan
-
-    revenue = first(["revenuefromoperations"])
-    other = first(["otherincome"])
-    income = first(["income", "totalincome"])
-    if np.isnan(income) and not np.isnan(revenue):
-        income = revenue + (0 if np.isnan(other) else other)
-    profit = first(["profitlossforperiod", "profitloss", "profitlossforperiodfromcontinuingoperations",
-                    "profitlossfromcontinuingoperations", "netprofitloss"])
-    if np.isnan(profit):
-        for k in low:
-            if k.startswith("profitloss") and "tax" not in k and "before" not in k and not np.isnan(to_float(low[k])):
-                profit = to_float(low[k])
-                break
-    eps = first(["basicearningslosspersharefromcontinuingand discontinuedoperations".replace(" ", ""),
-                 "basicearningslosspersharefromcontinuingoperations"])
-    if np.isnan(eps):
-        for k in low:
-            if "basicearnings" in k and not np.isnan(to_float(low[k])):
-                eps = to_float(low[k])
-                break
-    factor = 1e-7      # NSE's XBRL files hold full rupees whatever 'level of rounding' says (checked on real files)
-    out = {"income": income * factor if not np.isnan(income) else np.nan,
-           "profit": profit * factor if not np.isnan(profit) else np.nan, "eps": eps}
-    info["extracted"] = {k: (None if pd.isna(v) else round(float(v), 4)) for k, v in out.items()}
-    if all(np.isnan(v) for v in out.values()):
-        return None, info
-    return out, info
+        kind = "Q" if 70 <= days <= 105 else ("Y" if 350 <= days <= 380 else "")
+        if not kind:
+            continue
+        low = {k.lower(): v for k, v in facts.get(cid, {}).items()}
+        if not low:
+            continue
+        vals = period_values(low)
+        filled = sum(1 for x in vals.values() if not pd.isna(x))
+        if filled == 0:
+            continue
+        key = (kind, end)
+        if key in seen and seen[key][0] >= filled:      # same period twice: keep the one with more figures
+            continue
+        seen[key] = (filled, {"type": kind, "end": end, "v": vals, "tags": sorted(facts.get(cid, {}).keys())[:60]})
+    periods = [p for _, p in seen.values()]
+    periods.sort(key=lambda p: (p["type"], p["end"]), reverse=True)
+    info = {"rounding": rounding, "contexts": len(contexts),
+            "periods": [f'{p["type"]} {p["end"].date()}' for p in periods],
+            "tags": periods[0]["tags"] if periods else []}
+    return periods, info
 
 
 def best_basis_rows(quarters):
@@ -426,6 +494,26 @@ def partner(quarters, latest, low_days, high_days):
     return None
 
 
+def r2(x):
+    return round(float(x), 2) if pd.notna(x) else ""
+
+
+def quarter_rows(hist):
+    """History rows (all periods, both bases) -> quarter rows the summary is worked out from."""
+    out = []
+    for h in hist:
+        if h["Type"] != "Q":
+            continue
+        end = to_date(h["Period End"])
+        if pd.isna(end):
+            continue
+        sales, op = to_float(h["Sales (Cr)"]), to_float(h["Operating Profit (Cr)"])
+        out.append({"qe": end, "basis": h["Basis"], "income": sales, "profit": to_float(h["Net Profit (Cr)"]),
+                    "eps": to_float(h["EPS"]), "filed": h.get("Result Date", ""),
+                    "opm": (op / sales * 100) if pd.notna(op) and pd.notna(sales) and sales > 0 else np.nan})
+    return out
+
+
 def summarise(sym, quarters, checked_on):
     rows = best_basis_rows(quarters)
     if not rows:
@@ -453,12 +541,20 @@ def summarise(sym, quarters, checked_on):
         "Profit Note": note,
         "EPS": round(latest["eps"], 2) if pd.notna(latest["eps"]) else np.nan,
         "EPS YoY %": growth(latest["eps"], yoy["eps"]) if yoy else np.nan,
-        "Quarters": len(rows)}, rows
+        "Quarters": len(rows),
+        "EPS QoQ %": growth(latest["eps"], qoq["eps"]) if qoq else np.nan,
+        "OPM %": round(latest["opm"], 1) if pd.notna(latest["opm"]) else np.nan,
+        "Data Ver": DATA_VER}
 
 
 # ---------------------------------------------------------------------
-# Main
+# History files: every period of every stock, split by first letter so the page can load one small file
 # ---------------------------------------------------------------------
+def shard_name(sym):
+    ch = str(sym)[:1].upper()
+    return ch if ch.isalpha() else "0"
+
+
 def read_csv_safe(path, columns):
     try:
         df = pd.read_csv(path, dtype=str).fillna("")
@@ -470,46 +566,101 @@ def read_csv_safe(path, columns):
         return pd.DataFrame(columns=columns)
 
 
+def load_hist():
+    by = {}
+    if os.path.isdir(FIN_DIR):
+        for name in sorted(os.listdir(FIN_DIR)):
+            if name.startswith("hist_") and name.endswith(".csv"):
+                for rec in read_csv_safe(os.path.join(FIN_DIR, name), HIST_COLS).to_dict("records"):
+                    by.setdefault(rec["Symbol"], []).append(rec)
+    return by
+
+
+def merge_hist(rows):
+    """One row per (basis, type, period end): the most recently filed wins, the file of the period itself on a tie.
+    Keeps the newest 16 quarters and 6 years per basis."""
+    best = {}
+    for r in rows:
+        key = (r["Basis"], r["Type"], r["Period End"])
+        rank = (str(r["Filed"]), 1 if r["Source QE"] == r["Period End"] else 0)
+        if key not in best or rank > best[key][0]:
+            best[key] = (rank, r)
+    grouped = {}
+    for (basis, typ, end), (_, r) in best.items():
+        grouped.setdefault((basis, typ), []).append(r)
+    out = []
+    for (basis, typ), items in grouped.items():
+        items.sort(key=lambda r: r["Period End"], reverse=True)
+        out.extend(items[:16 if typ == "Q" else 6])
+    return out
+
+
+def save_hist(by, universe):
+    os.makedirs(FIN_DIR, exist_ok=True)
+    shards = {}
+    for sym, rows in by.items():
+        if sym in universe and rows:
+            shards.setdefault(shard_name(sym), []).extend(rows)
+    for name in os.listdir(FIN_DIR):
+        if name.startswith("hist_") and name.endswith(".csv") and name[5:-4] not in shards:
+            os.remove(os.path.join(FIN_DIR, name))
+    for key, rows in shards.items():
+        df = pd.DataFrame(rows, columns=HIST_COLS)
+        df = df.sort_values(["Symbol", "Basis", "Type", "Period End"], ascending=[True, True, True, False])
+        df.to_csv(os.path.join(FIN_DIR, f"hist_{key}.csv"), index=False)
+
+
+# ---------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------
 def write_status(values):
     row = {c: values.get(c, "") for c in STATUS_COLS}
     row["Run finished (IST)"] = ist_now().strftime("%Y-%m-%d %H:%M")
     pd.DataFrame([row], columns=STATUS_COLS).to_csv("financials_status.csv", index=False)
 
 
+def hist_row(sym, basis, p, src_qe, stamp, filed_date):
+    v = p["v"]
+    return {"Symbol": sym, "Basis": basis, "Type": p["type"], "Period End": p["end"].date().isoformat(),
+            "Sales (Cr)": r2(v["sales"]), "Expenses (Cr)": r2(v["expenses"]), "Operating Profit (Cr)": r2(v["op"]),
+            "Other Income (Cr)": r2(v["other"]), "Interest (Cr)": r2(v["interest"]),
+            "Depreciation (Cr)": r2(v["dep"]), "PBT (Cr)": r2(v["pbt"]), "Tax (Cr)": r2(v["tax"]),
+            "Net Profit (Cr)": r2(v["net"]), "EPS": r2(v["eps"]),
+            "Source QE": src_qe, "Filed": stamp, "Result Date": filed_date, "Ver": DATA_VER}
+
+
 def process_stock(nse, sym, cached, debug_samples):
-    """List the company's filings, read the XBRL files that are new, return its quarter rows."""
+    """List the company's filings, read the XBRL files not read before, return all its history rows."""
     raw = list_filings(nse, symbol=sym)
     filings = [norm_filing(r) for r in raw]
     seen_basis = {f["raw_basis"] for f in filings}
-    chosen = choose_filings(filings)
-    rows, failures, first_failure = [], 0, ""
+    chosen, _ = choose_files(filings)
+    cached = [r for r in cached if r["Ver"] == DATA_VER]
+    done = {(r["Source QE"], r["Basis"], r["Filed"]) for r in cached}
+    rows, failures, first_failure = list(cached), 0, ""
     for f in chosen:
-        key = (f["qe"].date().isoformat(), f["basis"])
+        qe_iso = f["qe"].date().isoformat()
         stamp = f["stamp"].strftime("%Y-%m-%d %H:%M") if pd.notna(f["stamp"]) else ""
-        hit = cached.get(key)
-        if hit is not None and hit["Filed"] == stamp and stamp:
-            rows.append({"qe": f["qe"], "income": to_float(hit["Income (Cr)"]), "profit": to_float(hit["Net Profit (Cr)"]),
-                         "eps": to_float(hit["EPS"]), "basis": f["basis"], "stamp": stamp,
-                         "filed": (f["filed"].date().isoformat() if pd.notna(f["filed"]) else "")})
-            continue
+        if stamp and (qe_iso, f["basis"], stamp) in done:
+            continue                                  # this exact filing was read before
         try:
             content = nse.get_bytes(f["xbrl"])
-            values, info = parse_xbrl(content, f["qe"])
+            periods, info = parse_xbrl(content)
             if len(debug_samples) < 4:
-                debug_samples.append({"symbol": sym, "url": f["xbrl"], "qe": key[0], "basis": f["basis"], "info": info,
-                                      "head": content[:600].decode("utf-8", "replace") if values is None else ""})
-            if values is None:
+                debug_samples.append({"symbol": sym, "url": f["xbrl"], "qe": qe_iso, "basis": f["basis"], "info": info,
+                                      "head": content[:600].decode("utf-8", "replace") if not periods else ""})
+            if not any(p["type"] == "Q" for p in periods):
                 failures += 1
-                first_failure = first_failure or f"{sym} {key[0]}: no 3-month figures found in the XBRL file"
+                first_failure = first_failure or f"{sym} {qe_iso}: no 3-month figures found in the XBRL file"
                 continue
-            rows.append({"qe": f["qe"], "income": values["income"], "profit": values["profit"], "eps": values["eps"],
-                         "basis": f["basis"], "stamp": stamp,
-                         "filed": (f["filed"].date().isoformat() if pd.notna(f["filed"]) else "")})
+            filed_date = f["filed"].date().isoformat() if pd.notna(f["filed"]) else ""
+            for p in periods:
+                rows.append(hist_row(sym, f["basis"], p, qe_iso, stamp, filed_date))
         except Exception as error:
             failures += 1
-            first_failure = first_failure or f"{sym} {key[0]}: {error}"
+            first_failure = first_failure or f"{sym} {qe_iso}: {error}"
         time.sleep(PAUSE_SEC)
-    return rows, len(raw), failures, first_failure, seen_basis
+    return merge_hist(rows), len(raw), failures, first_failure, seen_basis
 
 
 def main():
@@ -531,7 +682,7 @@ def main():
         pass
 
     old = read_csv_safe("financials.csv", SUMMARY_COLS).set_index("Symbol")
-    old_q = read_csv_safe("financials_quarters.csv", QUARTER_COLS)
+    hist = load_hist()
     nse = Nse()
 
     # 1. Results calendar
@@ -566,9 +717,12 @@ def main():
                          key=lambda x: priority.get(x, 10 ** 6))
         except Exception as error:
             status["Note"] += f"Recent filings list failed: {error}. "
-        new, refresh = [], []
+        new, refresh, upgrade = [], [], []
         for sym in sorted(universe, key=lambda x: priority.get(x, 10 ** 6)):
             if sym in old.index:
+                if old.at[sym, "Data Ver"] != DATA_VER:
+                    upgrade.append(sym)                # saved with older definitions: read again (most traded first)
+                    continue
                 checked = pd.to_datetime(old.at[sym, "Checked On"], errors="coerce")
                 age = (pd.Timestamp(today) - checked).days if pd.notna(checked) else 9999
                 limit = NO_DATA_RETRY_DAYS if old.at[sym, "Status"] == "No data" else REFRESH_AFTER_DAYS
@@ -576,22 +730,20 @@ def main():
                     refresh.append((age, sym))
             else:
                 new.append(sym)
+        waiting = sorted(new + upgrade, key=lambda x: priority.get(x, 10 ** 6))
         refresh = [x for _, x in sorted(refresh, reverse=True)][:BATCH_REFRESH]
         seen = set()
-        for sym in due + new[:BATCH_NEW] + refresh:
+        for sym in due + waiting[:BATCH_NEW] + refresh:
             if sym not in seen:
                 seen.add(sym)
                 plan.append(sym)
-        print(f"Plan: {len(due)} filed recently, {min(len(new), BATCH_NEW)} new (of {len(new)} waiting), {len(refresh)} refresh")
+        print(f"Plan: {len(due)} filed recently, {min(len(waiting), BATCH_NEW)} new or upgrade (of {len(waiting)} waiting), {len(refresh)} refresh")
+        status["Note"] += f"{len(waiting)} stocks still waiting for the current data version. "
     else:
         status["Note"] += "Quarterly figures are paused. "
 
-    cached_by_sym = {}
-    for rec in old_q.to_dict("records"):
-        cached_by_sym.setdefault(rec["Symbol"], {})[(rec["Quarter End"], rec["Basis"])] = rec
-
     # 3. Process
-    new_rows, new_quarters = {}, []
+    new_rows, new_hist = {}, {}
     counts = {"ok": 0, "nodata": 0, "errors": 0, "filings": 0, "failures": 0}
     basis_seen, first_error, first_failure, stopped, attempted, fails_in_row = set(), "", "", "", 0, 0
     for sym in plan:
@@ -600,28 +752,25 @@ def main():
             break
         attempted += 1
         try:
-            rows, n_raw, failures, first_fail, seen_b = process_stock(nse, sym, cached_by_sym.get(sym, {}), sample["xbrl"])
+            rows, n_raw, failures, first_fail, seen_b = process_stock(nse, sym, hist.get(sym, []), sample["xbrl"])
             counts["filings"] += n_raw
             counts["failures"] += failures
             basis_seen |= seen_b
             first_failure = first_failure or first_fail
-            summary = summarise(sym, rows, today) if rows else None
+            summary = summarise(sym, quarter_rows(rows), today) if rows else None
             if summary is None:
-                new_rows[sym] = {"Symbol": sym, "Status": "No data", "Checked On": today.isoformat()}
-                counts["nodata"] += 1
+                if failures and sym in old.index and old.at[sym, "Status"] == "OK":
+                    counts["errors"] += 1             # downloads failed: keep what is already saved, try again next run
+                else:
+                    new_rows[sym] = {"Symbol": sym, "Status": "No data", "Checked On": today.isoformat(), "Data Ver": DATA_VER}
+                    counts["nodata"] += 1
             else:
-                row, used = summary
-                new_rows[sym] = row
-                for q in used:
-                    new_quarters.append({"Symbol": sym, "Quarter End": q["qe"].date().isoformat(), "Basis": q["basis"],
-                                         "Income (Cr)": round(q["income"], 2) if pd.notna(q["income"]) else "",
-                                         "Net Profit (Cr)": round(q["profit"], 2) if pd.notna(q["profit"]) else "",
-                                         "EPS": round(q["eps"], 2) if pd.notna(q["eps"]) else "",
-                                         "Filed": q.get("stamp", "")})
+                new_rows[sym] = summary
+                new_hist[sym] = rows
                 counts["ok"] += 1
             fails_in_row = 0
         except NoData:
-            new_rows[sym] = {"Symbol": sym, "Status": "No data", "Checked On": today.isoformat()}
+            new_rows[sym] = {"Symbol": sym, "Status": "No data", "Checked On": today.isoformat(), "Data Ver": DATA_VER}
             counts["nodata"] += 1
             fails_in_row = 0
         except Exception as error:
@@ -644,12 +793,10 @@ def main():
     merged = merged.reset_index()
     merged = merged[merged["Symbol"].isin(universe)]
     merged[SUMMARY_COLS].sort_values("Symbol").to_csv("financials.csv", index=False)
+    current = int((merged["Data Ver"] == DATA_VER).sum())
 
-    fetched = {q["Symbol"] for q in new_quarters} | set(new_rows)
-    kept_q = old_q[~old_q["Symbol"].isin(fetched)]
-    all_q = pd.concat([kept_q, pd.DataFrame(new_quarters, columns=QUARTER_COLS)], ignore_index=True)
-    all_q = all_q[all_q["Symbol"].isin(universe)]
-    all_q.sort_values(["Symbol", "Quarter End"], ascending=[True, False]).to_csv("financials_quarters.csv", index=False)
+    hist.update(new_hist)
+    save_hist(hist, universe)
 
     try:
         text = json.dumps(sample, indent=1, default=str)
@@ -661,6 +808,7 @@ def main():
                    "With data": counts["ok"], "No data": counts["nodata"], "Errors": counts["errors"],
                    "Stopped early": stopped, "Filing basis values": " | ".join(sorted(basis_seen))[:120],
                    "Filings read": counts["filings"], "Filing failures": counts["failures"]})
+    status["Note"] += f"{current} of {len(merged)} saved stocks are on data version {DATA_VER}. "
     if first_error:
         status["Note"] += f"First error: {first_error[:200]}. "
     if first_failure:

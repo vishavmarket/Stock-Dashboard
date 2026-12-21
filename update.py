@@ -65,6 +65,14 @@ SCORE_NEAR_HIGH = 0.20
 SCORE_TREND = 0.15
 SCORE_GROUP = 0.15
 
+# Setup Score + Fin (a second score; the plain Setup Score above is not changed, so the scorecards stay comparable).
+# = (1 - SCORE_FIN) x Setup Score + SCORE_FIN x Fin Score. Fin Score = weighted percentile rank (0-100, among eligible
+# stocks with that figure) of the latest quarter's growth figures from financials.csv. Weights add up to 1.
+SCORE_FIN = 0.30
+FIN_PARTS = [("Profit YoY %", 0.40), ("Income YoY %", 0.30), ("EPS YoY %", 0.20), ("Profit QoQ %", 0.10)]
+FIN_STALE_DAYS = 200      # results older than this count as missing (neutral 50 in the combined score)
+FIN_TURNAROUND = 75.0     # profit YoY part for loss -> profit (growth cannot be worked out); loss cases get 0
+
 # Narrow-range box (NR4 / NR7)
 # Box = highest high and lowest low of the last N sessions (day 0 = the first of them).
 # It is "narrow" if its width is at most ATR_MULT x the stock's normal daily range (ATR %,
@@ -120,7 +128,8 @@ NEW_COLS = ["Setup Score", "% Above 50 DMA", "Extended", "Days Since 3M High",
             "Next Results", "Results Soon",
             "20 DMA", "% Above 20 DMA", "Above 20 DMA",
             "NR4", "NR7", "Inside Day"]
-STOCK_COLS = BASE_STOCK_COLS + TREND_COLS + SCREEN_TREND_COLS + EXTRA_COLS + NEW_COLS
+FIN_SCORE_COLS = ["Fin Score", "Setup Score + Fin"]      # new columns are only ever added at the end
+STOCK_COLS = BASE_STOCK_COLS + TREND_COLS + SCREEN_TREND_COLS + EXTRA_COLS + NEW_COLS + FIN_SCORE_COLS
 
 SCREEN_COLS = ["Symbol", "Company Name", "Sector", "Industry", "Price",
                "% From 52W High", "Within 20% of High", "RS 3M", "RS 1Y",
@@ -880,6 +889,45 @@ def add_setup_score(t, ok, ind, sec):
     t["Setup Score"] = np.where(ok, score.round(1), np.nan)
 
 
+def add_fin_score(t, ok):
+    """Adds 'Fin Score' and 'Setup Score + Fin' (latest day only). Never raises: on any problem both stay blank."""
+    t["Fin Score"] = np.nan
+    t["Setup Score + Fin"] = np.nan
+    try:
+        f = pd.read_csv("financials.csv")
+        f = f[f["Status"] == "OK"].copy()
+        if f.empty:
+            return
+        f["Symbol"] = f["Symbol"].astype(str).str.upper()
+        fin = f.drop_duplicates("Symbol").set_index("Symbol").reindex(t["Symbol"].astype(str).str.upper())
+        fin.index = t.index
+        eligible = pd.Series(np.asarray(ok), index=t.index).astype(bool)
+        quarter_end = pd.to_datetime(fin["Quarter End"], errors="coerce")
+        usable = eligible & ((TODAY - quarter_end).dt.days <= FIN_STALE_DAYS)     # no result or too old -> False
+        parts = []
+        for col, weight in FIN_PARTS:
+            value = pd.to_numeric(fin[col], errors="coerce").where(usable)
+            pct = pd.Series(np.nan, index=t.index)
+            has = value.notna()
+            pct[has] = value[has].rank(pct=True) * 100
+            if col == "Profit YoY %":
+                note = fin["Profit Note"].fillna("").astype(str)
+                pct = pct.where(~(usable & ~has & (note == "Turnaround")), FIN_TURNAROUND)
+                pct = pct.where(~(usable & ~has & note.isin(["Fell to loss", "Loss"])), 0.0)
+            parts.append((pct, weight))
+        top = sum(p.fillna(0) * w for p, w in parts)
+        bottom = sum(p.notna().astype(float) * w for p, w in parts)
+        fin_part = (top / bottom).where(bottom > 0)          # missing figures are left out and the rest re-weighted
+        t["Fin Score"] = np.where(usable, fin_part.round(1), np.nan)
+        neutral = fin_part.where(usable).fillna(50.0)         # eligible but no usable results: neutral 50
+        combined = (1 - SCORE_FIN) * t["Setup Score"] + SCORE_FIN * neutral
+        t["Setup Score + Fin"] = np.where(eligible & t["Setup Score"].notna(), combined.round(1), np.nan)
+    except Exception as error:
+        print("Fin score skipped:", error)
+        t["Fin Score"] = np.nan
+        t["Setup Score + Fin"] = np.nan
+
+
 def forward_return(code, day):
     df = price_data.get(code)
     if df is None:
@@ -1080,6 +1128,7 @@ latest_stocks, latest_ok = get_stocks(as_of_dates[-1])
 latest_sectors = build_groups(latest_stocks, latest_ok, ["Sector"])
 latest_industries = build_groups(latest_stocks, latest_ok, ["Industry Key", "Sector", "Industry"])
 add_setup_score(latest_stocks, latest_ok, latest_industries, latest_sectors)
+add_fin_score(latest_stocks, latest_ok)
 latest_stocks["Days Top RS (21D)"] = latest_stocks["Symbol"].map(lambda s: persist_top.get(s, 0))
 latest_stocks["Days Stage 2 (21D)"] = latest_stocks["Symbol"].map(lambda s: persist_s2.get(s, 0))
 latest_day = pd.Timestamp(as_of_dates[-1]).date().isoformat()
@@ -1154,6 +1203,7 @@ pd.DataFrame({"Symbols with no price data": no_data.values}).to_csv("failed.csv"
 
 print("Eligible stocks:", int((latest_stocks["Passes Filters"] == "Yes").sum()))
 print("Setup score available:", int(latest_stocks["Setup Score"].notna().sum()))
+print("Setup score + Fin available:", int(latest_stocks["Setup Score + Fin"].notna().sum()))
 print("Top 20% RS stocks:", int((latest_stocks["Top 20% RS"] == "Yes").sum()))
 print("NR4 today:", int((latest_stocks["NR4"] == "Yes").sum()))
 print("NR7 today:", int((latest_stocks["NR7"] == "Yes").sum()))
