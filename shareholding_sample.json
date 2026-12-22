@@ -2,77 +2,9 @@
  "records": [],
  "xbrl": [
   {
-   "symbol": "MCL",
-   "quarter": "2026-03-31",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1652028_16042026013939_WEB.xml",
-   "info": {
-    "members": [
-     "BodiesCorporateMember",
-     "ForeignCompaniesMember",
-     "ForeignNationalsMember",
-     "IndianMember",
-     "IndividualsOrHinduUndividedFamilyMember",
-     "NonInstitutionsMember",
-     "NonResidentIndiansMember",
-     "OtherNonInstitutionsMember",
-     "PublicShareholdingMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalUpToRsTwoLakhMember",
-     "ShareholdingOfPromoterAndPromoterGroupMember",
-     "ShareholdingPatternMember"
-    ],
-    "public_file": 0.3479,
-    "public_list": 34.79,
-    "scale": 100.0
-   }
-  },
-  {
-   "symbol": "MCL",
-   "quarter": "2025-12-31",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606629_21012026120642_WEB.xml",
-   "info": {
-    "members": [
-     "BodiesCorporateMember",
-     "ForeignCompaniesMember",
-     "ForeignNationalsMember",
-     "IndianMember",
-     "IndividualsOrHinduUndividedFamilyMember",
-     "NonInstitutionsMember",
-     "NonResidentIndiansMember",
-     "OtherNonInstitutionsMember",
-     "PublicShareholdingMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalUpToRsTwoLakhMember",
-     "ShareholdingOfPromoterAndPromoterGroupMember",
-     "ShareholdingPatternMember"
-    ],
-    "public_file": 0.3479,
-    "public_list": 34.79,
-    "scale": 100.0
-   }
-  },
-  {
-   "symbol": "MCL",
-   "quarter": "2025-09-30",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1633522_07032026122449_WEB.xml",
-   "info": {
-    "members": [
-     "BodiesCorporateMember",
-     "IndianMember",
-     "IndividualsOrHinduUndividedFamilyMember",
-     "NonInstitutionsMember",
-     "NonResidentIndiansMember",
-     "OtherNonInstitutionsMember",
-     "PublicShareholdingMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalUpToRsTwoLakhMember",
-     "ShareholdingOfPromoterAndPromoterGroupMember",
-     "ShareholdingPatternMember"
-    ],
-    "public_file": 0.3366,
-    "public_list": 33.66,
-    "scale": 100.0
-   }
+   "symbol": "DDEVPLSTIK",
+   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1542104_07102025184543_WEB.xml",
+   "error": "https://nsearchives.nseindia.com/corporate/xbrl/SHP_1542104_07102025184543_WEB.xml: HTTP 404"
   }
  ]
 }
