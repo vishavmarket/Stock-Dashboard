@@ -2,6 +2,7 @@
 
 A SEPARATE step that runs inside the financials workflow. It only writes:
   new_listings.csv         recent main-board listings missing from stocks.csv, with a suggested NSE classification
+  ipo_tracking.csv         recent main-board listings that ARE in stocks.csv (feeds the IPO tracking tab: listing date)
   new_listings_status.csv  what this run did
   new_listings_sample.json a raw classification record from NSE, so field names can be checked
 
@@ -41,8 +42,9 @@ PAUSE_SEC = 0.5
 COLS = ["Symbol", "Company Name", "Series", "Listing Date", "Days Since Listing", "Macro-Economic Sector", "Sector",
         "Industry", "Basic Industry", "Class Check", "ISIN"]
 STATUS_COLS = ["Run finished (IST)", "Symbols in NSE list", "Main board", "Missing from stocks.csv", "Listed recently",
-               "Classified", "Spelling to check", "Note"]
+               "Classified", "Spelling to check", "Note", "Tracked IPOs"]
 TIERS = ["Macro-Economic Sector", "Sector", "Industry", "Basic Industry"]
+IPO_COLS = ["Symbol", "Company Name", "Series", "Listing Date", "Days Since Listing", "ISIN"]
 
 
 def norm(text):
@@ -109,6 +111,15 @@ def main():
     status["Missing from stocks.csv"] = len(missing)
     recent = missing[missing["_date"] >= pd.Timestamp(today) - pd.Timedelta(days=NEW_DAYS)].sort_values("_date", ascending=False)
     status["Listed recently"] = len(recent)
+
+    # recent listings already in stocks.csv: these are the ones to follow in the IPO tracking tab
+    tracked = main_board[main_board["_sym"].isin(have) &
+                         (main_board["_date"] >= pd.Timestamp(today) - pd.Timedelta(days=NEW_DAYS))].sort_values("_date", ascending=False)
+    ipo_rows = [{"Symbol": r["_sym"], "Company Name": str(r[name_col]).strip(), "Series": str(r[series_col]).strip(),
+                 "Listing Date": r["_date"].date().isoformat(), "Days Since Listing": (pd.Timestamp(today) - r["_date"]).days,
+                 "ISIN": str(r[isin_col]).strip() if isin_col else ""} for _, r in tracked.iterrows()]
+    pd.DataFrame(ipo_rows, columns=IPO_COLS).to_csv("ipo_tracking.csv", index=False)
+    status["Tracked IPOs"] = len(ipo_rows)
 
     rows, sample, classified, to_check = [], [], 0, 0
     for i, (_, r) in enumerate(recent.iterrows()):
