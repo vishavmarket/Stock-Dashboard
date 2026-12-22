@@ -9,8 +9,7 @@ This is a SEPARATE job from update.py. It only writes these files:
 
 How the figures are found (NSE "integrated filings", 2025 onwards):
   1. one call lists a company's results filings (quarter, consolidated or standalone, link to XBRL file)
-  2. a few XBRL files are read (newest quarter, then every second quarter back, plus March quarters). Each file
-     holds its own quarter, the quarter before, the same quarter a year earlier and the previous full year
+  2. the XBRL file of each of the newest quarters (up to FILES_MAX) is read; March filings also carry the full year
   3. growth = this quarter / comparison quarter - 1
 Which stocks are processed each run: stocks that filed in the last RECENT_DAYS days first, then stocks
 never processed (eligible, most traded first), then a slice of the oldest saved ones.
@@ -49,10 +48,10 @@ STOP_AFTER_FAILS = 15         # stop early when NSE refuses this many stocks in 
 FETCH_QUARTERLY_FIGURES = True
 FILINGS_PATH = "/api/integrated-filing-results"
 FILING_TYPE = "Integrated Filing- Financials"
-DATA_VER = "2"               # bump this to make every stock be read again (new definitions or new columns)
+DATA_VER = "3"               # bump this to make every stock be looked at again; saved rows of ROW_VERS are kept and reused
+ROW_VERS = {"2", "3"}        # history rows with these versions mean the same thing, so their files are not downloaded again
 FIN_DIR = "fin"              # history files, split by first letter of the symbol (fin/hist_A.csv ...)
-FILES_EVERY_OTHER = 4        # newest quarter's file, then every second quarter back: at most this many files ...
-EXTRA_MARCH_FILES = 2        # ... plus up to this many March-quarter files (they carry the full-year figures)
+FILES_MAX = 8                # newest quarter's file and the ones before it, at most this many (NSE's feed starts about Dec 2024)
 
 # "Income (Cr)" in the summary means SALES (revenue from operations) since DATA_VER 2; "Net Profit (Cr)" means
 # profit attributable to the owners of the company. Screener uses the same two definitions.
@@ -313,12 +312,10 @@ def stamp_of(f):
 
 
 def choose_files(filings):
-    """Which results files to download for one company.
+    """Which results files to download for one company: the newest FILES_MAX quarters, one file each.
 
-    Each NSE results file holds the quarter it is for, the quarter before it, the same quarter a year
-    earlier, and the previous full year. So the newest file and then every second quarter back (plus the
-    March-quarter files, which carry full-year figures) give about 12 quarters and 3 years.
-    One basis (consolidated preferred) is used for all files."""
+    A real NSE results file holds only its own period (a quarter, or the full year in a March filing), so every
+    quarter needs its own file. One basis (consolidated preferred) is used for all files."""
     good = [f for f in filings if pd.notna(f["qe"]) and f["xbrl"]]
     if not good:
         return [], ""
@@ -332,11 +329,8 @@ def choose_files(filings):
         cur = by_q.get(f["qe"])
         if cur is None or stamp_of(f) > stamp_of(cur):      # a revised filing replaces the original
             by_q[f["qe"]] = f
-    qes = sorted(by_q, reverse=True)
-    picked = set(qes[0:len(qes):2][:FILES_EVERY_OTHER])
-    extra = [q for q in qes[:8] if q.month == 3 and q not in picked][:EXTRA_MARCH_FILES]
-    picked |= set(extra)
-    return [by_q[q] for q in sorted(picked, reverse=True)], basis
+    qes = sorted(by_q, reverse=True)[:FILES_MAX]
+    return [by_q[q] for q in qes], basis
 
 
 def local(tag):
@@ -411,7 +405,7 @@ def parse_xbrl(content):
     """XBRL file -> (list of periods, debug info).
 
     A period is a 3-month ('Q') or 12-month ('Y') stretch with no extra dimensions; its figures are in rupees crore.
-    One file usually holds several: this quarter, the one before, the same quarter last year, the previous year."""
+    A real file usually holds just one (its own quarter, or the full year in a March filing); extra periods are kept if present."""
     root = ET.fromstring(content)
     contexts = {}
     for el in root.iter():
@@ -635,7 +629,7 @@ def process_stock(nse, sym, cached, debug_samples):
     filings = [norm_filing(r) for r in raw]
     seen_basis = {f["raw_basis"] for f in filings}
     chosen, _ = choose_files(filings)
-    cached = [r for r in cached if r["Ver"] == DATA_VER]
+    cached = [r for r in cached if r["Ver"] in ROW_VERS]
     done = {(r["Source QE"], r["Basis"], r["Filed"]) for r in cached}
     rows, failures, first_failure = list(cached), 0, ""
     for f in chosen:

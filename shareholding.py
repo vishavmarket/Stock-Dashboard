@@ -11,8 +11,8 @@ NSE's feed is unofficial for this use. Every failure is caught and written to sh
 nothing here can stop the financials job or the daily price update.
 
 Phase 1 (this file): promoters, public and employee trusts, from NSE's shareholding list.
-FII / DII split: needs the pattern's XBRL file. A few of them are opened each run and their element names are saved to
-shareholding_sample.json, so the parser can be written against what NSE really sends instead of guessing.
+FII / DII split: read from each pattern's XBRL file (rows "Institutions - Foreign" and "Institutions - Domestic"),
+for the newest INST_QUARTERS quarters. The unit is checked against the public % from the list before a figure is used.
 """
 import json
 import os
@@ -32,19 +32,20 @@ import financials as F
 # SETTINGS - change only the numbers in this block
 # =====================================================================
 SH_PATH = "/api/corporate-share-holdings-master"
-TIME_LIMIT_SEC = 40 * 60      # stop after this long (what is done is still saved)
+TIME_LIMIT_SEC = 50 * 60      # stop after this long (what is done is still saved)
+INST_QUARTERS = 5             # FII / DII figures are read from the pattern files of this many newest quarters
+LIST_PHASE_SEC = 20 * 60      # the quarterly list is read first, for at most this long; the rest of the time fills FII / DII
 PAUSE_SEC = 0.4
 STOP_AFTER_FAILS = 15
 REFRESH_DAYS = 14             # a stock is looked at again after this many days ...
 REFRESH_DAYS_LATE = 3         # ... or this many when a newer quarter should already be out
 MAX_QUARTERS_KEPT = 16
-PROBE_FILES = 3               # pattern XBRL files opened per run, only to record their element names
 FIN_DIR = F.FIN_DIR
 
 SUMMARY_COLS = ["Symbol", "Status", "Checked On", "Quarter End", "Promoters %", "Promoters Chg (pp)",
                 "Public %", "Employee Trusts %", "FII %", "FII Chg (pp)", "DII %", "DII Chg (pp)", "Quarters"]
 HIST_COLS = ["Symbol", "Quarter End", "Promoters %", "Public %", "Employee Trusts %",
-             "FII %", "DII %", "Government %", "Source", "Fetched On"]
+             "FII %", "DII %", "Government %", "Source", "Fetched On", "Inst Tried"]
 STATUS_COLS = ["Run finished (IST)", "Host", "Fetched this run", "With data", "No data", "Errors",
                "Stopped early", "Fields seen", "Note"]
 
@@ -74,8 +75,9 @@ def parse_records(sym, records, today):
         rows.append({"Symbol": sym, "Quarter End": end.date().isoformat(), "Promoters %": pro, "Public %": pub,
                      "Employee Trusts %": pct_value(r.get(k_emp)) if k_emp else np.nan,
                      "FII %": np.nan, "DII %": np.nan, "Government %": np.nan,
-                     "Source": str(r.get(k_src) or "") if k_src else "", "Fetched On": today.isoformat()})
-    return rows
+                     "Source": str(r.get(k_src) or "") if k_src else "", "Fetched On": today.isoformat(), "Inst Tried": ""})
+    quarter_ends = [r for r in rows if r["Quarter End"][5:] in ("03-31", "06-30", "09-30", "12-31")]
+    return quarter_ends or rows      # NSE also lists patterns filed for other dates (events); keep quarter ends when there are any
 
 
 def merge_rows(rows):
@@ -85,7 +87,7 @@ def merge_rows(rows):
         key = r["Quarter End"]
         if key in best:
             old = best[key]
-            for col in ("FII %", "DII %", "Government %", "Employee Trusts %"):
+            for col in ("FII %", "DII %", "Government %", "Employee Trusts %", "Inst Tried"):
                 if (pd.isna(F.to_float(r.get(col))) or r.get(col) == "") and not pd.isna(F.to_float(old.get(col))):
                     r = dict(r, **{col: old[col]})
         best[key] = r
@@ -135,27 +137,65 @@ def summarise(sym, rows, today):
             "DII %": a["DII %"], "DII Chg (pp)": chg("DII %"), "Quarters": len(rows)}
 
 
-def probe_xbrl(nse, url, store):
-    """Record what is inside one pattern XBRL file (element names, dimension members) so the FII / DII parser can be written."""
-    try:
-        content = nse.get_bytes(url)
-        root = ET.fromstring(content)
-        names, members, ctx = {}, [], 0
+def parse_institutions(content, public_pct):
+    """Pattern XBRL file -> (fii %, dii %, government %, info). Percentages of all shares.
+
+    The file has one value per category (a context with one dimension member, e.g. InstitutionsForeignMember).
+    Its unit (percent or fraction) is worked out by comparing its public figure with the list's public %."""
+    root = ET.fromstring(content)
+    member_of = {}
+    for el in root.iter():
+        if F.local(el.tag) == "context":
+            members = [(m.text or "").strip().split(":")[-1] for m in el.iter() if F.local(m.tag) == "explicitMember"]
+            if len(members) == 1:
+                member_of[el.get("id")] = members[0]
+    values = {}
+    for tag in ("ShareholdingAsAPercentageOfTotalNumberOfShares", "PercentageOfTotalVotingRights"):
         for el in root.iter():
-            n = F.local(el.tag)
-            if n == "context":
-                ctx += 1
-            elif n in ("explicitMember", "typedMember"):
-                if len(members) < 60 and (el.text or "").strip() not in members:
-                    members.append((el.text or "").strip())
-            elif el.get("contextRef"):
-                names[n] = names.get(n, 0) + 1
-        store.append({"url": url, "bytes": len(content), "contexts": ctx,
-                      "elements": dict(sorted(names.items(), key=lambda kv: -kv[1])[:80]),
-                      "dimension_members": members,
-                      "head": content[:800].decode("utf-8", "replace")})
-    except Exception as error:
-        store.append({"url": url, "error": str(error)[:200]})
+            if F.local(el.tag) == tag and el.get("contextRef") in member_of:
+                v = F.to_float(el.text)
+                if pd.notna(v):
+                    values.setdefault(member_of[el.get("contextRef")], {}).setdefault(tag, v)
+    pick = lambda name: next((values[name][t] for t in ("ShareholdingAsAPercentageOfTotalNumberOfShares", "PercentageOfTotalVotingRights")
+                              if name in values and t in values[name]), np.nan)
+    pub_file, pub_list = pick("PublicShareholdingMember"), F.to_float(public_pct)
+    scale = np.nan
+    if pd.notna(pub_file) and pub_file > 0 and pd.notna(pub_list) and pub_list > 0:
+        ratio = pub_list / pub_file
+        scale = 1.0 if 0.95 < ratio < 1.05 else (100.0 if 95 < ratio < 105 else np.nan)
+    info = {"members": sorted(values)[:40], "public_file": None if pd.isna(pub_file) else pub_file, "public_list": None if pd.isna(pub_list) else pub_list,
+            "scale": None if pd.isna(scale) else scale}
+    if pd.isna(scale):
+        return np.nan, np.nan, np.nan, info
+    cut = lambda v: round(v * scale, 2) if pd.notna(v) and 0 <= v * scale <= 100.01 else np.nan
+    return cut(pick("InstitutionsForeignMember")), cut(pick("InstitutionsDomesticMember")), cut(pick("GovernmentsMember")), info
+
+
+def fill_institutions(nse, hist, plan_syms, deadline, store):
+    """Read FII / DII for the newest quarters that do not have them yet. Returns how many files were read."""
+    done = 0
+    for sym in plan_syms:
+        rows = sorted(hist.get(sym, []), key=lambda r: r["Quarter End"], reverse=True)[:INST_QUARTERS]
+        for r in rows:
+            if time.time() > deadline:
+                return done
+            src = str(r.get("Source") or "")
+            if r.get("Inst Tried") or not src.startswith("http") or not src.endswith(".xml"):
+                continue
+            try:
+                fii, dii, gov, info = parse_institutions(nse.get_bytes(src), r.get("Public %"))
+                r["Inst Tried"] = "1"
+                if pd.notna(fii) or pd.notna(dii):
+                    r["FII %"], r["DII %"] = fii, dii
+                    r["Government %"] = gov
+                elif len(store) < 3:
+                    store.append({"symbol": sym, "quarter": r["Quarter End"], "url": src, "info": info})
+                done += 1
+            except Exception as error:
+                if len(store) < 3:
+                    store.append({"symbol": sym, "url": src, "error": str(error)[:150]})
+            time.sleep(PAUSE_SEC)
+    return done
 
 
 def main():
@@ -198,10 +238,10 @@ def main():
 
     new_rows, new_hist = {}, {}
     counts = {"ok": 0, "nodata": 0, "errors": 0}
-    stopped, attempted, fails_in_row, first_error, fields, probed = "", 0, 0, "", "", 0
+    stopped, attempted, fails_in_row, first_error, fields = "", 0, 0, "", ""
     for sym in plan:
-        if time.time() - started > TIME_LIMIT_SEC:
-            stopped = "time limit"
+        if time.time() - started > LIST_PHASE_SEC:
+            stopped = "list phase time limit"
             break
         attempted += 1
         try:
@@ -210,13 +250,10 @@ def main():
             if records and not fields:
                 fields = " ".join(map(str, records[0].keys()))[:300]
             if records and len(sample["records"]) < 3:
-                sample["records"].append({"symbol": sym, "count": len(records), "first": records[0],
-                                          "last": records[-1] if len(records) > 1 else None})
+                keep = ("date", "pr_and_prgrp", "public_val", "employeeTrusts", "xbrl", "revisedStatus", "submissionDate")
+                sample["records"].append({"symbol": sym, "count": len(records), "first": {k: records[0].get(k) for k in keep}})
             rows = parse_records(sym, records, today)
-            if rows and probed < PROBE_FILES and rows[0]["Source"].startswith("http"):
-                probed += 1
-                probe_xbrl(nse, sorted(rows, key=lambda r: r["Quarter End"], reverse=True)[0]["Source"], sample["xbrl"])
-            merged = merge_rows(rows + hist.get(sym, []))
+            merged = merge_rows(hist.get(sym, []) + rows)        # a new fetch replaces an older one but keeps FII / DII
             summary = summarise(sym, merged, today)
             if summary is None:
                 if sym in old.index and old.at[sym, "Status"] == "OK":
@@ -242,6 +279,29 @@ def main():
                 break
         time.sleep(PAUSE_SEC)
 
+    hist.update(new_hist)
+    # FII / DII: stocks whose newest quarter has no split yet come first, then the rest, most traded first
+    def newest_done(sym):
+        rows = sorted(hist[sym], key=lambda r: r["Quarter End"], reverse=True)
+        return 1 if rows and rows[0].get("Inst Tried") else 0
+    def lacks(sym):
+        rows = sorted(hist[sym], key=lambda r: r["Quarter End"], reverse=True)[:INST_QUARTERS]
+        return any(not r.get("Inst Tried") for r in rows)
+    todo = sorted((x for x in hist if x in universe and hist[x] and lacks(x)),
+                  key=lambda x: (newest_done(x), priority.get(x, 10 ** 6)))
+    inst_read = fill_institutions(nse, hist, todo, started + TIME_LIMIT_SEC, sample["xbrl"])
+    inst_cols = ("Promoters Chg (pp)", "FII %", "FII Chg (pp)", "DII %", "DII Chg (pp)")
+    for sym in [x for x in hist if x in universe and hist[x]]:    # summary rows pick up the new FII / DII figures
+        fresh = summarise(sym, hist[sym], today)
+        if fresh is None:
+            continue
+        if sym in new_rows and new_rows[sym].get("Status") == "OK":
+            new_rows[sym] = fresh
+        elif sym in old.index and old.at[sym, "Status"] == "OK":
+            keep = {c: old.at[sym, c] for c in SUMMARY_COLS if c != "Symbol"}
+            keep.update({c: fresh[c] for c in inst_cols})
+            keep["Symbol"] = sym
+            new_rows[sym] = keep
     records_all = {sym: row.to_dict() for sym, row in old.iterrows()}
     for sym, row in new_rows.items():
         base = {c: "" for c in SUMMARY_COLS if c != "Symbol"}
@@ -253,17 +313,18 @@ def main():
     out = out[out["Symbol"].isin(universe)]
     out[SUMMARY_COLS].sort_values("Symbol").to_csv("shareholding.csv", index=False)
 
-    hist.update(new_hist)
     save_hist(hist, universe)
     try:
         if sample["records"] or sample["xbrl"]:
-            open("shareholding_sample.json", "w", encoding="utf-8").write(json.dumps(sample, indent=1, default=str)[:30000])
+            open("shareholding_sample.json", "w", encoding="utf-8").write(json.dumps(sample, indent=1, default=str)[:20000])
     except Exception:
         pass
 
     status.update({"Host": nse.host or "none worked", "Fetched this run": attempted, "With data": counts["ok"],
                    "No data": counts["nodata"], "Errors": counts["errors"], "Stopped early": stopped, "Fields seen": fields})
-    status["Note"] += f"{int((out['Status'] == 'OK').sum())} of {len(out)} stocks have a shareholding pattern saved. "
+    status["Note"] += (f"{int((out['Status'] == 'OK').sum())} of {len(out)} stocks have a shareholding pattern saved; "
+                       f"{int(out['FII %'].astype(str).str.len().gt(0).sum() - (out['FII %'].astype(str) == 'nan').sum())} have the FII / DII split; "
+                       f"{inst_read} pattern files read this run. ")
     if first_error:
         status["Note"] += f"First error: {first_error[:200]}. "
     if nse.last_error and not nse.host:
