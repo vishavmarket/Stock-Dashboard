@@ -1,9 +1,9 @@
 Symbol,Quarter End,Promoters %,Public %,Employee Trusts %,FII %,DII %,Government %,Source,Fetched On,Inst Tried
-XCHANGING,2026-09-30,75.0,25.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743226_21102026060203_WEB.xml,2026-12-22,
-XCHANGING,2026-06-30,75.0,25.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698684_21072026064012_WEB.xml,2026-12-22,
-XCHANGING,2026-03-31,75.0,25.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1655804_21042026113704_WEB.xml,2026-12-22,
-XCHANGING,2025-12-31,75.0,25.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606364_20012026081902_WEB.xml,2026-12-22,
-XCHANGING,2025-09-30,75.0,25.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552308_17102025054600_WEB.xml,2026-12-22,
+XCHANGING,2026-09-30,75.0,25.0,0.0,0.0,0.0,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1743226_21102026060203_WEB.xml,2026-12-22,1
+XCHANGING,2026-06-30,75.0,25.0,0.0,0.03,0.18,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1698684_21072026064012_WEB.xml,2026-12-22,1
+XCHANGING,2026-03-31,75.0,25.0,0.0,0.11,0.3,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1655804_21042026113704_WEB.xml,2026-12-22,1
+XCHANGING,2025-12-31,75.0,25.0,0.0,0.01,0.3,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606364_20012026081902_WEB.xml,2026-12-22,1
+XCHANGING,2025-09-30,75.0,25.0,0.0,0.0,0.3,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552308_17102025054600_WEB.xml,2026-12-22,1
 XCHANGING,2025-06-30,75.0,25.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1489516_21072025070043_WEB.xml,2026-12-22,
 XCHANGING,2025-03-31,75.0,25.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_197774_1417516_17042025052140_WEB.xml,2026-12-22,
 XCHANGING,2024-12-31,75.0,25.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_195991_1355767_21012025060252_WEB.xml,2026-12-22,
@@ -47,15 +47,15 @@ XPROINDIA,2024-02-29,42.46,57.54,0.0,,,,https://nsearchives.nseindia.in/corporat
 XPROINDIA,2023-12-31,45.26,54.74,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_185055_1030019_19012024053902_WEB.xml,2026-12-22,
 XPROINDIA,2023-09-30,45.26,54.74,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_181749_954315_16102023062257_WEB.xml,2026-12-22,
 XPROINDIA,2023-07-09,45.26,54.74,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_179474_890458_18072023045540_WEB.xml,2026-12-22,
-XTGLOBAL,2026-09-30,62.54,37.46,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737955_14102026054047_WEB.xml,2026-12-22,
-XTGLOBAL,2026-06-30,62.54,37.46,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694525_16072026063408_WEB.xml,2026-12-22,
-XTGLOBAL,2026-03-31,62.54,37.46,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1686707_30062026060850_WEB.xml,2026-12-22,
-XTGLOBAL,2025-12-31,62.81,37.19,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606146_20012026064619_WEB.xml,2026-12-22,
-XTGLOBAL,2025-09-30,62.81,37.19,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552916_17102025084803_WEB.xml,2026-12-22,
+XTGLOBAL,2026-09-30,62.54,37.46,0.0,0.0,0.0,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737955_14102026054047_WEB.xml,2026-12-22,1
+XTGLOBAL,2026-06-30,62.54,37.46,0.0,0.0,0.0,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1694525_16072026063408_WEB.xml,2026-12-22,1
+XTGLOBAL,2026-03-31,62.54,37.46,0.0,0.0,0.0,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1686707_30062026060850_WEB.xml,2026-12-22,1
+XTGLOBAL,2025-12-31,62.81,37.19,0.0,0.0,0.0,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606146_20012026064619_WEB.xml,2026-12-22,1
+XTGLOBAL,2025-09-30,62.81,37.19,0.0,0.0,0.0,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1552916_17102025084803_WEB.xml,2026-12-22,1
 XTGLOBAL,2025-06-30,62.81,37.19,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1482450_14072025063234_WEB.xml,2026-12-22,
 XTGLOBAL,2025-03-31,62.81,37.19,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_197766_1466327_13062025024840_WEB.xml,2026-12-22,
 XTGLOBAL,2024-12-31,63.09,36.91,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_194965_1348159_16012025070920_WEB.xml,2026-12-22,
 XTGLOBAL,2024-09-30,63.09,36.91,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_191222_1261324_08102024012838_WEB.xml,2026-12-22,
 XTGLOBAL,2024-09-13,63.09,36.91,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_191008_1245303_18092024070712_WEB.xml,2026-12-22,
-XTRANET,2026-09-30,62.62,37.38,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733858_07102026045136_WEB.xml,2026-12-22,
-XTRANET,2026-07-29,62.62,37.38,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1726696_23092026113119_WEB.xml,2026-12-22,
+XTRANET,2026-09-30,62.62,37.38,0.0,2.54,4.99,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733858_07102026045136_WEB.xml,2026-12-22,1
+XTRANET,2026-07-29,62.62,37.38,0.0,4.1,10.78,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1726696_23092026113119_WEB.xml,2026-12-22,1

@@ -1,9 +1,9 @@
 Symbol,Quarter End,Promoters %,Public %,Employee Trusts %,FII %,DII %,Government %,Source,Fetched On,Inst Tried
-YASHO,2026-09-30,67.91,32.09,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737868_14102026045820_WEB.xml,2026-12-22,
-YASHO,2026-06-30,67.91,32.09,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1707719_04082026054312_WEB.xml,2026-12-22,
-YASHO,2026-03-31,67.91,32.09,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1654766_20042026020510_WEB.xml,2026-12-22,
-YASHO,2025-12-31,67.99,32.01,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1596108_07012026042149_WEB.xml,2026-12-22,
-YASHO,2025-09-30,67.99,32.01,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548456_15102025121200_WEB.xml,2026-12-22,
+YASHO,2026-09-30,67.91,32.09,0.0,5.9,2.74,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1737868_14102026045820_WEB.xml,2026-12-22,1
+YASHO,2026-06-30,67.91,32.09,0.0,5.74,2.21,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1707719_04082026054312_WEB.xml,2026-12-22,1
+YASHO,2026-03-31,67.91,32.09,0.0,5.71,1.97,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1654766_20042026020510_WEB.xml,2026-12-22,1
+YASHO,2025-12-31,67.99,32.01,0.0,7.0,1.05,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1596108_07012026042149_WEB.xml,2026-12-22,1
+YASHO,2025-09-30,67.99,32.01,0.0,6.9,0.96,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1548456_15102025121200_WEB.xml,2026-12-22,1
 YASHO,2025-06-30,67.99,32.01,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1488331_21072025120744_WEB.xml,2026-12-22,
 YASHO,2025-03-31,67.99,32.01,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_197667_1424010_24042025052242_WEB.xml,2026-12-22,
 YASHO,2025-02-12,67.99,32.01,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_196168_1387482_19022025030603_WEB.xml,2026-12-22,
@@ -59,11 +59,11 @@ YESBANK,2024-03-31,0.0,100.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xb
 YESBANK,2023-12-31,0.0,100.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_184044_1019094_12012024053234_WEB.xml,2026-12-22,
 YESBANK,2023-09-30,0.0,100.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_181867_955440_17102023025442_WEB.xml,2026-12-22,
 YESBANK,2023-06-30,0.0,100.0,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_179271_888330_17072023061817_WEB.xml,2026-12-22,
-YUKEN,2026-09-30,58.04,41.96,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733274_06102026121642_WEB.xml,2026-12-22,
-YUKEN,2026-06-30,58.04,41.96,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1688700_07072026124221_WEB.xml,2026-12-22,
-YUKEN,2026-03-31,58.04,41.96,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1646498_07042026105949_WEB.xml,2026-12-22,
-YUKEN,2025-12-31,58.04,41.96,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1595822_07012026092001_WEB.xml,2026-12-22,
-YUKEN,2025-09-30,58.04,41.96,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1580389_27112025021243_WEB.xml,2026-12-22,
+YUKEN,2026-09-30,58.04,41.96,0.0,0.02,0.69,0.0,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733274_06102026121642_WEB.xml,2026-12-22,1
+YUKEN,2026-06-30,58.04,41.96,0.0,0.1,0.01,0.0,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1688700_07072026124221_WEB.xml,2026-12-22,1
+YUKEN,2026-03-31,58.04,41.96,0.0,0.07,1.21,0.0,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1646498_07042026105949_WEB.xml,2026-12-22,1
+YUKEN,2025-12-31,58.04,41.96,0.0,0.07,1.22,0.0,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1595822_07012026092001_WEB.xml,2026-12-22,1
+YUKEN,2025-09-30,58.04,41.96,0.0,0.07,1.35,0.0,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1580389_27112025021243_WEB.xml,2026-12-22,1
 YUKEN,2025-07-31,58.04,41.96,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1508303_11082025035902_WEB.xml,2026-12-22,
 YUKEN,2025-06-30,56.16,43.84,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1486019_18072025094024_WEB.xml,2026-12-22,
 YUKEN,2025-03-31,56.16,43.84,0.0,,,,https://nsearchives.nseindia.in/corporate/xbrl/SHP_1485311_17072025031608_WEB.xml,2026-12-22,
