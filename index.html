@@ -146,6 +146,7 @@
   <button id="tabFii" onclick="showTab('fii')">FII / DII</button>
   <button id="tabFin" onclick="showTab('fin')">Financials</button>
   <div class="navright">
+    <button id="tabNew" class="small" onclick="showTab('newlist')">New listings</button>
     <button id="tabRot" class="small" onclick="showTab('rotation')">Sector rotation</button>
     <button id="tabHow" class="small" onclick="showTab('how')">How it works</button>
   </div>
@@ -226,12 +227,39 @@
   <h3 class="sec">Screens (click to combine; a stock must meet every selected screen)</h3>
   <div class="cards" id="cards"></div>
   <div class="controls">
-    <button class="btn ghost" onclick="clearScreens()">Clear screens</button>
+    <button class="btn ghost" onclick="clearScreens()">Clear screens and filters</button>
     <select id="view" onchange="renderStocks()">
       <option value="core">Core columns</option>
       <option value="all">All columns</option>
     </select>
     <input id="stockSearch" placeholder="Search symbol, company, sector" oninput="renderStocks()">
+  </div>
+  <div class="controls">
+    <span class="sub">Financial filters (latest quarter, from the Financials tab; stocks with no results saved are left out while a filter is on):</span>
+  </div>
+  <div class="controls" id="finFilters">
+    <select id="fProfit" onchange="renderStocks()">
+      <option value="">Profit YoY: any</option><option value="0">Profit up</option><option value="10">Profit up 10%+</option>
+      <option value="25">Profit up 25%+</option><option value="50">Profit up 50%+</option><option value="100">Profit up 100%+</option>
+    </select>
+    <select id="fSales" onchange="renderStocks()">
+      <option value="">Sales YoY: any</option><option value="0">Sales up</option><option value="10">Sales up 10%+</option>
+      <option value="20">Sales up 20%+</option><option value="30">Sales up 30%+</option>
+    </select>
+    <select id="fEps" onchange="renderStocks()">
+      <option value="">EPS YoY: any</option><option value="0">EPS up</option><option value="10">EPS up 10%+</option><option value="25">EPS up 25%+</option>
+    </select>
+    <select id="fOpm" onchange="renderStocks()">
+      <option value="">OPM: any</option><option value="10">OPM 10%+</option><option value="15">OPM 15%+</option>
+      <option value="20">OPM 20%+</option><option value="30">OPM 30%+</option>
+    </select>
+    <select id="fPro" onchange="renderStocks()">
+      <option value="">Promoters: any</option><option value="40">Promoters 40%+</option><option value="50">Promoters 50%+</option>
+      <option value="60">Promoters 60%+</option><option value="75">Promoters 75%+</option>
+    </select>
+    <select id="fProChg" onchange="renderStocks()">
+      <option value="">Promoter change: any</option><option value="up">Promoter holding rising</option><option value="flat">Not falling</option>
+    </select>
   </div>
   <div class="sub" id="screenInfo"></div>
   <div class="wrap" id="stkBox" style="margin-top:8px"></div>
@@ -278,6 +306,7 @@
     <select id="finView" onchange="finViewChanged()">
       <option value="latest">Latest reported quarter</option>
       <option value="upcoming">Results coming up (next 30 days)</option>
+      <option value="nodata">Stocks with no results saved (and why)</option>
     </select>
     <select id="finQtr" onchange="renderFin()"></select>
     <select id="finProfit" onchange="renderFin()">
@@ -309,6 +338,20 @@
     <div id="finCopy"></div>
   </div>
   <div class="note">Sales is revenue from operations for the quarter (other income is not included) and net profit is the part belonging to the company's owners, both in rupees crore, as on Screener. Stocks saved before 21 Dec 2026 showed total income and total profit until they are read again over the next few nights. Growth is computed here from NSE's last few quarters: YoY compares with the same quarter a year earlier, QoQ with the previous quarter. Growth is left blank when the earlier figure was zero or a loss; those cases are labelled Turnaround, Fell to loss or Loss. Banks and some financial companies report in a different layout, so their figures may be blank or differ. Consolidated figures are used when NSE provides them, otherwise standalone.</div>
+</section>
+
+<!-- ===== NEW LISTINGS ===== -->
+<section id="newlist" class="panel">
+  <div class="desc">New main-board listings (IPOs and other new symbols from the last 400 days) that are on NSE's official list but not in your stock list yet, with the classification NSE gives them, matched to the spellings you already use. Nothing is added automatically: tick the ones you want, copy the rows and paste them at the end of stocks.csv on GitHub.</div>
+  <div class="sub" id="newStatus" style="margin-bottom:8px"></div>
+  <div id="newBox"></div>
+  <div class="copyrow">
+    <button class="btn" onclick="copyNewRows()">Copy rows for stocks.csv</button>
+    <button class="btn ghost" onclick="tickNew(true)">Tick all with a clean classification</button>
+    <button class="btn ghost" onclick="tickNew(false)">Clear ticks</button>
+    <span class="sub" id="newMsg"></span>
+  </div>
+  <div class="note">How to add: open stocks.csv on GitHub, click the pencil icon, press Ctrl+End to go to the last line, paste (the copied rows go on new lines), then Commit changes twice. If nothing is ticked, every row with a clean classification (Check = OK) is copied. A row marked "Check spelling" uses a name that is not in your list yet: fix it to match your list, or it will start a new group (a group needs at least 4 eligible stocks to be ranked). New stocks have a short price history, so RS 1Y appears only after about a year, and a stock must pass the usual price and traded-value filters to be ranked. The list comes from NSE's website, an unofficial route, and updates with the nightly financials run.</div>
 </section>
 
 <!-- ===== SECTOR ROTATION ===== -->
@@ -434,6 +477,15 @@
     <h3>19. Setup score + Fin</h3>
     <p>A second score next to the plain setup score, which is not changed. <code>Setup + Fin = 70% × setup score + 30% × financial score</code>. The financial score (0 to 100) ranks each eligible stock's latest quarter against the other eligible stocks: profit growth YoY (40%), sales growth YoY (30%), EPS growth YoY (20%) and profit growth QoQ (10%), each as a percentile rank like RS. A loss turning to profit counts as 75 on the profit YoY part; profit turning to a loss, or a loss in both quarters, counts as 0. Missing figures are left out and the rest re-weighted. A stock with no usable results (no data, or the latest quarter older than 200 days) gets a neutral 50 for the financial part. Scorecards still test the plain setup score, because financials are only known as of today and cannot be replayed for past days honestly.</p>
 
+    <h3>20. Stocks with no results saved</h3>
+    <p>In the Financials tab, choose "Stocks with no results saved" to see which stocks have no quarterly figures and why: not covered by NSE's results feed (often new listings), only half-yearly or annual figures filed, or a results file that could not be read (tried again later). Stocks checked before reasons were recorded show "Not checked yet" until the nightly run reads them again.</p>
+
+    <h3>21. New listings</h3>
+    <p>The nightly run compares NSE's official list of listed main-board shares with your stocks.csv and lists symbols listed in the last 400 days that you do not have, with the four-tier classification NSE gives them matched to the spellings you already use. It never changes stocks.csv by itself: tick rows, copy them and paste them at the end of stocks.csv. Older symbols that are missing from your list are assumed to be left out on purpose.</p>
+
+    <h3>22. Financial filters</h3>
+    <p>In Stocks and screens, the financial filters (profit, sales and EPS growth YoY, operating margin, promoter holding and its change) use the latest quarter saved in the Financials tab and the latest shareholding pattern. They combine with the screens: a stock must pass every screen and every filter. A stock with no figure saved fails a filter that needs it; "Profit up" also accepts a loss turning to profit.</p>
+
     <h3>Limits to keep in mind</h3>
     <ul>
       <li>Free end-of-day data sometimes misses or renames a symbol. Those stocks are left out until fixed.</li>
@@ -448,7 +500,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 21 Dec 2026, financials in the stock card, Screener-style results, shareholding, Setup + Fin score.</div>
+  <div>Page version: 22 Dec 2026, no-data list, new listings, financial filters.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -567,13 +619,14 @@ function showMissing(id, message) {
 }
 function showTab(name) {
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("show", p.id === name));
-  const map = { flow: "tabFlow", rs: "tabRS", stocks: "tabStocks", score: "tabScore", fii: "tabFii", fin: "tabFin", rotation: "tabRot", how: "tabHow" };
+  const map = { flow: "tabFlow", rs: "tabRS", stocks: "tabStocks", score: "tabScore", fii: "tabFii", fin: "tabFin", newlist: "tabNew", rotation: "tabRot", how: "tabHow" };
   Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === name));
   hidePop();
   if (name === "rotation") renderRotation();
   if (name === "score") renderScorecard();
   if (name === "fii") renderFii();
   if (name === "fin") renderFin();
+  if (name === "newlist") renderNewList();
 }
 
 // Eligible stocks in a group, highest setup score first
@@ -698,9 +751,9 @@ function copyPicked(mode, tid) {
   const text = mode === "tv" ? syms.map(s => "NSE:" + s).join(",") : syms.join("\n");
   copyText(text, msg, note + `Copied ${syms.length} symbols.`);
 }
-function copyText(text, el, okMsg) {
+function copyText(text, el, okMsg, tail) {
   const done = ok => {
-    if (el) el.textContent = ok ? okMsg + " Paste into your watchlist." : "Copy did not work in this browser. Try another browser.";
+    if (el) el.textContent = ok ? okMsg + (tail === undefined ? " Paste into your watchlist." : tail) : "Copy did not work in this browser. Try another browser.";
   };
   const fallback = () => {
     const ta = document.createElement("textarea");
@@ -1160,6 +1213,19 @@ const SC = [
       return `<span class="scorebar"><i style="width:${Math.max(0, Math.min(100, n))}%"></i></span>${n.toFixed(0)}`;
     } },
   numCol("fins", "Fin score", "Fin Score", 0, "Financial score from 0 to 100: where the latest quarter's profit growth YoY (40%), sales growth YoY (30%), EPS growth YoY (20%) and profit growth QoQ (10%) rank among eligible stocks. Blank when the stock has no recent results."),
+  retCol("fsy", "Sales YoY", "F Sales YoY %", "Latest quarter's sales growth against the same quarter a year earlier (see the Financials tab)."),
+  { k: "fpy", h: "Profit YoY", n: true, d: -1,
+    help: "Latest quarter's net profit growth against the same quarter a year earlier. Blank growth is shown as Turnaround, Fell to loss or Loss.",
+    v: r => { const g = num(r["F Profit YoY %"]); return g !== null ? g : (r["F Profit Note"] === "Turnaround" ? 9999 : null); },
+    c: r => {
+      const g = num(r["F Profit YoY %"]);
+      if (g !== null) return pctCell(g);
+      const n = r["F Profit Note"];
+      return n ? `<span class="pill ${n === "Turnaround" ? "good" : "warn"}">${esc(n)}</span>` : "–";
+    } },
+  retCol("fey", "EPS YoY", "F EPS YoY %", "Latest quarter's EPS growth against the same quarter a year earlier."),
+  numCol("fopm", "OPM %", "F OPM %", 1, "Operating margin of the latest quarter: operating profit as a share of sales. Blank for banks and financial companies."),
+  numCol("fpro", "Promoters %", "SH Promoters %", 1, "Share held by promoters and the promoter group in the latest shareholding pattern."),
   numCol("rs3", "RS 3M", "RS 3M", 0, "Relative strength rating from 1 to 99 on the 3-month return, compared with all eligible stocks.", true),
   numCol("rs1", "RS 1Y", "RS 1Y", 0, "Relative strength rating from 1 to 99 on the weighted 3, 6, 9 and 12-month returns (40/20/20/20). 80 or more is the top 20%.", true),
   retCol("d1", "1D %", "1D %", "Price change today compared with the previous close."),
@@ -1631,20 +1697,50 @@ function toggleScreen(id) {
 
 function clearScreens() {
   selScreens.clear();
+  FIN_FILTER_IDS.forEach(id => { document.getElementById(id).value = ""; });
   renderCards();
   renderStocks();
+}
+
+// Financial filters: latest-quarter figures from financials.csv and shareholding.csv. A stock without the figure fails the filter.
+const FIN_FILTER_IDS = ["fProfit", "fSales", "fEps", "fOpm", "fPro", "fProChg"];
+function finFilterList() {
+  const val = id => document.getElementById(id).value;
+  const out = [];
+  const growth = (id, field, label, turnaroundCounts) => {
+    if (val(id) === "") return;
+    const min = Number(val(id));
+    out.push({ label: label + (min === 0 ? " up" : " up " + min + "%+"), fn: r => {
+      const g = num(r[field]);
+      if (g === null) return !!turnaroundCounts && min === 0 && r["F Profit Note"] === "Turnaround";
+      return g > min || (min !== 0 && g >= min);
+    } });
+  };
+  growth("fProfit", "F Profit YoY %", "Profit", true);
+  growth("fSales", "F Sales YoY %", "Sales", false);
+  growth("fEps", "F EPS YoY %", "EPS", false);
+  if (val("fOpm") !== "") out.push({ label: "OPM " + val("fOpm") + "%+", fn: r => { const x = num(r["F OPM %"]); return x !== null && x >= Number(val("fOpm")); } });
+  if (val("fPro") !== "") out.push({ label: "Promoters " + val("fPro") + "%+", fn: r => { const x = num(r["SH Promoters %"]); return x !== null && x >= Number(val("fPro")); } });
+  if (val("fProChg") === "up") out.push({ label: "Promoter holding rising", fn: r => { const x = num(r["SH Promoters Chg (pp)"]); return x !== null && x > 0; } });
+  if (val("fProChg") === "flat") out.push({ label: "Promoter holding not falling", fn: r => { const x = num(r["SH Promoters Chg (pp)"]); return x !== null && x >= 0; } });
+  return out;
 }
 
 function renderStocks() {
   const tokens = queryTokens(document.getElementById("stockSearch").value);
   const active = SCREENS.filter(s => selScreens.has(s.id));
+  const fil = finFilterList();
   const rows = stockRows.filter(r =>
     r["Passes Filters"] === "Yes" &&
     active.every(s => s.fn(r)) &&
+    fil.every(f => f.fn(r)) &&
     (!tokens.length || matchCount(r, tokens, r.Sector + " " + r.Industry + " " + r["Basic Industry"]) === tokens.length));
 
-  document.getElementById("screenInfo").textContent = active.length
-    ? `${active.length} screen${active.length > 1 ? "s" : ""} selected: ${active.map(s => s.label).join(" + ")}`
+  const parts = [];
+  if (active.length) parts.push(`${active.length} screen${active.length > 1 ? "s" : ""} selected: ${active.map(s => s.label).join(" + ")}`);
+  if (fil.length) parts.push(`financial filter${fil.length > 1 ? "s" : ""}: ${fil.map(f => f.label).join(" + ")}`);
+  document.getElementById("screenInfo").textContent = parts.length
+    ? parts.join(" · ")
     : "No screen selected: showing all eligible stocks.";
 
   const view = document.getElementById("view").value;
@@ -1999,6 +2095,15 @@ const FIN_COLS = [
   numCol("proc", "Promoter chg (pp)", "SH Promoters Chg (pp)", 2, "Change in promoter holding since the previous quarter, in percentage points."),
   SC_BY_KEY.rs1, SC_BY_KEY.score, SC_BY_KEY.scoref, FIN_TEXT.ind
 ];
+const NODATA_COLS = [
+  SC_BY_KEY.sno, SC_BY_KEY.sym, FIN_TEXT.co,
+  { k: "rsn", h: "Why no results", n: false,
+    help: "Why this stock has no quarterly results saved. Half-yearly reporters file only half-year and annual figures; stocks not covered by NSE's results feed (often new listings) have no filings there. 'Not checked yet' means the stock was last read before reasons were recorded; it is filled in over the next nightly runs.",
+    v: r => r["No Data Reason"] || "Not checked yet", c: r => esc(r["No Data Reason"] || "Not checked yet") },
+  { k: "chk", h: "Last checked", n: true, d: -1, help: "Date the nightly job last tried this stock. It is tried again after 30 days.",
+    v: r => dayNum(r["Checked On"]), c: r => (r["Checked On"] ? fmtDay(r["Checked On"]) : "–") },
+  SC_BY_KEY.rs1, SC_BY_KEY.score, FIN_TEXT.ind
+];
 const UP_COLS = [
   SC_BY_KEY.sno, SC_BY_KEY.sym, SC_BY_KEY.pick, FIN_TEXT.co,
   { k: "md", h: "Meeting date", n: true, d: 1,
@@ -2021,7 +2126,7 @@ function daysTo(iso) { return Math.round((dayNum(iso) - dayNum(todayIso())) / 86
 
 function finViewChanged() {
   delete TBL.fin;
-  const up = document.getElementById("finView").value === "upcoming";
+  const up = document.getElementById("finView").value !== "latest";
   ["finQtr", "finProfit", "finSales"].forEach(id => { document.getElementById(id).style.display = up ? "none" : ""; });
   renderFin();
 }
@@ -2057,7 +2162,13 @@ function renderFin() {
   const passText = r => !tokens.length || matchCount(r, tokens, (r.Sector || "") + " " + (r.Industry || "") + " " + (r["Basic Industry"] || "")) === tokens.length;
 
   let rows, cols, info, key, dir;
-  if (view === "upcoming") {
+  if (view === "nodata") {
+    rows = finRows.filter(r => r.Status === "No data").map(withStock).filter(r => passUniv(r) && passText(r));
+    const by = {};
+    rows.forEach(r => { const k = r["No Data Reason"] || "Not checked yet"; by[k] = (by[k] || 0) + 1; });
+    cols = NODATA_COLS; key = "rsn"; dir = 1;
+    info = `${rows.length} stocks have no results saved: ` + Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} × ${k}`).join("; ") + ".";
+  } else if (view === "upcoming") {
     const finBy = Object.fromEntries(finRows.map(r => [r.Symbol, r]));
     rows = calRows.filter(r => r["Meeting Date"] && daysTo(r["Meeting Date"]) >= 0 && daysTo(r["Meeting Date"]) <= 30)
       .map(r => withStock(Object.assign({}, finBy[r.Symbol] || {}, r)))
@@ -2290,6 +2401,58 @@ document.addEventListener("click", e => {
   showFinDetail(a.getAttribute("data-findet"));
 });
 
+// ---------- New listings ----------
+let newRows = null, newStatus = [];
+const newPicked = new Set();
+async function renderNewList() {
+  const box = document.getElementById("newBox");
+  if (newRows === null) {
+    try { newRows = await loadCSV("new_listings.csv"); } catch (e) { newRows = []; }
+    try { newStatus = await loadCSV("new_listings_status.csv"); } catch (e) { newStatus = []; }
+  }
+  const st = newStatus[0];
+  document.getElementById("newStatus").innerHTML = st
+    ? `Last check ${esc(st["Run finished (IST)"])} IST · ${esc(st["Missing from stocks.csv"] || "0")} main-board symbols are not in your list; ${esc(st["Listed recently"] || "0")} of them were listed in the last 400 days` +
+      (st.Note ? ` · <span class="neg">${esc(st.Note)}</span>` : "")
+    : "No check has finished yet. It runs with the nightly financials update.";
+  if (!newRows.length) {
+    box.innerHTML = '<p class="note">No recent listings found that are missing from your stock list.</p>';
+    return;
+  }
+  const pill = c => (c === "OK" ? '<span class="pill good">OK</span>' : `<span class="pill warn">${esc(c)}</span>`);
+  box.innerHTML = `<div class="wrap" style="max-height:60vh"><table><thead><tr>
+      <th>Tick</th><th class="l">Symbol</th><th class="l">Company</th><th>Listed</th><th>Days</th>
+      <th class="l">Macro sector</th><th class="l">Sector</th><th class="l">Industry</th><th class="l">Basic industry</th><th>Check</th></tr></thead><tbody>` +
+    newRows.map(r => `<tr>
+      <td><input type="checkbox" ${newPicked.has(r.Symbol) ? "checked" : ""} onchange="toggleNew('${esc(r.Symbol)}', this.checked)"></td>
+      <td class="l"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></td>
+      <td class="l">${esc(r["Company Name"])}</td><td>${fmtDay(r["Listing Date"])}</td><td>${esc(r["Days Since Listing"])}</td>
+      <td class="l">${esc(r["Macro-Economic Sector"])}</td><td class="l">${esc(r.Sector)}</td><td class="l">${esc(r.Industry)}</td>
+      <td class="l">${esc(r["Basic Industry"])}</td><td>${pill(r["Class Check"])}</td></tr>`).join("") +
+    `</tbody></table></div>`;
+}
+function toggleNew(sym, on) { if (on) newPicked.add(sym); else newPicked.delete(sym); }
+function tickNew(on) {
+  newPicked.clear();
+  if (on) (newRows || []).filter(r => r["Class Check"] === "OK").forEach(r => newPicked.add(r.Symbol));
+  renderNewList();
+}
+function copyNewRows() {
+  const msg = document.getElementById("newMsg");
+  const csvField = v => (/[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
+  let rows = (newRows || []).filter(r => newPicked.has(r.Symbol));
+  let note = "";
+  if (!rows.length) {
+    rows = (newRows || []).filter(r => r["Class Check"] === "OK");
+    note = "Nothing ticked, so using every row with a clean classification. ";
+  }
+  if (!rows.length) { msg.textContent = "No rows to copy."; return; }
+  const start = Math.max(0, ...stockRows.map(r => num(r["S. No."]) || 0)) + 1;
+  const text = rows.map((r, i) => [start + i, r["Macro-Economic Sector"], r.Sector, r.Industry, r["Basic Industry"], r.Symbol, r["Company Name"]]
+    .map(csvField).join(",")).join("\n");
+  copyText(text, msg, note + `Copied ${rows.length} rows, numbered from ${start}.`, " Paste them at the end of stocks.csv.");
+}
+
 // ---------- Start ----------
 async function init() {
   try { groupRows = await loadCSV("group_performance.csv"); } catch (e) { showMissing("flowTBox", e.message); }
@@ -2322,6 +2485,15 @@ async function init() {
     ["Promoters %", "Promoters Chg (pp)", "Public %", "FII %", "FII Chg (pp)", "DII %", "DII Chg (pp)"].forEach(k => { o["SH " + k] = r[k]; });
     o["SH Quarter"] = r["Quarter End"];
     shBySym[r.Symbol] = o;
+  });
+  // copy the few financial and holding figures onto each stock row so screens, filters and columns can use them
+  stockRows.forEach(r => {
+    const f = finBySym[r.Symbol], h = shBySym[r.Symbol];
+    if (f) {
+      r["F Sales YoY %"] = f["Income YoY %"]; r["F Profit YoY %"] = f["Profit YoY %"]; r["F Profit Note"] = f["Profit Note"];
+      r["F EPS YoY %"] = f["EPS YoY %"]; r["F OPM %"] = f["OPM %"];
+    }
+    if (h) { r["SH Promoters %"] = h["SH Promoters %"]; r["SH Promoters Chg (pp)"] = h["SH Promoters Chg (pp)"]; }
   });
 
   rsIdx = { Sector: {}, Industry: {} };

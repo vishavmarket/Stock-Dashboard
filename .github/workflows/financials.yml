@@ -2,7 +2,7 @@ name: Financial results update
 
 # A separate job from the daily price update. It only reads NSE's results feeds and writes
 # financials.csv, fin/ (history files), results_calendar.csv, financials_status.csv, shareholding.csv and
-# shareholding_status.csv.
+# shareholding_status.csv, new_listings.csv and new_listings_status.csv.
 # Times are UTC. IST = UTC + 5:30.
 on:
   schedule:
@@ -46,12 +46,17 @@ jobs:
         continue-on-error: true      # a problem here must never stop the financials from being saved
         run: python shareholding.py
 
+      - name: Look for new listings
+        continue-on-error: true      # a problem here must never stop anything else from being saved
+        run: python new_listings.py
+
       - name: Save results back to GitHub
         run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
           for f in financials.csv results_calendar.csv financials_status.csv financials_sample.json fin \
-                   shareholding.csv shareholding_status.csv shareholding_sample.json; do
+                   shareholding.csv shareholding_status.csv shareholding_sample.json \
+                   new_listings.csv new_listings_status.csv new_listings_sample.json; do
             if [ -e "$f" ]; then git add -A "$f"; fi
           done
           git commit -m "Financials update" || echo "No changes to save"

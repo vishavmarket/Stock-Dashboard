@@ -59,7 +59,7 @@ SUMMARY_COLS = ["Symbol", "Status", "Checked On", "Quarter End", "Result Date", 
                 "Income (Cr)", "Income YoY %", "Income QoQ %",
                 "Net Profit (Cr)", "Profit YoY %", "Profit QoQ %", "Profit Note",
                 "EPS", "EPS YoY %", "Quarters",
-                "EPS QoQ %", "OPM %", "Data Ver"]
+                "EPS QoQ %", "OPM %", "Data Ver", "No Data Reason"]
 HIST_COLS = ["Symbol", "Basis", "Type", "Period End", "Sales (Cr)", "Expenses (Cr)", "Operating Profit (Cr)",
              "Other Income (Cr)", "Interest (Cr)", "Depreciation (Cr)", "PBT (Cr)", "Tax (Cr)",
              "Net Profit (Cr)", "EPS", "Source QE", "Filed", "Result Date", "Ver"]
@@ -631,7 +631,7 @@ def process_stock(nse, sym, cached, debug_samples):
     chosen, _ = choose_files(filings)
     cached = [r for r in cached if r["Ver"] in ROW_VERS]
     done = {(r["Source QE"], r["Basis"], r["Filed"]) for r in cached}
-    rows, failures, first_failure = list(cached), 0, ""
+    rows, failures, first_failure, year_only, unreadable = list(cached), 0, "", 0, 0
     for f in chosen:
         qe_iso = f["qe"].date().isoformat()
         stamp = f["stamp"].strftime("%Y-%m-%d %H:%M") if pd.notna(f["stamp"]) else ""
@@ -645,6 +645,7 @@ def process_stock(nse, sym, cached, debug_samples):
                                       "head": content[:600].decode("utf-8", "replace") if not periods else ""})
             if not any(p["type"] == "Q" for p in periods):
                 failures += 1
+                year_only += 1 if periods else 0
                 first_failure = first_failure or f"{sym} {qe_iso}: no 3-month figures found in the XBRL file"
                 continue
             filed_date = f["filed"].date().isoformat() if pd.notna(f["filed"]) else ""
@@ -652,9 +653,20 @@ def process_stock(nse, sym, cached, debug_samples):
                 rows.append(hist_row(sym, f["basis"], p, qe_iso, stamp, filed_date))
         except Exception as error:
             failures += 1
+            unreadable += 1
             first_failure = first_failure or f"{sym} {qe_iso}: {error}"
         time.sleep(PAUSE_SEC)
-    return merge_hist(rows), len(raw), failures, first_failure, seen_basis
+    if not raw:
+        reason = "No results filings in NSE's feed (new listing, or not covered)"
+    elif not chosen:
+        reason = "Filings listed, but none with a figures file"
+    elif year_only and not unreadable:
+        reason = "Only half-yearly or annual figures filed"
+    elif unreadable:
+        reason = "Results file could not be read (will be retried)"
+    else:
+        reason = "No quarterly figures in the files"
+    return merge_hist(rows), len(raw), failures, first_failure, seen_basis, reason
 
 
 def main():
@@ -746,7 +758,7 @@ def main():
             break
         attempted += 1
         try:
-            rows, n_raw, failures, first_fail, seen_b = process_stock(nse, sym, hist.get(sym, []), sample["xbrl"])
+            rows, n_raw, failures, first_fail, seen_b, reason = process_stock(nse, sym, hist.get(sym, []), sample["xbrl"])
             counts["filings"] += n_raw
             counts["failures"] += failures
             basis_seen |= seen_b
@@ -756,7 +768,8 @@ def main():
                 if failures and sym in old.index and old.at[sym, "Status"] == "OK":
                     counts["errors"] += 1             # downloads failed: keep what is already saved, try again next run
                 else:
-                    new_rows[sym] = {"Symbol": sym, "Status": "No data", "Checked On": today.isoformat(), "Data Ver": DATA_VER}
+                    new_rows[sym] = {"Symbol": sym, "Status": "No data", "Checked On": today.isoformat(), "Data Ver": DATA_VER,
+                                     "No Data Reason": reason}
                     counts["nodata"] += 1
             else:
                 new_rows[sym] = summary
@@ -764,7 +777,8 @@ def main():
                 counts["ok"] += 1
             fails_in_row = 0
         except NoData:
-            new_rows[sym] = {"Symbol": sym, "Status": "No data", "Checked On": today.isoformat(), "Data Ver": DATA_VER}
+            new_rows[sym] = {"Symbol": sym, "Status": "No data", "Checked On": today.isoformat(), "Data Ver": DATA_VER,
+                             "No Data Reason": "No results filings in NSE's feed (new listing, or not covered)"}
             counts["nodata"] += 1
             fails_in_row = 0
         except Exception as error:
