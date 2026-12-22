@@ -2,17 +2,18 @@
  "records": [],
  "xbrl": [
   {
-   "symbol": "NECCLTD",
-   "quarter": "2026-10-01",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733381_06102026032544_WEB.xml",
+   "symbol": "MCL",
+   "quarter": "2026-03-31",
+   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1652028_16042026013939_WEB.xml",
    "info": {
     "members": [
      "BodiesCorporateMember",
+     "ForeignCompaniesMember",
+     "ForeignNationalsMember",
      "IndianMember",
      "IndividualsOrHinduUndividedFamilyMember",
      "NonInstitutionsMember",
      "NonResidentIndiansMember",
-     "OtherIndianShareholdersMember",
      "OtherNonInstitutionsMember",
      "PublicShareholdingMember",
      "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
@@ -20,23 +21,24 @@
      "ShareholdingOfPromoterAndPromoterGroupMember",
      "ShareholdingPatternMember"
     ],
-    "public_file": 0.4479,
-    "public_list": 44.79,
+    "public_file": 0.3479,
+    "public_list": 34.79,
     "scale": 100.0
    }
   },
   {
-   "symbol": "NECCLTD",
-   "quarter": "2026-09-30",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733374_06102026031032_WEB.xml",
+   "symbol": "MCL",
+   "quarter": "2025-12-31",
+   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1606629_21012026120642_WEB.xml",
    "info": {
     "members": [
      "BodiesCorporateMember",
+     "ForeignCompaniesMember",
+     "ForeignNationalsMember",
      "IndianMember",
      "IndividualsOrHinduUndividedFamilyMember",
      "NonInstitutionsMember",
      "NonResidentIndiansMember",
-     "OtherIndianShareholdersMember",
      "OtherNonInstitutionsMember",
      "PublicShareholdingMember",
      "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
@@ -44,15 +46,15 @@
      "ShareholdingOfPromoterAndPromoterGroupMember",
      "ShareholdingPatternMember"
     ],
-    "public_file": 0.4479,
-    "public_list": 44.79,
+    "public_file": 0.3479,
+    "public_list": 34.79,
     "scale": 100.0
    }
   },
   {
-   "symbol": "NECCLTD",
-   "quarter": "2026-06-30",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1714840_14082026063402_WEB.xml",
+   "symbol": "MCL",
+   "quarter": "2025-09-30",
+   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1633522_07032026122449_WEB.xml",
    "info": {
     "members": [
      "BodiesCorporateMember",
@@ -60,7 +62,6 @@
      "IndividualsOrHinduUndividedFamilyMember",
      "NonInstitutionsMember",
      "NonResidentIndiansMember",
-     "OtherIndianShareholdersMember",
      "OtherNonInstitutionsMember",
      "PublicShareholdingMember",
      "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
@@ -68,8 +69,8 @@
      "ShareholdingOfPromoterAndPromoterGroupMember",
      "ShareholdingPatternMember"
     ],
-    "public_file": 0.4384,
-    "public_list": 43.84,
+    "public_file": 0.3366,
+    "public_list": 33.66,
     "scale": 100.0
    }
   }
