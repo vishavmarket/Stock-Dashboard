@@ -1,0 +1,85 @@
+name: Add stocks from the dashboard
+
+# Starts when you submit the pre-filled "new issue" page that the dashboard's "Add to stock list" button opens.
+# Safety: it only acts on an issue opened by the owner of this repository and titled "Add stocks ...".
+# The issue text is passed to the script as data (an environment variable), never typed into a shell command.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: add-stocks
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Add stocks')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 20
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Add the stocks to stocks.csv
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python add_stocks.py
+
+      - name: Save stocks.csv
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- stocks.csv; then
+            echo "stocks.csv unchanged"
+            exit 0
+          fi
+          git add stocks.csv
+          git commit -m "Add stocks from dashboard request #${{ github.event.issue.number }}"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase -X theirs origin "${{ github.event.repository.default_branch }}" && git push origin "HEAD:${{ github.event.repository.default_branch }}"; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Could not save stocks.csv"
+          exit 1
+
+      - name: Start the price and financials updates
+        if: steps.save.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s add_stocks_added.txt ]; then
+            gh workflow run daily.yml --ref "${{ github.event.repository.default_branch }}" || true
+            gh workflow run financials.yml --ref "${{ github.event.repository.default_branch }}" || true
+          fi
+
+      - name: Reply on the request and close it
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAVE_OUTCOME: ${{ steps.save.outcome }}
+        run: |
+          if [ "$SAVE_OUTCOME" = "failure" ]; then
+            gh issue comment ${{ github.event.issue.number }} --body "The stocks could not be saved to stocks.csv (another update was writing at the same time). Nothing was changed. Press the button again in a few minutes."
+          elif [ -f add_stocks_result.md ]; then
+            gh issue comment ${{ github.event.issue.number }} --body-file add_stocks_result.md
+          else
+            gh issue comment ${{ github.event.issue.number }} --body "Something went wrong before the stocks could be added. Nothing was changed in stocks.csv. Send the last lines of this run's log to Claude."
+          fi
+          gh issue close ${{ github.event.issue.number }} || true

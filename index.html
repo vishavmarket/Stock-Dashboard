@@ -344,16 +344,17 @@
 
 <!-- ===== NEW LISTINGS ===== -->
 <section id="newlist" class="panel">
-  <div class="desc">New main-board listings (IPOs and other new symbols from the last 400 days) that are on NSE's official list but not in your stock list yet. Pick the four classification levels from the drop-downs (they only offer the names already in your stocks.csv; a choice at a lower level fills the levels above it), tick the ones you want, copy the rows and paste them at the end of stocks.csv on GitHub. Once a stock is in stocks.csv it leaves this list and appears in the IPO tracking tab.</div>
+  <div class="desc">New main-board listings (IPOs and other new symbols from the last 400 days) that are on NSE's official list but not in your stock list yet. Pick the four classification levels from the drop-downs (they only offer the names already in your stocks.csv; a choice at a lower level fills the levels above it), tick the ones you want and press "Add to stock list": a GitHub page opens, you press Submit new issue, and a workflow adds them to stocks.csv and starts the price update. Once a stock is in stocks.csv it leaves this list and appears in the IPO tracking tab.</div>
   <div class="sub" id="newStatus" style="margin-bottom:8px"></div>
   <div id="newBox"></div>
   <div class="copyrow">
-    <button class="btn" onclick="copyNewRows()">Copy rows for stocks.csv</button>
+    <button class="btn" onclick="addNewRows()">Add to stock list</button>
+    <button class="btn ghost" onclick="copyNewRows()">Copy rows for stocks.csv</button>
     <button class="btn ghost" onclick="tickNew(true)">Tick all that are ready</button>
     <button class="btn ghost" onclick="tickNew(false)">Clear ticks</button>
     <span class="sub" id="newMsg"></span>
   </div>
-  <div class="note">How to add: open stocks.csv on GitHub, click the pencil icon, press Ctrl+End to go to the last line, paste (the copied rows go on new lines), then Commit changes twice. A row is "Ready" when all four levels are chosen; only ready rows are copied. If nothing is ticked, every ready row is copied. Your choices are remembered on this device until the stock leaves the list. NSE's own suggestion, when it did not match a name in your list, is shown under the company name. New stocks have a short price history, so RS 1Y appears only after about a year, and a stock must pass the usual price and traded-value filters to be ranked. The list comes from NSE's website, an unofficial route, and updates with the nightly financials run. After you add a stock, its price data starts after the next price update (daily.yml run) and it shows in IPO tracking from then.</div>
+  <div class="note">How to add: press "Add to stock list", then on the GitHub page that opens press the green Submit new issue button (sign in to GitHub first if asked). Within about a minute a reply on that request lists what was added or rejected, and it is closed. Only requests from your own GitHub account are accepted. Up to about 30 rows fit in one request. Manual way: "Copy rows for stocks.csv", open stocks.csv on GitHub, click the pencil icon, press Ctrl+End, paste, then Commit changes twice. A row is "Ready" when all four levels are chosen; only ready rows are copied. If nothing is ticked, every ready row is copied. Your choices are remembered on this device until the stock leaves the list. NSE's own suggestion, when it did not match a name in your list, is shown under the company name. New stocks have a short price history, so RS 1Y appears only after about a year, and a stock must pass the usual price and traded-value filters to be ranked. The list comes from NSE's website, an unofficial route, and updates with the nightly financials run. After you add a stock, its price data starts after the next price update (daily.yml run) and it shows in IPO tracking from then.</div>
 </section>
 
 <!-- ===== IPO TRACKING ===== -->
@@ -499,7 +500,7 @@
     <p>In the Financials tab, choose "Stocks with no results saved" to see which stocks have no quarterly figures and why: not covered by NSE's results feed (often new listings), only half-yearly or annual figures filed, or a results file that could not be read (tried again later). Stocks checked before reasons were recorded show "Not checked yet" until the nightly run reads them again.</p>
 
     <h3>21. New listings</h3>
-    <p>The nightly run compares NSE's official list of listed main-board shares with your stocks.csv and lists symbols listed in the last 400 days that you do not have. NSE's four-level classification is used as a first guess where it matches your names; if it could not be fetched, or does not match, choose the four levels yourself from the drop-downs, which only offer names already in your stocks.csv (choosing a lower level fills the levels above it). Tick the rows, copy them and paste them at the end of stocks.csv. Nothing is changed automatically. Once a stock is in stocks.csv it disappears from this list. Older symbols that are missing from your list are assumed to be left out on purpose.</p>
+    <p>The nightly run compares NSE's official list of listed main-board shares with your stocks.csv and lists symbols listed in the last 400 days that you do not have. NSE's four-level classification is used as a first guess where it matches your names; if it could not be fetched, or does not match, choose the four levels yourself from the drop-downs, which only offer names already in your stocks.csv (choosing a lower level fills the levels above it). Tick the rows and press "Add to stock list": a GitHub page opens with the rows filled in, you press Submit new issue, and within a minute a workflow adds them to stocks.csv (it only accepts requests from your own GitHub account, checks every row and replies on the request with what it added or rejected). "Copy rows for stocks.csv" is the manual alternative. Once a stock is in stocks.csv it disappears from this list. Older symbols that are missing from your list are assumed to be left out on purpose.</p>
 
     <h3>23. IPO tracking</h3>
     <p>Lists the stocks in your stock list that listed on NSE in the last 400 days, newest first, with listing date, days listed, price, 1-day, 1-week and 1-month change, distance from the high and low since listing, RS, setup score and average traded value. Price figures come from the nightly price update, so a stock you added today shows "waiting" until it has run. For a new stock the 52-week high and low are the high and low since listing, RS 1Y appears only after about a year of trading, and a stock must pass the usual price and traded-value filters to be ranked. Listing dates come from NSE's list (an unofficial route) and refresh with the nightly financials run.</p>
@@ -521,7 +522,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 22 Dec 2026, IPO tracking tab, classification drop-downs for new listings.</div>
+  <div>Page version: 23 Dec 2026, one-click add of new listings, IPO tracking tab.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -2539,8 +2540,8 @@ function tickNew(on) {
   if (on) (newRows || []).filter(r => !haveSyms.has(String(r.Symbol).toUpperCase()) && isReady(selFor(r))).forEach(r => newPicked.add(r.Symbol));
   renderNewList();
 }
-function copyNewRows() {
-  const msg = document.getElementById("newMsg");
+// rows to add: the ticked ones (or every ready row when nothing is ticked); only rows with all four levels chosen
+function newRowsToAdd() {
   const csvField = v => (/[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v));
   const open = (newRows || []).filter(r => !haveSyms.has(String(r.Symbol).toUpperCase()));
   let rows = open.filter(r => newPicked.has(r.Symbol));
@@ -2551,11 +2552,47 @@ function copyNewRows() {
   }
   const skipped = rows.filter(r => !isReady(selFor(r))).length;
   rows = rows.filter(r => isReady(selFor(r)));
-  if (!rows.length) { msg.textContent = skipped ? `${skipped} ticked row(s) still need all four levels chosen.` : "No rows to copy."; return; }
   const maxNo = Math.max(0, ...stocksCsv.map(r => num(r["S. No."]) || 0), ...stockRows.map(r => num(r["S. No."]) || 0));
   const start = maxNo + 1;
-  const text = rows.map((r, i) => [start + i, ...selFor(r), r.Symbol, r["Company Name"]].map(csvField).join(",")).join("\n");
-  copyText(text, msg, note + `Copied ${rows.length} rows, numbered from ${start}.` + (skipped ? ` ${skipped} not ready, left out.` : ""), " Paste them at the end of stocks.csv.");
+  const lines = rows.map((r, i) => [start + i, ...selFor(r), r.Symbol, r["Company Name"]].map(csvField).join(","));
+  return { rows, skipped, note, start, lines, text: lines.join("\n") };
+}
+function copyNewRows() {
+  const msg = document.getElementById("newMsg");
+  const x = newRowsToAdd();
+  if (!x.rows.length) { msg.textContent = x.skipped ? `${x.skipped} ticked row(s) still need all four levels chosen.` : "No rows to copy."; return; }
+  copyText(x.text, msg, x.note + `Copied ${x.rows.length} rows, numbered from ${x.start}.` + (x.skipped ? ` ${x.skipped} not ready, left out.` : ""), " Paste them at the end of stocks.csv.");
+}
+// Opens GitHub's "new issue" page with the rows filled in. Submitting it starts a workflow (add_stocks.yml) that
+// adds the rows to stocks.csv, but only for the owner of the repository.
+function repoPath() {
+  const onPages = location.hostname.endsWith(".github.io");
+  const owner = onPages ? location.hostname.split(".")[0] : "vishavmarket";
+  const repo = onPages && location.pathname.split("/")[1] ? location.pathname.split("/")[1] : "Stock-Dashboard";
+  return owner + "/" + repo;
+}
+const ADD_URL_MAX = 7000;
+function addIssueUrl(syms, lines) {
+  const header = "S. No.,Macro-Economic Sector,Sector,Industry,Basic Industry,Symbol,Company Name";
+  const title = ("Add stocks: " + syms.join(", ")).slice(0, 90);
+  const body = "Created by the dashboard. Press Submit new issue; the stocks are added to stocks.csv automatically.\n\n```csv\n" +
+    header + "\n" + lines.join("\n") + "\n```\n";
+  return `https://github.com/${repoPath()}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+function addNewRows() {
+  const msg = document.getElementById("newMsg");
+  const x = newRowsToAdd();
+  if (!x.rows.length) { msg.textContent = x.skipped ? `${x.skipped} ticked row(s) still need all four levels chosen.` : "No rows to add."; return; }
+  let n = x.rows.length;
+  const make = k => addIssueUrl(x.rows.slice(0, k).map(r => r.Symbol), x.lines.slice(0, k));
+  while (n > 1 && make(n).length > ADD_URL_MAX) n -= 1;
+  const url = make(n);
+  const w = window.open(url, "_blank");
+  msg.innerHTML = esc(x.note) + (x.skipped ? `${x.skipped} not ready, left out. ` : "") +
+    (n < x.rows.length ? `Only the first ${n} fit in one request; add the rest after this one is done. ` : "") +
+    `On the GitHub page that opened, press <b>Submit new issue</b>. ` +
+    (w ? "" : `The page was blocked: <a href="${esc(url)}" target="_blank" rel="noopener">open it here</a>. `) +
+    `In about a minute the stocks are added; then reload this page.`;
 }
 
 // ---------- IPO tracking ----------
