@@ -1,42 +1,42 @@
 {
  "records": [
   {
-   "symbol": "JNPR",
-   "count": 2,
+   "symbol": "SWARA",
+   "count": 1,
    "first": {
-    "date": "30-SEP-2026",
-    "pr_and_prgrp": "85.94",
-    "public_val": "14.06",
+    "date": "08-DEC-2026",
+    "pr_and_prgrp": "80.23",
+    "public_val": "19.77",
     "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742132_19102026110508_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "19-OCT-2026"
-   }
-  },
-  {
-   "symbol": "TECHNOCRAF",
-   "count": 2,
-   "first": {
-    "date": "30-SEP-2026",
-    "pr_and_prgrp": "70",
-    "public_val": "30",
-    "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736323_12102026060047_WEB.xml",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1765438_15122026104832_WEB.xml",
     "revisedStatus": "Revised",
-    "submissionDate": "09-OCT-2026"
+    "submissionDate": "09-DEC-2026"
    }
   },
   {
-   "symbol": "MVELECTRO",
-   "count": 2,
+   "symbol": "MONOMARK",
+   "count": 1,
    "first": {
-    "date": "30-SEP-2026",
-    "pr_and_prgrp": "57.68",
-    "public_val": "42.32",
+    "date": "08-DEC-2026",
+    "pr_and_prgrp": "65.69",
+    "public_val": "34.31",
     "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734160_08102026124855_WEB.xml",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1764326_09122026015128_WEB.xml",
     "revisedStatus": "-",
-    "submissionDate": "08-OCT-2026"
+    "submissionDate": "09-DEC-2026"
+   }
+  },
+  {
+   "symbol": "TMCINDIA",
+   "count": 1,
+   "first": {
+    "date": "10-DEC-2026",
+    "pr_and_prgrp": "83.8",
+    "public_val": "16.2",
+    "employeeTrusts": "0",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1765034_11122026070655_WEB.xml",
+    "revisedStatus": "-",
+    "submissionDate": "11-DEC-2026"
    }
   }
  ],
