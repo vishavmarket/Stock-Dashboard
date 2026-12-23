@@ -2,7 +2,7 @@ Week ending,Sector,Stocks,% Within 20% of High,RS 1Y,Rank 1Y,RS 3M,Rank 3M,Media
 2026-11-27,"Media, Entertainment & Publication",9,66.7,97.0,1,100.0,1,81.8,76.9
 2026-11-27,Textiles,23,60.9,94.0,2,95.0,2,78.7,72.0
 2026-11-27,Healthcare,99,65.7,90.0,3,85.0,4,66.2,65.5
-2026-11-27,Automobile and Auto Components,70,62.9,82.0,4,80.0,5,62.5,59.3
+2026-11-27,Automobile and Auto Components,70,62.9,82.0,4,80.0,5,62.5,59.25
 2026-11-27,"Oil, Gas & Consumable Fuels",28,42.9,71.0,5,75.0,6,58.2,57.6
 2026-11-27,Realty,22,54.5,70.0,6,90.0,3,69.95,54.0
 2026-11-27,Services,39,51.3,66.0,7,55.0,10,50.7,54.4
@@ -60,7 +60,7 @@ Week ending,Sector,Stocks,% Within 20% of High,RS 1Y,Rank 1Y,RS 3M,Rank 3M,Media
 2026-12-11,Power,23,21.7,23.0,18,25.0,16,37.7,32.35
 2026-12-11,Utilities,4,0.0,19.0,19,5.0,20,23.4,28.6
 2026-12-11,Construction,30,20.0,7.0,20,10.0,19,27.65,20.85
-2026-12-18,Textiles,24,75.0,100.0,1,100.0,1,86.4,84.5
+2026-12-18,Textiles,24,75.0,100.0,1,100.0,1,86.4,84.45
 2026-12-18,"Media, Entertainment & Publication",8,75.0,93.0,2,95.0,2,70.45,70.7
 2026-12-18,Healthcare,91,73.6,92.0,3,90.0,3,71.1,69.8
 2026-12-18,Automobile and Auto Components,67,68.7,82.0,4,80.0,5,65.0,62.2
