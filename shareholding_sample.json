@@ -1,42 +1,16 @@
 {
  "records": [
   {
-   "symbol": "CORDELIA",
-   "count": 3,
+   "symbol": "VOEPL",
+   "count": 6,
    "first": {
-    "date": "30-SEP-2026",
-    "pr_and_prgrp": "89.35",
-    "public_val": "10.65",
+    "date": "15-OCT-2026",
+    "pr_and_prgrp": "44.05",
+    "public_val": "55.95",
     "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736447_12102026072522_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "12-OCT-2026"
-   }
-  },
-  {
-   "symbol": "VEDPOWER",
-   "count": 3,
-   "first": {
-    "date": "30-SEP-2026",
-    "pr_and_prgrp": "56.38",
-    "public_val": "43.46",
-    "employeeTrusts": "0.16",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742537_21102026121042_WEB.xml",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742775_21102026025516_WEB.xml",
     "revisedStatus": "-",
     "submissionDate": "21-OCT-2026"
-   }
-  },
-  {
-   "symbol": "VOGL",
-   "count": 3,
-   "first": {
-    "date": "30-SEP-2026",
-    "pr_and_prgrp": "56.38",
-    "public_val": "43.46",
-    "employeeTrusts": "0.16",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1741341_19102026021711_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "19-OCT-2026"
    }
   }
  ],
