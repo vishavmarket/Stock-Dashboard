@@ -82,7 +82,7 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-12-18,ANTHEM,Anthem Bioscienc,84.5,1053.9,,,Sector NR,live
 2026-12-21,SANATHAN,Sanathan Textile,94.4,628.55,,,Sector NR,live
 2026-12-21,WHEELS,Wheels India,67.6,2214.5,,,Sector NR,live
-2026-12-22,SANATHAN,Sanathan Textile,92.6,619.25,,,Sector NR,live
+2026-12-22,SANATHAN,Sanathan Textile,92.5,619.25,,,Sector NR,live
 2026-10-09,SBC,SBC Exports,94.1,62.43,9.74,0.54,Setup,backfill
 2026-10-09,FILATEX,Filatex India,93.3,109.06,-8.22,0.54,Setup,backfill
 2026-10-09,SHREEJISPG,Shreeji Ship. Gl,92.5,811.8,8.55,0.54,Setup,backfill
@@ -889,17 +889,17 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-12-22,SYNCOMF,Syncom Formul.,95.3,30.7,,,Setup,live
 2026-12-22,PPLPHARMA,Piramal Pharma,94.8,273.51,,,Setup,live
 2026-12-22,GLENMARK,Glenmark Pharmaceuticals Ltd,94.7,3330.8,,,Setup,live
-2026-12-22,AKUMS,Akums Drugs,94.4,956.35,,,Setup,live
+2026-12-22,AKUMS,Akums Drugs,94.3,956.35,,,Setup,live
 2026-12-22,SAILIFE,Sai Life Sciences Ltd,93.7,2118.1,,,Setup,live
 2026-12-22,APLLTD,Alembic Pharma,93.7,1167.3,,,Setup,live
 2026-12-22,PGIL,Pearl Global Ind,93.3,1683.3,,,Setup,live
-2026-12-22,SANATHAN,Sanathan Textile,92.6,619.25,,,Setup,live
-2026-12-22,COHANCE,Cohance Life,92.5,575.45,,,Setup,live
+2026-12-22,SANATHAN,Sanathan Textile,92.5,619.25,,,Setup,live
 2026-12-22,SETL,Standard Engineering Technology,92.5,564.35,,,Setup,live
+2026-12-22,COHANCE,Cohance Life,92.4,575.45,,,Setup,live
 2026-12-22,AARTIPHARM,Aarti Pharma,92.1,1186.0,,,Setup,live
 2026-12-22,FAZE3Q,Faze Three,91.6,682.0,,,Setup,live
-2026-12-22,ROSSTECH,Rossell Techsys Ltd,91.2,1755.7,,,Setup,live
 2026-12-22,BAJAJHCARE,Bajaj Healthcare,91.1,477.0,,,Setup,live
+2026-12-22,ROSSTECH,Rossell Techsys Ltd,91.1,1755.7,,,Setup,live
 2026-12-22,FORCEMOT,Force Motors Ltd,91.0,26320.0,,,Setup,live
 2026-12-22,ICIL,Indo Count Inds.,90.9,672.45,,,Setup,live
 2026-12-22,CYIENT,Cyient,90.7,1494.8,,,Setup,live
