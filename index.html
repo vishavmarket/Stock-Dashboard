@@ -11,7 +11,14 @@
 <title>NSE Market Strength</title>
 <style>
   body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #fdfcf7; color: #1d2b24; }
-  header { padding: 16px 20px 0; }
+  header { padding: 12px 20px 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+  header .hleft { flex: 0 0 auto; }
+  header nav { padding: 0; flex: 1 1 auto; min-width: 0; }
+  .subnav { display: none; gap: 8px; padding: 6px 20px 0; flex-wrap: wrap; }
+  .subnav.show { display: flex; }
+  .subnav button { padding: 6px 13px; border: 1px solid #cfd3c8; border-radius: 16px; background: #fff; color: #1f6b4f; font-size: 13px; cursor: pointer; }
+  .subnav button.active { background: #e3efe9; border-color: #1f6b4f; font-weight: bold; }
+  .bchart { position: relative; touch-action: pan-y; }
   h1 { font-size: 22px; margin: 0 0 4px; }
   h2 { font-size: 18px; margin: 0 0 6px; }
   h3.sec { font-size: 13px; color: #5a6058; text-transform: uppercase; letter-spacing: .05em; margin: 16px 0 6px; }
@@ -26,10 +33,10 @@
   select, input { padding: 6px 9px; border: 1px solid #cfd3c8; border-radius: 6px; background: #fff; font-size: 13px; max-width: 100%; }
   .btn { padding: 6px 11px; border: 1px solid #1f6b4f; border-radius: 6px; background: #1f6b4f; color: #fff; font-size: 13px; cursor: pointer; }
   .btn.ghost { background: #fff; color: #1f6b4f; }
-  main { padding: 0 20px 20px; }
+  main { padding: 12px 20px 20px; }
   .panel { display: none; }
   .panel.show { display: block; }
-  .regime { background: #fff; border: 1px solid #dfe3d8; border-radius: 10px; padding: 12px 16px; margin: 0 20px 14px; }
+  .regime { background: #fff; border: 1px solid #dfe3d8; border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; }
   .rlabel { font-size: 20px; font-weight: bold; }
   .rtext { font-size: 14px; color: #2b3530; margin: 6px 0; line-height: 1.45; }
   .rstats { font-size: 13px; color: #4a544e; }
@@ -132,41 +139,54 @@
 <body>
 
 <header>
-  <h1>NSE Market Strength</h1>
-  <div class="sub" id="status">Loading data...</div>
+  <div class="hleft">
+    <h1>NSE Market Strength</h1>
+    <div class="sub" id="status">Loading data...</div>
+  </div>
+  <nav>
+    <button id="gBreadth" class="active" onclick="showTab('breadth')">Market Breadth</button>
+    <button id="gStocks" onclick="showGroup('gStocks')">Stocks</button>
+    <button id="gScreen" onclick="showGroup('gScreen')">Stock screener</button>
+    <div class="navright">
+      <button id="tabNew" class="small" onclick="showTab('newlist')">New listings</button>
+      <button id="tabRot" class="small" onclick="showTab('rotation')">Sector rotation</button>
+      <button id="tabHow" class="small" onclick="showTab('how')">How it works</button>
+    </div>
+  </nav>
 </header>
 
 <div id="stale" class="stale"></div>
-<div id="regime"></div>
-
-<nav>
-  <button id="tabFlow" class="active" onclick="showTab('flow')">Money flow</button>
+<div class="subnav" id="sub_gStocks">
+  <button id="tabFlow" onclick="showTab('flow')">Money flow</button>
   <button id="tabRS" onclick="showTab('rs')">Relative strength</button>
-  <button id="tabStocks" onclick="showTab('stocks')">Stocks and screens</button>
-  <button id="tabScore" onclick="showTab('score')">Scorecard</button>
-  <button id="tabFii" onclick="showTab('fii')">FII / DII</button>
   <button id="tabFin" onclick="showTab('fin')">Financials</button>
   <button id="tabIpo" onclick="showTab('ipo')">IPO tracking</button>
-  <div class="navright">
-    <button id="tabNew" class="small" onclick="showTab('newlist')">New listings</button>
-    <button id="tabRot" class="small" onclick="showTab('rotation')">Sector rotation</button>
-    <button id="tabHow" class="small" onclick="showTab('how')">How it works</button>
-  </div>
-</nav>
+</div>
+<div class="subnav" id="sub_gScreen">
+  <button id="tabStocks" onclick="showTab('stocks')">Stocks and screens</button>
+  <button id="tabScore" onclick="showTab('score')">Scorecard</button>
+</div>
 
 <main>
 
-<!-- ===== MONEY FLOW ===== -->
-<section id="flow" class="panel show">
+<section id="mbreadth" class="panel show">
+  <div id="regime"></div>
   <div class="stats" id="breadth"></div>
   <div id="ad"></div>
 
   <div class="box">
     <h3>Stocks above their 50-day and 200-day averages (last 3 months)</h3>
-    <div class="desc">Share of listed stocks closing above each average, day by day. Rising lines mean more stocks are joining the trend. Falling lines mean participation is shrinking.</div>
-    <div id="breadthChart"></div>
+    <div class="desc">Share of listed stocks closing above each average, day by day. Rising lines mean more stocks are joining the trend. Falling lines mean participation is shrinking. Move the mouse over the chart (or touch and slide on a phone) to see the values for a day.</div>
+    <div id="breadthChart" class="bchart"></div>
   </div>
 
+  <h3 class="sec">FII / DII flows</h3>
+  <div class="desc">Net buying and selling by foreign investors (FII/FPI) and domestic institutions (DII) in the cash market, in rupees crore, as published by NSE. Positive = net buying. NSE publishes figures for the latest day only, so this history grows by one day each night.</div>
+  <div id="fiiOut"></div>
+</section>
+
+<!-- ===== MONEY FLOW ===== -->
+<section id="flow" class="panel">
   <div class="box">
     <h3>Find a stock</h3>
     <div class="desc">Type a symbol or part of a company name. Click a match, or type the full symbol, to see its four-tier classification, its figures, and how its sector and industry compare.</div>
@@ -293,12 +313,6 @@
   <div id="scoreOut"></div>
 </section>
 
-<!-- ===== FII / DII ===== -->
-<section id="fii" class="panel">
-  <div class="desc">Net buying and selling by foreign investors (FII/FPI) and domestic institutions (DII) in the cash market, in rupees crore, as published by NSE. Positive = net buying. NSE publishes figures for the latest day only, so this history grows by one day each night.</div>
-  <div id="fiiOut"></div>
-</section>
-
 <!-- ===== FINANCIALS ===== -->
 <section id="fin" class="panel">
   <div class="desc">Latest quarterly results (sales, net profit and EPS, with growth against the same quarter last year and the previous quarter) for the stocks in your list, and the results meetings coming up. Click a company name to open its quarterly and yearly results and its shareholding pattern, laid out like Screener. Source: NSE's website data feeds. This is an unofficial route and can be incomplete or change without notice, so check the company's filing before acting on a number.</div>
@@ -419,6 +433,9 @@
     <h2>How the numbers are calculated</h2>
     <p>Every figure comes from end-of-day prices, highs, lows and volumes of the NSE stocks in your list, taken from freely available public sources (Yahoo Finance). Trading days are the days the market was open.</p>
 
+    <h3>Where things are</h3>
+    <p>The three main tabs sit at the top, next to the title. <b>Market Breadth</b>: market regime, breadth numbers, advance/decline, the breadth chart (move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values) and FII/DII flows. <b>Stocks</b>: Money flow, Relative strength, Financials and IPO tracking. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
+
     <h3>1. Returns</h3>
     <p><code>Return = (close today ÷ close N trading days ago − 1) × 100</code>. N is 1 for 1D, 5 for 1W, 21 for 1M, 63 for 3M, 126 for 6M, 189 for 9M and 252 for 12M.</p>
 
@@ -492,7 +509,7 @@
     <p><b>Scorecard 2 (sector-leader narrow-range picks):</b> each night, up to 20 stocks that pass all of these are recorded, best setup score first: NR4 or NR7 is Yes; stock RS 1Y is 80 or more; within 20% of the 52-week high; industry RS 1Y is 70 or more; sector RS 1Y is 50 or more. The numbers are set at the top of update.py and can be changed.</p>
     <p><b>Replayed days:</b> so that results do not take a month to appear, the first nightly run after this update replays the 20 trading days that already have a 21-day result, using today's stock list and today's price history. They are marked "Replayed". They are useful for a first look, but stocks that were later delisted or renamed are missing and the group rankings are rebuilt from today's classification, so they flatter the results a little. Live nightly picks are the clean test. Picks on neighbouring days overlap heavily, so 20 days of picks are far fewer than 20 independent tests. Samples under 30 picks are too small to draw conclusions.</p>
 
-    <h3>17. FII / DII tab</h3>
+    <h3>17. FII / DII (in the Market Breadth tab)</h3>
     <p>Daily net buying and selling in the cash market by foreign portfolio investors (FII/FPI) and domestic institutions (DII), in rupees crore, from NSE's website data feed. NSE gives only the latest day, so the history starts with the first successful night and grows from there. It is an unofficial route and can fail on some nights; missing days stay missing.</p>
 
     <h3>18. Financials tab</h3>
@@ -527,7 +544,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 23 Dec 2026, one-click add of new listings, IPO tracking tab.</div>
+  <div>Page version: 23 Dec 2026, new tab layout (Market Breadth, Stocks, Stock screener), breadth chart hover line.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -644,14 +661,23 @@ async function loadCSV(file) {
 function showMissing(id, message) {
   document.getElementById(id).innerHTML = `<p class="note">${esc(message)}</p>`;
 }
+const TAB_GROUP = { breadth: "gBreadth", flow: "gStocks", rs: "gStocks", fin: "gStocks", ipo: "gStocks", stocks: "gScreen", score: "gScreen" };
+const TAB_BUTTON = { flow: "tabFlow", rs: "tabRS", stocks: "tabStocks", score: "tabScore", fin: "tabFin", ipo: "tabIpo", newlist: "tabNew", rotation: "tabRot", how: "tabHow" };
+const lastInGroup = { gStocks: "flow", gScreen: "stocks" };
+function showGroup(g) { showTab(lastInGroup[g]); }
 function showTab(name) {
-  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("show", p.id === name));
-  const map = { flow: "tabFlow", rs: "tabRS", stocks: "tabStocks", score: "tabScore", fii: "tabFii", fin: "tabFin", ipo: "tabIpo", newlist: "tabNew", rotation: "tabRot", how: "tabHow" };
-  Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === name));
+  const panelId = name === "breadth" ? "mbreadth" : name;
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("show", p.id === panelId));
+  const grp = TAB_GROUP[name] || "";
+  ["gBreadth", "gStocks", "gScreen"].forEach(id => document.getElementById(id).classList.toggle("active", id === grp));
+  if (lastInGroup[grp]) lastInGroup[grp] = name;
+  document.getElementById("sub_gStocks").classList.toggle("show", grp === "gStocks");
+  document.getElementById("sub_gScreen").classList.toggle("show", grp === "gScreen");
+  Object.entries(TAB_BUTTON).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === name));
   hidePop();
+  if (name === "breadth") renderFii();
   if (name === "rotation") renderRotation();
   if (name === "score") renderScorecard();
-  if (name === "fii") renderFii();
   if (name === "fin") renderFin();
   if (name === "newlist") renderNewList();
   if (name === "ipo") renderIpo();
@@ -1044,6 +1070,8 @@ function showFind(sym) {
           </table></div>
         </div>
       </div>
+      <h3 class="sec">Financials</h3>
+      <div style="max-width:420px">${finPopBlock(r.Symbol)}</div>
       <div style="margin-top:10px">
         <a class="btn" style="text-decoration:none;display:inline-block" href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">Open TradingView chart</a>
         <button class="btn ghost" id="findGoSec">Open sector in table</button>
@@ -1096,6 +1124,10 @@ function renderBreadthChart() {
       s += `<text x="${x(i).toFixed(1)}" y="${H - 12}" font-size="10" text-anchor="${i === n - 1 ? "end" : "middle"}" fill="#666">${fmtDay(r.Date)}</text>`;
     }
   });
+  s += `<g id="bcHover" style="display:none;pointer-events:none"><line id="bcLine" y1="${T}" y2="${H - B}" stroke="#444" stroke-width="1" stroke-dasharray="4 3"/>` +
+    `<circle id="bcD50" r="4" fill="#1f7a4f" stroke="#fff" stroke-width="1.5"/><circle id="bcD200" r="4" fill="#c98a1b" stroke="#fff" stroke-width="1.5"/>` +
+    `<g id="bcTip"><rect id="bcBox" rx="5" width="138" height="52" fill="#fff" stroke="#bbb"/>` +
+    `<text id="bcT0" font-size="11" font-weight="bold" fill="#1d2b24"/><text id="bcT1" font-size="11" fill="#1f7a4f"/><text id="bcT2" font-size="11" fill="#8a5a0b"/></g></g>`;
   s += "</svg>";
 
   const last = rows[n - 1];
@@ -1105,6 +1137,39 @@ function renderBreadthChart() {
       <span class="pill" style="background:#c98a1b22;color:#8a5a0b">Above 200-day: ${pctPlain(last["% Above 200 DMA"])}</span>
       <span class="sub">as of ${fmtDay(last.Date)} · ${esc(last["Stocks counted"] || "")} stocks counted</span>
     </div>${s}`;
+
+  // vertical line with values: follows the mouse (or a finger) across the chart
+  const svg = el.querySelector("svg"), g = svg.querySelector("#bcHover");
+  const at = id => svg.querySelector("#" + id);
+  const show = ev => {
+    const box = svg.getBoundingClientRect();
+    if (!box.width) return;
+    const sx = (ev.clientX - box.left) / box.width * W;
+    const i = Math.max(0, Math.min(n - 1, Math.round((sx - L) / (W - L - R) * (n - 1))));
+    const r = rows[i], px = x(i);
+    const v50 = num(r["% Above 50 DMA"]), v200 = num(r["% Above 200 DMA"]);
+    g.style.display = "";
+    at("bcLine").setAttribute("x1", px); at("bcLine").setAttribute("x2", px);
+    [["bcD50", v50], ["bcD200", v200]].forEach(([id, v]) => {
+      const c = at(id);
+      c.style.display = v === null ? "none" : "";
+      if (v !== null) { c.setAttribute("cx", px); c.setAttribute("cy", y(v)); }
+    });
+    // keep the label about 12 screen pixels tall whatever the chart's on-screen size
+    const k = (12 * W / box.width) / 11;
+    const bw = 138 * k, bh = 52 * k;
+    const bx = px > W / 2 ? px - bw - 8 : px + 8;
+    at("bcBox").setAttribute("x", bx); at("bcBox").setAttribute("y", T + 2);
+    at("bcBox").setAttribute("width", bw); at("bcBox").setAttribute("height", bh);
+    [["bcT0", fmtDay(r.Date), 15], ["bcT1", "Above 50-day: " + (v50 === null ? "–" : v50.toFixed(1) + "%"), 30], ["bcT2", "Above 200-day: " + (v200 === null ? "–" : v200.toFixed(1) + "%"), 45]].forEach(([id, t, dy]) => {
+      const e = at(id); e.textContent = t; e.setAttribute("font-size", 11 * k); e.setAttribute("x", bx + 7 * k); e.setAttribute("y", T + 2 + dy * k);
+    });
+  };
+  svg.addEventListener("pointermove", show);
+  svg.addEventListener("pointerdown", show);
+  // mouse: hide when it leaves. Touch: the line stays after the finger lifts, and goes when you tap elsewhere.
+  svg.addEventListener("pointerleave", ev => { if (ev.pointerType !== "touch") g.style.display = "none"; });
+  document.addEventListener("pointerdown", ev => { if (!svg.contains(ev.target)) g.style.display = "none"; });
 }
 
 // ---------- Market regime banner ----------
@@ -1241,6 +1306,11 @@ const SC = [
       return `<span class="scorebar"><i style="width:${Math.max(0, Math.min(100, n))}%"></i></span>${n.toFixed(0)}`;
     } },
   numCol("fins", "Fin score", "Fin Score", 0, "Financial score from 0 to 100: where the latest quarter's profit growth YoY (40%), sales growth YoY (30%), EPS growth YoY (20%) and profit growth QoQ (10%) rank among eligible stocks. Blank when the stock has no recent results."),
+  { k: "fq", h: "Results", n: false, help: "Quarter of the latest results saved for this stock (Financials tab).", v: r => r["F Quarter"] || "",
+    c: r => (r["F Quarter"] ? esc(qLabel(r["F Quarter"])) : "–") },
+  numCol("fsl", "Sales (₹ cr)", "F Sales (Cr)", 0, "Sales (revenue from operations) of the latest quarter, in ₹ crore."),
+  numCol("fnp", "Net profit (₹ cr)", "F Net Profit (Cr)", 0, "Net profit to owners of the latest quarter, in ₹ crore."),
+  numCol("feps", "EPS (₹)", "F EPS", 2, "Basic earnings per share of the latest quarter."),
   retCol("fsy", "Sales YoY", "F Sales YoY %", "Latest quarter's sales growth against the same quarter a year earlier (see the Financials tab)."),
   { k: "fpy", h: "Profit YoY", n: true, d: -1,
     help: "Latest quarter's net profit growth against the same quarter a year earlier. Blank growth is shown as Turnaround, Fell to loss or Loss.",
@@ -1301,6 +1371,13 @@ const SC = [
 ];
 const SC_BY_KEY = Object.fromEntries(SC.map(c => [c.k, c]));
 const stockCols = view => SC.filter(c => view === "all" || c.core);
+// tables of a group's stocks (Money flow, Relative strength): the usual core columns plus the latest financial figures
+const DRILL_FIN_KEYS = ["fq", "fsl", "fsy", "fnp", "fpy", "feps", "fey", "fopm", "fpro"];
+const drillCols = () => {
+  const core = stockCols("core"), fin = DRILL_FIN_KEYS.map(k => SC_BY_KEY[k]);
+  const at = core.findIndex(c => c.k === "rs1");     // financial columns right after the RS columns, before the price returns
+  return at < 0 ? [...core, ...fin] : [...core.slice(0, at + 1), ...fin, ...core.slice(at + 1)];
+};
 
 function flagList(r) {
   const f = [];
@@ -1411,7 +1488,7 @@ function renderFlowDrill() {
     <div class="wrap" id="dflowBox"></div>
     ${copyBar("dflow")}
     <div class="note"><a href="#" onclick="flowSel=null;renderFlow();return false;">Close this panel</a></div>`;
-  drawTable("dflow", stockCols("core"), members, { key: "score", dir: -1 });
+  drawTable("dflow", drillCols(), members, { key: "score", dir: -1 });
 }
 
 // ---------- Relative strength ----------
@@ -1673,7 +1750,7 @@ function renderRsDrill() {
     <div class="wrap" id="drsBox"></div>
     ${copyBar("drs")}
     <div class="note"><a href="#" onclick="rsSel=null;renderRS();return false;">Close this panel</a></div>`;
-  drawTable("drs", stockCols("core"), members, { key: "score", dir: -1 });
+  drawTable("drs", drillCols(), members, { key: "score", dir: -1 });
 }
 
 // ---------- Best setups ----------
@@ -2712,6 +2789,7 @@ async function init() {
     if (f) {
       r["F Sales YoY %"] = f["Income YoY %"]; r["F Profit YoY %"] = f["Profit YoY %"]; r["F Profit Note"] = f["Profit Note"];
       r["F EPS YoY %"] = f["EPS YoY %"]; r["F OPM %"] = f["OPM %"];
+      r["F Quarter"] = f["Quarter End"]; r["F Sales (Cr)"] = f["Income (Cr)"]; r["F Net Profit (Cr)"] = f["Net Profit (Cr)"]; r["F EPS"] = f.EPS;
     }
     if (h) { r["SH Promoters %"] = h["SH Promoters %"]; r["SH Promoters Chg (pp)"] = h["SH Promoters Chg (pp)"]; }
   });
@@ -2744,6 +2822,7 @@ async function init() {
   renderBest();
   renderCards();
   renderStocks();
+  showTab("breadth");
 }
 
 if ("serviceWorker" in navigator) {
