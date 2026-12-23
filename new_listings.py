@@ -40,15 +40,52 @@ TIME_LIMIT_SEC = 10 * 60
 PAUSE_SEC = 0.5
 
 COLS = ["Symbol", "Company Name", "Series", "Listing Date", "Days Since Listing", "Macro-Economic Sector", "Sector",
-        "Industry", "Basic Industry", "Class Check", "ISIN"]
+        "Industry", "Basic Industry", "Class Check", "ISIN", "Listing Type"]
 STATUS_COLS = ["Run finished (IST)", "Symbols in NSE list", "Main board", "Missing from stocks.csv", "Listed recently",
-               "Classified", "Spelling to check", "Note", "Tracked IPOs"]
+               "Classified", "Spelling to check", "Note", "Tracked IPOs", "Moved from SME list"]
 TIERS = ["Macro-Economic Sector", "Sector", "Industry", "Basic Industry"]
-IPO_COLS = ["Symbol", "Company Name", "Series", "Listing Date", "Days Since Listing", "ISIN"]
+IPO_COLS = ["Symbol", "Company Name", "Series", "Listing Date", "Days Since Listing", "ISIN", "Listing Type"]
+MIGRATION_PATH = "/static/companies-listing/raising-capital-public-issues-emerge-selecting-a-migration-to-main-board"
+DATE_RE = r"\d{1,2}-[A-Za-z]{3}-\d{4}"
+SYM_RE = r"[A-Z0-9&\-]{2,20}"
 
 
 def norm(text):
     return re.sub(r"[^a-z0-9]+", " ", str(text or "").lower()).strip()
+
+
+def parse_migrated(html):
+    """Symbols NSE says moved from its SME platform (Emerge) to the main board, from the HTML of NSE's migration page.
+    Reads table rows (a symbol cell and a dd-Mon-yyyy date cell) and, as a fallback, '| name | SYMBOL | date |' text rows.
+    Returns {SYMBOL: date}."""
+    out = {}
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S | re.I):
+        cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S | re.I)]
+        dates = [c for c in cells if re.fullmatch(DATE_RE, c)]
+        syms = [c for c in cells if re.fullmatch(SYM_RE, c) and not re.fullmatch(DATE_RE, c)]
+        if dates and syms:
+            out[syms[0]] = dates[0]
+    for sym, date in re.findall(r"\|\s*(" + SYM_RE + r")\s*\|\s*(" + DATE_RE + r")\s*\|", html):
+        out.setdefault(sym, date)
+    return out
+
+
+def read_migrated(nse):
+    """NSE's list of companies that moved from SME to the main board. Empty dict if the page cannot be read."""
+    for host in ("https://www.nseindia.com", "https://www.nseindia.in"):
+        try:
+            try:
+                nse.warm(host)
+            except Exception:
+                pass
+            content = nse.get_bytes(host + MIGRATION_PATH)
+            if content:
+                found = parse_migrated(content.decode("utf-8", errors="ignore"))
+                if found:
+                    return found
+        except Exception:
+            continue
+    return {}
 
 
 def read_list(nse):
@@ -112,12 +149,18 @@ def main():
     recent = missing[missing["_date"] >= pd.Timestamp(today) - pd.Timedelta(days=NEW_DAYS)].sort_values("_date", ascending=False)
     status["Listed recently"] = len(recent)
 
+    migrated = read_migrated(nse)
+    status["Moved from SME list"] = len(migrated)
+    if not migrated:
+        status["Note"] += "NSE's SME-to-main-board list could not be read, so moved stocks are not labelled. "
+    kind = lambda sym: ("Moved from SME" if sym in migrated else "New listing") if migrated else ""
+
     # recent listings already in stocks.csv: these are the ones to follow in the IPO tracking tab
     tracked = main_board[main_board["_sym"].isin(have) &
                          (main_board["_date"] >= pd.Timestamp(today) - pd.Timedelta(days=NEW_DAYS))].sort_values("_date", ascending=False)
     ipo_rows = [{"Symbol": r["_sym"], "Company Name": str(r[name_col]).strip(), "Series": str(r[series_col]).strip(),
                  "Listing Date": r["_date"].date().isoformat(), "Days Since Listing": (pd.Timestamp(today) - r["_date"]).days,
-                 "ISIN": str(r[isin_col]).strip() if isin_col else ""} for _, r in tracked.iterrows()]
+                 "ISIN": str(r[isin_col]).strip() if isin_col else "", "Listing Type": kind(r["_sym"])} for _, r in tracked.iterrows()]
     pd.DataFrame(ipo_rows, columns=IPO_COLS).to_csv("ipo_tracking.csv", index=False)
     status["Tracked IPOs"] = len(ipo_rows)
 
@@ -137,7 +180,7 @@ def main():
         to_check += 1 if check == "Check spelling" else 0
         rows.append({"Symbol": sym, "Company Name": str(r[name_col]).strip(), "Series": str(r[series_col]).strip(),
                      "Listing Date": r["_date"].date().isoformat(), "Days Since Listing": (pd.Timestamp(today) - r["_date"]).days,
-                     **tiers, "Class Check": check, "ISIN": str(r[isin_col]).strip() if isin_col else ""})
+                     **tiers, "Class Check": check, "ISIN": str(r[isin_col]).strip() if isin_col else "", "Listing Type": kind(sym)})
     pd.DataFrame(rows, columns=COLS).to_csv("new_listings.csv", index=False)
     if sample:
         open("new_listings_sample.json", "w", encoding="utf-8").write(json.dumps(sample, indent=1, default=str)[:8000])

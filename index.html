@@ -359,8 +359,13 @@
 
 <!-- ===== IPO TRACKING ===== -->
 <section id="ipo" class="panel">
-  <div class="desc">Stocks from your stock list that listed on NSE in the last 400 days, newest first. Price, strength and score columns come from the nightly price update, so a stock you added today shows "waiting" until that update has run. For a new stock the 52-week high and low are measured since listing, and RS 1Y appears only after about a year of trading.</div>
+  <div class="desc">Stocks from your stock list that listed on NSE in the last 400 days, newest first. NSE's list gives the date a company moved from its SME platform to the main board as its listing date, so those are kept apart (choose "Moved from SME or relisted" to see them). Price, strength and score columns come from the nightly price update, so a stock you added today shows "waiting" until that update has run. For a new stock the 52-week high and low are measured since listing, and RS 1Y appears only after about a year of trading.</div>
   <div class="controls">
+    <select id="ipoType" onchange="renderIpo()">
+      <option value="ipo">New IPOs only</option>
+      <option value="moved">Moved from SME or relisted</option>
+      <option value="all">All listings</option>
+    </select>
     <select id="ipoAge" onchange="renderIpo()">
       <option value="400">Listed in the last 400 days</option>
       <option value="180">Last 180 days</option>
@@ -503,7 +508,7 @@
     <p>The nightly run compares NSE's official list of listed main-board shares with your stocks.csv and lists symbols listed in the last 400 days that you do not have. NSE's four-level classification is used as a first guess where it matches your names; if it could not be fetched, or does not match, choose the four levels yourself from the drop-downs, which only offer names already in your stocks.csv (choosing a lower level fills the levels above it). Tick the rows and press "Add to stock list": a GitHub page opens with the rows filled in, you press Submit new issue, and within a minute a workflow adds them to stocks.csv (it only accepts requests from your own GitHub account, checks every row and replies on the request with what it added or rejected). "Copy rows for stocks.csv" is the manual alternative. Once a stock is in stocks.csv it disappears from this list. Older symbols that are missing from your list are assumed to be left out on purpose.</p>
 
     <h3>23. IPO tracking</h3>
-    <p>Lists the stocks in your stock list that listed on NSE in the last 400 days, newest first, with listing date, days listed, price, 1-day, 1-week and 1-month change, distance from the high and low since listing, RS, setup score and average traded value. Price figures come from the nightly price update, so a stock you added today shows "waiting" until it has run. For a new stock the 52-week high and low are the high and low since listing, RS 1Y appears only after about a year of trading, and a stock must pass the usual price and traded-value filters to be ranked. Listing dates come from NSE's list (an unofficial route) and refresh with the nightly financials run.</p>
+    <p>NSE's list shows the date a company moved from its SME platform to the main board as its listing date, so those stocks are labelled "Moved / relisted" and hidden by default; pick "Moved from SME or relisted" or "All listings" to see them. A stock is labelled this way when NSE's own migration list names it, or when it was listed less than a year ago yet already has a 12-month return. Lists the stocks in your stock list that listed on NSE in the last 400 days, newest first, with listing date, days listed, price, 1-day, 1-week and 1-month change, distance from the high and low since listing, RS, setup score and average traded value. Price figures come from the nightly price update, so a stock you added today shows "waiting" until it has run. For a new stock the 52-week high and low are the high and low since listing, RS 1Y appears only after about a year of trading, and a stock must pass the usual price and traded-value filters to be ranked. Listing dates come from NSE's list (an unofficial route) and refresh with the nightly financials run.</p>
 
     <h3>22. Financial filters</h3>
     <p>In Stocks and screens, the financial filters (profit, sales and EPS growth YoY, operating margin, promoter holding and its change) use the latest quarter saved in the Financials tab and the latest shareholding pattern. They combine with the screens: a stock must pass every screen and every filter. A stock with no figure saved fails a filter that needs it; "Profit up" also accepts a loss turning to profit.</p>
@@ -2527,7 +2532,7 @@ async function renderNewList() {
       return `<tr>
       <td><input type="checkbox" ${newPicked.has(r.Symbol) ? "checked" : ""} onchange="toggleNew('${esc(r.Symbol)}', this.checked)"></td>
       <td class="l"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></td>
-      <td class="l">${esc(r["Company Name"])}${nse}</td><td>${fmtDay(r["Listing Date"])}</td><td>${esc(r["Days Since Listing"])}</td>
+      <td class="l">${esc(r["Company Name"])}${r["Listing Type"] === "Moved from SME" ? ' <span class="pill warn" title="Already traded on NSE\'s SME platform; the date shown is when it moved to the main board">Moved from SME</span>' : ""}${nse}</td><td>${fmtDay(r["Listing Date"])}</td><td>${esc(r["Days Since Listing"])}</td>
       ${[0, 1, 2, 3].map(t => `<td class="l">${dd(r, t)}</td>`).join("")}
       <td>${ready ? '<span class="pill good">Ready</span>' : '<span class="pill warn">Choose all 4</span>'}</td></tr>`;
     }).join("") + `</tbody></table></div>`;
@@ -2596,10 +2601,21 @@ function addNewRows() {
 }
 
 // ---------- IPO tracking ----------
+// New IPO or a stock that already traded before its listing date?
+//  1. NSE's own SME-to-main-board list (column "Listing Type" written by the nightly run), or
+//  2. a stock listed less than a year ago that already has a 12-month price return, so it traded for more than a year.
+function ipoKind(r) {
+  if (r["Listing Type"] === "Moved from SME") return "moved";
+  const d = num(r["_days"]);
+  if (d !== null && d < 366 && num(r["12M %"]) !== null) return "moved";
+  return "ipo";
+}
 const IPO_COLS = [
   SC_BY_KEY.sno, SC_BY_KEY.sym,
   { k: "co", h: "Company", n: false, help: "Company name from your stock list.", v: r => r["Company Name"] || "", c: r => esc(r["Company Name"] || "") },
-  { k: "ld", h: "Listed", n: true, d: -1, help: "Listing date on NSE.", v: r => dayNum(r["Listing Date"]),
+  { k: "ty", h: "Type", n: false, help: "New listing = first listed on NSE on the date shown. Moved or relisted = already traded earlier (usually on NSE's SME platform), and the date shown is when it moved to the main board.",
+    v: r => ipoKind(r), c: r => (ipoKind(r) === "moved" ? '<span class="pill warn">Moved / relisted</span>' : '<span class="pill good">New</span>') },
+  { k: "ld", h: "Listed", n: true, d: -1, help: "Listing date on NSE. For a stock that moved from the SME platform this is the date it moved to the main board.", v: r => dayNum(r["Listing Date"]),
     c: r => (r["Listing Date"] ? new Date(r["Listing Date"] + "T00:00:00").toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "2-digit" }) : "–") },
   { k: "dl", h: "Days listed", n: true, d: 1, help: "Calendar days since listing.", v: r => num(r["_days"]), c: r => (num(r["_days"]) === null ? "–" : r["_days"]) },
   { k: "px", h: "Price (₹)", n: true, d: -1, help: "Latest end-of-day price from the nightly price update.",
@@ -2641,10 +2657,16 @@ async function renderIpo() {
       "Listing Date": r["Listing Date"], _days: days === null ? "" : String(days) });
     if (!tokens.length || matchCount(row, tokens, (row.Sector || "") + " " + (row.Industry || "") + " " + (row["Basic Industry"] || "")) === tokens.length) rows.push(row);
   });
+  const kindSel = document.getElementById("ipoType").value;
+  const movedCount = rows.filter(r => ipoKind(r) === "moved").length;
+  if (kindSel !== "all") {
+    for (let i = rows.length - 1; i >= 0; i--) if ((ipoKind(rows[i]) === "moved") !== (kindSel === "moved")) rows.splice(i, 1);
+  }
   const waiting = rows.filter(r => num(r.Price) === null).length;
   const st = newStatus[0];
   document.getElementById("ipoInfo").textContent = rows.length
-    ? `${rows.length} IPO${rows.length > 1 ? "s" : ""} in your list` + (waiting ? `, ${waiting} waiting for their first price update` : "") +
+    ? `${rows.length} ${kindSel === "moved" ? "moved or relisted stock" : kindSel === "all" ? "listing" : "IPO"}${rows.length > 1 ? "s" : ""} in your list` +
+      (kindSel === "ipo" && movedCount ? ` (${movedCount} moved from SME or relisted, hidden)` : "") + (waiting ? `, ${waiting} waiting for their first price update` : "") +
       (st ? ` · listing dates checked ${st["Run finished (IST)"]} IST` : "")
     : "No recent listings from your stock list to show yet. Add stocks from the New listings tab; they appear here after the next nightly check.";
   if (!rows.length) { document.getElementById("ipoBox").innerHTML = ""; return; }
