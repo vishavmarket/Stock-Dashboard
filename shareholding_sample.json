@@ -1,45 +1,5 @@
 {
- "records": [
-  {
-   "symbol": "INCRDFIN",
-   "count": 1,
-   "first": {
-    "date": "15-DEC-2026",
-    "pr_and_prgrp": "19.38",
-    "public_val": "80.62",
-    "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1767297_22122026035642_WEB.xml",
-    "revisedStatus": "Revised",
-    "submissionDate": "16-DEC-2026"
-   }
-  },
-  {
-   "symbol": "FIBE",
-   "count": 1,
-   "first": {
-    "date": "16-DEC-2026",
-    "pr_and_prgrp": "0",
-    "public_val": "95.76",
-    "employeeTrusts": "4.24",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1766116_17122026040552_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "17-DEC-2026"
-   }
-  },
-  {
-   "symbol": "VERITASFIN",
-   "count": 1,
-   "first": {
-    "date": "15-DEC-2026",
-    "pr_and_prgrp": "0",
-    "public_val": "100",
-    "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1765895_16122026051109_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "16-DEC-2026"
-   }
-  }
- ],
+ "records": [],
  "xbrl": [
   {
    "symbol": "DDEVPLSTIK",
