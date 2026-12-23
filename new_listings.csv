@@ -1,24 +1,24 @@
 Symbol,Company Name,Series,Listing Date,Days Since Listing,Macro-Economic Sector,Sector,Industry,Basic Industry,Class Check,ISIN,Listing Type
-SILLVERTON,Sillverton Industries Limited,EQ,2026-12-23,0,,,,,No suggestion,INE1C2101020,New listing
 SVATANTRA,Svatantra Microfin Limited,EQ,2026-12-23,0,,,,,No suggestion,INE00MX01016,New listing
-MILEGEARS,Milestone Gears Limited,EQ,2026-12-15,8,,,,,No suggestion,INE1V5E01021,New listing
-TANFACIND,Tanfac Industries Limited,EQ,2026-12-15,8,,,,,No suggestion,INE639B01023,New listing
+SILLVERTON,Sillverton Industries Limited,EQ,2026-12-23,0,,,,,No suggestion,INE1C2101020,New listing
 MEHTAHITEC,Mehta Hitech Industries Limited,BE,2026-12-15,8,,,,,No suggestion,INE1FZX01016,New listing
+TANFACIND,Tanfac Industries Limited,EQ,2026-12-15,8,,,,,No suggestion,INE639B01023,New listing
+MILEGEARS,Milestone Gears Limited,EQ,2026-12-15,8,,,,,No suggestion,INE1V5E01021,New listing
 GUJVICTORY,Gujarat Victory Forgings Limited,EQ,2026-12-14,9,,,,,No suggestion,INE2CH301028,New listing
-TMCINDIA,TMC Transformers (India) Limited,EQ,2026-12-11,12,,,,,No suggestion,INE1EKW01013,New listing
-INTEGRIS,Integris Medtech Limited,EQ,2026-12-11,12,,,,,No suggestion,INE05GT01023,New listing
-TIERAMET,Tieramet Limited,BE,2026-12-11,12,,,,,No suggestion,INE2S5801018,New listing
 SKCIL,Shri Keshav Cements and Infra Limited,EQ,2026-12-11,12,,,,,No suggestion,INE260E01014,New listing
 TRAVELPLUS,Travelstack Tech Limited,EQ,2026-12-11,12,,,,,No suggestion,INE077301021,New listing
+INTEGRIS,Integris Medtech Limited,EQ,2026-12-11,12,,,,,No suggestion,INE05GT01023,New listing
+TMCINDIA,TMC Transformers (India) Limited,EQ,2026-12-11,12,,,,,No suggestion,INE1EKW01013,New listing
+TIERAMET,Tieramet Limited,BE,2026-12-11,12,,,,,No suggestion,INE2S5801018,New listing
 ENCUBE,Encube Ethicals Limited,EQ,2026-12-10,13,,,,,No suggestion,INE302V01026,New listing
-SWARA,Swara Baby Products Limited,EQ,2026-12-09,14,,,,,No suggestion,INE1CDT01026,New listing
 MONOMARK,Monomark Engineering (India) Limited,EQ,2026-12-09,14,,,,,No suggestion,INE1WHW01011,New listing
+SWARA,Swara Baby Products Limited,EQ,2026-12-09,14,,,,,No suggestion,INE1CDT01026,New listing
 MATANGI,Matangi Rubber Limited,EQ,2026-12-08,15,,,,,No suggestion,INE1DHT01017,New listing
 FOODLINK,Foodlink F&B Holdings (India) Limited,EQ,2026-12-03,20,,,,,No suggestion,INE0PJD01021,New listing
 INFINIUM,Infinium Pharmachem Limited,BE,2026-12-02,21,,,,,No suggestion,INE0MRE01011,Moved from SME
 SPECTSTM,Spectrum Talent Management Limited,EQ,2026-12-01,22,,,,,Not looked up,INE0OL001018,Moved from SME
-HEGRAPHITE,HEG Limited,EQ,2026-11-27,26,,,,,Not looked up,INE0Y9J01020,New listing
 MAHACOAL,Mahanadi Coalfields Limited,EQ,2026-11-27,26,,,,,Not looked up,INE03K401026,New listing
+HEGRAPHITE,HEG Limited,EQ,2026-11-27,26,,,,,Not looked up,INE0Y9J01020,New listing
 CRYSTALCP,Crystal Crop Protection Limited,EQ,2026-11-26,27,,,,,Not looked up,INE101P01016,New listing
 OLIL,Oneclick Logistics India Limited,BE,2026-11-26,27,,,,,Not looked up,INE0OPS01011,Moved from SME
 BLUECLOUDS,Blue Cloud Softech Solutions Limited,EQ,2026-11-25,28,,,,,Not looked up,INE373T01047,New listing
@@ -29,77 +29,77 @@ VEEFIN,Veefin Solutions Limited,EQ,2026-11-11,42,,,,,Not looked up,INE0Q0M01015,
 BAHETI,Baheti Recycling Industries Limited,EQ,2026-11-06,47,,,,,Not looked up,INE029Q01017,Moved from SME
 BRIGHTOUTD,Bright Outdoor Media Limited,EQ,2026-11-06,47,,,,,Not looked up,INE0OMI01019,New listing
 BCSSL,Bombay Coated and Special Steels Limited,EQ,2026-11-05,48,,,,,Not looked up,INE0XFY01011,New listing
-IGLSPIRITS,IGL Spirits Limited,EQ,2026-11-04,49,,,,,Not looked up,INE2W6901017,New listing
 ENNATURE,Ennature Bio Pharma Limited,BE,2026-11-04,49,,,,,Not looked up,INE2WCT01016,New listing
+IGLSPIRITS,IGL Spirits Limited,EQ,2026-11-04,49,,,,,Not looked up,INE2W6901017,New listing
 MKJEWELS,M. K. Sons Fine Jewels Limited,EQ,2026-11-04,49,,,,,Not looked up,INE2IXO01012,New listing
-SFCTECH,SFC Environmental Technologies Limited,EQ,2026-11-03,50,,,,,Not looked up,INE0PKN01028,New listing
 BLSPOLY,BLS Polymers Limited,EQ,2026-11-03,50,,,,,Not looked up,INE0ZCQ01019,New listing
+SFCTECH,SFC Environmental Technologies Limited,EQ,2026-11-03,50,,,,,Not looked up,INE0PKN01028,New listing
 EDELALTS,EAAA India Alternatives Limited,EQ,2026-11-02,51,,,,,Not looked up,INE528L01027,New listing
 INDTONER,Indian Toners & Developers Limited,EQ,2026-10-30,54,,,,,Not looked up,INE826B01026,New listing
 ARHAM,Arham Technologies Limited,EQ,2026-10-30,54,,,,,Not looked up,INE0L2Y01011,Moved from SME
 BONDADA,Bondada Engineering Limited,EQ,2026-10-29,55,,,,,Not looked up,INE0Q8P01029,New listing
 JPL,Jio Platforms Limited,EQ,2026-10-28,56,,,,,Not looked up,INE0BJO01010,New listing
 PARASHLTH,Paras Healthcare Limited,EQ,2026-10-28,56,,,,,Not looked up,INE661T01029,New listing
-SUDARSHAN,Sudarshan Pharma Industries Limited,EQ,2026-10-27,57,,,,,Not looked up,INE00TV01023,New listing
 KHAZANCHI,Khazanchi Jewellers Limited,EQ,2026-10-27,57,,,,,Not looked up,INE0OWC01011,New listing
-SMT,Sahajanand Medical Technologies Limited,EQ,2026-10-23,61,,,,,Not looked up,INE356Y01018,New listing
+SUDARSHAN,Sudarshan Pharma Industries Limited,EQ,2026-10-27,57,,,,,Not looked up,INE00TV01023,New listing
 TONBO,Tonbo Imaging India Limited,EQ,2026-10-23,61,,,,,Not looked up,INE0LDG01026,New listing
+SMT,Sahajanand Medical Technologies Limited,EQ,2026-10-23,61,,,,,Not looked up,INE356Y01018,New listing
 ZETWERK,Zetwerk Manufacturing Businesses Limited,EQ,2026-10-23,61,,,,,Not looked up,INE09PO01019,New listing
 BONFIG,Bonfiglioli Transmissions Limited,EQ,2026-10-23,61,,,,,Not looked up,INE28SO01013,New listing
 IIRM,IIRM Holdings India Limited,EQ,2026-10-22,62,,,,,Not looked up,INE670C01026,New listing
 FUSIONCX,Fusion CX Limited,EQ,2026-10-22,62,,,,,Not looked up,INE0N2201019,New listing
 HDFIRE,HD Fire Protect Limited,EQ,2026-10-21,63,,,,,Not looked up,INE18AK01028,New listing
 LANCER,Lancer Container Lines Limited,EQ,2026-10-14,70,,,,,Not looked up,INE359U01028,New listing
-AGOL,Ashapuri Gold Ornament Limited,BE,2026-10-12,72,,,,,Not looked up,INE05FR01029,New listing
 BELDING,Belding India Limited,EQ,2026-10-12,72,,,,,Not looked up,INE363L01045,New listing
 TRIVENIPT,Triveni Power Transmission Limited,EQ,2026-10-12,72,,,,,Not looked up,INE2WKE01011,New listing
+AGOL,Ashapuri Gold Ornament Limited,BE,2026-10-12,72,,,,,Not looked up,INE05FR01029,New listing
+NITYAS,Nityas Gems and Jewellery Limited,EQ,2026-10-08,76,,,,,Not looked up,INE211501023,New listing
 JYOTIRES,Jyoti Resins & Adhesives Limited,EQ,2026-10-08,76,,,,,Not looked up,INE577D01013,New listing
 VNL,Vishal Nirmiti Limited,EQ,2026-10-08,76,,,,,Not looked up,INE1O5L01025,New listing
-NITYAS,Nityas Gems and Jewellery Limited,EQ,2026-10-08,76,,,,,Not looked up,INE211501023,New listing
-SRIT,SRIT India Limited,EQ,2026-10-06,78,,,,,Not looked up,INE307K01028,New listing
 SHAHINVEST,Shah Investor's Home Limited,EQ,2026-10-06,78,,,,,Not looked up,INE029N01014,New listing
-GERMAN,German Green Steel and Power Limited,EQ,2026-10-05,79,,,,,Not looked up,INE0D4501011,New listing
+SRIT,SRIT India Limited,EQ,2026-10-06,78,,,,,Not looked up,INE307K01028,New listing
 ACEVECTOR,AceVector Limited,EQ,2026-10-05,79,,,,,Not looked up,INE580P01029,New listing
-RUNWALENTR,Runwal Enterprises Limited,EQ,2026-10-05,79,,,,,Not looked up,INE804W01029,New listing
 ORIENTCABL,Orient Cables (India) Limited,EQ,2026-10-05,79,,,,,Not looked up,INE0J1N01028,New listing
+RUNWALENTR,Runwal Enterprises Limited,EQ,2026-10-05,79,,,,,Not looked up,INE804W01029,New listing
+GERMAN,German Green Steel and Power Limited,EQ,2026-10-05,79,,,,,Not looked up,INE0D4501011,New listing
 AONESTEELS,A-One Steels India Limited,EQ,2026-10-01,83,,,,,Not looked up,INE0OTC01025,New listing
 MONEYVIEW,Moneyview Limited,EQ,2026-10-01,83,,,,,Not looked up,INE0PTN01011,New listing
 ARMEE,ArMee Infotech Limited,EQ,2026-09-30,84,,,,,Not looked up,INE0TWE01016,New listing
 ADROITIND,Adroit Industries (India) Limited,EQ,2026-09-30,84,,,,,Not looked up,INE505M01015,New listing
-SWASTIKAIN,Swastika Infra Limited,EQ,2026-09-30,84,,,,,Not looked up,INE1QJA01015,New listing
 GSPLTRANS,GSPL Transmission Limited,EQ,2026-09-30,84,,,,,Not looked up,INE1TUG01013,New listing
 ELEVATE,Elevate Campuses Limited,EQ,2026-09-30,84,,,,,Not looked up,INE147X01013,New listing
+SWASTIKAIN,Swastika Infra Limited,EQ,2026-09-30,84,,,,,Not looked up,INE1QJA01015,New listing
 VARMORA,Varmora Granito Limited,EQ,2026-09-29,85,,,,,Not looked up,INE0M5301040,New listing
 PARIN,Parin Enterprises Limited,EQ,2026-09-25,89,,,,,Not looked up,INE00U801010,New listing
 UDAYJEW,Uday Jewellery Industries Limited,BE,2026-09-25,89,,,,,Not looked up,INE551B01012,New listing
 SONA,Sonaselection India Limited,BE,2026-09-24,90,,,,,Not looked up,INE0LLZ01011,New listing
-VTMLTD,VTM Limited,BE,2026-09-23,91,,,,,Not looked up,INE222F01029,New listing
 JSIPL,Jindal Supreme (India) Limited,BE,2026-09-23,91,,,,,Not looked up,INE1DLO01028,New listing
-HEROMOTORS,Hero Motors Limited,EQ,2026-09-23,91,,,,,Not looked up,INE012G01022,New listing
+VTMLTD,VTM Limited,BE,2026-09-23,91,,,,,Not looked up,INE222F01029,New listing
 SSRETAIL,SS Retail Limited,EQ,2026-09-23,91,,,,,Not looked up,INE1EQW01028,New listing
+HEROMOTORS,Hero Motors Limited,EQ,2026-09-23,91,,,,,Not looked up,INE012G01022,New listing
 MANIKA,Manika Plastech Limited,EQ,2026-09-21,93,,,,,Not looked up,INE0KWF01020,New listing
 VEEGALAND,Veegaland Developers Limited,EQ,2026-09-18,96,,,,,Not looked up,INE1JTV01015,New listing
+RENTOMOJO,Rentomojo Limited,EQ,2026-09-17,97,,,,,Not looked up,INE08T701025,New listing
+ARCIL,Asset Reconstruction Company (India) Limited,EQ,2026-09-17,97,,,,,Not looked up,INE148G01016,New listing
 LCCPROJECT,LCC Projects Limited,EQ,2026-09-17,97,,,,,Not looked up,INE1FPN01026,New listing
 KARAMTARA,Karamtara Engineering Limited,EQ,2026-09-17,97,,,,,Not looked up,INE590T01012,New listing
-ARCIL,Asset Reconstruction Company (India) Limited,EQ,2026-09-17,97,,,,,Not looked up,INE148G01016,New listing
 MPIMANIPAL,Manipal Payment and Identity Solutions Limited,EQ,2026-09-17,97,,,,,Not looked up,INE241U01028,New listing
-RENTOMOJO,Rentomojo Limited,EQ,2026-09-17,97,,,,,Not looked up,INE08T701025,New listing
 STEAMHOUSE,Steamhouse India Limited,EQ,2026-09-17,97,,,,,Not looked up,INE0FRO01022,New listing
-KANOHAR,Kanohar Electricals Limited,EQ,2026-09-16,98,,,,,Not looked up,INE877D01025,New listing
 PRASOLCHEM,Prasol Chemicals Limited,EQ,2026-09-16,98,,,,,Not looked up,INE455U01024,New listing
 GLASSWALL,Glass Wall Systems (India) Limited,EQ,2026-09-16,98,,,,,Not looked up,INE644Q01039,New listing
+KANOHAR,Kanohar Electricals Limited,EQ,2026-09-16,98,,,,,Not looked up,INE877D01025,New listing
 PRANAV,Pranav Constructions Limited,EQ,2026-09-15,99,,,,,Not looked up,INE0H4201019,New listing
 DOLLEX,Dollex Agrotech Limited,BE,2026-09-11,103,,,,,Not looked up,INE0JHH01011,Moved from SME
-DEEPA,Deepa Jewellers Limited,EQ,2026-09-08,106,,,,,Not looked up,INE1M2N01020,New listing
 MOMSBELIEF,Rays of Belief Limited,EQ,2026-09-08,106,,,,,Not looked up,INE1FCO01014,New listing
+DEEPA,Deepa Jewellers Limited,EQ,2026-09-08,106,,,,,Not looked up,INE1M2N01020,New listing
 PERNIASPOP,Purple Style Labs Limited,EQ,2026-09-07,107,,,,,Not looked up,INE0I1B01016,New listing
 PRIORITY,Priority Jewels Limited,BE,2026-09-04,110,,,,,Not looked up,INE15EH01014,New listing
 ESDS,ESDS Software Solution Limited,EQ,2026-09-04,110,,,,,Not looked up,INE0DRI01029,New listing
 LUMINO,Lumino Industries Limited,EQ,2026-09-03,111,,,,,Not looked up,INE185Q01025,New listing
 ANNU,Annu Projects Limited,EQ,2026-09-02,112,,,,,Not looked up,INE103001017,New listing
 SKYWAYS,Skyways Air Services Limited,EQ,2026-09-01,113,,,,,Not looked up,INE0PX301025,New listing
-HTEL,Hy-Tech Engineers Limited,EQ,2026-09-01,113,,,,,Not looked up,INE0LEG01024,New listing
 SYMBIOTEC,Symbiotec Pharmalab Limited,EQ,2026-09-01,113,,,,,Not looked up,INE899I01028,New listing
+HTEL,Hy-Tech Engineers Limited,EQ,2026-09-01,113,,,,,Not looked up,INE0LEG01024,New listing
 AUGMONT,Augmont Enterprises Limited,EQ,2026-08-31,114,,,,,Not looked up,INE16W401027,New listing
 TEMPSENS,Tempsens Instruments (India) Limited,EQ,2026-08-28,117,,,,,Not looked up,INE1KZI01025,New listing
 GAJA,Gaja Alternative Asset Management Limited,EQ,2026-08-26,119,,,,,Not looked up,INE18UN01038,New listing
@@ -107,154 +107,137 @@ SHANKESH,Shankesh Jewellers Limited,EQ,2026-08-25,120,,,,,Not looked up,INE1WFC0
 SUNSHINE,Sunshine Pictures Limited,EQ,2026-08-25,120,,,,,Not looked up,INE1B3O01011,New listing
 HORIZONIND,Horizon Industrial Parks Limited,EQ,2026-08-24,121,,,,,Not looked up,INE685T01010,New listing
 LALITHAA,Lalithaa Jewellery Mart Limited,EQ,2026-08-24,121,,,,,Not looked up,INE0K9O01026,New listing
-SHIPROCKET,Shiprocket Limited,EQ,2026-08-19,126,,,,,Not looked up,INE0FOO01011,New listing
 BLEL,Behari Lal Engineering Limited,EQ,2026-08-19,126,,,,,Not looked up,INE1EEM01017,New listing
+SHIPROCKET,Shiprocket Limited,EQ,2026-08-19,126,,,,,Not looked up,INE0FOO01011,New listing
 MILKYMIST,Milky Mist Dairy Food Limited,EQ,2026-08-18,127,,,,,Not looked up,INE00IT01020,New listing
-VIVOBIOT,Vivo Bio Tech Limited,EQ,2026-08-17,128,,,,,Not looked up,INE380K01017,New listing
-SHERVANI,Shervani Industrial Syndicate Limited,EQ,2026-08-17,128,,,,,Not looked up,INE011D01013,New listing
+SPELS,SPEL Semiconductor Limited,EQ,2026-08-17,128,,,,,Not looked up,INE252A01019,New listing
+ANSALBU,Ansal Buildwell Limited,EQ,2026-08-17,128,,,,,Not looked up,INE030C01015,New listing
+SRIKPRIND,Sri KPR Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE009C01019,New listing
+SEKURITIND,Saint Gobain Sekurit India Limited,EQ,2026-08-17,128,,,,,Not looked up,INE068B01017,New listing
+SIEL,Superior Industrial Enterprises Limited,EQ,2026-08-17,128,,,,,Not looked up,INE843L01012,New listing
+ARCL,ARCL Organics Limited,EQ,2026-08-17,128,,,,,Not looked up,INE372M01010,New listing
+APOORVA,Apoorva Leasing Finance and Investment Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE217S01014,New listing
+SIMPLXREA,Simplex Realty Limited,EQ,2026-08-17,128,,,,,Not looked up,INE167H01014,New listing
+SGLRES,SGL Resources Limited,BE,2026-08-17,128,,,,,Not looked up,INE967B01028,New listing
+SHRJAGP,Shri Jagdamba Polymers Limited,EQ,2026-08-17,128,,,,,Not looked up,INE564J01026,New listing
+SHRADDHA,Shraddha Prime Projects Limited,EQ,2026-08-17,128,,,,,Not looked up,INE311M01018,New listing
+SHIVACEM,Shiva Cement Limited,EQ,2026-08-17,128,,,,,Not looked up,INE555C01029,New listing
 SHILGRAVQ,Shilp Gravures Limited,EQ,2026-08-17,128,,,,,Not looked up,INE960A01017,New listing
-TOYAMSL,Toyam Sports Limited,EQ,2026-08-17,128,,,,,Not looked up,INE457P01020,New listing
+SHERVANI,Shervani Industrial Syndicate Limited,EQ,2026-08-17,128,,,,,Not looked up,INE011D01013,New listing
 SGRL,Shree Ganesh Remedies Limited,EQ,2026-08-17,128,,,,,Not looked up,INE414Y01015,New listing
 SHIVAAGRO,Shiva Global Agro Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE960E01019,New listing
-SHIVACEM,Shiva Cement Limited,EQ,2026-08-17,128,,,,,Not looked up,INE555C01029,New listing
-VISHAL,Vishal Fabrics Limited,EQ,2026-08-17,128,,,,,Not looked up,INE755Q01025,New listing
-SHRADDHA,Shraddha Prime Projects Limited,EQ,2026-08-17,128,,,,,Not looked up,INE311M01018,New listing
-VIRTUALG,Virtual Global Education Limited,EQ,2026-08-17,128,,,,,Not looked up,INE247C01023,New listing
-TGVSL,TGV Sraac Limited,EQ,2026-08-17,128,,,,,Not looked up,INE284B01028,New listing
-SEKURITIND,Saint Gobain Sekurit India Limited,EQ,2026-08-17,128,,,,,Not looked up,INE068B01017,New listing
-SGLRES,SGL Resources Limited,BE,2026-08-17,128,,,,,Not looked up,INE967B01028,New listing
-VOITHPAPR,Voith Paper Fabrics India Limited,EQ,2026-08-17,128,,,,,Not looked up,INE285C01015,New listing
-TERAI,Terai Tea Company Limited,BE,2026-08-17,128,,,,,Not looked up,INE390D01011,New listing
-WATERBASE,Waterbase Limited,EQ,2026-08-17,128,,,,,Not looked up,INE054C01015,New listing
-SAYAJIIND,Sayaji Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE327G01032,New listing
-SAMBANDAM,Sambandam Spinning Mills Limited,EQ,2026-08-17,128,,,,,Not looked up,INE304D01012,New listing
-SAICAPI,Sai Capital Limited,EQ,2026-08-17,128,,,,,Not looked up,INE531X01018,New listing
-SAB,SAB Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE137M01017,New listing
-WHBRADY,WH Brady & Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE855A01019,New listing
-RTSPOWR,RTS Power Corporation Limited,BE,2026-08-17,128,,,,,Not looked up,INE005C01017,New listing
-RRECL,RDB Real Estate Constructions Limited,EQ,2026-08-17,128,,,,,Not looked up,INE0AK901016,New listing
-YOGI,Yogi Limited,EQ,2026-08-17,128,,,,,Not looked up,INE290E01011,New listing
-ALFREDHE,Alfred Herbert India Limited,EQ,2026-08-17,128,,,,,Not looked up,INE782D01027,New listing
-PRISMX,Prismx Global Ventures Limited,BE,2026-08-17,128,,,,,Not looked up,INE286N01028,New listing
-VIJSOLX,Vijay Solvex Limited,EQ,2026-08-17,128,,,,,Not looked up,INE362D01010,New listing
-SIMPLXREA,Simplex Realty Limited,EQ,2026-08-17,128,,,,,Not looked up,INE167H01014,New listing
-SHRJAGP,Shri Jagdamba Polymers Limited,EQ,2026-08-17,128,,,,,Not looked up,INE564J01026,New listing
-SIEL,Superior Industrial Enterprises Limited,EQ,2026-08-17,128,,,,,Not looked up,INE843L01012,New listing
-TRITONV,Triton Valves Limited,EQ,2026-08-17,128,,,,,Not looked up,INE440G01017,New listing
-SWARNSAR,Swarnsarita Jewels India Limited,BE,2026-08-17,128,,,,,Not looked up,INE967A01012,New listing
-TUTIALKA,Tuticorin Alkali Chemicals & Fertilizers Limited,EQ,2026-08-17,128,,,,,Not looked up,INE400A01014,New listing
-SWISSMLTRY,Swiss Military Consumer Goods Limited,EQ,2026-08-17,128,,,,,Not looked up,INE010C01025,New listing
-AMAL,Amal Limited,EQ,2026-08-17,128,,,,,Not looked up,INE841D01013,New listing
 AMARJOTHI,Amarjothi Spinning Mills Limited,EQ,2026-08-17,128,,,,,Not looked up,INE484D01012,New listing
-SUPTANERY,Super Tannery Limited,EQ,2026-08-17,128,,,,,Not looked up,INE460D01038,New listing
-SUNSHIEL,Sunshield Chemicals Limited,EQ,2026-08-17,128,,,,,Not looked up,INE199E01014,New listing
-SUNRAKSHAK,Sunrakshakk Industries India Limited,EQ,2026-08-17,128,,,,,Not looked up,INE671K01027,New listing
-UPHOT,U P Hotels Limited,EQ,2026-08-17,128,,,,,Not looked up,INE726E01014,New listing
-SUNLOC,Sunil Healthcare Limited,EQ,2026-08-17,128,,,,,Not looked up,INE671C01016,New listing
-SUMEDHA,Sumedha Fiscal Services Limited,EQ,2026-08-17,128,,,,,Not looked up,INE886B01012,New listing
-ANDREWYU,Andrew Yule & Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE449C01025,New listing
 STLSTRINF,Steel Strips Infrastructures Limited,BE,2026-08-17,128,,,,,Not looked up,INE205F01016,New listing
-TANAA,Taneja Aerospace & Aviation Limited,EQ,2026-08-17,128,,,,,Not looked up,INE692C01020,New listing
+SUMEDHA,Sumedha Fiscal Services Limited,EQ,2026-08-17,128,,,,,Not looked up,INE886B01012,New listing
+TRITONV,Triton Valves Limited,EQ,2026-08-17,128,,,,,Not looked up,INE440G01017,New listing
+TUTIALKA,Tuticorin Alkali Chemicals & Fertilizers Limited,EQ,2026-08-17,128,,,,,Not looked up,INE400A01014,New listing
+UPHOT,U P Hotels Limited,EQ,2026-08-17,128,,,,,Not looked up,INE726E01014,New listing
 VADILENT,Vadilal Enterprises Limited,EQ,2026-08-17,128,,,,,Not looked up,INE693D01018,New listing
 VASUPRADA,Shri Vasuprada Plantations Limited,EQ,2026-08-17,128,,,,,Not looked up,INE574G01013,New listing
-ALUFLUOR,Alufluoride Limited,BE,2026-08-17,128,,,,,Not looked up,INE058F01019,New listing
 VEDAVAAG,VEDAVAAG Systems Limited,EQ,2026-08-17,128,,,,,Not looked up,INE359B01010,New listing
-SRIKPRIND,Sri KPR Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE009C01019,New listing
-SPELS,SPEL Semiconductor Limited,EQ,2026-08-17,128,,,,,Not looked up,INE252A01019,New listing
-ADVIKCA,Advik Capital Limited,EQ,2026-08-17,128,,,,,Not looked up,INE178T01024,New listing
-ADDIND,Addi Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE757C01021,New listing
-ANSALBU,Ansal Buildwell Limited,EQ,2026-08-17,128,,,,,Not looked up,INE030C01015,New listing
 VGCL,Vibrant Global Capital Limited,EQ,2026-08-17,128,,,,,Not looked up,INE761Q01015,New listing
+VIJSOLX,Vijay Solvex Limited,EQ,2026-08-17,128,,,,,Not looked up,INE362D01010,New listing
+VIRTUALG,Virtual Global Education Limited,EQ,2026-08-17,128,,,,,Not looked up,INE247C01023,New listing
+VISHAL,Vishal Fabrics Limited,EQ,2026-08-17,128,,,,,Not looked up,INE755Q01025,New listing
+VIVOBIOT,Vivo Bio Tech Limited,EQ,2026-08-17,128,,,,,Not looked up,INE380K01017,New listing
+VOITHPAPR,Voith Paper Fabrics India Limited,EQ,2026-08-17,128,,,,,Not looked up,INE285C01015,New listing
+WATERBASE,Waterbase Limited,EQ,2026-08-17,128,,,,,Not looked up,INE054C01015,New listing
+WHBRADY,WH Brady & Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE855A01019,New listing
+YOGI,Yogi Limited,EQ,2026-08-17,128,,,,,Not looked up,INE290E01011,New listing
+ADVIKCA,Advik Capital Limited,EQ,2026-08-17,128,,,,,Not looked up,INE178T01024,New listing
 TRANSCOR,Transcorp International Limited,EQ,2026-08-17,128,,,,,Not looked up,INE330E01023,New listing
-APOORVA,Apoorva Leasing Finance and Investment Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE217S01014,New listing
+TOYAMSL,Toyam Sports Limited,EQ,2026-08-17,128,,,,,Not looked up,INE457P01020,New listing
+SAMBANDAM,Sambandam Spinning Mills Limited,EQ,2026-08-17,128,,,,,Not looked up,INE304D01012,New listing
+SUNLOC,Sunil Healthcare Limited,EQ,2026-08-17,128,,,,,Not looked up,INE671C01016,New listing
+SUNRAKSHAK,Sunrakshakk Industries India Limited,EQ,2026-08-17,128,,,,,Not looked up,INE671K01027,New listing
+SUNSHIEL,Sunshield Chemicals Limited,EQ,2026-08-17,128,,,,,Not looked up,INE199E01014,New listing
+SUPTANERY,Super Tannery Limited,EQ,2026-08-17,128,,,,,Not looked up,INE460D01038,New listing
+ANDREWYU,Andrew Yule & Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE449C01025,New listing
 SVGLOBAL,S V Global Mill Limited,EQ,2026-08-17,128,,,,,Not looked up,INE159L01013,New listing
-CRAVATEX,Cravatex Limited,EQ,2026-08-17,128,,,,,Not looked up,INE145E01017,New listing
-POLYSPIN,Polyspin Exports Limited,EQ,2026-08-17,128,,,,,Not looked up,INE914G01029,New listing
-ITL,ITL Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE478D01014,New listing
-BPLPHARMA,Bharat Parenterals Limited,EQ,2026-08-17,128,,,,,Not looked up,INE365Y01019,New listing
-HINDADH,Hindustan Adhesives Limited,EQ,2026-08-17,128,,,,,Not looked up,INE074C01013,New listing
+SWARNSAR,Swarnsarita Jewels India Limited,BE,2026-08-17,128,,,,,Not looked up,INE967A01012,New listing
+ALFREDHE,Alfred Herbert India Limited,EQ,2026-08-17,128,,,,,Not looked up,INE782D01027,New listing
+SWISSMLTRY,Swiss Military Consumer Goods Limited,EQ,2026-08-17,128,,,,,Not looked up,INE010C01025,New listing
+TANAA,Taneja Aerospace & Aviation Limited,EQ,2026-08-17,128,,,,,Not looked up,INE692C01020,New listing
+AMAL,Amal Limited,EQ,2026-08-17,128,,,,,Not looked up,INE841D01013,New listing
+TERAI,Terai Tea Company Limited,BE,2026-08-17,128,,,,,Not looked up,INE390D01011,New listing
+TGVSL,TGV Sraac Limited,EQ,2026-08-17,128,,,,,Not looked up,INE284B01028,New listing
+ALUFLUOR,Alufluoride Limited,BE,2026-08-17,128,,,,,Not looked up,INE058F01019,New listing
+SAYAJIIND,Sayaji Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE327G01032,New listing
+DHABRIYA,Dhabriya Polywood Limited,EQ,2026-08-17,128,,,,,Not looked up,INE260R01016,New listing
+SAICAPI,Sai Capital Limited,EQ,2026-08-17,128,,,,,Not looked up,INE531X01018,New listing
+IPRINGLTD,IP Rings Limited,EQ,2026-08-17,128,,,,,Not looked up,INE558A01019,New listing
 HINDALUMI,Hind Aluminium Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE227B01019,New listing
 HRYNSHP,Hariyana Ship Breakers Limited,EQ,2026-08-17,128,,,,,Not looked up,INE400G01011,New listing
+CFEL,Confidence Futuristic Energetech Limited,EQ,2026-08-17,128,,,,,Not looked up,INE700F01024,New listing
 INDOKEM,Indokem Limited,EQ,2026-08-17,128,,,,,Not looked up,INE716F01012,New listing
-BENARAS,Benares Hotels Limited,EQ,2026-08-17,128,,,,,Not looked up,INE664D01019,New listing
-IPRINGLTD,IP Rings Limited,EQ,2026-08-17,128,,,,,Not looked up,INE558A01019,New listing
+BRIGHTBR,Bright Brothers Limited,EQ,2026-08-17,128,,,,,Not looked up,INE630D01010,New listing
+BRAHMVIRAT,BRAHM VIRAT INDUSTRIES CORPORATION LIMITED,BE,2026-08-17,128,,,,,Not looked up,INE467D01017,New listing
+BRAHMINFRA,Brahmaputra Infrastructure Limited,EQ,2026-08-17,128,,,,,Not looked up,INE320I01017,New listing
 ISTLTD,I S T Limited,EQ,2026-08-17,128,,,,,Not looked up,INE684B01029,New listing
+KSE,KSE Limited,EQ,2026-08-17,128,,,,,Not looked up,INE953E01022,New listing
+ITL,ITL Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE478D01014,New listing
 JENBURPH,Jenburkt Pharmaceuticals Limited,EQ,2026-08-17,128,,,,,Not looked up,INE354A01013,New listing
-HAZOOR,Hazoor Multi Projects Limited,EQ,2026-08-17,128,,,,,Not looked up,INE550F01049,New listing
-AZADIND,Azad India Mobility Limited,EQ,2026-08-17,128,,,,,Not looked up,INE566M01025,New listing
-AXTEL,Axtel Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE767C01012,New listing
+BPLPHARMA,Bharat Parenterals Limited,EQ,2026-08-17,128,,,,,Not looked up,INE365Y01019,New listing
 KAMANWALA,Kamanwala Housing Construction Limited,EQ,2026-08-17,128,,,,,Not looked up,INE344D01018,New listing
 KANCOTEA,Kanco Tea & Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE398L01017,New listing
 KDGREEN,KD Green Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE348N01042,New listing
-AVANCE,Avance Technologies Limited,EQ,2026-08-17,128,,,,,Not looked up,INE758A01072,New listing
 KJMCFIN,KJMC Financial Services Limited,EQ,2026-08-17,128,,,,,Not looked up,INE533C01018,New listing
-KMCSHIL,K M C Speciality Hospitals (India) Limited,EQ,2026-08-17,128,,,,,Not looked up,INE879K01018,New listing
+HINDADH,Hindustan Adhesives Limited,EQ,2026-08-17,128,,,,,Not looked up,INE074C01013,New listing
+CGVAK,CG Vak Software & Exports Limited,EQ,2026-08-17,128,,,,,Not looked up,INE084D01010,New listing
 HBPOR,HB Portfolio Limited,EQ,2026-08-17,128,,,,,Not looked up,INE638B01025,New listing
-HAMPTON,Hampton Sky Realty Limited,BZ,2026-08-17,128,,,,,Not looked up,INE299D01022,New listing
-LADDERUP,Ladderup Finance Limited,EQ,2026-08-17,128,,,,,Not looked up,INE519D01015,New listing
-CHEMCRUX,Chemcrux Enterprises Limited,EQ,2026-08-17,128,,,,,Not looked up,INE298W01016,New listing
-COMPEAU,Competent Automobiles Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE823B01015,New listing
-DEEP,Deep Polymers Limited,EQ,2026-08-17,128,,,,,Not looked up,INE00IY01012,New listing
-DHABRIYA,Dhabriya Polywood Limited,EQ,2026-08-17,128,,,,,Not looked up,INE260R01016,New listing
-DHATRE,Dhatre Udyog Limited,EQ,2026-08-17,128,,,,,Not looked up,INE715T01031,New listing
+HAZOOR,Hazoor Multi Projects Limited,EQ,2026-08-17,128,,,,,Not looked up,INE550F01049,New listing
 DHOOTTRANS,Dhoot Transmission Limited,EQ,2026-08-17,128,,,,,Not looked up,INE01NH01023,New listing
 EASTWEST,East West Freight Carriers Limited,EQ,2026-08-17,128,,,,,Not looked up,INE595R01023,New listing
 EBIX,EBIX Limited,EQ,2026-08-17,128,,,,,Not looked up,INE432F01032,New listing
 ECORECO,Eco Recycling Limited,EQ,2026-08-17,128,,,,,Not looked up,INE316A01038,New listing
 EKI,EKI Energy Services Limited,EQ,2026-08-17,128,,,,,Not looked up,INE0CPR01018,New listing
-BRAHMINFRA,Brahmaputra Infrastructure Limited,EQ,2026-08-17,128,,,,,Not looked up,INE320I01017,New listing
 EMPIND,Empire Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE515H01014,New listing
-CGVAK,CG Vak Software & Exports Limited,EQ,2026-08-17,128,,,,,Not looked up,INE084D01010,New listing
+DEEP,Deep Polymers Limited,EQ,2026-08-17,128,,,,,Not looked up,INE00IY01012,New listing
 ENKEIWHEL,Enkei Wheels (India) Limited,EQ,2026-08-17,128,,,,,Not looked up,INE130L01014,New listing
-CFEL,Confidence Futuristic Energetech Limited,EQ,2026-08-17,128,,,,,Not looked up,INE700F01024,New listing
-BRIGHTBR,Bright Brothers Limited,EQ,2026-08-17,128,,,,,Not looked up,INE630D01010,New listing
-BRAHMVIRAT,BRAHM VIRAT INDUSTRIES CORPORATION LIMITED,BE,2026-08-17,128,,,,,Not looked up,INE467D01017,New listing
+CRSL,Cressanda Railway Solutions Limited,BZ,2026-08-17,128,,,,,Not looked up,INE716D01033,New listing
+CRAVATEX,Cravatex Limited,EQ,2026-08-17,128,,,,,Not looked up,INE145E01017,New listing
+COMPEAU,Competent Automobiles Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE823B01015,New listing
 FREDUN,Fredun Pharmaceuticals Limited,EQ,2026-08-17,128,,,,,Not looked up,INE194R01017,New listing
 GKB,GKB Ophthalmics Limited,EQ,2026-08-17,128,,,,,Not looked up,INE265D01015,New listing
-POEL,POCL Enterprises Limited,EQ,2026-08-17,128,,,,,Not looked up,INE035S01028,New listing
-KSE,KSE Limited,EQ,2026-08-17,128,,,,,Not looked up,INE953E01022,New listing
-LAKSHMIMIL,Lakshmi Mills Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE938C01019,New listing
-MPDL,MPDL Limited,EQ,2026-08-17,128,,,,,Not looked up,INE493H01014,New listing
-MUKESHB,Mukesh Babu Financial Services Limited,EQ,2026-08-17,128,,,,,Not looked up,INE596B01017,New listing
-MYSORPETRO,Mysore Petro Chemicals Limited,EQ,2026-08-17,128,,,,,Not looked up,INE741A01011,New listing
-NICCOPAR,Nicco Parks & Resorts Limited,EQ,2026-08-17,128,,,,,Not looked up,INE653C01022,New listing
-NTCIND,NTC Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE920C01017,New listing
-ODYCORP,Odyssey Corporation Limited,EQ,2026-08-17,128,,,,,Not looked up,INE839E01023,New listing
-CRSL,Cressanda Railway Solutions Limited,BZ,2026-08-17,128,,,,,Not looked up,INE716D01033,New listing
+CHEMCRUX,Chemcrux Enterprises Limited,EQ,2026-08-17,128,,,,,Not looked up,INE298W01016,New listing
+HAMPTON,Hampton Sky Realty Limited,BZ,2026-08-17,128,,,,,Not looked up,INE299D01022,New listing
+KMCSHIL,K M C Speciality Hospitals (India) Limited,EQ,2026-08-17,128,,,,,Not looked up,INE879K01018,New listing
+LADDERUP,Ladderup Finance Limited,EQ,2026-08-17,128,,,,,Not looked up,INE519D01015,New listing
+SAB,SAB Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE137M01017,New listing
+PARNAXLAB,Parnax Lab Limited,EQ,2026-08-17,128,,,,,Not looked up,INE383L01019,New listing
+ONEGLOBAL,One Global Service Provider Limited,EQ,2026-08-17,128,,,,,Not looked up,INE670O01013,New listing
 ONIXSOLAR,Onix Solar Energy Limited,EQ,2026-08-17,128,,,,,Not looked up,INE173M01012,New listing
 OPTIFIN,Optimus Finance Limited,BE,2026-08-17,128,,,,,Not looked up,INE031G01022,New listing
 ORIRAIL,Oriental Rail Infrastructure Limited,EQ,2026-08-17,128,,,,,Not looked up,INE457G01029,New listing
 PACIFICI,Pacific Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE883C01025,New listing
-PANCHMAHQ,Panchmahal Steel Limited,EQ,2026-08-17,128,,,,,Not looked up,INE798F01010,New listing
+DHATRE,Dhatre Udyog Limited,EQ,2026-08-17,128,,,,,Not looked up,INE715T01031,New listing
 PANORAMA,Panorama Studios International Limited,EQ,2026-08-17,128,,,,,Not looked up,INE258R01028,New listing
-ARCL,ARCL Organics Limited,EQ,2026-08-17,128,,,,,Not looked up,INE372M01010,New listing
-PARNAXLAB,Parnax Lab Limited,EQ,2026-08-17,128,,,,,Not looked up,INE383L01019,New listing
 PBMPOLY,PBM Polytex Limited,EQ,2026-08-17,128,,,,,Not looked up,INE501F01018,New listing
+LAKSHMIMIL,Lakshmi Mills Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE938C01019,New listing
 PERMAGN,Permanent Magnets Limited,BE,2026-08-17,128,,,,,Not looked up,INE418E01018,New listing
 PHOENXINTL,Phoenix International Limited,EQ,2026-08-17,128,,,,,Not looked up,INE245B01011,New listing
-MSL,Mangalam Seeds Limited,EQ,2026-08-17,128,,,,,Not looked up,INE829S01016,New listing
-MOLBIO,Molbio Diagnostics Limited,EQ,2026-08-17,128,,,,,Not looked up,INE869T01028,New listing
-ONEGLOBAL,One Global Service Provider Limited,EQ,2026-08-17,128,,,,,Not looked up,INE670O01013,New listing
-MAKERSL,Makers Laboratories Limited,BE,2026-08-17,128,,,,,Not looked up,INE987A01010,New listing
-MOHITE,Mohite Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE154B01023,New listing
-MLKFOOD,Milkfood Limited,BE,2026-08-17,128,,,,,Not looked up,INE588G01021,New listing
+POEL,POCL Enterprises Limited,EQ,2026-08-17,128,,,,,Not looked up,INE035S01028,New listing
+POLYSPIN,Polyspin Exports Limited,EQ,2026-08-17,128,,,,,Not looked up,INE914G01029,New listing
+PRISMX,Prismx Global Ventures Limited,BE,2026-08-17,128,,,,,Not looked up,INE286N01028,New listing
+RRECL,RDB Real Estate Constructions Limited,EQ,2026-08-17,128,,,,,Not looked up,INE0AK901016,New listing
+RTSPOWR,RTS Power Corporation Limited,BE,2026-08-17,128,,,,,Not looked up,INE005C01017,New listing
 ARYAMAN,Aryaman Financial Services Limited,EQ,2026-08-17,128,,,,,Not looked up,INE032E01017,New listing
+ODYCORP,Odyssey Corporation Limited,EQ,2026-08-17,128,,,,,Not looked up,INE839E01023,New listing
+NTCIND,NTC Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE920C01017,New listing
+NICCOPAR,Nicco Parks & Resorts Limited,EQ,2026-08-17,128,,,,,Not looked up,INE653C01022,New listing
 LEENEE,Lee & Nee Softwares Exports Limited,EQ,2026-08-17,128,,,,,Not looked up,INE791B01014,New listing
+BENARAS,Benares Hotels Limited,EQ,2026-08-17,128,,,,,Not looked up,INE664D01019,New listing
+MAKERSL,Makers Laboratories Limited,BE,2026-08-17,128,,,,,Not looked up,INE987A01010,New listing
+AZADIND,Azad India Mobility Limited,EQ,2026-08-17,128,,,,,Not looked up,INE566M01025,New listing
+AXTEL,Axtel Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE767C01012,New listing
+AVANCE,Avance Technologies Limited,EQ,2026-08-17,128,,,,,Not looked up,INE758A01072,New listing
 MKEXIM,M.K. Exim (India) Limited,EQ,2026-08-17,128,,,,,Not looked up,INE227F01010,New listing
-ASIANTNE,Asian Tea & Exports Limited,EQ,2026-08-17,128,,,,,Not looked up,INE822B01017,New listing
-MINALIND,Minal Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE097E01028,New listing
-ACGL,Automobile Corporation of Goa Limited,EQ,2026-08-17,128,,,,,Not looked up,INE451C01013,New listing
-LKPSEC,LKP Securities Limited,EQ,2026-08-17,128,,,,,Not looked up,INE341H01023,New listing
-MIIL,Meghna Infracon Infrastructure Limited,EQ,2026-08-17,128,,,,,Not looked up,INE898Q01015,New listing
-LOTUSCHO,Lotus Chocolate Company Limited,EQ,2026-08-17,128,,,,,Not looked up,INE026D01011,New listing
-ASSAMENT,Assam Entrade Limited,EQ,2026-08-17,128,,,,,Not looked up,INE165G01010,New listing
-MEDICAPQ,Medi Caps Limited,EQ,2026-08-17,128,,,,,Not looked up,INE442D01010,New listing
-AUSTENG,Austin Engineering Company  Limited,EQ,2026-08-17,128,,,,,Not looked up,INE759F01012,New listing
-SHUKRAMED,Shukra Medtech Limited,EQ,2026-08-14,131,,,,,Not looked up,INE551C01044,New listing
-LEAPIND,LEAP India Limited,EQ,2026-08-14,131,,,,,Not looked up,INE00GO01025,New listing
-TECHNOCRAF,Technocraft Ventures Limited,EQ,2026-08-14,131,,,,,Not looked up,INE1D0W01018,New listing
-SWARAJ,Swaraj Suiting Limited,EQ,2026-08-13,132,,,,,Not looked up,INE0GMR01016,Moved from SME
-ARDEE,Ardee Industries Limited,EQ,2026-08-12,133,,,,,Not looked up,INE0XNF01022,New listing
-JNPR,Juniper Green Energy Limited,EQ,2026-08-06,139,,,,,Not looked up,INE05C901015,New listing
-MVELECTRO,MV Electrosystems Limited,EQ,2026-08-06,139,,,,,Not looked up,INE0OWZ01020,New listing
-MANIPALHOS,Manipal Health Enterprises Limited,EQ,2026-08-05,140,,,,,Not looked up,INE459N01021,New listing
+ADDIND,Addi Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE757C01021,New listing
+MLKFOOD,Milkfood Limited,BE,2026-08-17,128,,,,,Not looked up,INE588G01021,New listing
+MOHITE,Mohite Industries Limited,EQ,2026-08-17,128,,,,,Not looked up,INE154B01023,New listing
+MOLBIO,Molbio Diagnostics Limited,EQ,2026-08-17,128,,,,,Not looked up,INE869T01028,New listing
+MPDL,MPDL Limited,EQ,2026-08-17,128,,,,,Not looked up,INE493H01014,New listing
+MSL,Mangalam Seeds Limited,EQ,2026-08-17,128,,,,,Not looked up,INE829S01016,New listing
+MUKESHB,Mukesh Babu Financial Services Limited,EQ,2026-08-17,128,,,,,Not looked up,INE596B01017,New listing
+MYSORPETRO,Mysore Petro Chemicals Limited,EQ,2026-08-17,128,,,,,Not looked up,INE741A01011,New listing
+PANCHMAHQ,Panchmahal Steel Limited,EQ,2026-08-17,128,,,,,Not looked up,INE798F01010,New listing

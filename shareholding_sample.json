@@ -1,120 +1,50 @@
 {
  "records": [
   {
-   "symbol": "AASTHA",
+   "symbol": "JNPR",
    "count": 2,
    "first": {
     "date": "30-SEP-2026",
-    "pr_and_prgrp": "53.21",
-    "public_val": "46.79",
+    "pr_and_prgrp": "85.94",
+    "public_val": "14.06",
     "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1758992_16112026024543_WEB.xml",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1742132_19102026110508_WEB.xml",
     "revisedStatus": "-",
-    "submissionDate": "16-NOV-2026"
+    "submissionDate": "19-OCT-2026"
    }
   },
   {
-   "symbol": "KSR",
-   "count": 5,
+   "symbol": "TECHNOCRAF",
+   "count": 2,
    "first": {
     "date": "30-SEP-2026",
-    "pr_and_prgrp": "60.94",
-    "public_val": "39.06",
+    "pr_and_prgrp": "70",
+    "public_val": "30",
     "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739526_16102026113017_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "16-OCT-2026"
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736323_12102026060047_WEB.xml",
+    "revisedStatus": "Revised",
+    "submissionDate": "09-OCT-2026"
    }
   },
   {
-   "symbol": "RIR",
-   "count": 3,
+   "symbol": "MVELECTRO",
+   "count": 2,
    "first": {
     "date": "30-SEP-2026",
-    "pr_and_prgrp": "57.56",
-    "public_val": "42.44",
+    "pr_and_prgrp": "57.68",
+    "public_val": "42.32",
     "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1733496_06102026052759_WEB.xml",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734160_08102026124855_WEB.xml",
     "revisedStatus": "-",
-    "submissionDate": "06-OCT-2026"
+    "submissionDate": "08-OCT-2026"
    }
   }
  ],
  "xbrl": [
   {
-   "symbol": "KSR",
-   "quarter": "2026-09-30",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1739526_16102026113017_WEB.xml",
-   "info": {
-    "members": [
-     "BodiesCorporateMember",
-     "DirectorsAndDirectorsRelativesMember",
-     "IndianMember",
-     "IndividualsOrHinduUndividedFamilyMember",
-     "KeyManagerialPersonnelMember",
-     "NonInstitutionsMember",
-     "NonResidentIndiansMember",
-     "OtherIndianShareholdersMember",
-     "OtherNonInstitutionsMember",
-     "PublicShareholdingMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalUpToRsTwoLakhMember",
-     "ShareholdingOfPromoterAndPromoterGroupMember",
-     "ShareholdingPatternMember"
-    ],
-    "public_file": 0.3906,
-    "public_list": 39.06,
-    "scale": 100.0
-   }
-  },
-  {
-   "symbol": "KSR",
-   "quarter": "2026-06-30",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1696543_20072026124526_WEB.xml",
-   "info": {
-    "members": [
-     "BodiesCorporateMember",
-     "DirectorsAndDirectorsRelativesMember",
-     "IndianMember",
-     "IndividualsOrHinduUndividedFamilyMember",
-     "NonInstitutionsMember",
-     "NonResidentIndiansMember",
-     "OtherIndianShareholdersMember",
-     "OtherNonInstitutionsMember",
-     "PublicShareholdingMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalUpToRsTwoLakhMember",
-     "ShareholdingOfPromoterAndPromoterGroupMember",
-     "ShareholdingPatternMember"
-    ],
-    "public_file": 0.3906,
-    "public_list": 39.06,
-    "scale": 100.0
-   }
-  },
-  {
-   "symbol": "GRADIENTE",
-   "quarter": "2026-09-30",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1738845_15102026034143_WEB.xml",
-   "info": {
-    "members": [
-     "BodiesCorporateMember",
-     "IndianMember",
-     "IndividualsOrHinduUndividedFamilyMember",
-     "NonInstitutionsMember",
-     "NonResidentIndiansMember",
-     "OtherIndianShareholdersMember",
-     "OtherNonInstitutionsMember",
-     "PublicShareholdingMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
-     "ResidentIndividualShareholdersHoldingNominalShareCapitalUpToRsTwoLakhMember",
-     "ShareholdingOfPromoterAndPromoterGroupMember",
-     "ShareholdingPatternMember"
-    ],
-    "public_file": 0.8009,
-    "public_list": 80.09,
-    "scale": 100.0
-   }
+   "symbol": "DDEVPLSTIK",
+   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1542104_07102025184543_WEB.xml",
+   "error": "https://nsearchives.nseindia.com/corporate/xbrl/SHP_1542104_07102025184543_WEB.xml: HTTP 404"
   }
  ]
 }
