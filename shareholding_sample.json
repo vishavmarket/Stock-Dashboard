@@ -1,10 +1,116 @@
 {
- "records": [],
+ "records": [
+  {
+   "symbol": "BCSSL",
+   "count": 1,
+   "first": {
+    "date": "04-NOV-2026",
+    "pr_and_prgrp": "63.03",
+    "public_val": "36.97",
+    "employeeTrusts": "0",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1759430_17112026041942_WEB.xml",
+    "revisedStatus": "Revised",
+    "submissionDate": "05-NOV-2026"
+   }
+  },
+  {
+   "symbol": "SUDARSHAN",
+   "count": 1,
+   "first": {
+    "date": "26-OCT-2026",
+    "pr_and_prgrp": "57.81",
+    "public_val": "42.19",
+    "employeeTrusts": "0",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1759866_18112026060252_WEB.xml",
+    "revisedStatus": "-",
+    "submissionDate": "18-NOV-2026"
+   }
+  },
+  {
+   "symbol": "EDELALTS",
+   "count": 1,
+   "first": {
+    "date": "30-OCT-2026",
+    "pr_and_prgrp": "83.88",
+    "public_val": "16.12",
+    "employeeTrusts": "0",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1751261_02112026055820_WEB.xml",
+    "revisedStatus": "-",
+    "submissionDate": "02-NOV-2026"
+   }
+  }
+ ],
  "xbrl": [
   {
-   "symbol": "DDEVPLSTIK",
-   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1542104_07102025184543_WEB.xml",
-   "error": "https://nsearchives.nseindia.com/corporate/xbrl/SHP_1542104_07102025184543_WEB.xml: HTTP 404"
+   "symbol": "ESFL",
+   "quarter": "2026-03-31",
+   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1649320_11042026024651_WEB.xml",
+   "info": {
+    "members": [
+     "BodiesCorporateMember",
+     "IndianMember",
+     "IndividualsOrHinduUndividedFamilyMember",
+     "NonInstitutionsMember",
+     "NonResidentIndiansMember",
+     "OtherIndianShareholdersMember",
+     "OtherNonInstitutionsMember",
+     "PublicShareholdingMember",
+     "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
+     "ResidentIndividualShareholdersHoldingNominalShareCapitalUpToRsTwoLakhMember",
+     "ShareholdingOfPromoterAndPromoterGroupMember",
+     "ShareholdingPatternMember"
+    ],
+    "public_file": 0.2915,
+    "public_list": 29.15,
+    "scale": 100.0
+   }
+  },
+  {
+   "symbol": "ESFL",
+   "quarter": "2025-09-30",
+   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1665833_12052026121843_WEB.xml",
+   "info": {
+    "members": [
+     "BodiesCorporateMember",
+     "IndianMember",
+     "IndividualsOrHinduUndividedFamilyMember",
+     "NonInstitutionsMember",
+     "NonResidentIndiansMember",
+     "OtherIndianShareholdersMember",
+     "OtherNonInstitutionsMember",
+     "PublicShareholdingMember",
+     "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
+     "ResidentIndividualShareholdersHoldingNominalShareCapitalUpToRsTwoLakhMember",
+     "ShareholdingOfPromoterAndPromoterGroupMember",
+     "ShareholdingPatternMember"
+    ],
+    "public_file": 0.3181,
+    "public_list": 31.81,
+    "scale": 100.0
+   }
+  },
+  {
+   "symbol": "ARHAM",
+   "quarter": "2025-12-31",
+   "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1602555_16012026052800_WEB.xml",
+   "info": {
+    "members": [
+     "BodiesCorporateMember",
+     "IndianMember",
+     "IndividualsOrHinduUndividedFamilyMember",
+     "NonInstitutionsMember",
+     "NonResidentIndiansMember",
+     "OtherNonInstitutionsMember",
+     "PublicShareholdingMember",
+     "ResidentIndividualShareholdersHoldingNominalShareCapitalInExcessOfRsTwoLakhMember",
+     "ResidentIndividualShareholdersHoldingNominalShareCapitalUpToRsTwoLakhMember",
+     "ShareholdingOfPromoterAndPromoterGroupMember",
+     "ShareholdingPatternMember"
+    ],
+    "public_file": 0.276,
+    "public_list": 27.6,
+    "scale": 100.0
+   }
   }
  ]
 }
