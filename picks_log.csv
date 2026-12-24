@@ -932,15 +932,16 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-12-23,LAURUSLABS,Laurus Labs Ltd,97.5,2881.3,,,Setup,live
 2026-12-23,SYNCOMF,Syncom Formul.,97.1,31.26,,,Setup,live
 2026-12-23,SAILIFE,Sai Life Sciences Ltd,96.9,2217.9,,,Setup,live
-2026-12-23,DIVISLAB,Divi's Laboratories Ltd,95.9,12887.0,,,Setup,live
 2026-12-23,PGIL,Pearl Global Ind,95.8,1725.9,,,Setup,live
+2026-12-23,DIVISLAB,Divi's Laboratories Ltd,95.8,12887.0,,,Setup,live
 2026-12-23,APLLTD,Alembic Pharma,95.7,1198.9,,,Setup,live
+2026-12-23,BOSCHLTD,Bosch,95.2,3270.0,,,Setup,live
 2026-12-23,ACUTAAS,Acutaas Chemical,95.2,4525.0,,,Setup,live
-2026-12-23,GLENMARK,Glenmark Pharmaceuticals Ltd,94.8,3329.3,,,Setup,live
+2026-12-23,GLENMARK,Glenmark Pharmaceuticals Ltd,94.7,3329.3,,,Setup,live
 2026-12-23,SANATHAN,Sanathan Textile,94.6,637.95,,,Setup,live
 2026-12-23,PPLPHARMA,Piramal Pharma,93.1,271.09,,,Setup,live
 2026-12-23,AKUMS,Akums Drugs,92.7,963.85,,,Setup,live
-2026-12-23,LUMAXTECH,Lumax Auto Tech.,92.4,2580.5,,,Setup,live
+2026-12-23,LUMAXTECH,Lumax Auto Tech.,92.3,2580.5,,,Setup,live
 2026-12-23,ICIL,Indo Count Inds.,92.3,681.2,,,Setup,live
 2026-12-23,COHANCE,Cohance Life,92.2,600.2,,,Setup,live
 2026-12-23,AARTIPHARM,Aarti Pharma,92.2,1191.6,,,Setup,live
@@ -948,4 +949,3 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-12-23,RUBICON,Rubicon Research,91.7,2147.2,,,Setup,live
 2026-12-23,SANSERA,Sansera Enginee.,91.6,5347.7,,,Setup,live
 2026-12-23,MANOMAY,Manomay Tex Indi,91.4,293.6,,,Setup,live
-2026-12-23,FORCEMOT,Force Motors Ltd,91.0,26720.0,,,Setup,live
