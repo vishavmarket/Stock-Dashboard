@@ -111,6 +111,12 @@
   .twocol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 10px; }
   .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 300; display: none; background: #fff; border-top: 1px solid #cfd3c8; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.2); padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); max-height: 78vh; overflow: auto; font-size: 13px; line-height: 1.5; color: #1d2b24; }
   .sheet.show { display: block; }
+  .cmodal { position: fixed; inset: 0; z-index: 400; display: none; background: rgba(0,0,0,.45); align-items: center; justify-content: center; }
+  .cmodal.show { display: flex; }
+  .cbox { background: #fff; border-radius: 10px; width: min(1150px, 96vw); height: min(84vh, 760px); display: flex; flex-direction: column; padding: 10px 12px; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+  .chead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .tvbox { flex: 1 1 auto; min-height: 300px; position: relative; }
+  @media (max-width: 700px) { .cbox { width: 100vw; height: 100vh; border-radius: 0; } }
   .sheetbtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .sheetbtns .btn { text-decoration: none; display: inline-block; padding: 9px 14px; font-size: 14px; }
   .btn.ghost { background: #fff; color: #1f6b4f; }
@@ -433,6 +439,9 @@
     <h2>How the numbers are calculated</h2>
     <p>Every figure comes from end-of-day prices, highs, lows and volumes of the NSE stocks in your list, taken from freely available public sources (Yahoo Finance). Trading days are the days the market was open.</p>
 
+    <h3>Stock chart</h3>
+    <p>Click a stock symbol anywhere to open its chart in a window (on a phone, tap the stock and press Chart). The Find a stock card also shows the chart under the figures. The chart is TradingView's free embedded chart, so the data and tools come from TradingView, it needs access to tradingview.com, and it is not drawn from this dashboard's own data. Hold Ctrl (or Shift) while clicking a symbol to open the full TradingView page with your saved layout instead; the "Open on TradingView" button does the same. If a symbol shows "only available on TradingView", use that button.</p>
+
     <h3>Where things are</h3>
     <p>The three main tabs sit at the top, next to the title. <b>Market Breadth</b>: market regime, breadth numbers, advance/decline, the breadth chart (move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values) and FII/DII flows. <b>Stocks</b>: Money flow, Relative strength, Financials and IPO tracking. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
 
@@ -544,11 +553,21 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 23 Dec 2026, new tab layout (Market Breadth, Stocks, Stock screener), breadth chart hover line.</div>
+  <div>Page version: 23 Dec 2026, stock chart window (TradingView), new tab layout, breadth chart hover line.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
 <div id="pop" class="pop"></div>
+<div class="cmodal" id="chartModal" onclick="if (event.target === this) closeChart()">
+  <div class="cbox">
+    <div class="chead">
+      <b id="chartTitle"></b>
+      <span><a class="btn" id="chartExt" style="text-decoration:none" href="#" target="_blank" rel="noopener">Open on TradingView</a>
+      <button class="btn ghost" onclick="closeChart()">Close</button></span>
+    </div>
+    <div class="tvbox" id="tvModalBox"></div>
+  </div>
+</div>
 <div id="sheet" class="sheet"></div>
 
 <script>
@@ -557,6 +576,67 @@
 const CHART_LAYOUT = "v9KRIAoL";
 const CHART_BASE = "https://www.tradingview.com/chart/" + (CHART_LAYOUT ? CHART_LAYOUT + "/" : "");
 const chartUrl = s => CHART_BASE + "?symbol=NSE%3A" + encodeURIComponent(s);
+
+// ---------- Stock chart (TradingView's free embedded chart) ----------
+// The chart and its data come from TradingView, not from this dashboard. It needs internet access to tradingview.com.
+let tvLoading = null;
+function loadTV() {
+  if (window.TradingView) return Promise.resolve();
+  if (!tvLoading) {
+    tvLoading = new Promise((resolve, reject) => {
+      const sc = document.createElement("script");
+      sc.src = "https://s3.tradingview.com/tv.js";
+      sc.onload = () => (window.TradingView ? resolve() : reject(new Error("no TradingView object")));
+      sc.onerror = () => reject(new Error("script blocked or offline"));
+      document.head.appendChild(sc);
+      setTimeout(() => reject(new Error("timeout")), 12000);
+    });
+    tvLoading.catch(() => { tvLoading = null; });
+  }
+  return tvLoading;
+}
+// TradingView writes symbols such as M&M and BAJAJ-AUTO with an underscore
+const tvSymbol = sym => "NSE:" + String(sym).replace(/[&\-]/g, "_");
+async function mountTV(box, sym) {
+  box.innerHTML = '<div class="sub" style="padding:14px">Loading chart...</div>';
+  const token = (box._tv = (box._tv || 0) + 1);
+  try {
+    await loadTV();
+    if (box._tv !== token) return;
+    box.innerHTML = "";
+    new TradingView.widget({ autosize: true, symbol: tvSymbol(sym), interval: "D", timezone: "Asia/Kolkata", theme: "light", style: "1",
+      locale: "en", enable_publishing: false, allow_symbol_change: true, withdateranges: true, container_id: box.id });
+  } catch (e) {
+    if (box._tv !== token) return;
+    box.innerHTML = `<div class="note" style="padding:14px">The chart could not be loaded (${esc(e.message)}). Your network may block tradingview.com. <a href="${chartUrl(sym)}" target="_blank" rel="noopener">Open it on TradingView</a>.</div>`;
+  }
+}
+function openChart(sym) {
+  hidePop();
+  const row = (typeof stockBySym !== "undefined" && stockBySym[sym]) || {};
+  document.getElementById("chartTitle").textContent = sym + (row["Company Name"] ? " · " + row["Company Name"] : "");
+  document.getElementById("chartExt").href = chartUrl(sym);
+  document.getElementById("chartModal").classList.add("show");
+  mountTV(document.getElementById("tvModalBox"), sym);
+}
+function closeChart() {
+  document.getElementById("chartModal").classList.remove("show");
+  const b = document.getElementById("tvModalBox");
+  b._tv = (b._tv || 0) + 1;
+  b.innerHTML = "";
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeChart(); });
+// a click on a stock symbol opens the chart here (Ctrl/Shift/middle-click still opens TradingView itself)
+document.addEventListener("click", e => {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  const a = e.target.closest ? e.target.closest("[data-sym] a, a[data-chart]") : null;
+  if (!a || !String(a.getAttribute("href") || "").startsWith("https://www.tradingview.com")) return;
+  const holder = a.closest("[data-sym]");
+  const sym = holder ? holder.getAttribute("data-sym") : a.getAttribute("data-chart");
+  if (!sym) return;
+  e.preventDefault();
+  openChart(sym);
+});
 
 const QUAD_COLORS = { Leading: "#1f7a4f", Improving: "#2f6db0", Weakening: "#c98a1b", Lagging: "#b03a2e" };
 const REGIME_COLORS = { "Broad uptrend": "#1f7a4f", "Mixed": "#7a7f74", "Narrowing": "#c98a1b", "Weak": "#b03a2e" };
@@ -894,7 +974,8 @@ function openSheet(sym) {
   hidePop();
   s.innerHTML = stockPop(sym) + `
     <div class="sheetbtns">
-      <a class="btn" href="${chartUrl(sym)}" target="_blank" rel="noopener">Open TradingView chart</a>
+      <button class="btn" onclick="sheetChart('${esc(sym)}')">Chart</button>
+      <a class="btn ghost" style="text-decoration:none" href="${chartUrl(sym)}" target="_blank" rel="noopener">TradingView</a>
       <button class="btn ghost" onclick="sheetDetails('${esc(sym)}')">Full details</button>
       <button class="btn ghost" onclick="sheetFin('${esc(sym)}')">Financials</button>
       <button class="btn ghost" onclick="closeSheet()">Close</button>
@@ -907,6 +988,7 @@ function closeSheet() {
   s.classList.remove("show");
   s.innerHTML = "";
 }
+function sheetChart(sym) { closeSheet(); openChart(sym); }
 function sheetDetails(sym) {
   closeSheet();
   showTab("flow");
@@ -1072,6 +1154,8 @@ function showFind(sym) {
       </div>
       <h3 class="sec">Financials</h3>
       <div style="max-width:420px">${finPopBlock(r.Symbol)}</div>
+      <h3 class="sec">Chart</h3>
+      <div class="tvbox" id="tvFindBox" style="height:460px"></div>
       <div style="margin-top:10px">
         <a class="btn" style="text-decoration:none;display:inline-block" href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">Open TradingView chart</a>
         <button class="btn ghost" id="findGoSec">Open sector in table</button>
@@ -1079,6 +1163,7 @@ function showFind(sym) {
       </div>
     </div>`;
 
+  mountTV(document.getElementById("tvFindBox"), r.Symbol);
   document.getElementById("findGoSec").onclick = () => openGroupFromFind("Sector", r.Sector);
   document.getElementById("findGoInd").onclick = () => openGroupFromFind("Industry", indKey);
 }
@@ -1908,7 +1993,7 @@ function renderScorecard() {
     const beatIt = bench !== null ? (ret > bench ? '<span class="pill up">Beat</span>' : '<span class="pill down">Lagged</span>') : "";
     return `<tr>
       <td class="l">${fmtDay(r.Date)}</td>
-      <td class="l"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></td>
+      <td class="l"><a href="${chartUrl(r.Symbol)}" data-chart="${esc(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></td>
       <td>${fmtN(r["Setup Score"], 0)}</td>
       <td>${pctCell(ret)}</td>
       <td>${bench === null ? "–" : pct(bench)}</td>
@@ -2474,7 +2559,7 @@ async function showFinDetail(sym) {
     <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
       <div><h2 style="margin:0">${esc(sym)}${r["Company Name"] ? " · " + esc(r["Company Name"]) : ""}</h2>
         <div class="sub">${esc([r.Sector, r.Industry].filter(Boolean).join(" · "))}</div></div>
-      <div style="white-space:nowrap"><a class="btn" style="text-decoration:none" href="${chartUrl(sym)}" target="_blank" rel="noopener">Chart</a>
+      <div style="white-space:nowrap"><button class="btn" onclick="openChart('${esc(sym)}')">Chart</button>
         <button class="btn ghost" onclick="closeFinDetail()">Close</button></div>
     </div>
     <div style="margin:6px 0">${chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>`;
@@ -2608,7 +2693,7 @@ async function renderNewList() {
         ? `<div class="sub">NSE says: ${esc([r["Macro-Economic Sector"], r.Sector, r.Industry, r["Basic Industry"]].filter(Boolean).join(" › "))}</div>` : "";
       return `<tr>
       <td><input type="checkbox" ${newPicked.has(r.Symbol) ? "checked" : ""} onchange="toggleNew('${esc(r.Symbol)}', this.checked)"></td>
-      <td class="l"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></td>
+      <td class="l"><a href="${chartUrl(r.Symbol)}" data-chart="${esc(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></td>
       <td class="l">${esc(r["Company Name"])}${r["Listing Type"] === "Moved from SME" ? ' <span class="pill warn" title="Already traded on NSE\'s SME platform; the date shown is when it moved to the main board">Moved from SME</span>' : ""}${nse}</td><td>${fmtDay(r["Listing Date"])}</td><td>${esc(r["Days Since Listing"])}</td>
       ${[0, 1, 2, 3].map(t => `<td class="l">${dd(r, t)}</td>`).join("")}
       <td>${ready ? '<span class="pill good">Ready</span>' : '<span class="pill warn">Choose all 4</span>'}</td></tr>`;
