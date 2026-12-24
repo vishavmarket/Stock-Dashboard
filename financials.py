@@ -48,8 +48,8 @@ STOP_AFTER_FAILS = 15         # stop early when NSE refuses this many stocks in 
 FETCH_QUARTERLY_FIGURES = True
 FILINGS_PATH = "/api/integrated-filing-results"
 FILING_TYPE = "Integrated Filing- Financials"
-DATA_VER = "3"               # bump this to make every stock be looked at again; saved rows of ROW_VERS are kept and reused
-ROW_VERS = {"2", "3"}        # history rows with these versions mean the same thing, so their files are not downloaded again
+DATA_VER = "4"               # bump this to make every stock be looked at again; saved rows of ROW_VERS are kept and reused
+ROW_VERS = {"2", "3", "3x", "4"}        # history rows with these versions mean the same thing, so their files are not downloaded again
 FIN_DIR = "fin"              # history files, split by first letter of the symbol (fin/hist_A.csv ...)
 FILES_MAX = 8                # newest quarter's file and the ones before it, at most this many (NSE's feed starts about Dec 2024)
 
@@ -365,15 +365,17 @@ def period_values(low):
         return np.nan
 
     v = {k: first(names) for k, names in TAGS.items()}
+    skip = ("discontinu", "discontin", "noncontrolling", "comprehensive", "beforetax", "before")
     if np.isnan(v["np_owner"]):                      # fallback: any 'profit ... attributable to owners of parent' element
         for k in low:
-            if "attributabletoownersofparent" in k and "profit" in k and "comprehensive" not in k \
+            if "attributabletoownersofparent" in k and "profit" in k and not any(x in k for x in skip) \
                     and not np.isnan(to_float(low[k])):
                 v["np_owner"] = to_float(low[k])
                 break
     if np.isnan(v["np_total"]):
         for k in low:
-            if k.startswith("profitloss") and "tax" not in k and "before" not in k and not np.isnan(to_float(low[k])):
+            if k.startswith("profitloss") and "tax" not in k and not any(x in k for x in skip) \
+                    and not np.isnan(to_float(low[k])):
                 v["np_total"] = to_float(low[k])
                 break
     eps = first(EPS_TAGS)
@@ -389,6 +391,16 @@ def period_values(low):
     if np.isnan(sales) and not np.isnan(total_income):      # banks and other formats: total income stands in for sales
         sales = total_income
     net = v["np_owner"] if not np.isnan(v["np_owner"]) else v["np_total"]
+    fixed = ""
+    # Safety net (DATA_VER 4): an exact 0 for profit while EPS, total profit or PBT - tax say otherwise is a wrong
+    # element (usually a 'discontinued operations' line that is zero), not a real zero.
+    if not np.isnan(net) and net == 0:
+        if not np.isnan(v["np_total"]) and v["np_total"] != 0:
+            net, fixed = v["np_total"], "total profit used (owners' line was 0)"
+        elif not np.isnan(v["pbt"]) and not np.isnan(v["tax"]) and v["pbt"] - v["tax"] != 0:
+            net, fixed = v["pbt"] - v["tax"], "PBT minus tax used (profit lines were 0)"
+    elif np.isnan(net) and not np.isnan(v["pbt"]) and not np.isnan(v["tax"]):
+        net, fixed = v["pbt"] - v["tax"], "PBT minus tax used (no profit line found)"
     # Screener-style operating figures: expenses without interest and depreciation, operating profit = sales - expenses
     op_exp = op_profit = np.nan
     if not np.isnan(v["expenses"]) and not np.isnan(v["sales"]):
@@ -398,6 +410,7 @@ def period_values(low):
            "dep": v["dep"], "pbt": v["pbt"], "tax": v["tax"], "net": net}
     out = {k: (x * CRORE if not np.isnan(x) else np.nan) for k, x in out.items()}
     out["eps"] = eps
+    out["_fix"] = fixed
     return out
 
 
@@ -444,7 +457,7 @@ def parse_xbrl(content):
         if not low:
             continue
         vals = period_values(low)
-        filled = sum(1 for x in vals.values() if not pd.isna(x))
+        filled = sum(1 for k, x in vals.items() if not k.startswith("_") and not pd.isna(x))
         if filled == 0:
             continue
         key = (kind, end)
@@ -453,7 +466,15 @@ def parse_xbrl(content):
         seen[key] = (filled, {"type": kind, "end": end, "v": vals, "tags": sorted(facts.get(cid, {}).keys())[:60]})
     periods = [p for _, p in seen.values()]
     periods.sort(key=lambda p: (p["type"], p["end"]), reverse=True)
+    prof = {}
+    if periods:                                         # profit-like elements of the newest period (for diagnosing)
+        for k, x in sorted(facts.get(next((c for c, (st, en, dm) in contexts.items()
+                                           if not dm and en == periods[0]["end"]), None), {}).items()):
+            if "profit" in k.lower() or "earning" in k.lower():
+                prof[k] = x
     info = {"rounding": rounding, "contexts": len(contexts),
+            "fixes": sorted({p["v"].get("_fix", "") for p in periods if p["v"].get("_fix")}),
+            "profit_elements": dict(list(prof.items())[:30]),
             "periods": [f'{p["type"]} {p["end"].date()}' for p in periods],
             "tags": periods[0]["tags"] if periods else []}
     return periods, info
@@ -623,6 +644,31 @@ def hist_row(sym, basis, p, src_qe, stamp, filed_date):
             "Source QE": src_qe, "Filed": stamp, "Result Date": filed_date, "Ver": DATA_VER}
 
 
+def to_num(x):
+    try:
+        v = float(x)
+        return v if v == v else None
+    except (TypeError, ValueError):
+        return None
+
+
+def suspicious(r):
+    """A saved quarter read before the DATA_VER 4 fix whose profit is an exact 0 (or was patched in the meantime)."""
+    return r.get("Ver") in ("2", "3", "3x") and (to_num(r.get("Net Profit (Cr)")) == 0 or r.get("Ver") == "3x")
+
+
+def repair_zero_profit(r):
+    """Interim repair of a saved row (until its file is read again): a 0 profit becomes PBT minus tax when those exist.
+    Patched rows get Ver '3x' so the next read of the stock still downloads their files again."""
+    if r.get("Ver") in ("2", "3") and to_num(r.get("Net Profit (Cr)")) == 0:
+        pbt, tax = to_num(r.get("PBT (Cr)")), to_num(r.get("Tax (Cr)"))
+        if pbt is not None and tax is not None and round(pbt - tax, 2) != 0:
+            r = dict(r)
+            r["Net Profit (Cr)"] = round(pbt - tax, 2)
+            r["Ver"] = "3x"
+    return r
+
+
 def process_stock(nse, sym, cached, debug_samples):
     """List the company's filings, read the XBRL files not read before, return all its history rows."""
     raw = list_filings(nse, symbol=sym)
@@ -630,6 +676,9 @@ def process_stock(nse, sym, cached, debug_samples):
     seen_basis = {f["raw_basis"] for f in filings}
     chosen, _ = choose_files(filings)
     cached = [r for r in cached if r["Ver"] in ROW_VERS]
+    bad = {(r["Source QE"], r["Basis"], r["Filed"]) for r in cached if suspicious(r)}
+    dropped = [r for r in cached if (r["Source QE"], r["Basis"], r["Filed"]) in bad]
+    cached = [r for r in cached if (r["Source QE"], r["Basis"], r["Filed"]) not in bad]   # read those files again
     done = {(r["Source QE"], r["Basis"], r["Filed"]) for r in cached}
     rows, failures, first_failure, year_only, unreadable = list(cached), 0, "", 0, 0
     for f in chosen:
@@ -640,7 +689,7 @@ def process_stock(nse, sym, cached, debug_samples):
         try:
             content = nse.get_bytes(f["xbrl"])
             periods, info = parse_xbrl(content)
-            if len(debug_samples) < 4:
+            if len(debug_samples) < 4 or (info.get("fixes") and len(debug_samples) < 10):
                 debug_samples.append({"symbol": sym, "url": f["xbrl"], "qe": qe_iso, "basis": f["basis"], "info": info,
                                       "head": content[:600].decode("utf-8", "replace") if not periods else ""})
             if not any(p["type"] == "Q" for p in periods):
@@ -656,6 +705,8 @@ def process_stock(nse, sym, cached, debug_samples):
             unreadable += 1
             first_failure = first_failure or f"{sym} {qe_iso}: {error}"
         time.sleep(PAUSE_SEC)
+    read_again = {(r["Source QE"], r["Basis"], r["Filed"]) for r in rows if r["Ver"] == DATA_VER}
+    rows.extend(repair_zero_profit(r) for r in dropped if (r["Source QE"], r["Basis"], r["Filed"]) not in read_again)
     if not raw:
         reason = "No results filings in NSE's feed (new listing, or not covered)"
     elif not chosen:
@@ -689,6 +740,8 @@ def main():
 
     old = read_csv_safe("financials.csv", SUMMARY_COLS).set_index("Symbol")
     hist = load_hist()
+    for sym in hist:
+        hist[sym] = [repair_zero_profit(r) for r in hist[sym]]
     nse = Nse()
 
     # 1. Results calendar
@@ -792,6 +845,19 @@ def main():
 
     # 4. Save
     records = {sym: row.to_dict() for sym, row in old.iterrows()}
+    # Stocks not read again yet: work their summary out again from the repaired history (no download) and keep their
+    # old data version, so they are still read properly later.
+    for sym, rows in hist.items():
+        if sym in new_rows or sym not in universe or sym not in old.index or old.at[sym, "Status"] != "OK":
+            continue
+        if not any(r.get("Ver") == "3x" for r in rows):
+            continue
+        summary = summarise(sym, quarter_rows(rows), today)
+        if summary:
+            for k in SUMMARY_COLS:
+                if k in summary and k not in ("Symbol", "Checked On", "Data Ver", "Status"):
+                    v = summary[k]
+                    records[sym][k] = "" if (isinstance(v, float) and np.isnan(v)) else str(v)
     for sym, row in new_rows.items():
         base = {c: "" for c in SUMMARY_COLS if c != "Symbol"}
         base.update({k: v for k, v in row.items() if k != "Symbol"})

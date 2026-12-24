@@ -164,7 +164,10 @@
 <div id="stale" class="stale"></div>
 <div class="subnav" id="sub_gStocks">
   <button id="tabFlow" onclick="showTab('flow')">Money flow</button>
-  <button id="tabRS" onclick="showTab('rs')">Relative strength</button>
+  <button id="tabRsSector" onclick="showTab('rsSector')">Sector RS</button>
+  <button id="tabRsIndustry" onclick="showTab('rsIndustry')">Industry RS</button>
+  <button id="tabRsBasic" onclick="showTab('rsBasic')">Basic Industry RS</button>
+  <button id="tabRsStocks" onclick="showTab('rsStocks')">Stocks RS</button>
   <button id="tabFin" onclick="showTab('fin')">Financials</button>
   <button id="tabIpo" onclick="showTab('ipo')">IPO tracking</button>
 </div>
@@ -213,34 +216,49 @@
   <div class="drill" id="flowDrill"></div>
 </section>
 
-<!-- ===== RELATIVE STRENGTH ===== -->
+<!-- ===== RELATIVE STRENGTH (Sector RS, Industry RS, Basic Industry RS, Stocks RS share this panel) ===== -->
 <section id="rs" class="panel">
+  <h2 id="rsTitle" style="margin:4px 0 2px"></h2>
+  <div class="desc" id="rsIntro"></div>
   <div class="controls">
-    <select id="wLevel" onchange="onRsLevel()">
-      <option value="Sector">Sectors</option>
-      <option value="Industry">Industries</option>
-    </select>
     <select id="wLookback" onchange="renderRS()">
       <option value="4">Change over 4 weeks (full 5-week view)</option>
       <option value="3">Change over 3 weeks</option>
       <option value="2">Change over 2 weeks</option>
       <option value="1">Change over last week</option>
     </select>
-    <select id="wDir" onchange="renderRS()">
-      <option value="up">Biggest rises in rank</option>
-      <option value="down">Biggest falls in rank</option>
-    </select>
     <select id="wGroup" onchange="pickRsGroup(this.value)"></select>
   </div>
 
-  <h3 class="sec">Biggest rank movers</h3>
-  <div class="grid" id="improvers"></div>
+  <div id="rsGroupBox">
+    <h3 class="sec" id="rsMoverTitle">Biggest rank movers</h3>
+    <div class="grid" id="improvers"></div>
 
-  <h3 class="sec">Weekly ranks and median RS by group</h3>
-  <div class="wrap" id="rsTBox"></div>
-  <div class="note" id="rsNote"></div>
+    <h3 class="sec">Weekly ranks and median RS by group</h3>
+    <div class="wrap" id="rsTBox"></div>
+    <div class="note" id="rsNote"></div>
 
-  <div class="drill" id="rsDrill"></div>
+    <div class="drill" id="rsDrill"></div>
+  </div>
+
+  <div id="rsStocksBox" style="display:none">
+    <h3 class="sec">Biggest rank movers among stocks</h3>
+    <div class="grid" id="stockMovers"></div>
+
+    <h3 class="sec">Eligible stocks: RS rank now and in past weeks</h3>
+    <div class="controls">
+      <input id="rsStkSearch" placeholder="Search symbol or name" oninput="renderRsStocks()">
+      <select id="rsStkFilter" onchange="renderRsStocks()">
+        <option value="all">All eligible stocks</option>
+        <option value="rs1">RS 1Y 80 or more</option>
+        <option value="rs3">RS 3M 80 or more</option>
+        <option value="up">Moved up over the period</option>
+      </select>
+    </div>
+    <div class="wrap" id="rsstkBox"></div>
+    <div id="rsstkCopy"></div>
+    <div class="note" id="rsstkNote"></div>
+  </div>
 </section>
 
 <!-- ===== STOCKS AND SCREENS ===== -->
@@ -379,7 +397,7 @@
 
 <!-- ===== IPO TRACKING ===== -->
 <section id="ipo" class="panel">
-  <div class="desc">Stocks from your stock list that listed on NSE in the last 400 days, newest first. NSE's list gives the date a company moved from its SME platform to the main board as its listing date, so those are kept apart (choose "Moved from SME or relisted" to see them). Price, strength and score columns come from the nightly price update, so a stock you added today shows "waiting" until that update has run. For a new stock the 52-week high and low are measured since listing, and RS 1Y appears only after about a year of trading.</div>
+  <div class="desc">Stocks from your stock list that listed on NSE in the last 400 days, newest first. A stock whose market cap is known and under ₹100 crore is not shown. Stocks that pass the usual price and traded-value filters take part in the Money flow and Relative strength groups from their 6th trading day (their longer-period figures fill in as history grows). NSE's list gives the date a company moved from its SME platform to the main board as its listing date, so those are kept apart (choose "Moved from SME or relisted" to see them). Price, strength and score columns come from the nightly price update, so a stock you added today shows "waiting" until that update has run. For a new stock the 52-week high and low are measured since listing, and RS 1Y appears only after about a year of trading.</div>
   <div class="controls">
     <select id="ipoType" onchange="renderIpo()">
       <option value="ipo">New IPOs only</option>
@@ -391,6 +409,10 @@
       <option value="180">Last 180 days</option>
       <option value="90">Last 90 days</option>
       <option value="30">Last 30 days</option>
+    </select>
+    <select id="ipoPrice" onchange="saveIpoPrice();renderIpo()">
+      <option value="all">All prices</option>
+      <option value="10">Hide stocks under ₹10</option>
     </select>
     <input id="ipoSearch" type="search" placeholder="Search symbol or company" oninput="renderIpo()">
   </div>
@@ -440,10 +462,10 @@
     <p>Every figure comes from end-of-day prices, highs, lows and volumes of the NSE stocks in your list, taken from freely available public sources (Yahoo Finance). Trading days are the days the market was open.</p>
 
     <h3>Stock chart</h3>
-    <p>Click a stock symbol (on a phone: tap the stock, then Chart) to open a window with the stock's Chartink page; the Find a stock card shows it under the figures. This is an experiment: Chartink offers no official embed, so it may refuse to appear inside this page, in which case the frame stays blank and the links above it open Chartink or TradingView in a new tab. TradingView's free embedded chart cannot be used because it does not carry NSE symbols. Hold Ctrl (or Shift) while clicking a symbol to open TradingView directly with your saved layout.</p>
+    <p>A stock symbol opens its chart on TradingView (with your saved layout) in a new tab. TradingView does not allow NSE symbols in its free embedded charts, so the chart cannot be shown inside this page without drawing it from our own price data.</p>
 
     <h3>Where things are</h3>
-    <p>The three main tabs sit at the top, next to the title. <b>Market Breadth</b>: market regime, breadth numbers, advance/decline, the breadth chart (move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values) and FII/DII flows. <b>Stocks</b>: Money flow, Relative strength, Financials and IPO tracking. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
+    <p>The three main tabs sit at the top, next to the title. <b>Market Breadth</b>: market regime, breadth numbers, advance/decline, the breadth chart (move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values) and FII/DII flows. <b>Stocks</b>: Money flow, Sector RS, Industry RS, Basic Industry RS, Stocks RS, Financials and IPO tracking. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
 
     <h3>1. Returns</h3>
     <p><code>Return = (close today ÷ close N trading days ago − 1) × 100</code>. N is 1 for 1D, 5 for 1W, 21 for 1M, 63 for 3M, 126 for 6M, 189 for 9M and 252 for 12M.</p>
@@ -499,9 +521,9 @@
     <h3>12. Results dates</h3>
     <p>The next results date comes from a free, unofficial source, so it may be missing or wrong. "Soon" means within 7 days. Confirm the date on the company's announcement or the NSE site before trading.</p>
 
-    <h3>13. Relative strength tab</h3>
-    <p><b>Biggest rank movers:</b> the 3 sectors, 3 industries and 3 stocks with the biggest rise (or fall) in rank over 1 to 4 weeks. Sectors and industries are ranked by group RS 1Y; stocks by RS 1Y among eligible stocks. Under each group are the counts of its eligible stocks with RS 3M of 80+, RS 1Y of 80+, within 20% of the 3-month high and within 20% of the 52-week high. Under each stock are its own RS values and whether it is within 20% of those highs. A stock that was not eligible at the start of the period is left out.</p>
-    <p>Each week, the last trading day of that week ranks every group on RS 1Y (rank 1 is strongest). Change = rank then − rank now, so a positive change means the group moved up.</p>
+    <h3>13. Relative strength tabs (Sector RS, Industry RS, Basic Industry RS, Stocks RS)</h3>
+    <p>Each of the four tabs shows everything for one level only. <b>Sector RS</b>, <b>Industry RS</b> and <b>Basic Industry RS</b> each show the 3 groups with the biggest rise and the 3 with the biggest fall in rank over 1 to 4 weeks (with counts of their eligible stocks at RS 3M 80+, RS 1Y 80+, and within 20% of the 3-month and 52-week highs), then a weekly rank table with median stock RS; click a row to see its stocks. <b>Stocks RS</b> shows the 3 stocks rising and falling fastest, then every eligible stock with its RS 1Y rank now and 1 to 4 weeks ago, the change, RS, setup scores and the latest financial growth figures; it can be searched and filtered.</p>
+    <p>Each week, the last trading day of that week ranks every group on RS 1Y (rank 1 is strongest). Change = rank then − rank now, so a positive change means the group moved up. Basic industries use the same rule as the other levels: a group needs at least 4 eligible stocks to be ranked, so small basic industries are left out. A stock that was not eligible at the start of the period is left out of the stock movers.</p>
 
     <h3>14. Screens</h3>
     <ul>
@@ -553,7 +575,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 24 Dec 2026, Chartink chart window (experiment), new tab layout.</div>
+  <div>Page version: 24 Dec 2026, four relative-strength tabs, IPO filters, financial figures repaired.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -562,8 +584,7 @@
   <div class="cbox">
     <div class="chead">
       <b id="chartTitle"></b>
-      <span><a class="btn ghost" id="chartExt2" style="text-decoration:none" href="#" target="_blank" rel="noopener">Chartink</a>
-      <a class="btn" id="chartExt" style="text-decoration:none" href="#" target="_blank" rel="noopener">Open on TradingView</a>
+      <span><a class="btn" id="chartExt" style="text-decoration:none" href="#" target="_blank" rel="noopener">Open on TradingView</a>
       <button class="btn ghost" onclick="closeChart()">Close</button></span>
     </div>
     <div class="tvbox" id="tvModalBox"></div>
@@ -578,24 +599,48 @@ const CHART_LAYOUT = "v9KRIAoL";
 const CHART_BASE = "https://www.tradingview.com/chart/" + (CHART_LAYOUT ? CHART_LAYOUT + "/" : "");
 const chartUrl = s => CHART_BASE + "?symbol=NSE%3A" + encodeURIComponent(s);
 
-// ---------- Stock chart window (EXPERIMENT: Chartink page inside the window) ----------
-// TradingView's free embed does not carry NSE symbols, so this tries Chartink's own stock page in a frame. Chartink offers no
-// official embed, so it may refuse to be shown inside another site (the frame then stays blank). Set CHART_WINDOW to false to
-// go back to plain links.
-const CHART_WINDOW = true;
-const chartinkUrl = sym => "https://chartink.com/stocks/" + encodeURIComponent(String(sym).toLowerCase().replace(/&/g, "")) + ".html";
-function mountTV(box, sym) {
-  box._tv = (box._tv || 0) + 1;
-  box.innerHTML = `<div class="sub" style="padding:2px 0 6px">Chart from Chartink. If it stays blank or shows an error, Chartink does not allow being shown inside other sites:
-      <a href="${chartinkUrl(sym)}" target="_blank" rel="noopener">open it in a new tab</a> or <a href="${chartUrl(sym)}" target="_blank" rel="noopener">on TradingView</a>.</div>
-    <iframe src="${chartinkUrl(sym)}" title="Chartink chart for ${esc(sym)}" referrerpolicy="no-referrer" style="width:100%;height:calc(100% - 34px);border:1px solid #dfe3d8;border-radius:6px"></iframe>`;
+// ---------- Stock chart window ----------
+// TradingView's free embedded chart does not carry NSE symbols ("This symbol isn't available here"), so the window is switched
+// off and symbols open the full TradingView page as before. The window code is kept for a chart drawn from our own data.
+const CHART_WINDOW = false;
+// The chart and its data come from TradingView, not from this dashboard. It needs internet access to tradingview.com.
+let tvLoading = null;
+function loadTV() {
+  if (window.TradingView) return Promise.resolve();
+  if (!tvLoading) {
+    tvLoading = new Promise((resolve, reject) => {
+      const sc = document.createElement("script");
+      sc.src = "https://s3.tradingview.com/tv.js";
+      sc.onload = () => (window.TradingView ? resolve() : reject(new Error("no TradingView object")));
+      sc.onerror = () => reject(new Error("script blocked or offline"));
+      document.head.appendChild(sc);
+      setTimeout(() => reject(new Error("timeout")), 12000);
+    });
+    tvLoading.catch(() => { tvLoading = null; });
+  }
+  return tvLoading;
+}
+// TradingView writes symbols such as M&M and BAJAJ-AUTO with an underscore
+const tvSymbol = sym => "NSE:" + String(sym).replace(/[&\-]/g, "_");
+async function mountTV(box, sym) {
+  box.innerHTML = '<div class="sub" style="padding:14px">Loading chart...</div>';
+  const token = (box._tv = (box._tv || 0) + 1);
+  try {
+    await loadTV();
+    if (box._tv !== token) return;
+    box.innerHTML = "";
+    new TradingView.widget({ autosize: true, symbol: tvSymbol(sym), interval: "D", timezone: "Asia/Kolkata", theme: "light", style: "1",
+      locale: "en", enable_publishing: false, allow_symbol_change: true, withdateranges: true, container_id: box.id });
+  } catch (e) {
+    if (box._tv !== token) return;
+    box.innerHTML = `<div class="note" style="padding:14px">The chart could not be loaded (${esc(e.message)}). Your network may block tradingview.com. <a href="${chartUrl(sym)}" target="_blank" rel="noopener">Open it on TradingView</a>.</div>`;
+  }
 }
 function openChart(sym) {
   hidePop();
   const row = (typeof stockBySym !== "undefined" && stockBySym[sym]) || {};
   document.getElementById("chartTitle").textContent = sym + (row["Company Name"] ? " · " + row["Company Name"] : "");
   document.getElementById("chartExt").href = chartUrl(sym);
-  document.getElementById("chartExt2").href = chartinkUrl(sym);
   document.getElementById("chartModal").classList.add("show");
   mountTV(document.getElementById("tvModalBox"), sym);
 }
@@ -629,8 +674,8 @@ const REGIME_TEXT = {
 
 // ---------- State ----------
 let groupRows = [], stockRows = [], stockBySym = {};
-let sectorsRS = [], industriesRS = [], rsIdx = { Sector: {}, Industry: {} };
-let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [];
+let sectorsRS = [], industriesRS = [], basicRS = [], rsIdx = { Sector: {}, Industry: {}, "Basic Industry": {} };
+let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [], weeklyBasic = [];
 let marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
@@ -721,12 +766,22 @@ async function loadCSV(file) {
 function showMissing(id, message) {
   document.getElementById(id).innerHTML = `<p class="note">${esc(message)}</p>`;
 }
-const TAB_GROUP = { breadth: "gBreadth", flow: "gStocks", rs: "gStocks", fin: "gStocks", ipo: "gStocks", stocks: "gScreen", score: "gScreen" };
-const TAB_BUTTON = { flow: "tabFlow", rs: "tabRS", stocks: "tabStocks", score: "tabScore", fin: "tabFin", ipo: "tabIpo", newlist: "tabNew", rotation: "tabRot", how: "tabHow" };
+const TAB_GROUP = { breadth: "gBreadth", flow: "gStocks", rsSector: "gStocks", rsIndustry: "gStocks", rsBasic: "gStocks", rsStocks: "gStocks",
+                    fin: "gStocks", ipo: "gStocks", stocks: "gScreen", score: "gScreen" };
+const TAB_BUTTON = { flow: "tabFlow", rsSector: "tabRsSector", rsIndustry: "tabRsIndustry", rsBasic: "tabRsBasic", rsStocks: "tabRsStocks",
+                     stocks: "tabStocks", score: "tabScore", fin: "tabFin", ipo: "tabIpo", newlist: "tabNew", rotation: "tabRot", how: "tabHow" };
+// the four relative-strength tabs share one panel; this says which level each one shows
+const RS_TAB = { rsSector: "Sector", rsIndustry: "Industry", rsBasic: "Basic Industry", rsStocks: "Stocks" };
+let rsMode = "Sector";
+const IPO_MIN_MCAP_CR = 100;      // IPOs and new listings with a known market cap below this are not considered
 const lastInGroup = { gStocks: "flow", gScreen: "stocks" };
 function showGroup(g) { showTab(lastInGroup[g]); }
 function showTab(name) {
-  const panelId = name === "breadth" ? "mbreadth" : name;
+  const panelId = name === "breadth" ? "mbreadth" : (RS_TAB[name] ? "rs" : name);
+  if (RS_TAB[name]) {
+    if (rsMode !== RS_TAB[name]) rsSel = null;
+    rsMode = RS_TAB[name];
+  }
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("show", p.id === panelId));
   const grp = TAB_GROUP[name] || "";
   ["gBreadth", "gStocks", "gScreen"].forEach(id => document.getElementById(id).classList.toggle("active", id === grp));
@@ -738,16 +793,22 @@ function showTab(name) {
   if (name === "breadth") renderFii();
   if (name === "rotation") renderRotation();
   if (name === "score") renderScorecard();
+  if (RS_TAB[name]) { populateRsGroups(); renderRS(); }
   if (name === "fin") renderFin();
   if (name === "newlist") renderNewList();
   if (name === "ipo") renderIpo();
 }
 
+// The key a stock has at each group level (the same text the nightly files use)
+function stockGroupKey(level, s) {
+  if (level === "Sector") return s.Sector;
+  if (level === "Industry") return s.Sector + " | " + s.Industry;
+  return s.Sector + " | " + s.Industry + " | " + s["Basic Industry"];
+}
 // Eligible stocks in a group, highest setup score first
 function membersOf(level, key) {
   return stockRows
-    .filter(s => s["Passes Filters"] === "Yes" &&
-      (level === "Sector" ? s.Sector === key : (s.Sector + " | " + s.Industry) === key))
+    .filter(s => s["Passes Filters"] === "Yes" && stockGroupKey(level, s) === key)
     .sort((a, b) => (num(b["Setup Score"]) || 0) - (num(a["Setup Score"]) || 0));
 }
 
@@ -1345,14 +1406,14 @@ const SC = [
     help: "Row number in the list shown: always 1, 2, 3 and so on from the top, whatever the sort or filter. Click the heading to put the list back in your stock-list order.",
     v: r => num(r["S. No."]),
     c: (r, n) => n },
-  { k: "sym", h: "Symbol", core: true, n: false, fz: 60, w: 100,
-    help: "Stock symbol. Hover to see its classification, company, price, and its sector and industry strength. Click to open its TradingView chart.",
-    v: r => r.Symbol,
-    c: r => `<span data-sym="${esc(r.Symbol)}"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></span>` },
-  { k: "pick", h: "Pick", core: true, n: true, d: -1, a: "c",
+  { k: "pick", h: "Pick", core: true, n: true, d: -1, a: "c", fz: 48, w: 44,
     help: "Tick to choose this stock for copying to TradingView or Dhan. Ticks stay when you change screens or tabs. Sort by this column to bring ticked stocks to the top.",
     v: r => (picked.has(r.Symbol) ? 1 : 0),
     c: r => `<input type="checkbox" ${picked.has(r.Symbol) ? "checked" : ""} onchange="togglePick('${esc(r.Symbol)}', this.checked)">` },
+  { k: "sym", h: "Symbol", core: true, n: false, fz: 92, w: 100,
+    help: "Stock symbol. Hover to see its classification, company, price, and its sector and industry strength. Click to open its TradingView chart.",
+    v: r => r.Symbol,
+    c: r => `<span data-sym="${esc(r.Symbol)}"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></span>` },
   { k: "score", h: "Setup score", core: true, n: true, d: -1,
     help: "Combined score from 0 to 100: relative strength (50%), nearness to the 52-week and 3-month highs (20%), trend (15%) and sector and industry strength (15%). A ranking aid, not a prediction.",
     v: r => num(r["Setup Score"]),
@@ -1370,12 +1431,9 @@ const SC = [
       return `<span class="scorebar"><i style="width:${Math.max(0, Math.min(100, n))}%"></i></span>${n.toFixed(0)}`;
     } },
   numCol("fins", "Fin score", "Fin Score", 0, "Financial score from 0 to 100: where the latest quarter's profit growth YoY (40%), sales growth YoY (30%), EPS growth YoY (20%) and profit growth QoQ (10%) rank among eligible stocks. Blank when the stock has no recent results."),
-  { k: "fq", h: "Results", n: false, help: "Quarter of the latest results saved for this stock (Financials tab).", v: r => r["F Quarter"] || "",
-    c: r => (r["F Quarter"] ? esc(qLabel(r["F Quarter"])) : "–") },
-  numCol("fsl", "Sales (₹ cr)", "F Sales (Cr)", 0, "Sales (revenue from operations) of the latest quarter, in ₹ crore."),
-  numCol("fnp", "Net profit (₹ cr)", "F Net Profit (Cr)", 0, "Net profit to owners of the latest quarter, in ₹ crore."),
   numCol("feps", "EPS (₹)", "F EPS", 2, "Basic earnings per share of the latest quarter."),
   retCol("fsy", "Sales YoY", "F Sales YoY %", "Latest quarter's sales growth against the same quarter a year earlier (see the Financials tab)."),
+  retCol("fsq", "Sales QoQ", "F Sales QoQ %", "Latest quarter's sales growth against the quarter before it."),
   { k: "fpy", h: "Profit YoY", n: true, d: -1,
     help: "Latest quarter's net profit growth against the same quarter a year earlier. Blank growth is shown as Turnaround, Fell to loss or Loss.",
     v: r => { const g = num(r["F Profit YoY %"]); return g !== null ? g : (r["F Profit Note"] === "Turnaround" ? 9999 : null); },
@@ -1385,6 +1443,9 @@ const SC = [
       const n = r["F Profit Note"];
       return n ? `<span class="pill ${n === "Turnaround" ? "good" : "warn"}">${esc(n)}</span>` : "–";
     } },
+  { k: "fpq", h: "Profit QoQ", n: true, d: -1,
+    help: "Latest quarter's net profit growth against the quarter before it. Blank when the earlier quarter was a loss or has no figures.",
+    v: r => num(r["F Profit QoQ %"]), c: r => pctCell(r["F Profit QoQ %"]) },
   retCol("fey", "EPS YoY", "F EPS YoY %", "Latest quarter's EPS growth against the same quarter a year earlier."),
   numCol("fopm", "OPM %", "F OPM %", 1, "Operating margin of the latest quarter: operating profit as a share of sales. Blank for banks and financial companies."),
   numCol("fpro", "Promoters %", "SH Promoters %", 1, "Share held by promoters and the promoter group in the latest shareholding pattern."),
@@ -1434,9 +1495,10 @@ const SC = [
     c: r => (r["Next Results"] ? fmtDay(r["Next Results"]) + (r["Results Soon"] === "Yes" ? ' <span class="pill warn">soon</span>' : "") : "–") }
 ];
 const SC_BY_KEY = Object.fromEntries(SC.map(c => [c.k, c]));
+const SYM_NOPICK = Object.assign({}, SC_BY_KEY.sym, { fz: 60 });     // symbol column for tables that have no Pick column
 const stockCols = view => SC.filter(c => view === "all" || c.core);
 // tables of a group's stocks (Money flow, Relative strength): the usual core columns plus the latest financial figures
-const DRILL_FIN_KEYS = ["fq", "fsl", "fsy", "fnp", "fpy", "feps", "fey", "fopm", "fpro"];
+const DRILL_FIN_KEYS = ["fsy", "fsq", "fpy", "fpq", "feps", "fey", "fopm"];
 const drillCols = () => {
   const core = stockCols("core"), fin = DRILL_FIN_KEYS.map(k => SC_BY_KEY[k]);
   const at = core.findIndex(c => c.k === "rs1");     // financial columns right after the RS columns, before the price returns
@@ -1555,18 +1617,31 @@ function renderFlowDrill() {
   drawTable("dflow", drillCols(), members, { key: "score", dir: -1 });
 }
 
-// ---------- Relative strength ----------
+// ---------- Relative strength (tabs: Sector RS, Industry RS, Basic Industry RS, Stocks RS) ----------
+const GROUP_DEF = {
+  "Sector": {
+    plural: "sectors", noun: "sector", rows: () => sectorsRS, weekly: () => weeklySectors,
+    key: r => r.Sector, name: r => r.Sector, sub: () => ""
+  },
+  "Industry": {
+    plural: "industries", noun: "industry", rows: () => industriesRS, weekly: () => weeklyIndustries,
+    key: r => r["Industry Key"], name: r => r.Industry, sub: r => r.Sector
+  },
+  "Basic Industry": {
+    plural: "basic industries", noun: "basic industry", rows: () => basicRS, weekly: () => weeklyBasic,
+    key: r => r["Basic Industry Key"], name: r => r["Basic Industry"], sub: r => r.Sector + " · " + r.Industry
+  }
+};
+
 function weeklyData(level) {
-  const rows = level === "Sector" ? weeklySectors : weeklyIndustries;
-  const keyOf = r => (level === "Sector" ? r.Sector : r["Industry Key"]);
+  const def = GROUP_DEF[level];
+  const rows = def.weekly();
   const weeks = [...new Set(rows.map(r => r["Week ending"]))].filter(Boolean).sort();
   const groups = {};
   rows.forEach(r => {
-    const k = keyOf(r);
+    const k = def.key(r);
     if (!k) return;
-    if (!groups[k]) {
-      groups[k] = { key: k, name: level === "Sector" ? r.Sector : r.Industry, sector: r.Sector, ranks: {}, stocks: r.Stocks };
-    }
+    if (!groups[k]) groups[k] = { key: k, name: def.name(r), sector: r.Sector, sub: def.sub(r), ranks: {}, stocks: r.Stocks };
     groups[k].ranks[r["Week ending"]] = num(r["Rank 1Y"]);
     groups[k].stocks = r.Stocks;
   });
@@ -1594,8 +1669,7 @@ function topImprovers(level, lookback, dir) {
 }
 // How many of a group's eligible stocks are strong: RS 3M and RS 1Y of 80+, near 3M and 52W highs
 function groupCounts(level, key) {
-  const rows = stockRows.filter(r => r["Passes Filters"] === "Yes" &&
-    (level === "Sector" ? r.Sector === key : (r.Sector + " | " + r.Industry) === key));
+  const rows = stockRows.filter(r => r["Passes Filters"] === "Yes" && stockGroupKey(level, r) === key);
   const c = f => rows.filter(f).length;
   return {
     n: rows.length,
@@ -1622,7 +1696,7 @@ function improverCard(title, list, level, lookback, dir) {
   const body = list.length
     ? list.map(({ g, imp }) => `
         <div class="row pick" data-key="${esc(g.key)}" data-level="${level}" onclick="pickRsRow(this)">
-          <span class="name" title="${esc(g.name)}">${esc(g.name)}${level === "Industry" ? `<br><span class="sub">${esc(g.sector)}</span>` : ""}</span>
+          <span class="name" title="${esc(g.name)}">${esc(g.name)}${g.sub ? `<br><span class="sub">${esc(g.sub)}</span>` : ""}</span>
           <span class="cnt" style="text-align:right">Rank ${imp.from} → ${imp.to}</span>
           ${moveText(imp.change)}
         </div>${chipsFor(level, g.key)}`).join("")
@@ -1670,71 +1744,75 @@ function stockMoverCard(lookback, dir) {
       }).join("")
     : `<p class="note">${stockRanks.length ? `No stock moved ${down ? "down" : "up"} over this period.` : "Stock rank history appears after the next nightly run with the new update."}</p>`;
   return `<div class="box">
-    <h3>Top 3 stocks</h3>
+    <h3>Top 3 stocks ${down ? "falling" : "rising"}</h3>
     <div class="desc">Biggest ${down ? "fall" : "rise"} in RS 1Y rank (among eligible stocks) over the last ${lookback} week${lookback > 1 ? "s" : ""}. Rank 1 is the strongest. A tick means RS of 80 or more.</div>
     ${body}
   </div>`;
 }
 
 function populateRsGroups() {
-  const level = document.getElementById("wLevel").value;
-  const src = level === "Sector" ? sectorsRS : industriesRS;
-  const opts = src
-    .map(r => level === "Sector"
-      ? { key: r.Sector, name: r.Sector, sub: "" }
-      : { key: r["Industry Key"], name: r.Industry, sub: r.Sector })
+  const sel = document.getElementById("wGroup");
+  if (rsMode === "Stocks") { sel.innerHTML = ""; return; }
+  const def = GROUP_DEF[rsMode];
+  const opts = def.rows()
+    .map(r => ({ key: def.key(r), name: def.name(r), sub: def.sub(r) }))
     .filter(o => o.key)
     .sort((a, b) => a.name.localeCompare(b.name));
-  document.getElementById("wGroup").innerHTML =
-    `<option value="">Choose a ${level.toLowerCase()} to see its stocks</option>` +
-    opts.map(o => `<option value="${esc(o.key)}" ${rsSel && rsSel.level === level && rsSel.key === o.key ? "selected" : ""}>${esc(o.name)}${o.sub ? " (" + esc(o.sub) + ")" : ""}</option>`).join("");
-}
-
-function onRsLevel() {
-  rsSel = null;
-  populateRsGroups();
-  renderRS();
+  sel.innerHTML =
+    `<option value="">Choose a ${def.noun} to see its stocks</option>` +
+    opts.map(o => `<option value="${esc(o.key)}" ${rsSel && rsSel.level === rsMode && rsSel.key === o.key ? "selected" : ""}>${esc(o.name)}${o.sub ? " (" + esc(o.sub) + ")" : ""}</option>`).join("");
 }
 
 function pickRsGroup(key) {
-  rsSel = key ? { level: document.getElementById("wLevel").value, key } : null;
+  rsSel = key ? { level: rsMode, key } : null;
   renderRS();
 }
 
 function pickRsRow(el) {
-  const lvl = el.dataset.level || document.getElementById("wLevel").value;
-  document.getElementById("wLevel").value = lvl;
-  rsSel = { level: lvl, key: el.dataset.key };
+  rsSel = { level: rsMode, key: el.dataset.key };
   populateRsGroups();
   renderRS();
   document.getElementById("rsDrill").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+const RS_INTRO = {
+  "Sector": "Every sector ranked by group RS 1Y (median returns of its eligible stocks over 3, 6, 9 and 12 months, 40/20/20/20). Rank 1 is the strongest.",
+  "Industry": "Every industry ranked the same way, among all industries with at least 4 eligible stocks.",
+  "Basic Industry": "Every basic industry (the finest of the four NSE tiers) ranked the same way. Only basic industries with at least 4 eligible stocks are ranked, so small ones are left out.",
+  "Stocks": "Every eligible stock with its RS 1Y rank now and 1 to 4 weeks ago, so you can see which stocks are climbing or sliding. Rank 1 is the strongest RS 1Y among eligible stocks."
+};
+
 function renderRS() {
-  const level = document.getElementById("wLevel").value;
+  const stocksMode = rsMode === "Stocks";
+  document.getElementById("rsGroupBox").style.display = stocksMode ? "none" : "";
+  document.getElementById("rsStocksBox").style.display = stocksMode ? "" : "none";
+  document.getElementById("wGroup").style.display = stocksMode ? "none" : "";
+  document.getElementById("rsTitle").textContent = stocksMode ? "Stocks: relative strength" : GROUP_DEF[rsMode].plural.replace(/^./, c => c.toUpperCase()) + ": relative strength";
+  document.getElementById("rsIntro").textContent = RS_INTRO[rsMode];
+  if (stocksMode) { renderRsStocks(); return; }
+
+  const level = rsMode, def = GROUP_DEF[level];
   const lookback = Number(document.getElementById("wLookback").value);
   const data = weeklyData(level);
 
-  if (data.weeks.length < 2) {
-    document.getElementById("improvers").innerHTML =
-      '<p class="note">Not enough weekly history yet. The first nightly run after the update creates 5 weeks.</p>';
+  if (!def.rows().length || data.weeks.length < 2) {
+    document.getElementById("improvers").innerHTML = level === "Basic Industry" && !def.rows().length
+      ? '<p class="note">Basic industry ranks appear after the next nightly price update (run the daily workflow once after this update).</p>'
+      : '<p class="note">Not enough weekly history yet. The first nightly run after the update creates 5 weeks.</p>';
     document.getElementById("rsTBox").innerHTML = "";
     document.getElementById("rsNote").textContent = "";
   } else {
-    const dir = document.getElementById("wDir").value;
     document.getElementById("improvers").innerHTML =
-      improverCard("Top 3 sectors", topImprovers("Sector", lookback, dir), "Sector", lookback, dir) +
-      improverCard("Top 3 industries", topImprovers("Industry", lookback, dir), "Industry", lookback, dir) +
-      stockMoverCard(lookback, dir);
+      improverCard(`Top 3 ${def.plural} moving up`, topImprovers(level, lookback, "up"), level, lookback, "up") +
+      improverCard(`Top 3 ${def.plural} moving down`, topImprovers(level, lookback, "down"), level, lookback, "down");
 
-    const src = level === "Sector" ? sectorsRS : industriesRS;
     const by = {};
-    src.forEach(r => { by[level === "Sector" ? r.Sector : r["Industry Key"]] = r; });
+    def.rows().forEach(r => { by[def.key(r)] = r; });
     const rows = data.groups.map(g => {
       const s = by[g.key] || {};
       const imp = improvement(g, data.weeks, lookback);
       return {
-        key: g.key, name: g.name, sector: g.sector, stocks: g.stocks, ranks: g.ranks,
+        key: g.key, name: g.name, sub: g.sub, stocks: g.stocks, ranks: g.ranks,
         chg: imp ? imp.change : null,
         mrs3: num(s["Median Stock RS 3M"]), mrs1: num(s["Median Stock RS 1Y"]),
         grs3: num(s["RS 3M"]), grs1: num(s["RS 1Y"])
@@ -1742,10 +1820,10 @@ function renderRS() {
     });
 
     const cols = [
-      { k: "rg", h: "Group", n: false, fz: 0,
-        help: "Sector or industry name. For industries, the sector is shown underneath. Click a row to see its stocks.",
+      { k: "rg", h: def.noun.replace(/^./, c => c.toUpperCase()), n: false, fz: 0,
+        help: "Group name. For industries and basic industries the higher tiers are shown underneath. Click a row to see its stocks.",
         v: r => r.name,
-        c: r => esc(r.name) + (level === "Industry" ? `<br><span class="sub">${esc(r.sector)}</span>` : "") },
+        c: r => esc(r.name) + (r.sub ? `<br><span class="sub">${esc(r.sub)}</span>` : "") },
       { k: "rn", h: "Stocks", n: true, d: -1,
         help: "Number of eligible stocks in the group.",
         v: r => num(r.stocks), c: r => fmtN(r.stocks, 0) },
@@ -1778,31 +1856,30 @@ function renderRS() {
       row: r => ` class="pick${rsSel && rsSel.key === r.key && rsSel.level === level ? " selrow" : ""}" data-key="${esc(r.key)}" data-level="${level}" onclick="pickRsRow(this)"`
     });
     document.getElementById("rsNote").textContent =
-      `${rows.length} ${level.toLowerCase()}s ranked each week. Click a column heading to sort. Click a row to see its stocks below.`;
+      `${rows.length} ${def.plural} ranked each week. Click a column heading to sort. Click a row to see its stocks below.`;
   }
   renderRsDrill();
 }
 
 function renderRsDrill() {
   const panel = document.getElementById("rsDrill");
-  if (!rsSel) {
+  if (!rsSel || rsSel.level !== rsMode || rsMode === "Stocks") {
     panel.style.display = "none";
     panel.innerHTML = "";
     return;
   }
-  const src = rsSel.level === "Sector" ? sectorsRS : industriesRS;
-  const g = src.find(r => (rsSel.level === "Sector" ? r.Sector : r["Industry Key"]) === rsSel.key);
+  const def = GROUP_DEF[rsSel.level];
+  const g = def.rows().find(r => def.key(r) === rsSel.key);
   if (!g) {
     panel.style.display = "none";
     panel.innerHTML = "";
     return;
   }
   const members = membersOf(rsSel.level, rsSel.key);
-  const name = rsSel.level === "Sector" ? g.Sector : g.Industry;
   panel.style.display = "block";
   panel.innerHTML = `
-    <h2>${esc(name)}</h2>
-    <div class="sub">${rsSel.level === "Sector" ? "Sector" : "Industry in " + esc(g.Sector)}</div>
+    <h2>${esc(def.name(g))}</h2>
+    <div class="sub">${def.sub(g) ? esc(def.noun.replace(/^./, c => c.toUpperCase())) + " in " + esc(def.sub(g)) : "Sector"}</div>
     <div style="margin:10px 0">
       <span class="chip">Stocks: <b>${members.length}</b></span>
       <span class="chip">Median stock RS 3M: <b>${fmtN(g["Median Stock RS 3M"], 0)}</b></span>
@@ -1813,8 +1890,60 @@ function renderRsDrill() {
     <h3 class="sec">Eligible stocks (highest setup score first)</h3>
     <div class="wrap" id="drsBox"></div>
     ${copyBar("drs")}
-    <div class="note"><a href="#" onclick="rsSel=null;renderRS();return false;">Close this panel</a></div>`;
+    <div class="note"><a href="#" onclick="rsSel=null;populateRsGroups();renderRS();return false;">Close this panel</a></div>`;
   drawTable("drs", drillCols(), members, { key: "score", dir: -1 });
+}
+
+// Stocks RS tab: every eligible stock with its RS 1Y rank now and 1 to 4 weeks ago
+function rsStockColumns(lookback) {
+  const fin = DRILL_FIN_KEYS.map(k => SC_BY_KEY[k]);
+  const rankCol = (k, h, help, f) => ({ k, h, help, n: true, d: 1, v: r => r[f], c: r => (r[f] == null ? "–" : r[f]) });
+  return [
+    SC_BY_KEY.sno, SC_BY_KEY.pick, SC_BY_KEY.sym,
+    rankCol("rk0", "Rank 1Y", "Today's rank by RS 1Y among eligible stocks. Rank 1 is the strongest. Stocks too new to have an RS 1Y show a dash.", "_rk0"),
+    rankCol("rk1", "1W ago", "Rank 1 week (5 trading days) ago.", "_rk1"),
+    rankCol("rk2", "2W ago", "Rank 2 weeks ago.", "_rk2"),
+    rankCol("rk3", "3W ago", "Rank 3 weeks ago.", "_rk3"),
+    rankCol("rk4", "4W ago", "Rank 4 weeks ago.", "_rk4"),
+    { k: "rkc", h: `Change (${lookback} wk)`, n: true, d: -1,
+      help: `Rank ${lookback} week${lookback > 1 ? "s" : ""} ago minus the rank now. A positive number means the stock has moved up.`,
+      v: r => r._chg,
+      c: r => (r._chg == null ? "–" : `<span class="${r._chg > 0 ? "pos" : (r._chg < 0 ? "neg" : "")}">${r._chg > 0 ? "+" : ""}${r._chg}</span>`) },
+    SC_BY_KEY.rs3, SC_BY_KEY.rs1, SC_BY_KEY.score, SC_BY_KEY.scoref,
+    ...fin,
+    SC_BY_KEY.w1, SC_BY_KEY.m1, SC_BY_KEY.m3, SC_BY_KEY.fh52, SC_BY_KEY.fh3, SC_BY_KEY.n3, SC_BY_KEY.n52, SC_BY_KEY.val,
+    { k: "rsi", h: "Industry", n: false, help: "Industry from your four-tier classification.", v: r => r.Industry || "", c: r => `<span class="sub">${esc(r.Industry || "")}</span>` }
+  ];
+}
+function renderRsStocks() {
+  const lookback = Number(document.getElementById("wLookback").value);
+  document.getElementById("stockMovers").innerHTML = stockMoverCard(lookback, "up") + stockMoverCard(lookback, "down");
+  const rk = {};
+  stockRanks.forEach(r => { rk[r.Symbol] = r; });
+  const tokens = queryTokens(document.getElementById("rsStkSearch").value);
+  const filt = document.getElementById("rsStkFilter").value;
+  const rows = [];
+  stockRows.forEach(s => {
+    if (s["Passes Filters"] !== "Yes") return;
+    const r = rk[s.Symbol] || {};
+    const row = Object.assign({}, s, {
+      _rk0: num(r["Rank 1Y"]), _rk1: num(r["Rank 1Y 1W ago"]), _rk2: num(r["Rank 1Y 2W ago"]),
+      _rk3: num(r["Rank 1Y 3W ago"]), _rk4: num(r["Rank 1Y 4W ago"])
+    });
+    const past = row["_rk" + lookback];
+    row._chg = past === null || row._rk0 === null ? null : past - row._rk0;
+    if (filt === "rs1" && !(num(s["RS 1Y"]) >= 80)) return;
+    if (filt === "rs3" && !(num(s["RS 3M"]) >= 80)) return;
+    if (filt === "up" && !(row._chg !== null && row._chg > 0)) return;
+    if (tokens.length && matchCount(row, tokens, (row.Sector || "") + " " + (row.Industry || "")) !== tokens.length) return;
+    rows.push(row);
+  });
+  const st = TBL.rsstk || { key: "rk0", dir: 1 };
+  drawTable("rsstk", rsStockColumns(lookback), rows, { key: st.key, dir: st.dir });
+  const box = document.getElementById("rsstkCopy");
+  if (!box.innerHTML) box.innerHTML = copyBar("rsstk");
+  document.getElementById("rsstkNote").textContent =
+    `${rows.length} eligible stocks shown. Rank history needs the nightly stock_ranks file; stocks younger than a year have no RS 1Y rank. Click a heading to sort.`;
 }
 
 // ---------- Best setups ----------
@@ -2235,7 +2364,7 @@ const FIN_TEXT = {
          v: r => r.Industry || "", c: r => `<span class="sub">${esc(r.Industry || "")}</span>` }
 };
 const FIN_COLS = [
-  SC_BY_KEY.sno, SC_BY_KEY.sym, SC_BY_KEY.pick, FIN_TEXT.co,
+  SC_BY_KEY.sno, SC_BY_KEY.pick, SC_BY_KEY.sym, FIN_TEXT.co,
   { k: "qe", h: "Quarter", n: true, d: -1,
     help: "The quarter these results are for (the month the quarter ended).",
     v: r => dayNum(r["Quarter End"]), c: r => qLabel(r["Quarter End"]) },
@@ -2265,7 +2394,7 @@ const FIN_COLS = [
   SC_BY_KEY.rs1, SC_BY_KEY.score, SC_BY_KEY.scoref, FIN_TEXT.ind
 ];
 const NODATA_COLS = [
-  SC_BY_KEY.sno, SC_BY_KEY.sym, FIN_TEXT.co,
+  SC_BY_KEY.sno, SYM_NOPICK, FIN_TEXT.co,
   { k: "rsn", h: "Why no results", n: false,
     help: "Why this stock has no quarterly results saved. Half-yearly reporters file only half-year and annual figures; stocks not covered by NSE's results feed (often new listings) have no filings there. 'Not checked yet' means the stock was last read before reasons were recorded; it is filled in over the next nightly runs.",
     v: r => r["No Data Reason"] || "Not checked yet", c: r => esc(r["No Data Reason"] || "Not checked yet") },
@@ -2274,7 +2403,7 @@ const NODATA_COLS = [
   SC_BY_KEY.rs1, SC_BY_KEY.score, FIN_TEXT.ind
 ];
 const UP_COLS = [
-  SC_BY_KEY.sno, SC_BY_KEY.sym, SC_BY_KEY.pick, FIN_TEXT.co,
+  SC_BY_KEY.sno, SC_BY_KEY.pick, SC_BY_KEY.sym, FIN_TEXT.co,
   { k: "md", h: "Meeting date", n: true, d: 1,
     help: "Board meeting date that includes financial results, from NSE's calendar. Dates can be changed by the company.",
     v: r => dayNum(r["Meeting Date"]), c: r => fmtDay(r["Meeting Date"]) },
@@ -2639,12 +2768,15 @@ async function renderNewList() {
   }
   await loadStocksCsv();
   const all = newRows;
-  const rows = all.filter(r => !haveSyms.has(String(r.Symbol).trim().toUpperCase()));
-  const hidden = all.length - rows.length;
+  const notAdded = all.filter(r => !haveSyms.has(String(r.Symbol).trim().toUpperCase()));
+  const small = notAdded.filter(r => num(r["Market Cap (Cr)"]) !== null && num(r["Market Cap (Cr)"]) < IPO_MIN_MCAP_CR).length;
+  const rows = notAdded.filter(r => !(num(r["Market Cap (Cr)"]) !== null && num(r["Market Cap (Cr)"]) < IPO_MIN_MCAP_CR));
+  const hidden = all.length - notAdded.length;
   const st = newStatus[0];
   document.getElementById("newStatus").innerHTML = st
     ? `Last check ${esc(st["Run finished (IST)"])} IST · ${esc(st["Missing from stocks.csv"] || "0")} main-board symbols are not in your list; ${esc(st["Listed recently"] || "0")} of them were listed in the last 400 days` +
       (hidden ? ` · ${hidden} already added by you (see IPO tracking)` : "") +
+      (small ? ` · ${small} left out because their market cap is under ₹${IPO_MIN_MCAP_CR} crore` : "") +
       (st.Note ? ` · <span class="neg">${esc(st.Note)}</span>` : "")
     : "No check has finished yet. It runs with the nightly financials update.";
   if (!rows.length) {
@@ -2664,7 +2796,7 @@ async function renderNewList() {
       opts.map(o => `<option value="${esc(o)}"${o === cur ? " selected" : ""}>${esc(o)}</option>`).join("") + "</select>";
   };
   box.innerHTML = `<div class="wrap" style="max-height:65vh"><table><thead><tr>
-      <th>Tick</th><th class="l">Symbol</th><th class="l">Company</th><th>Listed</th><th>Days</th>
+      <th>Tick</th><th class="l">Symbol</th><th class="l">Company</th><th>Listed</th><th>Days</th><th title="Issued shares x last price, from NSE's quote. Blank when NSE gave no figure.">Mkt cap ₹cr</th>
       ${TIER_SHORT.map(x => `<th class="l">${x}</th>`).join("")}<th>Status</th></tr></thead><tbody>` +
     rows.map(r => {
       const ready = isReady(sel[r.Symbol]);
@@ -2673,7 +2805,7 @@ async function renderNewList() {
       return `<tr>
       <td><input type="checkbox" ${newPicked.has(r.Symbol) ? "checked" : ""} onchange="toggleNew('${esc(r.Symbol)}', this.checked)"></td>
       <td class="l"><a href="${chartUrl(r.Symbol)}" data-chart="${esc(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></td>
-      <td class="l">${esc(r["Company Name"])}${r["Listing Type"] === "Moved from SME" ? ' <span class="pill warn" title="Already traded on NSE\'s SME platform; the date shown is when it moved to the main board">Moved from SME</span>' : ""}${nse}</td><td>${fmtDay(r["Listing Date"])}</td><td>${esc(r["Days Since Listing"])}</td>
+      <td class="l">${esc(r["Company Name"])}${r["Listing Type"] === "Moved from SME" ? ' <span class="pill warn" title="Already traded on NSE\'s SME platform; the date shown is when it moved to the main board">Moved from SME</span>' : ""}${nse}</td><td>${fmtDay(r["Listing Date"])}</td><td>${esc(r["Days Since Listing"])}</td><td>${num(r["Market Cap (Cr)"]) === null ? "–" : fmtIN(r["Market Cap (Cr)"], 0)}</td>
       ${[0, 1, 2, 3].map(t => `<td class="l">${dd(r, t)}</td>`).join("")}
       <td>${ready ? '<span class="pill good">Ready</span>' : '<span class="pill warn">Choose all 4</span>'}</td></tr>`;
     }).join("") + `</tbody></table></div>`;
@@ -2752,7 +2884,7 @@ function ipoKind(r) {
   return "ipo";
 }
 const IPO_COLS = [
-  SC_BY_KEY.sno, SC_BY_KEY.sym,
+  SC_BY_KEY.sno, SYM_NOPICK,
   { k: "co", h: "Company", n: false, help: "Company name from your stock list.", v: r => r["Company Name"] || "", c: r => esc(r["Company Name"] || "") },
   { k: "ty", h: "Type", n: false, help: "New listing = first listed on NSE on the date shown. Moved or relisted = already traded earlier (usually on NSE's SME platform), and the date shown is when it moved to the main board.",
     v: r => ipoKind(r), c: r => (ipoKind(r) === "moved" ? '<span class="pill warn">Moved / relisted</span>' : '<span class="pill good">New</span>') },
@@ -2761,6 +2893,7 @@ const IPO_COLS = [
   { k: "dl", h: "Days listed", n: true, d: 1, help: "Calendar days since listing.", v: r => num(r["_days"]), c: r => (num(r["_days"]) === null ? "–" : r["_days"]) },
   { k: "px", h: "Price (₹)", n: true, d: -1, help: "Latest end-of-day price from the nightly price update.",
     v: r => num(r.Price), c: r => (num(r.Price) === null ? '<span class="sub">waiting for first price update</span>' : fmtIN(r.Price, 2)) },
+  SC_BY_KEY.mcap,
   SC_BY_KEY.d1, SC_BY_KEY.w1, SC_BY_KEY.m1,
   { k: "fh", h: "% From High", n: true, d: -1, help: "How far the price is below the highest price since listing (the 52-week high of a new stock). 0% means it is at the high.",
     v: r => num(r["% From 52W High"]), c: r => pctCell(r["% From 52W High"]) },
@@ -2769,7 +2902,13 @@ const IPO_COLS = [
   SC_BY_KEY.rs3, SC_BY_KEY.rs1, SC_BY_KEY.score, SC_BY_KEY.val,
   { k: "ind", h: "Industry", n: false, help: "Industry from your four-tier classification.", v: r => r.Industry || "", c: r => `<span class="sub">${esc(r.Industry || "")}</span>` }
 ];
+function saveIpoPrice() { try { localStorage.setItem("ipoPrice", document.getElementById("ipoPrice").value); } catch (e) {} }
+let ipoPriceLoaded = false;
 async function renderIpo() {
+  if (!ipoPriceLoaded) {
+    ipoPriceLoaded = true;
+    try { const v = localStorage.getItem("ipoPrice"); if (v) document.getElementById("ipoPrice").value = v; } catch (e) {}
+  }
   await loadStocksCsv();
   if (ipoFile === null) { try { ipoFile = await loadCSV("ipo_tracking.csv"); } catch (e) { ipoFile = []; } }
   if (newRows === null) {
@@ -2798,6 +2937,13 @@ async function renderIpo() {
       "Listing Date": r["Listing Date"], _days: days === null ? "" : String(days) });
     if (!tokens.length || matchCount(row, tokens, (row.Sector || "") + " " + (row.Industry || "") + " " + (row["Basic Industry"] || "")) === tokens.length) rows.push(row);
   });
+  // market cap under 100 crore is not considered (only when the cap is known); optional price filter
+  let smallCount = 0, penny = 0;
+  for (let i = rows.length - 1; i >= 0; i--) {
+    const mc = num(rows[i]["Market Cap (Cr)"]), px = num(rows[i].Price);
+    if (mc !== null && mc < IPO_MIN_MCAP_CR) { rows.splice(i, 1); smallCount++; continue; }
+    if (document.getElementById("ipoPrice").value === "10" && px !== null && px < 10) { rows.splice(i, 1); penny++; }
+  }
   const kindSel = document.getElementById("ipoType").value;
   const movedCount = rows.filter(r => ipoKind(r) === "moved").length;
   if (kindSel !== "all") {
@@ -2808,6 +2954,7 @@ async function renderIpo() {
   document.getElementById("ipoInfo").textContent = rows.length
     ? `${rows.length} ${kindSel === "moved" ? "moved or relisted stock" : kindSel === "all" ? "listing" : "IPO"}${rows.length > 1 ? "s" : ""} in your list` +
       (kindSel === "ipo" && movedCount ? ` (${movedCount} moved from SME or relisted, hidden)` : "") + (waiting ? `, ${waiting} waiting for their first price update` : "") +
+      (smallCount ? ` · ${smallCount} left out (market cap under ₹${IPO_MIN_MCAP_CR} crore)` : "") + (penny ? ` · ${penny} under ₹10 hidden` : "") +
       (st ? ` · listing dates checked ${st["Run finished (IST)"]} IST` : "")
     : "No recent listings from your stock list to show yet. Add stocks from the New listings tab; they appear here after the next nightly check.";
   if (!rows.length) { document.getElementById("ipoBox").innerHTML = ""; return; }
@@ -2820,10 +2967,12 @@ async function init() {
   try { stockRows = await loadCSV("stocks_rs.csv"); } catch (e) { showMissing("stkBox", e.message); }
   try { sectorsRS = await loadCSV("sectors_rs.csv"); } catch (e) { sectorsRS = []; }
   try { industriesRS = await loadCSV("industries_rs.csv"); } catch (e) { industriesRS = []; }
+  try { basicRS = await loadCSV("basic_industries_rs.csv"); } catch (e) { basicRS = []; }
   try { histSectors = await loadCSV("history_sectors.csv"); } catch (e) { histSectors = []; }
   try { histIndustries = await loadCSV("history_industries.csv"); } catch (e) { histIndustries = []; }
   try { weeklySectors = await loadCSV("weekly_sectors.csv"); } catch (e) { weeklySectors = []; }
   try { weeklyIndustries = await loadCSV("weekly_industries.csv"); } catch (e) { weeklyIndustries = []; }
+  try { weeklyBasic = await loadCSV("weekly_basic_industries.csv"); } catch (e) { weeklyBasic = []; }
   try { marketRows = await loadCSV("market_regime.csv"); } catch (e) { marketRows = []; }
   try { picksRows = await loadCSV("picks_log.csv"); } catch (e) { picksRows = []; }
   try { breadthRows = await loadCSV("breadth_history.csv"); } catch (e) { breadthRows = []; }
@@ -2852,15 +3001,17 @@ async function init() {
     const f = finBySym[r.Symbol], h = shBySym[r.Symbol];
     if (f) {
       r["F Sales YoY %"] = f["Income YoY %"]; r["F Profit YoY %"] = f["Profit YoY %"]; r["F Profit Note"] = f["Profit Note"];
+      r["F Sales QoQ %"] = f["Income QoQ %"]; r["F Profit QoQ %"] = f["Profit QoQ %"];
       r["F EPS YoY %"] = f["EPS YoY %"]; r["F OPM %"] = f["OPM %"];
       r["F Quarter"] = f["Quarter End"]; r["F Sales (Cr)"] = f["Income (Cr)"]; r["F Net Profit (Cr)"] = f["Net Profit (Cr)"]; r["F EPS"] = f.EPS;
     }
     if (h) { r["SH Promoters %"] = h["SH Promoters %"]; r["SH Promoters Chg (pp)"] = h["SH Promoters Chg (pp)"]; }
   });
 
-  rsIdx = { Sector: {}, Industry: {} };
+  rsIdx = { Sector: {}, Industry: {}, "Basic Industry": {} };
   sectorsRS.forEach(r => { rsIdx.Sector[r.Sector] = r; });
   industriesRS.forEach(r => { rsIdx.Industry[r["Industry Key"]] = r; });
+  basicRS.forEach(r => { rsIdx["Basic Industry"][r["Basic Industry Key"]] = r; });
 
   document.getElementById("findList").innerHTML =
     stockRows.map(r => `<option value="${esc(r.Symbol)}">${esc(r["Company Name"])}</option>`).join("");

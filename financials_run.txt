@@ -1,1 +1,1 @@
-run 2026-12-23T04:29:19Z listing type labels
+Run for profit fix, data version 4, market cap in new listings: 2026-12-24T12:52Z

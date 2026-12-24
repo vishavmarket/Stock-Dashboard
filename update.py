@@ -17,6 +17,7 @@ RS_CUTOFF = 80               # top 20% = RS rating of 80 or above
 NEAR_HIGH_PCT = 20           # "near 52-week high" = within 20% of it
 NEAR_3M_HIGH_PCT = 20        # "near 3-month high" = within 20% of it
 HIGH_3M_DAYS = 63            # trading days in the 3-month high window
+MIN_BARS = 6                 # a stock needs this many trading days of prices to be listed at all (new IPOs join the groups from day 6)
 MIN_GROUP_SIZE = 4           # sectors/industries with fewer eligible stocks are ignored
 HISTORY_DAYS = 5             # trading days of RS and group history
 MARKET_CLOSED_IST_HOUR = 17.5  # a price bar dated today is only trusted after 5:30 PM IST
@@ -147,6 +148,8 @@ GROUP_MID = (["Stocks"]
                 "Top 20% Group", "Rank", "RS 3M Rank"])
 SECTOR_COLS = ["Sector"] + GROUP_MID
 INDUSTRY_COLS = ["Industry Key", "Sector", "Industry"] + GROUP_MID
+BASIC_COLS = ["Basic Industry Key", "Sector", "Industry", "Basic Industry"] + GROUP_MID
+BASIC_KEYS = ["Basic Industry Key", "Sector", "Industry", "Basic Industry"]
 
 GROUP_PERF_COLS = (["Date", "Level", "Key", "Group", "Sector", "Industry", "Stocks"]
                    + [f"Median {p} %" for p in GROUP_RETURNS]
@@ -561,7 +564,7 @@ def narrow_range_flag(high, low, atr_pct, price, n):
 
 def stock_row(code, df, as_of):
     d = df[df.index <= as_of]
-    if len(d) < 30:
+    if len(d) < MIN_BARS:
         return None
     last_date = d.index[-1]
     close = d["Close"].astype(float)
@@ -761,6 +764,7 @@ def build_stocks(as_of):
     t["Results Soon"] = np.where([results_soon(c, as_of) for c in t["Yahoo Code"]], "Yes", "No")
 
     t["Industry Key"] = t["Sector"] + " | " + t["Industry"]
+    t["Basic Industry Key"] = t["Industry Key"] + " | " + t["Basic Industry"].fillna("").astype(str)
     return t, ok
 
 
@@ -809,13 +813,15 @@ def build_group_performance(t, ok, day):
     src = t[ok].copy()
     src["Near"] = (src["Within 20% of High"] == "Yes").astype(int)
     src["Near3"] = (src["Within 20% of 3M High"] == "Yes").astype(int)
-    src["A20"] = (src["Above 20 DMA"] == "Yes").astype(int)
-    src["A50"] = (src["Above 50 DMA"] == "Yes").astype(int)
+    # a stock too new to have the 20 or 50-day average is left out of that share (it used to count as "not above")
+    src["A20"] = np.where(src["% Above 20 DMA"].isna(), np.nan, (src["Above 20 DMA"] == "Yes").astype(float))
+    src["A50"] = np.where(src["% Above 50 DMA"].isna(), np.nan, (src["Above 50 DMA"] == "Yes").astype(float))
     frames = []
     for level in ["Sector", "Industry"]:
         keys = ["Sector"] if level == "Sector" else ["Sector", "Industry"]
         agg = {"Stocks": ("Symbol", "count"), "Near": ("Near", "sum"),
-               "Near3": ("Near3", "sum"), "A20": ("A20", "sum"), "A50": ("A50", "sum")}
+               "Near3": ("Near3", "sum"), "A20": ("A20", "sum"), "A50": ("A50", "sum"),
+               "A20n": ("A20", "count"), "A50n": ("A50", "count")}
         for p in GROUP_RETURNS:
             agg[f"Median {p} %"] = (f"{p} %", "median")
         g = src.groupby(keys).agg(**agg).reset_index()
@@ -831,8 +837,8 @@ def build_group_performance(t, ok, day):
         g["Date"] = day
         g["% Within 20% of High"] = g["Near"] / g["Stocks"] * 100
         g["% Within 20% of 3M High"] = g["Near3"] / g["Stocks"] * 100
-        g["% Above 20 DMA"] = g["A20"] / g["Stocks"] * 100
-        g["% Above 50 DMA"] = g["A50"] / g["Stocks"] * 100
+        g["% Above 20 DMA"] = g["A20"] / g["A20n"].replace(0, np.nan) * 100
+        g["% Above 50 DMA"] = g["A50"] / g["A50n"].replace(0, np.nan) * 100
         frames.append(g)
     out = pd.concat(frames, ignore_index=True)
     return out[GROUP_PERF_COLS]
@@ -1101,7 +1107,7 @@ for as_of in as_of_dates:
 # ---------------------------------------------------------------------
 # 5b. Weekly ranking history (one snapshot per week, last 5 weeks)
 # ---------------------------------------------------------------------
-weekly_sector_frames, weekly_industry_frames = [], []
+weekly_sector_frames, weekly_industry_frames, weekly_basic_frames = [], [], []
 for as_of in weekly_dates:
     t_w, ok_w = get_stocks(as_of)
     sec_w = build_groups(t_w, ok_w, ["Sector"])
@@ -1121,12 +1127,20 @@ for as_of in weekly_dates:
     i.insert(0, "Week ending", week_end)
     weekly_industry_frames.append(i)
 
+    bas_w = build_groups(t_w, ok_w, BASIC_KEYS)
+    b = bas_w[BASIC_KEYS + ["Stocks", "% Within 20% of High", "RS 1Y", "Rank", "RS 3M", "RS 3M Rank",
+                            "Median Stock RS 3M", "Median Stock RS 1Y"]].copy()
+    b = b.rename(columns={"Rank": "Rank 1Y", "RS 3M Rank": "Rank 3M"})
+    b.insert(0, "Week ending", week_end)
+    weekly_basic_frames.append(b)
+
 # ---------------------------------------------------------------------
 # 5c. Latest day: groups, setup score, persistence, scorecard
 # ---------------------------------------------------------------------
 latest_stocks, latest_ok = get_stocks(as_of_dates[-1])
 latest_sectors = build_groups(latest_stocks, latest_ok, ["Sector"])
 latest_industries = build_groups(latest_stocks, latest_ok, ["Industry Key", "Sector", "Industry"])
+latest_basic = build_groups(latest_stocks, latest_ok, BASIC_KEYS)
 add_setup_score(latest_stocks, latest_ok, latest_industries, latest_sectors)
 add_fin_score(latest_stocks, latest_ok)
 latest_stocks["Days Top RS (21D)"] = latest_stocks["Symbol"].map(lambda s: persist_top.get(s, 0))
@@ -1141,12 +1155,14 @@ latest_stocks[STOCK_COLS].sort_values("Setup Score", ascending=False,
                                       na_position="last").to_csv("stocks_rs.csv", index=False)
 latest_sectors[SECTOR_COLS].to_csv("sectors_rs.csv", index=False)
 latest_industries[INDUSTRY_COLS].to_csv("industries_rs.csv", index=False)
+latest_basic[BASIC_COLS].to_csv("basic_industries_rs.csv", index=False)
 pd.concat(stock_hist).to_csv("history_stocks.csv", index=False)
 pd.concat(sector_hist).to_csv("history_sectors.csv", index=False)
 pd.concat(industry_hist).to_csv("history_industries.csv", index=False)
 pd.concat(screen_hist).to_csv("screen_history.csv", index=False)
 pd.concat(weekly_sector_frames).to_csv("weekly_sectors.csv", index=False)
 pd.concat(weekly_industry_frames).to_csv("weekly_industries.csv", index=False)
+pd.concat(weekly_basic_frames).to_csv("weekly_basic_industries.csv", index=False)
 pd.DataFrame(regime_hist).to_csv("market_regime.csv", index=False)
 
 # Stock rank history: RS 1Y rank among eligible stocks now and 1 to 4 weeks (5 sessions each) ago

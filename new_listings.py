@@ -35,12 +35,13 @@ LIST_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 QUOTE_PATH = "/api/quote-equity"
 MAIN_BOARD_SERIES = {"EQ", "BE", "BZ"}
 NEW_DAYS = 400                # a symbol listed within this many days and missing from stocks.csv is "new"
-MAX_CLASSIFY = 80             # classification is looked up for at most this many (newest first)
+MAX_CLASSIFY = 200            # classification and market value are looked up for at most this many (newest first)
+MIN_MCAP_CR = 100             # shown in the page: listings with a known market cap below this are not considered (set in index.html too)
 TIME_LIMIT_SEC = 10 * 60
 PAUSE_SEC = 0.5
 
 COLS = ["Symbol", "Company Name", "Series", "Listing Date", "Days Since Listing", "Macro-Economic Sector", "Sector",
-        "Industry", "Basic Industry", "Class Check", "ISIN", "Listing Type"]
+        "Industry", "Basic Industry", "Class Check", "ISIN", "Listing Type", "Market Cap (Cr)"]
 STATUS_COLS = ["Run finished (IST)", "Symbols in NSE list", "Main board", "Missing from stocks.csv", "Listed recently",
                "Classified", "Spelling to check", "Note", "Tracked IPOs", "Moved from SME list"]
 TIERS = ["Macro-Economic Sector", "Sector", "Industry", "Basic Industry"]
@@ -95,20 +96,37 @@ def read_list(nse):
     return df
 
 
+def market_cap_cr(data):
+    """Market value in rupees crore from NSE's quote record: issued shares x last price. None when a field is missing.
+    (Field names securityInfo.issuedSize and priceInfo.lastPrice are NSE's usual ones; unverified here, so the raw
+    values are kept in new_listings_sample.json to check.)"""
+    try:
+        shares = F.to_float((data.get("securityInfo") or {}).get("issuedSize"))
+        price = F.to_float((data.get("priceInfo") or {}).get("lastPrice"))
+        if np.isnan(shares) or np.isnan(price) or shares <= 0 or price <= 0:
+            return None
+        return round(shares * price / 1e7, 1)
+    except Exception:
+        return None
+
+
 def classification(nse, sym, spellings, sample):
     """NSE quote feed -> the four tiers, matched to the spellings in stocks.csv. Returns (dict, check text)."""
     data = nse.get_json(QUOTE_PATH, {"symbol": sym})
+    mcap = market_cap_cr(data)
     info = data.get("industryInfo") if isinstance(data, dict) else None
     if not isinstance(info, dict):
-        return {}, "No suggestion"
+        return {"_mcap": mcap}, "No suggestion"
     if len(sample) < 2:
-        sample.append({"symbol": sym, "industryInfo": info})
+        sample.append({"symbol": sym, "industryInfo": info,
+                       "securityInfo": data.get("securityInfo") if isinstance(data, dict) else None,
+                       "priceInfo_lastPrice": (data.get("priceInfo") or {}).get("lastPrice") if isinstance(data, dict) else None})
     keys = list(info.keys())
     wanted = {"Macro-Economic Sector": F.pick_key(keys, ["macro"], "macro"),
               "Sector": F.pick_key(keys, ["sector"], "sector"),
               "Industry": F.pick_key(keys, ["industry"], None),
               "Basic Industry": F.pick_key(keys, ["basicIndustry", "basic_industry"], "basic")}
-    out, check = {}, "OK"
+    out, check = {"_mcap": mcap}, "OK"
     for tier in TIERS:
         raw = str(info.get(wanted[tier]) or "").strip() if wanted[tier] else ""
         if not raw or raw == "-":
@@ -167,10 +185,11 @@ def main():
     rows, sample, classified, to_check = [], [], 0, 0
     for i, (_, r) in enumerate(recent.iterrows()):
         sym = r["_sym"]
-        tiers, check = {t: "" for t in TIERS}, "Not looked up"
+        tiers, check, mcap = {t: "" for t in TIERS}, "Not looked up", None
         if i < MAX_CLASSIFY and time.time() - started < TIME_LIMIT_SEC:
             try:
                 tiers, check = classification(nse, sym, spellings, sample)
+                mcap = tiers.get("_mcap")
                 tiers = {t: tiers.get(t, "") for t in TIERS}
             except Exception as error:
                 check = "No suggestion"
@@ -180,7 +199,8 @@ def main():
         to_check += 1 if check == "Check spelling" else 0
         rows.append({"Symbol": sym, "Company Name": str(r[name_col]).strip(), "Series": str(r[series_col]).strip(),
                      "Listing Date": r["_date"].date().isoformat(), "Days Since Listing": (pd.Timestamp(today) - r["_date"]).days,
-                     **tiers, "Class Check": check, "ISIN": str(r[isin_col]).strip() if isin_col else "", "Listing Type": kind(sym)})
+                     **tiers, "Class Check": check, "ISIN": str(r[isin_col]).strip() if isin_col else "", "Listing Type": kind(sym),
+                     "Market Cap (Cr)": "" if mcap is None else mcap})
     pd.DataFrame(rows, columns=COLS).to_csv("new_listings.csv", index=False)
     if sample:
         open("new_listings_sample.json", "w", encoding="utf-8").write(json.dumps(sample, indent=1, default=str)[:8000])
