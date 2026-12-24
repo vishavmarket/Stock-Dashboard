@@ -1,45 +1,5 @@
 {
- "records": [
-  {
-   "symbol": "HORIZONIND",
-   "count": 2,
-   "first": {
-    "date": "30-SEP-2026",
-    "pr_and_prgrp": "75.4",
-    "public_val": "24.6",
-    "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736847_13102026031411_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "13-OCT-2026"
-   }
-  },
-  {
-   "symbol": "SUNSHINE",
-   "count": 2,
-   "first": {
-    "date": "30-SEP-2026",
-    "pr_and_prgrp": "74.84",
-    "public_val": "25.16",
-    "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1734793_09102026024026_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "09-OCT-2026"
-   }
-  },
-  {
-   "symbol": "GAJA",
-   "count": 2,
-   "first": {
-    "date": "30-SEP-2026",
-    "pr_and_prgrp": "54.23",
-    "public_val": "45.77",
-    "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1736209_12102026045033_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "12-OCT-2026"
-   }
-  }
- ],
+ "records": [],
  "xbrl": [
   {
    "symbol": "DDEVPLSTIK",
