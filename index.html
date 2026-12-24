@@ -440,7 +440,7 @@
     <p>Every figure comes from end-of-day prices, highs, lows and volumes of the NSE stocks in your list, taken from freely available public sources (Yahoo Finance). Trading days are the days the market was open.</p>
 
     <h3>Stock chart</h3>
-    <p>A stock symbol opens its chart on TradingView (with your saved layout) in a new tab. TradingView does not allow NSE symbols in its free embedded charts, so the chart cannot be shown inside this page without drawing it from our own price data.</p>
+    <p>Click a stock symbol (on a phone: tap the stock, then Chart) to open a window with the stock's Chartink page; the Find a stock card shows it under the figures. This is an experiment: Chartink offers no official embed, so it may refuse to appear inside this page, in which case the frame stays blank and the links above it open Chartink or TradingView in a new tab. TradingView's free embedded chart cannot be used because it does not carry NSE symbols. Hold Ctrl (or Shift) while clicking a symbol to open TradingView directly with your saved layout.</p>
 
     <h3>Where things are</h3>
     <p>The three main tabs sit at the top, next to the title. <b>Market Breadth</b>: market regime, breadth numbers, advance/decline, the breadth chart (move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values) and FII/DII flows. <b>Stocks</b>: Money flow, Relative strength, Financials and IPO tracking. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
@@ -553,7 +553,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 24 Dec 2026, new tab layout, breadth chart hover line.</div>
+  <div>Page version: 24 Dec 2026, Chartink chart window (experiment), new tab layout.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -562,7 +562,8 @@
   <div class="cbox">
     <div class="chead">
       <b id="chartTitle"></b>
-      <span><a class="btn" id="chartExt" style="text-decoration:none" href="#" target="_blank" rel="noopener">Open on TradingView</a>
+      <span><a class="btn ghost" id="chartExt2" style="text-decoration:none" href="#" target="_blank" rel="noopener">Chartink</a>
+      <a class="btn" id="chartExt" style="text-decoration:none" href="#" target="_blank" rel="noopener">Open on TradingView</a>
       <button class="btn ghost" onclick="closeChart()">Close</button></span>
     </div>
     <div class="tvbox" id="tvModalBox"></div>
@@ -577,48 +578,24 @@ const CHART_LAYOUT = "v9KRIAoL";
 const CHART_BASE = "https://www.tradingview.com/chart/" + (CHART_LAYOUT ? CHART_LAYOUT + "/" : "");
 const chartUrl = s => CHART_BASE + "?symbol=NSE%3A" + encodeURIComponent(s);
 
-// ---------- Stock chart window ----------
-// TradingView's free embedded chart does not carry NSE symbols ("This symbol isn't available here"), so the window is switched
-// off and symbols open the full TradingView page as before. The window code is kept for a chart drawn from our own data.
-const CHART_WINDOW = false;
-// The chart and its data come from TradingView, not from this dashboard. It needs internet access to tradingview.com.
-let tvLoading = null;
-function loadTV() {
-  if (window.TradingView) return Promise.resolve();
-  if (!tvLoading) {
-    tvLoading = new Promise((resolve, reject) => {
-      const sc = document.createElement("script");
-      sc.src = "https://s3.tradingview.com/tv.js";
-      sc.onload = () => (window.TradingView ? resolve() : reject(new Error("no TradingView object")));
-      sc.onerror = () => reject(new Error("script blocked or offline"));
-      document.head.appendChild(sc);
-      setTimeout(() => reject(new Error("timeout")), 12000);
-    });
-    tvLoading.catch(() => { tvLoading = null; });
-  }
-  return tvLoading;
-}
-// TradingView writes symbols such as M&M and BAJAJ-AUTO with an underscore
-const tvSymbol = sym => "NSE:" + String(sym).replace(/[&\-]/g, "_");
-async function mountTV(box, sym) {
-  box.innerHTML = '<div class="sub" style="padding:14px">Loading chart...</div>';
-  const token = (box._tv = (box._tv || 0) + 1);
-  try {
-    await loadTV();
-    if (box._tv !== token) return;
-    box.innerHTML = "";
-    new TradingView.widget({ autosize: true, symbol: tvSymbol(sym), interval: "D", timezone: "Asia/Kolkata", theme: "light", style: "1",
-      locale: "en", enable_publishing: false, allow_symbol_change: true, withdateranges: true, container_id: box.id });
-  } catch (e) {
-    if (box._tv !== token) return;
-    box.innerHTML = `<div class="note" style="padding:14px">The chart could not be loaded (${esc(e.message)}). Your network may block tradingview.com. <a href="${chartUrl(sym)}" target="_blank" rel="noopener">Open it on TradingView</a>.</div>`;
-  }
+// ---------- Stock chart window (EXPERIMENT: Chartink page inside the window) ----------
+// TradingView's free embed does not carry NSE symbols, so this tries Chartink's own stock page in a frame. Chartink offers no
+// official embed, so it may refuse to be shown inside another site (the frame then stays blank). Set CHART_WINDOW to false to
+// go back to plain links.
+const CHART_WINDOW = true;
+const chartinkUrl = sym => "https://chartink.com/stocks/" + encodeURIComponent(String(sym).toLowerCase().replace(/&/g, "")) + ".html";
+function mountTV(box, sym) {
+  box._tv = (box._tv || 0) + 1;
+  box.innerHTML = `<div class="sub" style="padding:2px 0 6px">Chart from Chartink. If it stays blank or shows an error, Chartink does not allow being shown inside other sites:
+      <a href="${chartinkUrl(sym)}" target="_blank" rel="noopener">open it in a new tab</a> or <a href="${chartUrl(sym)}" target="_blank" rel="noopener">on TradingView</a>.</div>
+    <iframe src="${chartinkUrl(sym)}" title="Chartink chart for ${esc(sym)}" referrerpolicy="no-referrer" style="width:100%;height:calc(100% - 34px);border:1px solid #dfe3d8;border-radius:6px"></iframe>`;
 }
 function openChart(sym) {
   hidePop();
   const row = (typeof stockBySym !== "undefined" && stockBySym[sym]) || {};
   document.getElementById("chartTitle").textContent = sym + (row["Company Name"] ? " · " + row["Company Name"] : "");
   document.getElementById("chartExt").href = chartUrl(sym);
+  document.getElementById("chartExt2").href = chartinkUrl(sym);
   document.getElementById("chartModal").classList.add("show");
   mountTV(document.getElementById("tvModalBox"), sym);
 }
