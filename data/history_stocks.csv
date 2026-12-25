@@ -999,17 +999,28 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-18,MOLBIO,Molbio Diagnostics Limited,Healthcare,Healthcare Equipment & Supplies,Yes,,,67.9,327
 2026-12-18,VEEFIN,Veefin Solutions Limited,Information Technology,IT - Services,Yes,,,,
 2026-12-18,MKJEWELS,M. K. Sons Fine Jewels Limited,Consumer Durables,Consumer Durables,Yes,,,,
+2026-12-18,SFCTECH,SFC Environmental Technologies Limited,Utilities,Other Utilities,Yes,,,,
 2026-12-18,BLSPOLY,BLS Polymers Limited,Chemicals,Chemicals & Petrochemicals,Yes,,,,
 2026-12-18,EDELALTS,EAAA India Alternatives Limited,Financial Services,Capital Markets,Yes,,,,
 2026-12-18,BONDADA,Bondada Engineering Limited,Telecommunication,Telecom - Services,No,,,,
 2026-12-18,JPL,Jio Platforms Limited,Telecommunication,Telecom - Services,Yes,,,,
 2026-12-18,PARASHLTH,Paras Healthcare Limited,Healthcare,Healthcare Services,Yes,,,,
+2026-12-18,BONFIG,Bonfiglioli Transmissions Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-18,ZETWERK,Zetwerk Manufacturing Businesses Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-18,SMT,Sahajanand Medical Technologies Limited,Healthcare,Healthcare Equipment & Supplies,Yes,,,,
+2026-12-18,TONBO,Tonbo Imaging India Limited,Capital Goods,Aerospace & Defense,Yes,,,,
 2026-12-18,HDFIRE,HD Fire Protect Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-18,TRIVENIPT,Triveni Power Transmission Limited,Capital Goods,Industrial Manufacturing,No,,,,
+2026-12-18,GERMAN,German Green Steel and Power Limited,Capital Goods,Industrial Products,No,,,,
+2026-12-18,ORIENTCABL,Orient Cables (India) Limited,Telecommunication,Telecom - Equipment & Accessories,No,,,,
 2026-12-18,MONEYVIEW,Moneyview Limited,Financial Services,Fintech,No,,,,
+2026-12-18,AONESTEELS,A-One Steels India Limited,Capital Goods,Industrial Products,Yes,,,,
+2026-12-18,ELEVATE,Elevate Campuses Limited,Services,Commercial Services & Supplies,Yes,,,,
 2026-12-18,ARMEE,ArMee Infotech Limited,Information Technology,IT - Services,Yes,,,,
 2026-12-18,GSPLTRANS,GSPL Transmission Limited,"Oil, Gas & Consumable Fuels",Gas,No,,,,
 2026-12-18,VARMORA,Varmora Granito Limited,Consumer Durables,Consumer Durables,Yes,,,,
 2026-12-18,HEROMOTORS,Hero Motors Limited,Automobile and Auto Components,Auto Components,No,,,,
+2026-12-18,SSRETAIL,SS Retail Limited,Consumer Services,Retailing,No,,,,
 2026-12-18,VEEGALAND,Veegaland Developers Limited,Realty,Realty,No,,,,
 2026-12-18,STEAMHOUSE,Steamhouse India Limited,Chemicals,Chemicals & Petrochemicals,Yes,,,,
 2026-12-18,MPIMANIPAL,Manipal Payment and Identity Solutions Limited,Financial Services,Fintech,No,,,,
@@ -2031,17 +2042,27 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-21,MOLBIO,Molbio Diagnostics Limited,Healthcare,Healthcare Equipment & Supplies,Yes,,,72.0,285
 2026-12-21,VEEFIN,Veefin Solutions Limited,Information Technology,IT - Services,Yes,,,,
 2026-12-21,MKJEWELS,M. K. Sons Fine Jewels Limited,Consumer Durables,Consumer Durables,Yes,,,,
+2026-12-21,SFCTECH,SFC Environmental Technologies Limited,Utilities,Other Utilities,Yes,,,,
 2026-12-21,BLSPOLY,BLS Polymers Limited,Chemicals,Chemicals & Petrochemicals,Yes,,,,
 2026-12-21,EDELALTS,EAAA India Alternatives Limited,Financial Services,Capital Markets,Yes,,,,
 2026-12-21,BONDADA,Bondada Engineering Limited,Telecommunication,Telecom - Services,No,,,,
 2026-12-21,JPL,Jio Platforms Limited,Telecommunication,Telecom - Services,Yes,,,,
 2026-12-21,PARASHLTH,Paras Healthcare Limited,Healthcare,Healthcare Services,Yes,,,,
+2026-12-21,BONFIG,Bonfiglioli Transmissions Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-21,ZETWERK,Zetwerk Manufacturing Businesses Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-21,SMT,Sahajanand Medical Technologies Limited,Healthcare,Healthcare Equipment & Supplies,Yes,,,,
+2026-12-21,TONBO,Tonbo Imaging India Limited,Capital Goods,Aerospace & Defense,Yes,,,,
 2026-12-21,HDFIRE,HD Fire Protect Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-21,TRIVENIPT,Triveni Power Transmission Limited,Capital Goods,Industrial Manufacturing,No,,,,
+2026-12-21,ORIENTCABL,Orient Cables (India) Limited,Telecommunication,Telecom - Equipment & Accessories,No,,,,
 2026-12-21,MONEYVIEW,Moneyview Limited,Financial Services,Fintech,No,,,,
+2026-12-21,AONESTEELS,A-One Steels India Limited,Capital Goods,Industrial Products,Yes,,,,
+2026-12-21,ELEVATE,Elevate Campuses Limited,Services,Commercial Services & Supplies,Yes,,,,
 2026-12-21,ARMEE,ArMee Infotech Limited,Information Technology,IT - Services,Yes,,,,
 2026-12-21,GSPLTRANS,GSPL Transmission Limited,"Oil, Gas & Consumable Fuels",Gas,No,,,,
 2026-12-21,VARMORA,Varmora Granito Limited,Consumer Durables,Consumer Durables,Yes,,,,
 2026-12-21,HEROMOTORS,Hero Motors Limited,Automobile and Auto Components,Auto Components,No,,,,
+2026-12-21,SSRETAIL,SS Retail Limited,Consumer Services,Retailing,No,,,,
 2026-12-21,VEEGALAND,Veegaland Developers Limited,Realty,Realty,No,,,,
 2026-12-21,STEAMHOUSE,Steamhouse India Limited,Chemicals,Chemicals & Petrochemicals,No,,,96.5,36
 2026-12-21,MPIMANIPAL,Manipal Payment and Identity Solutions Limited,Financial Services,Fintech,No,,,24.2,770
@@ -3060,17 +3081,26 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-22,MOLBIO,Molbio Diagnostics Limited,Healthcare,Healthcare Equipment & Supplies,Yes,,,80.1,202
 2026-12-22,VEEFIN,Veefin Solutions Limited,Information Technology,IT - Services,Yes,,,,
 2026-12-22,MKJEWELS,M. K. Sons Fine Jewels Limited,Consumer Durables,Consumer Durables,Yes,,,,
+2026-12-22,SFCTECH,SFC Environmental Technologies Limited,Utilities,Other Utilities,Yes,,,,
 2026-12-22,BLSPOLY,BLS Polymers Limited,Chemicals,Chemicals & Petrochemicals,Yes,,,,
 2026-12-22,EDELALTS,EAAA India Alternatives Limited,Financial Services,Capital Markets,Yes,,,,
 2026-12-22,BONDADA,Bondada Engineering Limited,Telecommunication,Telecom - Services,No,,,,
 2026-12-22,JPL,Jio Platforms Limited,Telecommunication,Telecom - Services,Yes,,,,
 2026-12-22,PARASHLTH,Paras Healthcare Limited,Healthcare,Healthcare Services,Yes,,,,
+2026-12-22,BONFIG,Bonfiglioli Transmissions Limited,Capital Goods,Industrial Manufacturing,No,,,,
+2026-12-22,ZETWERK,Zetwerk Manufacturing Businesses Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-22,SMT,Sahajanand Medical Technologies Limited,Healthcare,Healthcare Equipment & Supplies,Yes,,,,
+2026-12-22,TONBO,Tonbo Imaging India Limited,Capital Goods,Aerospace & Defense,Yes,,,,
 2026-12-22,HDFIRE,HD Fire Protect Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-22,TRIVENIPT,Triveni Power Transmission Limited,Capital Goods,Industrial Manufacturing,No,,,,
 2026-12-22,MONEYVIEW,Moneyview Limited,Financial Services,Fintech,No,,,,
+2026-12-22,AONESTEELS,A-One Steels India Limited,Capital Goods,Industrial Products,Yes,,,,
+2026-12-22,ELEVATE,Elevate Campuses Limited,Services,Commercial Services & Supplies,No,,,,
 2026-12-22,ARMEE,ArMee Infotech Limited,Information Technology,IT - Services,Yes,,,,
 2026-12-22,GSPLTRANS,GSPL Transmission Limited,"Oil, Gas & Consumable Fuels",Gas,No,,,,
 2026-12-22,VARMORA,Varmora Granito Limited,Consumer Durables,Consumer Durables,Yes,,,,
 2026-12-22,HEROMOTORS,Hero Motors Limited,Automobile and Auto Components,Auto Components,No,,,,
+2026-12-22,SSRETAIL,SS Retail Limited,Consumer Services,Retailing,No,,,,
 2026-12-22,VEEGALAND,Veegaland Developers Limited,Realty,Realty,No,,,53.5,472
 2026-12-22,STEAMHOUSE,Steamhouse India Limited,Chemicals,Chemicals & Petrochemicals,No,,,98.2,19
 2026-12-22,MPIMANIPAL,Manipal Payment and Identity Solutions Limited,Financial Services,Fintech,No,,,26.3,748
@@ -4084,17 +4114,26 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-23,MOLBIO,Molbio Diagnostics Limited,Healthcare,Healthcare Equipment & Supplies,Yes,,,90.6,96
 2026-12-23,VEEFIN,Veefin Solutions Limited,Information Technology,IT - Services,Yes,,,,
 2026-12-23,MKJEWELS,M. K. Sons Fine Jewels Limited,Consumer Durables,Consumer Durables,Yes,,,,
+2026-12-23,SFCTECH,SFC Environmental Technologies Limited,Utilities,Other Utilities,Yes,,,,
 2026-12-23,BLSPOLY,BLS Polymers Limited,Chemicals,Chemicals & Petrochemicals,Yes,,,,
 2026-12-23,EDELALTS,EAAA India Alternatives Limited,Financial Services,Capital Markets,Yes,,,,
 2026-12-23,BONDADA,Bondada Engineering Limited,Telecommunication,Telecom - Services,No,,,,
 2026-12-23,JPL,Jio Platforms Limited,Telecommunication,Telecom - Services,Yes,,,,
 2026-12-23,PARASHLTH,Paras Healthcare Limited,Healthcare,Healthcare Services,Yes,,,,
+2026-12-23,BONFIG,Bonfiglioli Transmissions Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-23,ZETWERK,Zetwerk Manufacturing Businesses Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-23,SMT,Sahajanand Medical Technologies Limited,Healthcare,Healthcare Equipment & Supplies,Yes,,,,
+2026-12-23,TONBO,Tonbo Imaging India Limited,Capital Goods,Aerospace & Defense,Yes,,,,
 2026-12-23,HDFIRE,HD Fire Protect Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-23,TRIVENIPT,Triveni Power Transmission Limited,Capital Goods,Industrial Manufacturing,No,,,,
 2026-12-23,MONEYVIEW,Moneyview Limited,Financial Services,Fintech,No,,,,
+2026-12-23,AONESTEELS,A-One Steels India Limited,Capital Goods,Industrial Products,Yes,,,,
+2026-12-23,ELEVATE,Elevate Campuses Limited,Services,Commercial Services & Supplies,No,,,,
 2026-12-23,ARMEE,ArMee Infotech Limited,Information Technology,IT - Services,Yes,,,,
 2026-12-23,GSPLTRANS,GSPL Transmission Limited,"Oil, Gas & Consumable Fuels",Gas,No,,,,
 2026-12-23,VARMORA,Varmora Granito Limited,Consumer Durables,Consumer Durables,Yes,,,,
 2026-12-23,HEROMOTORS,Hero Motors Limited,Automobile and Auto Components,Auto Components,No,,,,
+2026-12-23,SSRETAIL,SS Retail Limited,Consumer Services,Retailing,No,,,,
 2026-12-23,VEEGALAND,Veegaland Developers Limited,Realty,Realty,Yes,,,62.8,376
 2026-12-23,STEAMHOUSE,Steamhouse India Limited,Chemicals,Chemicals & Petrochemicals,Yes,,,97.8,23
 2026-12-23,MPIMANIPAL,Manipal Payment and Identity Solutions Limited,Financial Services,Fintech,No,,,27.4,733
@@ -4143,7 +4182,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,FLUOROCHEM,Gujarat Fluoroch,Chemicals,Chemicals & Petrochemicals,Yes,89.1,63,92.3,78
 2026-12-24,NAVINFLUOR,Navin Fluorine International Ltd,Chemicals,Chemicals & Petrochemicals,Yes,94.4,23,98.1,20
 2026-12-24,DEEPAKNTR,Deepak Nitrite Ltd,Chemicals,Chemicals & Petrochemicals,Yes,51.9,433,55.5,448
-2026-12-24,ATUL,Atul Ltd,Chemicals,Chemicals & Petrochemicals,No,16.5,853,13.9,865
+2026-12-24,ATUL,Atul Ltd,Chemicals,Chemicals & Petrochemicals,No,16.4,855,13.9,865
 2026-12-24,AARTIIND,Aarti Industries Ltd,Chemicals,Chemicals & Petrochemicals,Yes,50.1,462,43.4,569
 2026-12-24,BASF,BASF India Ltd,Chemicals,Chemicals & Petrochemicals,No,18.6,826,18.3,821
 2026-12-24,AETHER,Aether Industries Ltd,Chemicals,Chemicals & Petrochemicals,Yes,93.9,27,93.6,65
@@ -4162,10 +4201,10 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,ROSSARI,Rossari Biotech Ltd,Chemicals,Chemicals & Petrochemicals,No,48.1,489,68.1,321
 2026-12-24,TATVA,Tatva Chintan,Chemicals,Chemicals & Petrochemicals,No,67.2,262,53.5,468
 2026-12-24,CAMLINFINE,Camlin Fine Sciences Ltd,Chemicals,Chemicals & Petrochemicals,No,5.4,923,11.6,888
-2026-12-24,OAL,Oriental Aromat.,Chemicals,Chemicals & Petrochemicals,No,49.5,473,5.9,946
+2026-12-24,OAL,Oriental Aromat.,Chemicals,Chemicals & Petrochemicals,No,49.5,472,5.9,946
 2026-12-24,COROMANDEL,Coromandel International Ltd,Chemicals,Fertilizers & Agrochemicals,Yes,57.1,362,73.8,264
-2026-12-24,FACT,F A C T,Chemicals,Fertilizers & Agrochemicals,No,47.9,493,63.1,371
-2026-12-24,CHAMBLFERT,Chambal Fertilisers & Chemicals Ltd,Chemicals,Fertilizers & Agrochemicals,No,16.4,856,18.6,818
+2026-12-24,FACT,F A C T,Chemicals,Fertilizers & Agrochemicals,No,47.9,492,63.1,371
+2026-12-24,CHAMBLFERT,Chambal Fertilisers & Chemicals Ltd,Chemicals,Fertilizers & Agrochemicals,No,16.4,855,18.6,818
 2026-12-24,PARADEEP,Paradeep Phosph.,Chemicals,Fertilizers & Agrochemicals,Yes,52.9,417,47.1,532
 2026-12-24,RCF,Rashtriya Chemicals & Fertilizers Ltd,Chemicals,Fertilizers & Agrochemicals,No,25.9,752,42.0,583
 2026-12-24,GSFC,G S F C,Chemicals,Fertilizers & Agrochemicals,No,26.1,748,30.2,702
@@ -4178,12 +4217,12 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,BAYERCROP,Bayer Crop Sci.,Chemicals,Fertilizers & Agrochemicals,No,32.9,669,46.2,541
 2026-12-24,RALLIS,Rallis India,Chemicals,Fertilizers & Agrochemicals,No,21.9,796,35.4,650
 2026-12-24,GSPCROP,GSP Crop Science,Chemicals,Fertilizers & Agrochemicals,Yes,,,80.8,194
-2026-12-24,MOL,Meghmani Organi.,Chemicals,Fertilizers & Agrochemicals,No,33.6,660,19.5,809
+2026-12-24,MOL,Meghmani Organi.,Chemicals,Fertilizers & Agrochemicals,No,33.6,659,19.5,809
 2026-12-24,NACLIND,NACL Industries Ltd,Chemicals,Fertilizers & Agrochemicals,No,17.4,840,23.4,770
 2026-12-24,ULTRACEMCO,UltraTech Cem.,Construction Materials,Cement & Cement Products,Yes,62.9,306,75.4,247
 2026-12-24,GRASIM,Grasim Inds,Construction Materials,Cement & Cement Products,Yes,58.0,349,60.9,394
 2026-12-24,AMBUJACEM,Ambuja Cements Ltd,Construction Materials,Cement & Cement Products,No,17.6,838,26.5,739
-2026-12-24,SHREECEM,Shree Cement,Construction Materials,Cement & Cement Products,No,43.1,549,59.4,409
+2026-12-24,SHREECEM,Shree Cement,Construction Materials,Cement & Cement Products,No,43.0,549,59.4,409
 2026-12-24,JKCEMENT,J K Cements,Construction Materials,Cement & Cement Products,Yes,45.3,522,56.8,434
 2026-12-24,ACC,ACC Ltd,Construction Materials,Cement & Cement Products,No,17.3,844,26.0,743
 2026-12-24,DALBHARAT,Dalmia Bharat Ltd,Construction Materials,Cement & Cement Products,No,9.9,896,9.4,911
@@ -4199,11 +4238,11 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,POCL,Pondy Oxides,Metals & Mining,Diversified Metals,No,10.5,892,8.7,918
 2026-12-24,JSWSTEEL,JSW Steel,Metals & Mining,Ferrous Metals,Yes,63.4,301,67.3,329
 2026-12-24,TATASTEEL,Tata Steel,Metals & Mining,Ferrous Metals,No,28.8,715,28.4,720
-2026-12-24,JINDALSTEL,Jindal Steel,Metals & Mining,Ferrous Metals,Yes,48.0,491,50.5,497
+2026-12-24,JINDALSTEL,Jindal Steel,Metals & Mining,Ferrous Metals,Yes,47.9,492,50.5,497
 2026-12-24,SAIL,Steel Authority of India Ltd,Metals & Mining,Ferrous Metals,No,44.2,530,36.6,638
 2026-12-24,JSL,Jindal Stainless Ltd,Metals & Mining,Ferrous Metals,No,43.4,545,47.5,528
 2026-12-24,SARDAEN,Sarda Energy,Metals & Mining,Ferrous Metals,No,33.4,662,37.3,631
-2026-12-24,NSLNISP,NMDC Steel Ltd,Metals & Mining,Ferrous Metals,No,23.8,778,19.6,808
+2026-12-24,NSLNISP,NMDC Steel Ltd,Metals & Mining,Ferrous Metals,No,23.7,778,19.6,808
 2026-12-24,JAIBALAJI,Jai Balaji Inds.,Metals & Mining,Ferrous Metals,No,44.0,533,53.0,473
 2026-12-24,KIOCL,KIOCL,Metals & Mining,Ferrous Metals,No,40.9,584,48.4,518
 2026-12-24,SALSTEEL,S.A.L Steel,Metals & Mining,Ferrous Metals,Yes,84.6,106,71.4,288
@@ -4214,7 +4253,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,NMDC,NMDC,Metals & Mining,Minerals & Mining,No,22.4,791,21.0,794
 2026-12-24,GMDCLTD,G M D C,Metals & Mining,Minerals & Mining,No,24.2,776,23.0,774
 2026-12-24,GRAVITA,Gravita India,Metals & Mining,Minerals & Mining,No,28.7,716,34.4,660
-2026-12-24,ASHAPURMIN,Ashapura Minech.,Metals & Mining,Minerals & Mining,No,11.7,884,15.7,847
+2026-12-24,ASHAPURMIN,Ashapura Minech.,Metals & Mining,Minerals & Mining,No,11.7,885,15.7,847
 2026-12-24,MOIL,MOIL,Metals & Mining,Minerals & Mining,No,36.5,632,58.7,415
 2026-12-24,HINDALCO,Hindalco Industries Ltd,Metals & Mining,Non-Ferrous Metals,No,47.5,498,47.9,524
 2026-12-24,NATIONALUM,National Aluminium Company Ltd,Metals & Mining,Non-Ferrous Metals,No,29.4,707,24.6,758
@@ -4227,7 +4266,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,BHARATFORG,Bharat Forge,Automobile and Auto Components,Auto Components,Yes,46.0,514,41.9,584
 2026-12-24,UNOMINDA,Uno Minda,Automobile and Auto Components,Auto Components,Yes,70.2,232,77.4,228
 2026-12-24,SCHAEFFLER,Schaeffler India,Automobile and Auto Components,Auto Components,Yes,37.7,620,40.7,596
-2026-12-24,TIINDIA,Tube Investments,Automobile and Auto Components,Auto Components,No,11.8,882,12.6,878
+2026-12-24,TIINDIA,Tube Investments,Automobile and Auto Components,Auto Components,No,11.8,883,12.6,878
 2026-12-24,SONACOMS,Sona BLW Precis.,Automobile and Auto Components,Auto Components,Yes,91.1,46,89.7,103
 2026-12-24,ENDURANCE,Endurance Tech.,Automobile and Auto Components,Auto Components,Yes,65.9,277,72.8,274
 2026-12-24,EXIDEIND,Exide Inds.,Automobile and Auto Components,Auto Components,Yes,59.9,332,50.8,495
@@ -4237,13 +4276,13 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,CRAFTSMAN,Craftsman Auto,Automobile and Auto Components,Auto Components,Yes,91.0,47,92.6,75
 2026-12-24,ASAHIINDIA,Asahi India Glas,Automobile and Auto Components,Auto Components,Yes,78.7,160,88.2,119
 2026-12-24,BELRISE,Belrise Industri,Automobile and Auto Components,Auto Components,Yes,86.6,88,89.7,103
-2026-12-24,SUNDRMFAST,Sundram Fasten.,Automobile and Auto Components,Auto Components,No,49.8,470,27.3,731
+2026-12-24,SUNDRMFAST,Sundram Fasten.,Automobile and Auto Components,Auto Components,No,49.8,469,27.3,731
 2026-12-24,SANSERA,Sansera Enginee.,Automobile and Auto Components,Auto Components,Yes,93.3,29,87.5,126
 2026-12-24,SHRIPISTON,SPR Auto Technologies,Automobile and Auto Components,Auto Components,Yes,71.6,220,62.2,381
 2026-12-24,CIEINDIA,CIE Automotive,Automobile and Auto Components,Auto Components,No,40.6,589,57.8,425
 2026-12-24,GABRIEL,Gabriel India,Automobile and Auto Components,Auto Components,Yes,69.0,243,52.6,477
 2026-12-24,MINDACORP,Minda Corp,Automobile and Auto Components,Auto Components,Yes,83.3,121,88.6,115
-2026-12-24,JBMA,JBM Auto,Automobile and Auto Components,Auto Components,No,18.3,830,18.1,823
+2026-12-24,JBMA,JBM Auto,Automobile and Auto Components,Auto Components,No,18.2,832,18.1,823
 2026-12-24,ARE&M,Amara Raja Ener.,Automobile and Auto Components,Auto Components,No,29.0,712,34.9,655
 2026-12-24,SEDEMAC,Sedemac Mechatro,Automobile and Auto Components,Auto Components,Yes,,,90.2,99
 2026-12-24,RKFORGE,Ramkrishna Forg.,Automobile and Auto Components,Auto Components,Yes,89.7,57,91.7,84
@@ -4287,7 +4326,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,OLAELEC,Ola Electric,Automobile and Auto Components,Automobiles,No,21.9,796,10.1,904
 2026-12-24,MARUTI,Maruti Suzuki India Ltd,Automobile and Auto Components,Automobiles,No,54.6,391,76.9,233
 2026-12-24,M&M,Mahindra & Mahindra Ltd,Automobile and Auto Components,Automobiles,Yes,66.2,275,82.8,174
-2026-12-24,HYUNDAI,Hyundai Motor India Ltd,Automobile and Auto Components,Automobiles,No,32.5,676,31.3,690
+2026-12-24,HYUNDAI,Hyundai Motor India Ltd,Automobile and Auto Components,Automobiles,No,32.5,675,31.3,690
 2026-12-24,TMPV,Tata Motors PVeh,Automobile and Auto Components,Automobiles,No,16.6,852,22.9,775
 2026-12-24,FORCEMOT,Force Motors Ltd,Automobile and Auto Components,Automobiles,Yes,86.7,86,98.9,12
 2026-12-24,OLECTRA,Olectra Greentech Ltd,Automobile and Auto Components,Automobiles,No,18.1,833,16.2,842
@@ -4299,7 +4338,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,PGEL,PG Electroplast,Consumer Durables,Consumer Durables,Yes,53.2,412,67.9,323
 2026-12-24,BATAINDIA,Bata India,Consumer Durables,Consumer Durables,No,30.4,699,44.1,561
 2026-12-24,REDTAPE,Redtape,Consumer Durables,Consumer Durables,No,29.9,701,35.5,649
-2026-12-24,CAMPUS,Campus Activewe.,Consumer Durables,Consumer Durables,No,49.9,466,69.2,310
+2026-12-24,CAMPUS,Campus Activewe.,Consumer Durables,Consumer Durables,No,49.8,469,69.2,310
 2026-12-24,SFL,Sheela Foam,Consumer Durables,Consumer Durables,No,33.7,657,29.8,706
 2026-12-24,RESPONIND,Responsive Ind,Consumer Durables,Consumer Durables,No,15.6,863,22.2,782
 2026-12-24,WAKEFIT,Wakefit Innovati,Consumer Durables,Consumer Durables,No,49.1,481,61.5,387
@@ -4354,7 +4393,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,IRCTC,I R C T C,Consumer Services,Leisure Services,No,25.2,762,39.4,609
 2026-12-24,TBOTEK,TBO Tek,Consumer Services,Leisure Services,Yes,42.7,551,30.7,697
 2026-12-24,BLS,BLS Internat.,Consumer Services,Leisure Services,Yes,66.3,273,90.3,98
-2026-12-24,IXIGO,Le Travenues,Consumer Services,Leisure Services,No,31.2,689,47.6,527
+2026-12-24,IXIGO,Le Travenues,Consumer Services,Leisure Services,No,31.1,690,47.6,527
 2026-12-24,THOMASCOOK,Thomas Cook (I),Consumer Services,Leisure Services,No,65.0,284,84.2,159
 2026-12-24,YATRA,Yatra Online,Consumer Services,Leisure Services,No,34.9,644,46.3,540
 2026-12-24,NIITMTS,NIIT Learning,Consumer Services,Other Consumer Services,No,15.3,866,25.2,752
@@ -4362,7 +4401,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,PWL,Physicswallah,Consumer Services,Other Consumer Services,Yes,69.8,237,71.1,291
 2026-12-24,JARO,Jaro Institute,Consumer Services,Other Consumer Services,No,8.9,901,11.9,885
 2026-12-24,DMART,Avenue Super.,Consumer Services,Retailing,No,31.9,683,40.3,600
-2026-12-24,VMM,Vishal Mega Mart,Consumer Services,Retailing,No,11.6,886,16.0,844
+2026-12-24,VMM,Vishal Mega Mart,Consumer Services,Retailing,No,11.6,887,16.0,844
 2026-12-24,EMIL,Electronics Mart,Consumer Services,Retailing,No,42.1,561,3.1,974
 2026-12-24,ETERNAL,Eternal,Consumer Services,Retailing,Yes,86.9,83,88.7,114
 2026-12-24,MEESHO,Meesho,Consumer Services,Retailing,Yes,83.7,116,79.9,203
@@ -4432,7 +4471,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,WELSPUNLIV,Welspun Living,Textiles,Textiles & Apparels,Yes,92.4,34,89.9,102
 2026-12-24,TRIDENT,Trident,Textiles,Textiles & Apparels,Yes,55.4,380,74.4,258
 2026-12-24,ICIL,Indo Count Inds.,Textiles,Textiles & Apparels,Yes,97.9,7,98.8,13
-2026-12-24,RAYMONDLSL,Raymond Lifestyl,Textiles,Textiles & Apparels,No,16.4,856,31.8,686
+2026-12-24,RAYMONDLSL,Raymond Lifestyl,Textiles,Textiles & Apparels,No,16.4,855,31.8,686
 2026-12-24,SANATHAN,Sanathan Textile,Textiles,Textiles & Apparels,Yes,88.1,73,95.5,46
 2026-12-24,NITINSPIN,Nitin Spinners,Textiles,Textiles & Apparels,Yes,91.0,47,90.6,95
 2026-12-24,FILATEX,Filatex India,Textiles,Textiles & Apparels,Yes,83.6,117,65.4,348
@@ -4495,7 +4534,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,ABDL,Allied Blenders,Fast Moving Consumer Goods,Beverages,Yes,89.2,62,95.0,51
 2026-12-24,TI,Tilaknagar Inds.,Fast Moving Consumer Goods,Beverages,Yes,56.0,370,40.5,598
 2026-12-24,INDIAGLYCO,India Glycols,Fast Moving Consumer Goods,Beverages,No,17.1,847,42.5,578
-2026-12-24,PICCADIL,Piccadily Agro,Fast Moving Consumer Goods,Beverages,No,11.7,884,4.4,961
+2026-12-24,PICCADIL,Piccadily Agro,Fast Moving Consumer Goods,Beverages,No,11.7,885,4.4,961
 2026-12-24,SULA,Sula Vineyards,Fast Moving Consumer Goods,Beverages,No,29.5,706,48.8,515
 2026-12-24,VBL,Varun Beverages,Fast Moving Consumer Goods,Beverages,No,42.7,551,55.7,445
 2026-12-24,GODFRYPHLP,Godfrey Phillips,Fast Moving Consumer Goods,Cigarettes & Tobacco,No,15.5,864,22.1,783
@@ -4517,7 +4556,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,BECTORFOOD,Mrs Bectors,Fast Moving Consumer Goods,Food Products,Yes,64.2,292,71.6,286
 2026-12-24,ADFFOODS,ADF Foods,Fast Moving Consumer Goods,Food Products,No,46.7,510,41.5,588
 2026-12-24,APEX,Apex Frozen Food,Fast Moving Consumer Goods,Food Products,No,51.2,450,58.6,417
-2026-12-24,JYOTHYLAB,Jyothy Labs,Fast Moving Consumer Goods,Household Products,No,49.5,473,70.9,293
+2026-12-24,JYOTHYLAB,Jyothy Labs,Fast Moving Consumer Goods,Household Products,No,49.5,472,70.9,293
 2026-12-24,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,Yes,54.1,400,74.3,259
 2026-12-24,GODREJCP,Godrej Consumer,Fast Moving Consumer Goods,Personal Products,No,34.9,644,56.2,441
 2026-12-24,DABUR,Dabur India,Fast Moving Consumer Goods,Personal Products,No,41.1,577,59.0,413
@@ -4565,7 +4604,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,HDFCAMC,HDFC Asset Management Company Ltd,Financial Services,Capital Markets,Yes,60.8,327,76.4,238
 2026-12-24,NAM-INDIA,Nippon Life India Asset Management Ltd,Financial Services,Capital Markets,No,39.9,598,26.2,741
 2026-12-24,ICICIAMC,ICICI Prudential Asset Management Ltd,Financial Services,Capital Markets,Yes,,,49.7,506
-2026-12-24,ABSLAMC,Aditya Birla Sun Life AMC Ltd,Financial Services,Capital Markets,No,33.2,664,28.3,721
+2026-12-24,ABSLAMC,Aditya Birla Sun Life AMC Ltd,Financial Services,Capital Markets,No,33.1,665,28.3,721
 2026-12-24,CDSL,Central Depository Services (India) Ltd,Financial Services,Capital Markets,Yes,55.4,380,64.4,358
 2026-12-24,CAMS,Computer Age Management Services Ltd,Financial Services,Capital Markets,Yes,54.1,400,66.7,335
 2026-12-24,KFINTECH,KFin Technologies Ltd,Financial Services,Capital Markets,Yes,60.9,326,75.7,244
@@ -4625,7 +4664,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,LTF,L&T Finance Ltd,Financial Services,Finance,No,34.2,651,29.0,713
 2026-12-24,HDBFS,HDB FINANC SER,Financial Services,Finance,No,8.7,904,7.9,925
 2026-12-24,SBICARD,SBI Cards,Financial Services,Finance,No,21.6,800,26.2,741
-2026-12-24,SUNDARMFIN,Sundaram Finance,Financial Services,Finance,No,28.7,716,27.7,726
+2026-12-24,SUNDARMFIN,Sundaram Finance,Financial Services,Finance,No,28.6,718,27.7,726
 2026-12-24,M&MFIN,M & M Fin. Serv.,Financial Services,Finance,No,17.8,835,6.6,939
 2026-12-24,POONAWALLA,Poonawalla Fin,Financial Services,Finance,Yes,76.0,188,82.4,178
 2026-12-24,MANAPPURAM,Manappuram Fin.,Financial Services,Finance,No,28.0,723,19.7,807
@@ -4657,7 +4696,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,SBILIFE,SBI Life Insuran,Financial Services,Insurance,Yes,44.5,529,59.2,411
 2026-12-24,HDFCLIFE,HDFC Life Insur.,Financial Services,Insurance,No,47.3,502,69.4,308
 2026-12-24,ICICILIFE,ICICI Pru Life,Financial Services,Insurance,No,29.8,703,42.7,576
-2026-12-24,MFSL,Max Financial,Financial Services,Insurance,No,32.6,675,41.2,591
+2026-12-24,MFSL,Max Financial,Financial Services,Insurance,No,32.5,675,41.2,591
 2026-12-24,CANHLIFE,Canara HSBC,Financial Services,Insurance,No,25.3,760,14.2,862
 2026-12-24,POLYMED,Poly Medicure,Healthcare,Healthcare Equipment & Supplies,Yes,77.2,180,86.2,140
 2026-12-24,FISCHER,Fischer Medical,Healthcare,Healthcare Equipment & Supplies,No,1.4,938,0.9,996
@@ -4692,7 +4731,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,ZYDUSLIFE,Zydus Lifesciences Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,79.1,154,82.3,179
 2026-12-24,MANKIND,Mankind Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,75.9,190,83.4,168
 2026-12-24,AUROPHARMA,Aurobindo Pharma Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,83.0,123,83.9,163
-2026-12-24,ALKEM,Alkem Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,49.5,473,59.1,412
+2026-12-24,ALKEM,Alkem Laboratories Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,49.5,472,59.1,412
 2026-12-24,GLENMARK,Glenmark Pharmaceuticals Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,89.8,56,95.9,42
 2026-12-24,LAURUSLABS,Laurus Labs Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,98.6,3,98.3,18
 2026-12-24,BIOCON,Biocon Ltd,Healthcare,Pharmaceuticals & Biotechnology,Yes,62.1,312,75.9,243
@@ -4771,10 +4810,10 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,DCXINDIA,DCX Systems Ltd,Capital Goods,Aerospace & Defense,No,29.1,711,37.6,627
 2026-12-24,IDEAFORGE,ideaForge Technology Ltd,Capital Goods,Aerospace & Defense,Yes,86.4,89,91.4,87
 2026-12-24,KRISHNADEF,Krishna Defence and Allied Industries Ltd,Capital Goods,Aerospace & Defense,Yes,89.0,66,98.4,17
-2026-12-24,TMCV,Tata Motors Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,43.0,550,40.8,595
+2026-12-24,TMCV,Tata Motors Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,43.0,549,40.8,595
 2026-12-24,ASHOKLEY,Ashok Leyland Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,31.4,688,33.2,672
 2026-12-24,SMLMAH,SML Mahindra Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,33.5,661,1.3,992
-2026-12-24,ATULAUTO,Atul Auto Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,28.6,719,27.9,724
+2026-12-24,ATULAUTO,Atul Auto Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",No,28.6,718,27.9,724
 2026-12-24,BEML,BEML Ltd,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Yes,82.6,125,83.8,164
 2026-12-24,ACE,Action Const.Eq.,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Yes,77.7,172,73.8,264
 2026-12-24,AJAXENGG,Ajax Engineering,Capital Goods,"Agricultural, Commercial & Construction Vehicles",Yes,85.5,98,95.8,43
@@ -4832,7 +4871,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,GMMPFAUDLR,GMM Pfaudler,Capital Goods,Industrial Manufacturing,Yes,85.5,98,79.0,212
 2026-12-24,HLEGLAS,HLE Glascoat,Capital Goods,Industrial Manufacturing,Yes,81.7,129,86.3,139
 2026-12-24,EPACKPEB,EPack PrefabTech,Capital Goods,Industrial Manufacturing,No,26.6,742,17.7,827
-2026-12-24,PENIND,Pennar Industrie,Capital Goods,Industrial Manufacturing,No,49.6,472,52.2,481
+2026-12-24,PENIND,Pennar Industrie,Capital Goods,Industrial Manufacturing,No,49.5,472,52.2,481
 2026-12-24,HPL,HPL Electric,Capital Goods,Industrial Manufacturing,No,42.7,551,70.8,294
 2026-12-24,WALCHANNAG,Walchan. Inds.,Capital Goods,Industrial Manufacturing,No,29.8,703,24.2,762
 2026-12-24,GALAPREC,Gala Precis. Eng,Capital Goods,Industrial Manufacturing,Yes,90.7,50,95.7,44
@@ -4873,7 +4912,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,ROTO,Roto Pumps,Capital Goods,Industrial Products,Yes,79.1,154,92.7,74
 2026-12-24,GRAPHITE,Graphite India,Capital Goods,Industrial Products,Yes,65.1,281,48.4,518
 2026-12-24,HEGAM,HEG Advanced Materials Limited,Capital Goods,Industrial Products,No,41.2,575,97.0,31
-2026-12-24,VESUVIUS,Vesuvius India,Capital Goods,Industrial Products,No,23.7,779,39.2,611
+2026-12-24,VESUVIUS,Vesuvius India,Capital Goods,Industrial Products,No,23.7,778,39.2,611
 2026-12-24,RHIM,RHI Magnesita,Capital Goods,Industrial Products,No,34.1,653,40.0,603
 2026-12-24,RPEL,Raghav Product.,Capital Goods,Industrial Products,Yes,91.5,42,84.7,155
 2026-12-24,BORORENEW,Borosil Renew.,Capital Goods,Industrial Products,No,8.4,907,8.2,923
@@ -4890,7 +4929,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,MAHSEAMLES,Mah. Seamless,Capital Goods,Industrial Products,No,25.9,752,11.4,891
 2026-12-24,AEROFLEX,Aeroflex,Capital Goods,Industrial Products,Yes,77.8,169,66.7,335
 2026-12-24,GOODLUCK,Goodluck India,Capital Goods,Industrial Products,Yes,68.4,248,57.1,432
-2026-12-24,SBCL,Shivalik Bimetal,Capital Goods,Industrial Products,No,11.5,887,0.1,1004
+2026-12-24,SBCL,Shivalik Bimetal,Capital Goods,Industrial Products,No,12.4,879,0.1,1004
 2026-12-24,MANINDS,Man Industries,Capital Goods,Industrial Products,No,51.7,436,11.2,893
 2026-12-24,VENUSPIPES,Venus Pipes,Capital Goods,Industrial Products,No,54.5,393,19.1,813
 2026-12-24,SAMBHV,Sambhv Steel,Capital Goods,Industrial Products,Yes,91.6,39,90.0,101
@@ -4916,7 +4955,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,GRWRHITECH,Garware Hi Tech,Capital Goods,Industrial Products,Yes,81.3,135,81.5,187
 2026-12-24,TIMETECHNO,Time Technoplast,Capital Goods,Industrial Products,Yes,72.7,207,82.9,173
 2026-12-24,APOLLOPIPE,Apollo Pipes,Capital Goods,Industrial Products,No,27.5,732,7.0,934
-2026-12-24,JISLJALEQS,Jain Irrigation,Capital Goods,Industrial Products,No,12.2,880,21.2,792
+2026-12-24,JISLJALEQS,Jain Irrigation,Capital Goods,Industrial Products,No,12.2,881,21.2,792
 2026-12-24,APCOTEXIND,Apcotex Industri,Capital Goods,Industrial Products,No,44.1,531,15.5,849
 2026-12-24,TINNARUBR,Tinna Rubber,Capital Goods,Industrial Products,No,58.0,349,45.9,544
 2026-12-24,LT,Larsen & Toubro,Construction,Construction,Yes,64.4,289,77.8,223
@@ -4929,14 +4968,14 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,KEC,KEC International,Construction,Construction,No,6.8,915,15.1,853
 2026-12-24,ENGINERSIN,Engineers India,Construction,Construction,Yes,84.2,110,80.9,193
 2026-12-24,IRCON,Ircon Intl.,Construction,Construction,No,32.1,681,55.4,449
-2026-12-24,TECHNOE,Techno Elec.Engg,Construction,Construction,No,33.7,657,43.4,569
+2026-12-24,TECHNOE,Techno Elec.Engg,Construction,Construction,No,33.6,659,43.4,569
 2026-12-24,AFCONS,Afcons Infrastr.,Construction,Construction,No,4.2,932,6.3,942
 2026-12-24,RITES,Rites,Construction,Construction,No,32.9,669,35.0,653
 2026-12-24,NCC,NCC,Construction,Construction,No,17.8,835,24.4,760
 2026-12-24,GRINFRA,G R Infraproject,Construction,Construction,No,22.1,794,36.3,641
 2026-12-24,POWERMECH,Power Mech Proj.,Construction,Construction,No,44.6,528,48.9,514
 2026-12-24,WELENT,Welspun Enterp,Construction,Construction,No,53.6,404,24.0,764
-2026-12-24,HCC,Hind.Construct.,Construction,Construction,No,12.0,881,2.6,979
+2026-12-24,HCC,Hind.Construct.,Construction,Construction,No,12.0,882,2.6,979
 2026-12-24,AHLUCONT,Ahluwalia Contr.,Construction,Construction,No,14.2,872,30.8,695
 2026-12-24,PNCINFRA,PNC Infratech,Construction,Construction,No,10.9,891,25.3,751
 2026-12-24,SWSOLAR,Sterling & Wils.,Construction,Construction,No,17.5,839,25.0,754
@@ -4983,14 +5022,14 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,MPHASIS,Mphasis Ltd,Information Technology,IT - Software,No,51.3,445,61.3,390
 2026-12-24,COFORGE,Coforge Ltd,Information Technology,IT - Software,Yes,85.4,101,90.5,96
 2026-12-24,TATAELXSI,Tata Elxsi Ltd,Information Technology,IT - Software,No,52.3,425,86.5,137
-2026-12-24,KPITTECH,KPIT Technologies Ltd,Information Technology,IT - Software,No,33.1,666,67.5,327
+2026-12-24,KPITTECH,KPIT Technologies Ltd,Information Technology,IT - Software,No,33.1,665,67.5,327
 2026-12-24,FRACTAL,Fractal Analyt.,Information Technology,IT - Software,No,,,76.5,237
 2026-12-24,ZENSARTECH,Zensar Technologies Ltd,Information Technology,IT - Software,No,65.0,284,93.7,64
 2026-12-24,BSOFT,Birlasoft Ltd,Information Technology,IT - Software,No,31.0,691,50.5,497
 2026-12-24,INTELLECT,Intellect Design Arena Ltd,Information Technology,IT - Software,No,6.2,920,8.5,920
-2026-12-24,SONATSOFTW,Sonata Software Ltd,Information Technology,IT - Software,No,12.3,879,8.4,921
+2026-12-24,SONATSOFTW,Sonata Software Ltd,Information Technology,IT - Software,No,12.3,880,8.4,921
 2026-12-24,NEWGEN,Newgen Software Technologies Ltd,Information Technology,IT - Software,No,10.5,892,8.3,922
-2026-12-24,RATEGAIN,RateGain Travel Technologies Ltd,Information Technology,IT - Software,No,11.8,882,0.6,999
+2026-12-24,RATEGAIN,RateGain Travel Technologies Ltd,Information Technology,IT - Software,No,11.8,883,0.6,999
 2026-12-24,LATENTVIEW,Latent View Analytics Ltd,Information Technology,IT - Software,No,3.8,933,6.1,944
 2026-12-24,HAPPSTMNDS,Happiest Minds Technologies Ltd,Information Technology,IT - Software,No,23.6,781,38.8,615
 2026-12-24,MASTEK,Mastek Ltd,Information Technology,IT - Software,No,41.2,575,53.1,472
@@ -4999,7 +5038,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,MCLOUD,Magellanic Cloud,Information Technology,IT - Software,No,26.0,749,28.2,722
 2026-12-24,CEINSYS,Ceinsys Tech,Information Technology,IT - Software,No,,,14.6,858
 2026-12-24,SAKSOFT,Saksoft Ltd,Information Technology,IT - Software,No,52.3,425,61.8,385
-2026-12-24,OFSS,Oracle Fin.Serv.,Information Technology,IT - Software,No,49.5,473,27.5,729
+2026-12-24,OFSS,Oracle Fin.Serv.,Information Technology,IT - Software,No,49.5,472,27.5,729
 2026-12-24,TANLA,Tanla Platforms,Information Technology,IT - Software,No,66.8,268,81.0,192
 2026-12-24,MAPMYINDIA,C.E. Info System,Information Technology,IT - Software,No,26.2,746,29.9,705
 2026-12-24,QUICKHEAL,Quick Heal Tech,Information Technology,IT - Software,No,81.5,133,99.3,8
@@ -5034,7 +5073,7 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,VRLLOG,VRL Logistics,Services,Transport Services,Yes,71.6,220,72.7,275
 2026-12-24,GATEWAY,Gateway Distri,Services,Transport Services,Yes,47.6,496,61.7,386
 2026-12-24,GESHIP,GE Shipping Co,Services,Transport Services,Yes,69.9,235,76.0,242
-2026-12-24,SCI,S C I,Services,Transport Services,No,23.7,779,14.4,860
+2026-12-24,SCI,S C I,Services,Transport Services,No,23.7,778,14.4,860
 2026-12-24,SHREEJISPG,Shreeji Ship. Gl,Services,Transport Services,Yes,96.5,13,94.8,53
 2026-12-24,BLACKBUCK,Blackbuck,Services,Transport Services,No,29.4,707,25.1,753
 2026-12-24,KERNEX,Kernex Microsys.,Services,Transport Services,No,38.1,616,15.8,846
@@ -5104,17 +5143,26 @@ Date,Symbol,Company Name,Sector,Industry,Within 20% of High,RS 1Y,RS 1Y Rank,RS 
 2026-12-24,MOLBIO,Molbio Diagnostics Limited,Healthcare,Healthcare Equipment & Supplies,Yes,,,88.3,118
 2026-12-24,VEEFIN,Veefin Solutions Limited,Information Technology,IT - Services,Yes,,,,
 2026-12-24,MKJEWELS,M. K. Sons Fine Jewels Limited,Consumer Durables,Consumer Durables,Yes,,,,
+2026-12-24,SFCTECH,SFC Environmental Technologies Limited,Utilities,Other Utilities,Yes,,,,
 2026-12-24,BLSPOLY,BLS Polymers Limited,Chemicals,Chemicals & Petrochemicals,Yes,,,,
 2026-12-24,EDELALTS,EAAA India Alternatives Limited,Financial Services,Capital Markets,Yes,,,,
 2026-12-24,BONDADA,Bondada Engineering Limited,Telecommunication,Telecom - Services,Yes,,,,
 2026-12-24,JPL,Jio Platforms Limited,Telecommunication,Telecom - Services,Yes,,,,
 2026-12-24,PARASHLTH,Paras Healthcare Limited,Healthcare,Healthcare Services,Yes,,,,
+2026-12-24,BONFIG,Bonfiglioli Transmissions Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-24,ZETWERK,Zetwerk Manufacturing Businesses Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-24,SMT,Sahajanand Medical Technologies Limited,Healthcare,Healthcare Equipment & Supplies,Yes,,,,
+2026-12-24,TONBO,Tonbo Imaging India Limited,Capital Goods,Aerospace & Defense,Yes,,,,
 2026-12-24,HDFIRE,HD Fire Protect Limited,Capital Goods,Industrial Manufacturing,Yes,,,,
+2026-12-24,TRIVENIPT,Triveni Power Transmission Limited,Capital Goods,Industrial Manufacturing,No,,,,
 2026-12-24,MONEYVIEW,Moneyview Limited,Financial Services,Fintech,No,,,,
+2026-12-24,AONESTEELS,A-One Steels India Limited,Capital Goods,Industrial Products,Yes,,,,
+2026-12-24,ELEVATE,Elevate Campuses Limited,Services,Commercial Services & Supplies,No,,,,
 2026-12-24,ARMEE,ArMee Infotech Limited,Information Technology,IT - Services,Yes,,,,
 2026-12-24,GSPLTRANS,GSPL Transmission Limited,"Oil, Gas & Consumable Fuels",Gas,No,,,,
 2026-12-24,VARMORA,Varmora Granito Limited,Consumer Durables,Consumer Durables,Yes,,,,
 2026-12-24,HEROMOTORS,Hero Motors Limited,Automobile and Auto Components,Auto Components,No,,,,
+2026-12-24,SSRETAIL,SS Retail Limited,Consumer Services,Retailing,No,,,,
 2026-12-24,VEEGALAND,Veegaland Developers Limited,Realty,Realty,No,,,66.8,334
 2026-12-24,STEAMHOUSE,Steamhouse India Limited,Chemicals,Chemicals & Petrochemicals,No,,,95.5,46
 2026-12-24,MPIMANIPAL,Manipal Payment and Identity Solutions Limited,Financial Services,Fintech,No,,,21.5,789
