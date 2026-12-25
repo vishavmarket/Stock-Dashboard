@@ -1,1 +1,1 @@
-Run for profit fix, data version 4, market cap in new listings: 2026-12-24T12:52Z
+run 2026-12-25T04:00Z after folder regroup
