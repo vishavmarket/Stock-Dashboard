@@ -1,2 +1,2 @@
 Run finished (IST),Data as of,Run started (IST),Expected day,Attempts,Coverage %,Yahoo had expected day,Added from NSE,Trigger,Note
-2026-12-25 13:05,2026-12-24,2026-12-25 12:44,2026-12-24,2,99.2,713,1638,workflow_dispatch,OK
+2026-12-26 02:05,2026-12-24,2026-12-26 01:35,2026-12-25,1,99.8,0,0,schedule,"No 2026-12-25 prices yet: Yahoo had 0 stocks, NSE file added 0 (market holiday or data delay)"
