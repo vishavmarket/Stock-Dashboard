@@ -61,7 +61,7 @@ jobs:
               reason = "started by hand, always runs"
           else:
               try:
-                  row = next(csv.DictReader(open("last_run.csv", encoding="utf-8")))
+                  row = next(csv.DictReader(open("data/last_run.csv", encoding="utf-8")))
                   data_day = row.get("Data as of") or ""
                   finished = datetime.datetime.strptime(row["Run finished (IST)"], "%Y-%m-%d %H:%M").replace(tzinfo=IST)
                   coverage = float(row.get("Coverage %") or 100)
@@ -96,16 +96,16 @@ jobs:
 
       - name: Run the update
         if: steps.check.outputs.needed == 'true'
-        run: python update.py
+        run: python scripts/update.py
 
       - name: Run the breadth history
         if: steps.check.outputs.needed == 'true'
-        run: python breadth.py
+        run: python scripts/breadth.py
         continue-on-error: true
 
       - name: Run the FII and DII history
         if: steps.check.outputs.needed == 'true'
-        run: python fiidii.py
+        run: python scripts/fiidii.py
         continue-on-error: true
 
       - name: Save results back to GitHub
@@ -113,7 +113,7 @@ jobs:
         run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
-          git add *.csv
+          git add data/*.csv
           git commit -m "Daily update" || echo "No changes to save"
           for try in 1 2 3 4; do
             # -X theirs: if a saved file differs, keep the freshly calculated one from this run

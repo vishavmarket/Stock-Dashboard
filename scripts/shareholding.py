@@ -14,6 +14,7 @@ Phase 1 (this file): promoters, public and employee trusts, from NSE's sharehold
 FII / DII split: read from each pattern's XBRL file (rows "Institutions - Foreign" and "Institutions - Domestic"),
 for the newest INST_QUARTERS quarters. The unit is checked against the public % from the list before a figure is used.
 """
+import workdir  # noqa: F401  (must stay first: makes data/ the working folder)
 import json
 import os
 import re

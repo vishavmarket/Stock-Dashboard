@@ -17,6 +17,7 @@ never processed (eligible, most traded first), then a slice of the oldest saved 
 NSE's feeds are unofficial for this use. They can change, slow down or block cloud servers.
 Every failure is caught and written to financials_status.csv; nothing here can stop the daily update.
 """
+import workdir  # noqa: F401  (must stay first: makes data/ the working folder)
 import datetime
 import json
 import os

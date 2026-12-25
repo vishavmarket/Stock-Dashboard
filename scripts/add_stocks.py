@@ -11,6 +11,7 @@ Rules (anything else is rejected and explained in the reply that goes back on th
 Only appends to the end of stocks.csv; existing lines are left exactly as they are.
 Writes add_stocks_result.md (the reply text) and add_stocks_added.txt (symbols added, one per line).
 """
+import workdir  # noqa: F401  (must stay first: makes data/ the working folder)
 import csv
 import io
 import os

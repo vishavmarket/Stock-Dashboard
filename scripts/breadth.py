@@ -1,3 +1,4 @@
+import workdir  # noqa: F401  (must stay first: makes data/ the working folder)
 import datetime
 import time
 

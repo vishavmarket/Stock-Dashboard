@@ -466,6 +466,7 @@
 
     <h3>Where things are</h3>
     <p>The three main tabs sit at the top, next to the title. <b>Market Breadth</b>: market regime, breadth numbers, advance/decline, the breadth chart (move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values) and FII/DII flows. <b>Stocks</b>: Money flow, Sector RS, Industry RS, Basic Industry RS, Stocks RS, Financials and IPO tracking. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
+    <p><b>Files in the repository:</b> the website files (index.html, manifest.json, icon.svg, sw.js) are in the main folder. The Python programs are in <code>scripts/</code>. Every CSV and JSON file the programs write, and your stock list <code>stocks.csv</code>, are in <code>data/</code> (quarterly history files in <code>data/fin/</code>). The three workflows are in <code>.github/workflows/</code>; <code>.github/financials_run.txt</code> is the file Claude changes to start the financials job.</p>
 
     <h3>1. Returns</h3>
     <p><code>Return = (close today ÷ close N trading days ago − 1) × 100</code>. N is 1 for 1D, 5 for 1W, 21 for 1M, 63 for 3M, 126 for 6M, 189 for 9M and 252 for 12M.</p>
@@ -575,7 +576,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 24 Dec 2026, four relative-strength tabs, IPO filters, financial figures repaired.</div>
+  <div>Page version: 25 Dec 2026, files regrouped into scripts/ and data/.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -759,7 +760,7 @@ function parseCSV(text) {
     .map(r => Object.fromEntries(header.map((h, i) => [h, r[i]])));
 }
 async function loadCSV(file) {
-  const res = await fetch(file + "?t=" + Date.now());
+  const res = await fetch("data/" + file + "?t=" + Date.now());   // every data file lives in the data/ folder
   if (!res.ok) throw new Error(file + " not found yet. The nightly run may not have finished.");
   return parseCSV(await res.text());
 }

@@ -36,18 +36,18 @@ jobs:
       - name: Add the stocks to stocks.csv
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
-        run: python add_stocks.py
+        run: python scripts/add_stocks.py
 
       - name: Save stocks.csv
         id: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- stocks.csv; then
+          if git diff --quiet -- data/stocks.csv; then
             echo "stocks.csv unchanged"
             exit 0
           fi
-          git add stocks.csv
+          git add data/stocks.csv
           git commit -m "Add stocks from dashboard request #${{ github.event.issue.number }}"
           for i in 1 2 3 4 5; do
             if git pull --rebase -X theirs origin "${{ github.event.repository.default_branch }}" && git push origin "HEAD:${{ github.event.repository.default_branch }}"; then
@@ -64,7 +64,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -s add_stocks_added.txt ]; then
+          if [ -s data/add_stocks_added.txt ]; then
             gh workflow run daily.yml --ref "${{ github.event.repository.default_branch }}" || true
             gh workflow run financials.yml --ref "${{ github.event.repository.default_branch }}" || true
           fi
@@ -77,8 +77,8 @@ jobs:
         run: |
           if [ "$SAVE_OUTCOME" = "failure" ]; then
             gh issue comment ${{ github.event.issue.number }} --body "The stocks could not be saved to stocks.csv (another update was writing at the same time). Nothing was changed. Press the button again in a few minutes."
-          elif [ -f add_stocks_result.md ]; then
-            gh issue comment ${{ github.event.issue.number }} --body-file add_stocks_result.md
+          elif [ -f data/add_stocks_result.md ]; then
+            gh issue comment ${{ github.event.issue.number }} --body-file data/add_stocks_result.md
           else
             gh issue comment ${{ github.event.issue.number }} --body "Something went wrong before the stocks could be added. Nothing was changed in stocks.csv. Send the last lines of this run's log to Claude."
           fi

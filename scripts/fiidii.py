@@ -5,6 +5,7 @@
 # block cloud servers at any time). NSE gives only the latest day, so the history grows
 # by one row each successful night. Older days can be added through fiidii_seed.csv
 # (same columns as fiidii_history.csv).
+import workdir  # noqa: F401  (must stay first: makes data/ the working folder)
 import os
 import sys
 import time

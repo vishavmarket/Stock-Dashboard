@@ -1,7 +1,7 @@
 name: Financial results update
 
 # A separate job from the daily price update. It only reads NSE's results feeds and writes
-# financials.csv, fin/ (history files), results_calendar.csv, financials_status.csv, shareholding.csv and
+# data/financials.csv, data/fin/ (history files), results_calendar.csv, financials_status.csv, shareholding.csv and
 # shareholding_status.csv, new_listings.csv and new_listings_status.csv.
 # Times are UTC. IST = UTC + 5:30.
 on:
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "financials_run.txt"  # changing this file starts a run (used by Claude to test changes)
+      - ".github/financials_run.txt"  # changing this file starts a run (used by Claude to test changes)
 
 permissions:
   contents: write
@@ -40,20 +40,21 @@ jobs:
         run: pip install pandas numpy requests
 
       - name: Run the financials update
-        run: python financials.py
+        run: python scripts/financials.py
 
       - name: Run the shareholding update
         continue-on-error: true      # a problem here must never stop the financials from being saved
-        run: python shareholding.py
+        run: python scripts/shareholding.py
 
       - name: Look for new listings
         continue-on-error: true      # a problem here must never stop anything else from being saved
-        run: python new_listings.py
+        run: python scripts/new_listings.py
 
       - name: Save results back to GitHub
         run: |
           git config user.name "daily-bot"
           git config user.email "daily-bot@users.noreply.github.com"
+          cd data
           for f in financials.csv results_calendar.csv financials_status.csv financials_sample.json fin \
                    shareholding.csv shareholding_status.csv shareholding_sample.json \
                    new_listings.csv ipo_tracking.csv new_listings_status.csv new_listings_sample.json; do

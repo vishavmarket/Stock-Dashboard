@@ -16,6 +16,7 @@ How it works:
 Nothing is ever added to stocks.csv by this script: you (or Claude, on your yes) copy the rows over.
 NSE's feeds are unofficial for this use. Every failure is caught and written to the status file.
 """
+import workdir  # noqa: F401  (must stay first: makes data/ the working folder)
 import io
 import json
 import re
