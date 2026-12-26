@@ -1,5 +1,32 @@
 {
- "records": [],
+ "records": [
+  {
+   "symbol": "PRISMOYO",
+   "count": 1,
+   "first": {
+    "date": "17-DEC-2026",
+    "pr_and_prgrp": "63.27",
+    "public_val": "36.28",
+    "employeeTrusts": "0.46",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1768254_24122026042200_WEB.xml",
+    "revisedStatus": "Revised",
+    "submissionDate": "18-DEC-2026"
+   }
+  },
+  {
+   "symbol": "LALBABA",
+   "count": 1,
+   "first": {
+    "date": "16-DEC-2026",
+    "pr_and_prgrp": "77.92",
+    "public_val": "22.08",
+    "employeeTrusts": "0",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1767721_23122026045059_WEB.xml",
+    "revisedStatus": "Revised",
+    "submissionDate": "17-DEC-2026"
+   }
+  }
+ ],
  "xbrl": [
   {
    "symbol": "DDEVPLSTIK",
