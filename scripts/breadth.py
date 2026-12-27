@@ -8,7 +8,7 @@ import yfinance as yf
 
 CHUNK = 100
 BREADTH_DAYS = 63                       # about three months of trading days
-START = (datetime.date.today() - datetime.timedelta(days=600)).isoformat()
+START = (datetime.date.today() - datetime.timedelta(days=800)).isoformat()   # long enough for the weekend verdict history (quadrant.py)
 
 meta = pd.read_csv("stocks.csv")
 meta.columns = [c.strip() for c in meta.columns]
@@ -90,3 +90,10 @@ out.to_csv("breadth_history.csv", index=False)
 print("Breadth rows saved:", len(out))
 print("Latest % above 50 DMA:", out["% Above 50 DMA"].iloc[-1])
 print("Latest % above 200 DMA:", out["% Above 200 DMA"].iloc[-1])
+
+# Weekend market verdict (Bias, Trend, Swing, Breadth). Separate files; a failure here never touches the files above.
+try:
+    import quadrant
+    quadrant.build(prices, good)
+except Exception as error:
+    print("Market verdict step failed (breadth files above are fine):", repr(error))

@@ -86,6 +86,21 @@
   .pill.down { background: #f9e4e2; color: #b03a2e; }
   .pill.warn { background: #fbf0d9; color: #8a5a0b; }
   .pill.good { background: #e3f3ea; color: #1f7a4f; }
+  .pill.mid { background: #e8eef5; color: #2c5a8a; }
+  .pill.top { background: #1f7a4f; color: #fff; }
+  .qcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 10px 0 12px; }
+  .qcard { border: 1px solid #dfe3d8; border-radius: 8px; padding: 9px 11px; background: #fafbf8; font-size: 12px; line-height: 1.45; }
+  .qcard .qh { font-size: 11px; color: #5a6058; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
+  .qcard .qs { font-size: 17px; font-weight: bold; margin-bottom: 3px; }
+  .qcard.off { background: #f3f4f0; color: #8a9088; border-style: dashed; }
+  .qbig { font-size: 22px; font-weight: bold; }
+  .qctl { margin: 8px 0; font-size: 12px; }
+  .qctl select { margin: 0 8px 0 4px; }
+  .qwhy { white-space: normal; text-align: left; min-width: 260px; max-width: 460px; font-size: 11px; color: #4a544e; }
+  .qwrap { overflow-x: auto; max-height: 460px; }
+  details.qrules { font-size: 12px; margin-top: 8px; line-height: 1.5; color: #3d4740; }
+  details.qrules summary { cursor: pointer; font-weight: bold; }
+  details.qrules p { margin: 5px 0; }
   .scorebar { display: inline-block; width: 40px; height: 6px; background: #efefe8; border-radius: 4px; vertical-align: middle; margin-right: 5px; position: relative; overflow: hidden; }
   .scorebar i { position: absolute; left: 0; top: 0; bottom: 0; background: #1f7a4f; }
   .copyrow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
@@ -180,6 +195,12 @@
 
 <section id="mbreadth" class="panel show">
   <div id="regime"></div>
+  <div class="box" id="quadBox">
+    <h3>Weekend market verdict</h3>
+    <div class="desc">A weekly read of the market on four parameters (Bias, Trend, Swing, Breadth) and one overall verdict, worked out from the share of all listed stocks above their averages, 52-week highs and lows, 4% movers and a few indices. It follows the framework in the weekly "Market Quadrant" posts by Nitin R (finallynitin), as far as that can be rebuilt from free data. Each week is taken on its last trading day; the current week is refreshed every night.</div>
+    <div id="quadOut"></div>
+  </div>
+
   <div class="stats" id="breadth"></div>
   <div id="ad"></div>
 
@@ -465,7 +486,7 @@
     <p>A stock symbol opens its chart on TradingView (with your saved layout) in a new tab. TradingView does not allow NSE symbols in its free embedded charts, so the chart cannot be shown inside this page without drawing it from our own price data.</p>
 
     <h3>Where things are</h3>
-    <p>The three main tabs sit at the top, next to the title. <b>Market Breadth</b>: market regime, breadth numbers, advance/decline, the breadth chart (move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values) and FII/DII flows. <b>Stocks</b>: Money flow, Sector RS, Industry RS, Basic Industry RS, Stocks RS, Financials and IPO tracking. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
+    <p>The three main tabs sit at the top, next to the title. <b>Market Breadth</b>: market regime, the weekend market verdict (Bias, Trend, Swing, Breadth, with weekly history), breadth numbers, advance/decline, the breadth chart (move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values) and FII/DII flows. <b>Stocks</b>: Money flow, Sector RS, Industry RS, Basic Industry RS, Stocks RS, Financials and IPO tracking. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
     <p><b>Files in the repository:</b> the website files (index.html, manifest.json, icon.svg, sw.js) are in the main folder. The Python programs are in <code>scripts/</code>. Every CSV and JSON file the programs write, and your stock list <code>stocks.csv</code>, are in <code>data/</code> (quarterly history files in <code>data/fin/</code>). The three workflows are in <code>.github/workflows/</code>; <code>.github/financials_run.txt</code> is the file Claude changes to start the financials job.</p>
 
     <h3>1. Returns</h3>
@@ -482,6 +503,9 @@
 
     <h3>5. Breadth chart</h3>
     <p>Each day, the share of all listed stocks with a close above their 50-day and 200-day averages is calculated for the last 63 trading days. Stocks without enough history are left out of that day's count.</p>
+
+    <h3>5b. Weekend market verdict</h3>
+    <p>Four parameters (Bias, Trend, Swing, Breadth) and one verdict (Easy money, Tradable, Hard money, No money), taken on the last trading day of each week and refreshed nightly for the current week. The rules are written out under "How each one is worked out" on the Market Breadth tab. They follow the public Market Quadrant posts by Nitin R as closely as free data allows; his private scores are not rebuilt and his Momentum parameter is not shown.</p>
 
     <h3>6. Relative strength (1 to 99)</h3>
     <p>Each stock gets a percentile rank for each period: the share of eligible stocks it beats.</p>
@@ -576,7 +600,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 25 Dec 2026, files regrouped into scripts/ and data/.</div>
+  <div>Page version: 27 Dec 2026, weekend market verdict added to Market Breadth.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -677,7 +701,7 @@ const REGIME_TEXT = {
 let groupRows = [], stockRows = [], stockBySym = {};
 let sectorsRS = [], industriesRS = [], basicRS = [], rsIdx = { Sector: {}, Industry: {}, "Basic Industry": {} };
 let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [], weeklyBasic = [];
-let marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
+let quadRows = [], quadStatus = [], marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
 const TBL = {};
@@ -1322,6 +1346,95 @@ function renderRegime() {
       </div>
       <div style="margin-top:8px">${strip}</div>
     </div>`;
+}
+
+// ---------- Weekend market verdict (Bias, Trend, Swing, Breadth) ----------
+const QUAD_RULES = [
+  ["Bias", "Based on the share of listed stocks above their 200-day average. Bear: 50% or fewer above it (it falls back to Bear after 3 sessions at or below 50%). Transitional: more than 50% above it for 3 sessions in a row. Bull: more than 50% above it for 21 sessions (about a month)."],
+  ["Trend", "Uptrend: 52-week net new highs (stocks at a 52-week high minus stocks at a 52-week low) positive on each of the last 3 sessions, more than 50% of stocks above their 50-day average on each of them, and more than half of the loaded indices above their 50-day average. Downtrend: net new highs negative on each of the last 3 sessions. Otherwise Sideways."],
+  ["Swing", "Upswing: more than 50% of stocks above their 10-day average on each of the last 3 sessions, the 10-day share above the 20-day share, and more than half of the indices above their 10-day average. Downswing: the 10-day share at or below 50% on each of the last 3 sessions and below the 20-day share. Otherwise Neutral."],
+  ["Breadth", "Five checks: more than 50% of stocks above their 10-day, 20-day and 50-day averages; the 5-day ratio of stocks up 4% or more to stocks down 4% or more at 2.0 or higher; more 4% up moves than 4% down moves over 5 days. Positive: 4 or 5 checks pass. Negative: 0 or 1. Mixed: 2 or 3. Improving or Worsening: the average of the 10, 20 and 50-day shares is more than 2 points above or below its value 5 sessions earlier. The 4% counts use stocks priced at ₹10 or more with a 20-day average traded value of ₹7 crore or more."],
+  ["Verdict", "Points: Trend 2 (up) / 1 (sideways) / 0 (down); Swing 2 / 1 / 0; Breadth 2 (positive) / 1 (mixed) / 0 (negative); Bias 1 (bull) / 0.5 (transitional) / 0 (bear). Total 6 or more: Easy money. 4.5 to 5.5: Tradable. 2 to 4: Hard money. Below 2: No money. This verdict rule is ours, not his."]
+];
+const QUAD_VIEWS = {
+  all: { label: "All parameters", cols: ["Bias", "Trend", "Swing", "Breadth", "Verdict", "Score"] },
+  Bias: { label: "Bias", cols: ["Bias", "% Above 200 DMA", "Days Above 50 On 200 DMA"], why: "Bias Why" },
+  Trend: { label: "Trend", cols: ["Trend", "Net New Highs (last 3)", "% Above 50 DMA", "Indices Above 50 DMA"], why: "Trend Why" },
+  Swing: { label: "Swing", cols: ["Swing", "% Above 10 DMA", "% Above 20 DMA", "Indices Above 10 DMA"], why: "Swing Why" },
+  Breadth: { label: "Breadth", cols: ["Breadth", "Breadth Checks", "% Above 10 DMA", "% Above 20 DMA", "% Above 50 DMA", "Up 4% (5D)", "Down 4% (5D)", "Ratio 5D"], why: "Breadth Why" },
+  Verdict: { label: "Verdict", cols: ["Verdict", "Score", "Bias", "Trend", "Swing", "Breadth"], why: "Verdict Why" }
+};
+const QUAD_HEAD = { "Days Above 50 On 200 DMA": "Sessions in a row above 50%", "Net New Highs (last 3)": "Net new highs, last 3 sessions", "Breadth Checks": "Checks passed (of 5)",
+                    "Up 4% (5D)": "Up 4%+ (5 days)", "Down 4% (5D)": "Down 4%+ (5 days)", "Ratio 5D": "Up/down ratio (5D)", "Indices Above 10 DMA": "Indices above 10-day", "Indices Above 50 DMA": "Indices above 50-day",
+                    "% Above 10 DMA": "% above 10-day", "% Above 20 DMA": "% above 20-day", "% Above 50 DMA": "% above 50-day", "% Above 200 DMA": "% above 200-day" };
+let quadView = "all", quadWeeks = "26";
+function quadClass(v) {
+  const t = String(v || "").split(" &")[0];
+  if (["Bull", "Uptrend", "Upswing", "Positive", "Tradable"].includes(t)) return "up";
+  if (["Bear", "Downtrend", "Downswing", "Negative", "No money"].includes(t)) return "down";
+  if (t === "Easy money") return "top";
+  return "warn";
+}
+function quadPill(v, why) {
+  return `<span class="pill ${quadClass(v)}"${why ? ` title="${esc(why)}"` : ""}>${esc(v)}</span>`;
+}
+function quadCell(r, k) {
+  const v = r[k];
+  if (["Bias", "Trend", "Swing", "Breadth", "Verdict"].includes(k)) return `<td class="l">${quadPill(v, r[k + " Why"])}</td>`;
+  if (k === "Indices Above 10 DMA" || k === "Indices Above 50 DMA") return `<td>${v === "" || v === undefined ? "–" : esc(v) + " of " + esc(r["Indices Loaded"])}</td>`;
+  if (k === "Net New Highs (last 3)") return `<td>${esc(v)}</td>`;
+  if (k === "Breadth Checks" || k === "Days Above 50 On 200 DMA" || k === "Up 4% (5D)" || k === "Down 4% (5D)") return `<td>${esc(v)}</td>`;
+  if (k === "Score") return `<td><b>${fmtN(v, 1)}</b> of 7</td>`;
+  if (k === "Ratio 5D") return `<td>${v === "" ? "–" : fmtN(v, 2)}</td>`;
+  return `<td>${fmtN(v, 0)}%</td>`;
+}
+function renderQuadrant() {
+  const el = document.getElementById("quadOut");
+  if (!el) return;
+  const rows = quadRows.filter(r => r["Week ending"]).sort((a, b) => b["Week ending"].localeCompare(a["Week ending"]));
+  if (!rows.length) {
+    el.innerHTML = '<p class="note">No verdict yet. It appears after the next nightly price run (daily.yml) finishes.</p>';
+    return;
+  }
+  const last = rows[0], prev = rows[1];
+  const idxLoaded = quadStatus.filter(r => r.Status === "Loaded").map(r => r.Index);
+  const verdictText = {
+    "Easy money": "Conditions are broadly supportive: trend, swing and breadth mostly agree.",
+    "Tradable": "Reasonably supportive, but not every parameter agrees. Selective buying.",
+    "Hard money": "Mixed or weak. Moves are harder to hold; position sizes and patience matter.",
+    "No money": "Broadly weak across the parameters. Capital protection comes first."
+  }[last.Verdict] || "";
+  const changes = prev ? ["Bias", "Trend", "Swing", "Breadth", "Verdict"].filter(k => last[k] !== prev[k])
+    .map(k => `${k}: ${esc(prev[k])} → ${esc(last[k])}`) : [];
+  const cards = ["Bias", "Trend", "Swing", "Breadth"].map(k =>
+    `<div class="qcard"><div class="qh">${k}</div><div class="qs">${quadPill(last[k])}</div>${esc(last[k + " Why"])}</div>`).join("") +
+    `<div class="qcard off"><div class="qh">Momentum</div><div class="qs">Not shown</div>His momentum score is a private formula, so it cannot be rebuilt from free data. Left out on purpose rather than guessed.</div>`;
+
+  const view = QUAD_VIEWS[quadView] || QUAD_VIEWS.all;
+  const n = quadWeeks === "all" ? rows.length : Number(quadWeeks);
+  const shown = rows.slice(0, n);
+  const head = ["Week ending (last trading day)"].concat(view.cols.map(c => QUAD_HEAD[c] || c)).concat(view.why ? ["Why"] : []);
+  const body = shown.map(r => `<tr><td class="l">${esc(r["Week ending"])}</td>${view.cols.map(k => quadCell(r, k)).join("")}${view.why ? `<td class="qwhy">${esc(r[view.why])}</td>` : ""}</tr>`).join("");
+  const opts = (map, cur) => Object.entries(map).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${esc(typeof v === "string" ? v : v.label)}</option>`).join("");
+
+  el.innerHTML = `
+    <div class="regime" style="margin:10px 0 0">
+      <div><span class="qbig">${quadPill(last.Verdict)}</span>
+        <span class="sub">Verdict as of ${esc(last["Week ending"])} · ${fmtN(last.Score, 1)} of 7 points${changes.length ? " · changed since last week: " + changes.join("; ") : " · no change since last week"}</span></div>
+      <div class="rtext">${esc(verdictText)}</div>
+    </div>
+    <div class="qcards">${cards}</div>
+    <div class="qctl">Show history for
+      <select id="quadView" onchange="quadView=this.value;renderQuadrant()">${opts(Object.fromEntries(Object.entries(QUAD_VIEWS).map(([k, v]) => [k, v.label])), quadView)}</select>
+      Weeks
+      <select id="quadWeeks" onchange="quadWeeks=this.value;renderQuadrant()">${opts({ "13": "Last 13", "26": "Last 26", "52": "Last 52", "all": "All (" + rows.length + ")" }, quadWeeks)}</select>
+    </div>
+    <div class="qwrap"><table><thead><tr>${head.map((h, i) => `<th class="${i === 0 || (view.why && i === head.length - 1) ? "l" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
+    <details class="qrules"><summary>How each one is worked out</summary>
+      ${QUAD_RULES.map(([k, t]) => `<p><b>${k}.</b> ${esc(t)}</p>`).join("")}
+      <p><b>What is different from his version.</b> His posts also use his own scores (MBI, 4.5R, XP, EM and a momentum score) whose formulas are not public, so those are not included and the Momentum parameter is not shown. The thresholds above are our reading of his posts (taken from the Substack edition because X cannot be read automatically) and are not confirmed by him. Weeks older than about a year cannot be recalculated, so history grows one week at a time.</p>
+      <p><b>Data.</b> Share of stocks above their averages uses every listed stock with enough price history (Yahoo, unofficial). Indices used for the Trend and Swing checks: ${idxLoaded.length ? esc(idxLoaded.join(", ")) : "none loaded, so those index checks are skipped"}.</p>
+    </details>`;
 }
 
 // ---------- Breadth and advance/decline ----------
@@ -2977,6 +3090,8 @@ async function init() {
   try { marketRows = await loadCSV("market_regime.csv"); } catch (e) { marketRows = []; }
   try { picksRows = await loadCSV("picks_log.csv"); } catch (e) { picksRows = []; }
   try { breadthRows = await loadCSV("breadth_history.csv"); } catch (e) { breadthRows = []; }
+  try { quadRows = await loadCSV("quadrant_weekly.csv"); } catch (e) { quadRows = []; }
+  try { quadStatus = await loadCSV("quadrant_status.csv"); } catch (e) { quadStatus = []; }
   try { fiiRows = await loadCSV("fiidii_history.csv"); } catch (e) { fiiRows = []; }
   try { finRows = await loadCSV("financials.csv"); } catch (e) { finRows = []; }
   try { calRows = await loadCSV("results_calendar.csv"); } catch (e) { calRows = []; }
@@ -3030,6 +3145,7 @@ async function init() {
   document.getElementById("copyStk").innerHTML = copyBar("stk");
   populateRsGroups();
   renderRegime();
+  renderQuadrant();
   renderBreadth();
   renderAD();
   renderBreadthChart();
