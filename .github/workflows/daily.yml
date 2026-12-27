@@ -108,6 +108,11 @@ jobs:
         run: python scripts/fiidii.py
         continue-on-error: true
 
+      - name: Run the circuit band (price band) list
+        if: steps.check.outputs.needed == 'true'
+        run: python scripts/price_bands.py
+        continue-on-error: true
+
       - name: Save results back to GitHub
         if: steps.check.outputs.needed == 'true'
         run: |

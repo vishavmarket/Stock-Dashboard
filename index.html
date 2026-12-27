@@ -507,6 +507,9 @@
     <h3>5b. Weekend market verdict</h3>
     <p>Four parameters (Bias, Trend, Swing, Breadth) and one verdict (Easy money, Tradable, Hard money, No money), taken on the last trading day of each week and refreshed nightly for the current week. The rules are written out under "How each one is worked out" on the Market Breadth tab. They follow the public Market Quadrant posts by Nitin R as closely as free data allows; his private scores are not rebuilt and his Momentum parameter is not shown.</p>
 
+    <h3>5c. Circuit band</h3>
+    <p>The circuit band is the daily price limit NSE sets for a stock: 2%, 5%, 10% or 20% of the previous close, or "No band" for stocks that have no fixed limit. It is read each night from NSE's price band list and shown in the stock window (hover card, phone sheet, Find a stock). The "Changes" tab lists band revisions for that stock (from NSE's band-change file, with a nightly comparison as back-up). NSE's files are unofficial for this use and can be missing on a day.</p>
+
     <h3>6. Relative strength (1 to 99)</h3>
     <p>Each stock gets a percentile rank for each period: the share of eligible stocks it beats.</p>
     <p><code>RS 1Y = 0.40 × RS 3M + 0.20 × RS 6M + 0.20 × RS 9M + 0.20 × RS 12M</code></p>
@@ -600,7 +603,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 27 Dec 2026, weekend market verdict added to Market Breadth.</div>
+  <div>Page version: 27 Dec 2026, circuit band and Changes tab in the stock window.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -701,7 +704,7 @@ const REGIME_TEXT = {
 let groupRows = [], stockRows = [], stockBySym = {};
 let sectorsRS = [], industriesRS = [], basicRS = [], rsIdx = { Sector: {}, Industry: {}, "Basic Industry": {} };
 let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [], weeklyBasic = [];
-let quadRows = [], quadStatus = [], marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
+let bandBySym = {}, bandChanges = {}, bandLoaded = false, quadRows = [], quadStatus = [], marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
 const TBL = {};
@@ -1000,6 +1003,33 @@ function tipHtml(key) {
   if (!c || !c.help) return "";
   return `<div class="ptitle">${esc(c.h)}</div><div class="tipbody">${c.help}</div>`;
 }
+// ---------- Circuit band (NSE daily price limit) ----------
+function bandRank(text) { const m = /^(\d+(?:\.\d+)?)%$/.exec(text || ""); return m ? Number(m[1]) : (text === "No band" ? 100 : null); }
+function bandText(sym) {
+  const b = bandBySym[sym];
+  if (!b) return bandLoaded ? "not in NSE list" : "not loaded yet";
+  return b["Price Band"] === "No band" ? "No band" : b["Price Band"];
+}
+function bandLine(sym) {
+  const b = bandBySym[sym];
+  if (!b) return `<div class="pline">Circuit band: <b>${esc(bandText(sym))}</b></div>`;
+  const when = b["Last Change Date"] ? ` · changed ${esc(fmtDay(b["Last Change Date"]))} from ${esc(b["Previous Band"] || "–")}` : "";
+  return `<div class="pline">Circuit band: <b>${esc(b["Price Band"])}</b> (daily limit${b["Price Band"] === "No band" ? ": none fixed" : ""})${when}</div>`;
+}
+function bandChangesHtml(sym) {
+  const b = bandBySym[sym], list = bandChanges[sym] || [];
+  let head = `<p>Current circuit band: <b>${esc(bandText(sym))}</b>${b && b["File Date"] ? ` <span class="sub">as of NSE list of ${esc(b["File Date"])}</span>` : ""}.</p>`;
+  if (!bandLoaded) return head + '<p class="note">Circuit band data appears after the next nightly run (daily.yml) that includes the price band step. If it stays empty, NSE\'s band files could not be read; check price_bands_status.csv.</p>';
+  if (!list.length) return head + '<p class="note">No band change recorded for this stock. The log starts about 45 days before the first run and grows every night.</p>';
+  const rows = list.map(r => {
+    const o = bandRank(r["Old Band"]), n = bandRank(r["New Band"]);
+    const dir = o === null || n === null ? "" : n < o ? '<span class="pill down">Tighter</span>' : n > o ? '<span class="pill up">Wider</span>' : "";
+    return `<tr><td class="l">${esc(r["Change Date"])}</td><td>${esc(r["Old Band"] || "–")} → <b>${esc(r["New Band"])}</b></td><td>${dir}</td><td class="l">${esc(r.Source)}</td><td class="l">${esc(r.Remarks)}</td></tr>`;
+  }).join("");
+  return head + `<div class="wrap" style="max-height:none"><table><thead><tr><th class="l">Date</th><th>Band change</th><th></th><th class="l">Source</th><th class="l">Remarks</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="note">A tighter band means a smaller daily price limit (NSE often does this after surveillance action); wider means a bigger limit. Source "NSE change file" is NSE's own list of revisions; "Our nightly comparison" is a back-up when that file was missing. NSE's files are unofficial for this use.</p>`;
+}
+
 function stockPop(sym) {
   const r = stockBySym[sym];
   if (!r) return "";
@@ -1010,6 +1040,7 @@ function stockPop(sym) {
   return `
     <div class="ptitle">${esc(sym)}${r["Company Name"] ? " · " + esc(r["Company Name"]) : ""}</div>
     <div class="pline">Price ₹${fmtIN(r.Price, 2)} · Setup score ${fmtN(r["Setup Score"], 0)}${num(r["Setup Score + Fin"]) !== null ? " (with financials " + fmtN(r["Setup Score + Fin"], 0) + ")" : ""} · 1M ${pct(r["1M %"])}</div>
+    ${bandLine(sym)}
     <div class="ptier"><b>Classification</b><br>
       Macro-economic sector: ${esc(r["Macro-Economic Sector"])}<br>
       Sector: ${esc(r.Sector)}<br>
@@ -1044,6 +1075,7 @@ function openSheet(sym) {
       <a class="btn${CHART_WINDOW ? " ghost" : ""}" style="text-decoration:none" href="${chartUrl(sym)}" target="_blank" rel="noopener">${CHART_WINDOW ? "TradingView" : "Open TradingView chart"}</a>
       <button class="btn ghost" onclick="sheetDetails('${esc(sym)}')">Full details</button>
       <button class="btn ghost" onclick="sheetFin('${esc(sym)}')">Financials</button>
+      <button class="btn ghost" onclick="sheetChanges('${esc(sym)}')">Changes</button>
       <button class="btn ghost" onclick="closeSheet()">Close</button>
     </div>`;
   s.scrollTop = 0;
@@ -1053,6 +1085,13 @@ function closeSheet() {
   const s = document.getElementById("sheet");
   s.classList.remove("show");
   s.innerHTML = "";
+}
+function sheetChanges(sym) {
+  closeSheet();
+  showTab("flow");
+  document.getElementById("findBox").value = sym;
+  showFind(sym, "changes");
+  document.getElementById("findOut").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function sheetChart(sym) { closeSheet(); openChart(sym); }
 function sheetDetails(sym) {
@@ -1150,7 +1189,13 @@ function onFind() {
     matches.map(r => `<button class="btn ghost" style="margin:3px" data-find="${esc(r.Symbol)}">${esc(r.Symbol)} · ${esc(r["Company Name"])}</button>`).join("");
 }
 
-function showFind(sym) {
+function findTab(name) {
+  document.getElementById("findMain").style.display = name === "main" ? "" : "none";
+  document.getElementById("findChanges").style.display = name === "changes" ? "" : "none";
+  document.getElementById("findTabMain").classList.toggle("ghost", name !== "main");
+  document.getElementById("findTabChanges").classList.toggle("ghost", name !== "changes");
+}
+function showFind(sym, tab) {
   const r = stockBySym[sym];
   const out = document.getElementById("findOut");
   if (!r) { out.innerHTML = ""; return; }
@@ -1197,7 +1242,13 @@ function showFind(sym) {
         <span class="chip">Setup score: <b>${fmtN(r["Setup Score"], 0)}</b></span>
         <span class="chip">From 52W high: <b class="${colorClass(r["% From 52W High"])}">${pct(r["% From 52W High"])}</b></span>
         <span class="chip">From 3M high: <b class="${colorClass(r["% From 3M High"])}">${pct(r["% From 3M High"])}</b></span>
+        <span class="chip">Circuit band: <b>${esc(bandText(r.Symbol))}</b></span>
       </div>
+      <div style="margin:8px 0">
+        <button class="btn" id="findTabMain" onclick="findTab('main')">Details</button>
+        <button class="btn ghost" id="findTabChanges" onclick="findTab('changes')">Changes</button>
+      </div>
+      <div id="findMain">
       <div class="twocol">
         <div>
           <h3 class="sec">Four-tier classification</h3>
@@ -1221,6 +1272,11 @@ function showFind(sym) {
       <h3 class="sec">Financials</h3>
       <div style="max-width:420px">${finPopBlock(r.Symbol)}</div>
       ${CHART_WINDOW ? '<h3 class="sec">Chart</h3><div class="tvbox" id="tvFindBox" style="height:460px"></div>' : ""}
+      </div>
+      <div id="findChanges" style="display:none">
+        <h3 class="sec">Circuit band changes</h3>
+        ${bandChangesHtml(r.Symbol)}
+      </div>
       <div style="margin-top:10px">
         <a class="btn" style="text-decoration:none;display:inline-block" href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">Open TradingView chart</a>
         <button class="btn ghost" id="findGoSec">Open sector in table</button>
@@ -1229,6 +1285,7 @@ function showFind(sym) {
     </div>`;
 
   if (CHART_WINDOW) mountTV(document.getElementById("tvFindBox"), r.Symbol);
+  if (tab === "changes") findTab("changes");
   document.getElementById("findGoSec").onclick = () => openGroupFromFind("Sector", r.Sector);
   document.getElementById("findGoInd").onclick = () => openGroupFromFind("Industry", indKey);
 }
@@ -3092,6 +3149,15 @@ async function init() {
   try { breadthRows = await loadCSV("breadth_history.csv"); } catch (e) { breadthRows = []; }
   try { quadRows = await loadCSV("quadrant_weekly.csv"); } catch (e) { quadRows = []; }
   try { quadStatus = await loadCSV("quadrant_status.csv"); } catch (e) { quadStatus = []; }
+  try {
+    const bands = await loadCSV("price_bands.csv");
+    bands.forEach(r => { bandBySym[r.Symbol] = r; });
+    bandLoaded = bands.length > 0;
+  } catch (e) { bandLoaded = false; }
+  try {
+    (await loadCSV("price_band_changes.csv")).forEach(r => { (bandChanges[r.Symbol] = bandChanges[r.Symbol] || []).push(r); });
+    Object.values(bandChanges).forEach(a => a.sort((x, y) => y["Change Date"].localeCompare(x["Change Date"])));
+  } catch (e) { bandChanges = {}; }
   try { fiiRows = await loadCSV("fiidii_history.csv"); } catch (e) { fiiRows = []; }
   try { finRows = await loadCSV("financials.csv"); } catch (e) { finRows = []; }
   try { calRows = await loadCSV("results_calendar.csv"); } catch (e) { calRows = []; }
