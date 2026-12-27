@@ -304,6 +304,18 @@
   <div class="controls">
     <span class="sub">Financial filters (latest quarter, from the Financials tab; stocks with no results saved are left out while a filter is on):</span>
   </div>
+  <div class="controls">
+    <span class="sub">Size filters:</span>
+    <input id="fMcapMin" type="number" min="0" step="100" placeholder="Market cap from (₹ cr)" oninput="renderStocks()" style="width:170px">
+    <input id="fMcapMax" type="number" min="0" step="100" placeholder="to (₹ cr)" oninput="renderStocks()" style="width:110px">
+    <select id="fCap" onchange="renderStocks()">
+      <option value="">Size: any</option><option>Large cap</option><option>Mid cap</option><option>Small cap</option>
+    </select>
+    <select id="fIdx" onchange="renderStocks()">
+      <option value="">Index: any</option><option>Nifty 50</option><option>Nifty Next 50</option><option>Nifty Midcap 150</option>
+      <option>Nifty Smallcap 250</option><option>Nifty Microcap 250</option><option>Outside these indices</option>
+    </select>
+  </div>
   <div class="controls" id="finFilters">
     <select id="fProfit" onchange="renderStocks()">
       <option value="">Profit YoY: any</option><option value="0">Profit up</option><option value="10">Profit up 10%+</option>
@@ -510,6 +522,9 @@
     <h3>5c. Circuit band</h3>
     <p>The circuit band is the daily price limit NSE sets for a stock: 2%, 5%, 10% or 20% of the previous close, or "No band" for stocks that have no fixed limit. It is read each night from NSE's price band list and shown in the stock window (hover card, phone sheet, Find a stock). The "Changes" tab lists band revisions for that stock (from NSE's band-change file, with a nightly comparison as back-up). NSE's files are unofficial for this use and can be missing on a day.</p>
 
+    <h3>5d. Market cap, size class and index</h3>
+    <p>Market cap (₹ crore) = share count × latest price, with share counts from a free, unofficial source (some stocks have none). Size class follows SEBI's rule using our own ranking of the stocks in your list by market cap: the 100 biggest are Large cap, the next 150 are Mid cap, the rest Small cap. The official AMFI list uses a 6-month average and the whole market, so a few stocks near the edges can differ. Index membership (Nifty 50, Next 50, Midcap 150, Smallcap 250, Microcap 250) is read from NSE's own constituent lists every 15 days; the Changes tab of a stock shows when it joined or left. The Stocks and screens tab can filter by a market cap range in ₹ crore, size class or index.</p>
+
     <h3>6. Relative strength (1 to 99)</h3>
     <p>Each stock gets a percentile rank for each period: the share of eligible stocks it beats.</p>
     <p><code>RS 1Y = 0.40 × RS 3M + 0.20 × RS 6M + 0.20 × RS 9M + 0.20 × RS 12M</code></p>
@@ -603,7 +618,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 27 Dec 2026, circuit band and Changes tab in the stock window.</div>
+  <div>Page version: 27 Dec 2026, market cap, size class, index and filters added.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -704,7 +719,7 @@ const REGIME_TEXT = {
 let groupRows = [], stockRows = [], stockBySym = {};
 let sectorsRS = [], industriesRS = [], basicRS = [], rsIdx = { Sector: {}, Industry: {}, "Basic Industry": {} };
 let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [], weeklyBasic = [];
-let bandBySym = {}, bandChanges = {}, bandLoaded = false, quadRows = [], quadStatus = [], marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
+let idxBySym = {}, idxChanges = {}, idxLoaded = false, bandBySym = {}, bandChanges = {}, bandLoaded = false, quadRows = [], quadStatus = [], marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
 const TBL = {};
@@ -1010,11 +1025,27 @@ function bandText(sym) {
   if (!b) return bandLoaded ? "not in NSE list" : "not loaded yet";
   return b["Price Band"] === "No band" ? "No band" : b["Price Band"];
 }
+function capLine(sym) {
+  const r = stockBySym[sym] || {};
+  const mc = num(r["Market Cap (Cr)"]);
+  const parts = [`Market cap: <b>${mc === null ? "not available" : "₹" + fmtIN(mc, 0) + " crore"}</b>`];
+  if (r["_cap"]) parts.push(esc(r["_cap"]));
+  if (r["_idx"]) parts.push(esc(r["_idx"]));
+  return `<div class="pline">${parts.join(" · ")}</div>`;
+}
 function bandLine(sym) {
   const b = bandBySym[sym];
   if (!b) return `<div class="pline">Circuit band: <b>${esc(bandText(sym))}</b></div>`;
   const when = b["Last Change Date"] ? ` · changed ${esc(fmtDay(b["Last Change Date"]))} from ${esc(b["Previous Band"] || "–")}` : "";
   return `<div class="pline">Circuit band: <b>${esc(b["Price Band"])}</b> (daily limit${b["Price Band"] === "No band" ? ": none fixed" : ""})${when}</div>`;
+}
+function idxChangesHtml(sym) {
+  const m = idxBySym[sym], list = (idxChanges[sym] || []).slice().sort((a, b) => b.Date.localeCompare(a.Date));
+  if (!idxLoaded) return '<p class="note">Index data appears after the next nightly run (daily.yml) that includes the index membership step.</p>';
+  const head = `<p>Member of: <b>${esc(m && m.Indices ? m.Indices.replace(/ \| /g, ", ") : "none of the listed indices")}</b>${m && m.Checked ? ` <span class="sub">checked ${esc(m.Checked)}</span>` : ""}.</p>`;
+  if (!list.length) return head + '<p class="note">No joining or leaving recorded for this stock. NSE\'s lists are read every 15 days; the first reading only sets the starting point.</p>';
+  const rows = list.map(r => `<tr><td class="l">${esc(r.Date)}</td><td class="l">${esc(r.Index)}</td><td><span class="pill ${r.Change === "Joined" ? "up" : "down"}">${esc(r.Change)}</span></td></tr>`).join("");
+  return head + `<div class="wrap" style="max-height:none"><table><thead><tr><th class="l">Date seen</th><th class="l">Index</th><th>Change</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function bandChangesHtml(sym) {
   const b = bandBySym[sym], list = bandChanges[sym] || [];
@@ -1040,6 +1071,7 @@ function stockPop(sym) {
   return `
     <div class="ptitle">${esc(sym)}${r["Company Name"] ? " · " + esc(r["Company Name"]) : ""}</div>
     <div class="pline">Price ₹${fmtIN(r.Price, 2)} · Setup score ${fmtN(r["Setup Score"], 0)}${num(r["Setup Score + Fin"]) !== null ? " (with financials " + fmtN(r["Setup Score + Fin"], 0) + ")" : ""} · 1M ${pct(r["1M %"])}</div>
+    ${capLine(sym)}
     ${bandLine(sym)}
     <div class="ptier"><b>Classification</b><br>
       Macro-economic sector: ${esc(r["Macro-Economic Sector"])}<br>
@@ -1242,6 +1274,9 @@ function showFind(sym, tab) {
         <span class="chip">Setup score: <b>${fmtN(r["Setup Score"], 0)}</b></span>
         <span class="chip">From 52W high: <b class="${colorClass(r["% From 52W High"])}">${pct(r["% From 52W High"])}</b></span>
         <span class="chip">From 3M high: <b class="${colorClass(r["% From 3M High"])}">${pct(r["% From 3M High"])}</b></span>
+        <span class="chip">Market cap: <b>${num(r["Market Cap (Cr)"]) === null ? "–" : "₹" + fmtIN(r["Market Cap (Cr)"], 0) + " cr"}</b></span>
+        <span class="chip">Size: <b>${esc(r["_cap"] || "–")}</b></span>
+        <span class="chip">Index: <b>${esc(r["_idx"] || (idxLoaded ? "–" : "not loaded yet"))}</b></span>
         <span class="chip">Circuit band: <b>${esc(bandText(r.Symbol))}</b></span>
       </div>
       <div style="margin:8px 0">
@@ -1276,6 +1311,8 @@ function showFind(sym, tab) {
       <div id="findChanges" style="display:none">
         <h3 class="sec">Circuit band changes</h3>
         ${bandChangesHtml(r.Symbol)}
+        <h3 class="sec">Index membership changes</h3>
+        ${idxChangesHtml(r.Symbol)}
       </div>
       <div style="margin-top:10px">
         <a class="btn" style="text-decoration:none;display:inline-block" href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">Open TradingView chart</a>
@@ -1585,6 +1622,13 @@ const SC = [
     help: "Stock symbol. Hover to see its classification, company, price, and its sector and industry strength. Click to open its TradingView chart.",
     v: r => r.Symbol,
     c: r => `<span data-sym="${esc(r.Symbol)}"><a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></span>` },
+  numCol("mcap", "Market Cap (₹ cr)", "Market Cap (Cr)", 0, "Approximate market value in rupees crore (share count × latest price). Share counts come from a free, unofficial source and can be missing or out of date for some stocks.", true),
+  { k: "cap", h: "Size", core: true, n: false,
+    help: "Large cap = the 100 biggest stocks in your list by market cap, Mid cap = the next 150 (101 to 250), Small cap = all the rest. This follows SEBI's size rule but uses our own market cap ranking of the stocks in your list, so it can differ a little from the official AMFI list.",
+    v: r => r["_cap"] || "", c: r => (r["_cap"] ? esc(r["_cap"]) : "–") },
+  { k: "idx", h: "Index", core: true, n: false,
+    help: "The NSE index the stock belongs to: Nifty 50, Nifty Next 50, Nifty Midcap 150, Nifty Smallcap 250 or Nifty Microcap 250. 'Outside these indices' means none of those five. Lists are read from NSE every 15 days.",
+    v: r => r["_idx"] || "", c: r => (r["_idx"] ? `<span class="sub">${esc(r["_idx"].replace("Nifty ", ""))}</span>` : "–") },
   { k: "score", h: "Setup score", core: true, n: true, d: -1,
     help: "Combined score from 0 to 100: relative strength (50%), nearness to the 52-week and 3-month highs (20%), trend (15%) and sector and industry strength (15%). A ranking aid, not a prediction.",
     v: r => num(r["Setup Score"]),
@@ -1647,7 +1691,6 @@ const SC = [
   numCol("atr", "ATR % (14D)", "ATR % (14D)", 1, "Average true range over 14 sessions as a % of price. Higher means more volatile."),
   numCol("atr3", "ATR % 3M Ago", "ATR % 3M Ago", 1, "The same ATR % measured 3 months ago. Compare with the current value to see whether volatility is shrinking."),
   numCol("val", "Avg Value (Cr)", "Avg Value (Cr, 20D)", 1, "Average daily traded value over 20 sessions, in rupees crore."),
-  numCol("mcap", "Market Cap (Cr)", "Market Cap (Cr)", 0, "Approximate market value in rupees crore, from share count × price."),
   { k: "s2", h: "Stage 2", core: true, n: true, d: -1, a: "c",
     help: "<b>All of these must be true:</b><ul><li>Price above ₹20</li><li>Market cap above ₹200 crore</li><li>Price above the 50-day average</li><li>50-day above 150-day, and 150-day above 200-day</li><li>200-day average rising over the last month</li><li>Within 20% of the 52-week high</li><li>At least 30% above the 52-week low</li><li>RS 1Y above 80</li><li>Average value at least ₹7 crore</li></ul>",
     v: r => (r["Stage 2 Screen"] === "Yes" ? 1 : 0),
@@ -2166,12 +2209,25 @@ function toggleScreen(id) {
 
 function clearScreens() {
   selScreens.clear();
-  FIN_FILTER_IDS.forEach(id => { document.getElementById(id).value = ""; });
+  FIN_FILTER_IDS.concat(SIZE_FILTER_IDS).forEach(id => { document.getElementById(id).value = ""; });
   renderCards();
   renderStocks();
 }
 
 // Financial filters: latest-quarter figures from financials.csv and shareholding.csv. A stock without the figure fails the filter.
+const SIZE_FILTER_IDS = ["fMcapMin", "fMcapMax", "fCap", "fIdx"];
+// Size filters: market cap range in rupees crore, size class and NSE index. A stock with no market cap fails a cap-range filter.
+function sizeFilterList() {
+  const val = id => document.getElementById(id).value.trim();
+  const out = [];
+  const lo = val("fMcapMin") === "" ? null : Number(val("fMcapMin")), hi = val("fMcapMax") === "" ? null : Number(val("fMcapMax"));
+  const fmtCr = v => "₹" + Number(v).toLocaleString("en-IN") + " cr";
+  if (lo !== null && !isNaN(lo)) out.push({ label: "Market cap " + fmtCr(lo) + "+", fn: r => { const x = num(r["Market Cap (Cr)"]); return x !== null && x >= lo; } });
+  if (hi !== null && !isNaN(hi)) out.push({ label: "Market cap up to " + fmtCr(hi), fn: r => { const x = num(r["Market Cap (Cr)"]); return x !== null && x <= hi; } });
+  if (val("fCap")) out.push({ label: val("fCap"), fn: r => r["_cap"] === val("fCap") });
+  if (val("fIdx")) out.push({ label: val("fIdx"), fn: r => r["_idx"] === val("fIdx") });
+  return out;
+}
 const FIN_FILTER_IDS = ["fProfit", "fSales", "fEps", "fOpm", "fPro", "fProChg"];
 function finFilterList() {
   const val = id => document.getElementById(id).value;
@@ -2198,7 +2254,7 @@ function finFilterList() {
 function renderStocks() {
   const tokens = queryTokens(document.getElementById("stockSearch").value);
   const active = SCREENS.filter(s => selScreens.has(s.id));
-  const fil = finFilterList();
+  const fil = finFilterList().concat(sizeFilterList());
   const rows = stockRows.filter(r =>
     r["Passes Filters"] === "Yes" &&
     active.every(s => s.fn(r)) &&
@@ -2207,7 +2263,7 @@ function renderStocks() {
 
   const parts = [];
   if (active.length) parts.push(`${active.length} screen${active.length > 1 ? "s" : ""} selected: ${active.map(s => s.label).join(" + ")}`);
-  if (fil.length) parts.push(`financial filter${fil.length > 1 ? "s" : ""}: ${fil.map(f => f.label).join(" + ")}`);
+  if (fil.length) parts.push(`filter${fil.length > 1 ? "s" : ""}: ${fil.map(f => f.label).join(" + ")}`);
   document.getElementById("screenInfo").textContent = parts.length
     ? parts.join(" · ")
     : "No screen selected: showing all eligible stocks.";
@@ -3150,6 +3206,14 @@ async function init() {
   try { quadRows = await loadCSV("quadrant_weekly.csv"); } catch (e) { quadRows = []; }
   try { quadStatus = await loadCSV("quadrant_status.csv"); } catch (e) { quadStatus = []; }
   try {
+    const im = await loadCSV("index_membership.csv");
+    im.forEach(r => { idxBySym[r.Symbol] = r; });
+    idxLoaded = im.length > 0;
+  } catch (e) { idxLoaded = false; }
+  try {
+    (await loadCSV("index_membership_changes.csv")).forEach(r => { (idxChanges[r.Symbol] = idxChanges[r.Symbol] || []).push(r); });
+  } catch (e) { idxChanges = {}; }
+  try {
     const bands = await loadCSV("price_bands.csv");
     bands.forEach(r => { bandBySym[r.Symbol] = r; });
     bandLoaded = bands.length > 0;
@@ -3188,6 +3252,15 @@ async function init() {
       r["F Quarter"] = f["Quarter End"]; r["F Sales (Cr)"] = f["Income (Cr)"]; r["F Net Profit (Cr)"] = f["Net Profit (Cr)"]; r["F EPS"] = f.EPS;
     }
     if (h) { r["SH Promoters %"] = h["SH Promoters %"]; r["SH Promoters Chg (pp)"] = h["SH Promoters Chg (pp)"]; }
+  });
+
+  // size class (SEBI-style, our own ranking by market cap) and NSE index membership, copied onto each stock row
+  const capped = stockRows.filter(r => num(r["Market Cap (Cr)"]) !== null && num(r["Market Cap (Cr)"]) > 0)
+    .sort((a, b) => num(b["Market Cap (Cr)"]) - num(a["Market Cap (Cr)"]));
+  capped.forEach((r, i) => { r["_cap"] = i < 100 ? "Large cap" : i < 250 ? "Mid cap" : "Small cap"; });
+  stockRows.forEach(r => {
+    const m = idxBySym[r.Symbol];
+    if (m && m["Index Class"]) { r["_idx"] = m["Index Class"]; r["_idxAll"] = m.Indices || ""; }
   });
 
   rsIdx = { Sector: {}, Industry: {}, "Basic Industry": {} };

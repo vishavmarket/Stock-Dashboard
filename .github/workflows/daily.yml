@@ -113,6 +113,11 @@ jobs:
         run: python scripts/price_bands.py
         continue-on-error: true
 
+      - name: Check index membership (Nifty 50, Midcap, Smallcap and so on; works only every 15 days)
+        if: steps.check.outputs.needed == 'true'
+        run: python scripts/index_membership.py
+        continue-on-error: true
+
       - name: Save results back to GitHub
         if: steps.check.outputs.needed == 'true'
         run: |
