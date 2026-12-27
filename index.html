@@ -165,8 +165,8 @@
     <div class="sub" id="status">Loading data...</div>
   </div>
   <nav>
-    <button id="gBreadth" class="active" onclick="showTab('breadth')">Market Breadth</button>
-    <button id="gStocks" onclick="showGroup('gStocks')">Stocks</button>
+    <button id="gStocks" class="active" onclick="showGroup('gStocks')">Stocks</button>
+    <button id="gBreadth" onclick="showGroup('gBreadth')">Market Breadth</button>
     <button id="gScreen" onclick="showGroup('gScreen')">Stock screener</button>
     <div class="navright">
       <button id="tabNew" class="small" onclick="showTab('newlist')">New listings</button>
@@ -177,6 +177,11 @@
 </header>
 
 <div id="stale" class="stale"></div>
+<div class="subnav" id="sub_gBreadth">
+  <button id="tabAdv" onclick="showTab('adv')">Advance / decline</button>
+  <button id="tabWkly" onclick="showTab('wkly')">Weekly market breadth</button>
+  <button id="tabFii" onclick="showTab('fii')">FII / DII</button>
+</div>
 <div class="subnav" id="sub_gStocks">
   <button id="tabFlow" onclick="showTab('flow')">Money flow</button>
   <button id="tabRsSector" onclick="showTab('rsSector')">Sector RS</button>
@@ -185,6 +190,7 @@
   <button id="tabRsStocks" onclick="showTab('rsStocks')">Stocks RS</button>
   <button id="tabFin" onclick="showTab('fin')">Financials</button>
   <button id="tabIpo" onclick="showTab('ipo')">IPO tracking</button>
+  <button id="tabIdx" onclick="showTab('indexstocks')">Index stocks</button>
 </div>
 <div class="subnav" id="sub_gScreen">
   <button id="tabStocks" onclick="showTab('stocks')">Stocks and screens</button>
@@ -193,14 +199,8 @@
 
 <main>
 
-<section id="mbreadth" class="panel show">
+<section id="adv" class="panel">
   <div id="regime"></div>
-  <div class="box" id="quadBox">
-    <h3>Weekend market verdict</h3>
-    <div class="desc">A weekly read of the market on four parameters (Bias, Trend, Swing, Breadth) and one overall verdict, worked out from the share of all listed stocks above their averages, 52-week highs and lows, 4% movers and a few indices. It follows the framework in the weekly "Market Quadrant" posts by Nitin R (finallynitin), as far as that can be rebuilt from free data. Each week is taken on its last trading day; the current week is refreshed every night.</div>
-    <div id="quadOut"></div>
-  </div>
-
   <div class="stats" id="breadth"></div>
   <div id="ad"></div>
 
@@ -209,7 +209,17 @@
     <div class="desc">Share of listed stocks closing above each average, day by day. Rising lines mean more stocks are joining the trend. Falling lines mean participation is shrinking. Move the mouse over the chart (or touch and slide on a phone) to see the values for a day.</div>
     <div id="breadthChart" class="bchart"></div>
   </div>
+</section>
 
+<section id="wkly" class="panel">
+  <div class="box" id="quadBox">
+    <h3>Weekend market verdict</h3>
+    <div class="desc">A weekly read of the market on four parameters (Bias, Trend, Swing, Breadth) and one overall verdict, worked out from the share of all listed stocks above their averages, 52-week highs and lows, 4% movers and a few indices. It follows the framework in the weekly "Market Quadrant" posts by Nitin R (finallynitin), as far as that can be rebuilt from free data. Each week is taken on its last trading day; the current week is refreshed every night.</div>
+    <div id="quadOut"></div>
+  </div>
+</section>
+
+<section id="fii" class="panel">
   <h3 class="sec">FII / DII flows</h3>
   <div class="desc">Net buying and selling by foreign investors (FII/FPI) and domestic institutions (DII) in the cash market, in rupees crore, as published by NSE. Positive = net buying. NSE publishes figures for the latest day only, so this history grows by one day each night.</div>
   <div id="fiiOut"></div>
@@ -429,6 +439,20 @@
 </section>
 
 <!-- ===== IPO TRACKING ===== -->
+<!-- ===== INDEX STOCKS ===== -->
+<section id="indexstocks" class="panel">
+  <div class="desc">How each NSE index is doing, worked out from its member stocks (median of the members' returns, share above the 50-day and 200-day averages, advances and declines today). Click a row, or choose an index, to see its stocks below. Members are every stock of the index found in your stock list, whether or not it passes the usual eligibility filters. The lists come from NSE and are re-read every 15 days; the nightly prices are our own, so index values will not match the official index exactly.</div>
+  <div class="controls">
+    <select id="idxPick" onchange="idxSel=this.value;renderIndexStocks()"></select>
+    <span class="sub" id="idxInfo"></span>
+  </div>
+  <div class="wrap" id="idxsumBox" style="max-height:none"></div>
+  <h3 class="sec" id="idxTitle"></h3>
+  <div id="idxChips"></div>
+  <div class="wrap" id="idxmBox"></div>
+  <div id="idxmCopy"></div>
+</section>
+
 <section id="ipo" class="panel">
   <div class="desc">Stocks from your stock list that listed on NSE in the last 400 days, newest first. A stock whose market cap is known and under ₹100 crore is not shown. Stocks that pass the usual price and traded-value filters take part in the Money flow and Relative strength groups from their 6th trading day (their longer-period figures fill in as history grows). NSE's list gives the date a company moved from its SME platform to the main board as its listing date, so those are kept apart (choose "Moved from SME or relisted" to see them). Price, strength and score columns come from the nightly price update, so a stock you added today shows "waiting" until that update has run. For a new stock the 52-week high and low are measured since listing, and RS 1Y appears only after about a year of trading.</div>
   <div class="controls">
@@ -498,7 +522,7 @@
     <p>A stock symbol opens its chart on TradingView (with your saved layout) in a new tab. TradingView does not allow NSE symbols in its free embedded charts, so the chart cannot be shown inside this page without drawing it from our own price data.</p>
 
     <h3>Where things are</h3>
-    <p>The three main tabs sit at the top, next to the title. <b>Market Breadth</b>: market regime, the weekend market verdict (Bias, Trend, Swing, Breadth, with weekly history), breadth numbers, advance/decline, the breadth chart (move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values) and FII/DII flows. <b>Stocks</b>: Money flow, Sector RS, Industry RS, Basic Industry RS, Stocks RS, Financials and IPO tracking. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
+    <p>The three main tabs (Stocks, Market Breadth, Stock screener) sit at the top, next to the title. <b>Stocks</b> (opens first): Money flow, Sector RS, Industry RS, Basic Industry RS, Stocks RS, Financials, IPO tracking and Index stocks (performance of Nifty 50, Next 50, Midcap, Smallcap and other indices from their member stocks). <b>Market Breadth</b> has three tabs: Advance / decline (market summary, breadth numbers, advance/decline table and the breadth chart; move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values), Weekly market breadth (the weekend verdict with history) and FII / DII flows. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
     <p><b>Files in the repository:</b> the website files (index.html, manifest.json, icon.svg, sw.js) are in the main folder. The Python programs are in <code>scripts/</code>. Every CSV and JSON file the programs write, and your stock list <code>stocks.csv</code>, are in <code>data/</code> (quarterly history files in <code>data/fin/</code>). The three workflows are in <code>.github/workflows/</code>; <code>.github/financials_run.txt</code> is the file Claude changes to start the financials job.</p>
 
     <h3>1. Returns</h3>
@@ -542,13 +566,8 @@
     </ul>
     <p>The score is a ranking aid, not a prediction. The scorecard tests whether it works.</p>
 
-    <h3>9. Market regime</h3>
-    <ul>
-      <li><b>Broad uptrend:</b> at least 60% above the 200-day average, at least 40% near 3-month highs, and advance/decline of 1.2 or more.</li>
-      <li><b>Narrowing:</b> at least 50% above the 200-day average, but fewer than 30% near 3-month highs.</li>
-      <li><b>Weak:</b> below 40% above the 200-day average, and advance/decline below 0.9.</li>
-      <li><b>Mixed:</b> none of the above.</li>
-    </ul>
+    <h3>9. Market summary</h3>
+    <p>The Advance / decline tab opens with a one-line summary taken from the nightly market file: the share of eligible stocks above their 50-day and 200-day averages, within 20% of their 52-week and 3-month highs, and the one-week advance/decline ratio. The earlier regime label (Broad uptrend, Narrowing, Weak, Mixed) is no longer shown; the nightly file still records it.</p>
 
     <h3>10. Narrow range, inside day and tightening</h3>
     <ul>
@@ -618,7 +637,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 27 Dec 2026, market cap, size class, index and filters added.</div>
+  <div>Page version: 27 Dec 2026, Stocks first, Market Breadth in three tabs, Index stocks tab.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -719,7 +738,7 @@ const REGIME_TEXT = {
 let groupRows = [], stockRows = [], stockBySym = {};
 let sectorsRS = [], industriesRS = [], basicRS = [], rsIdx = { Sector: {}, Industry: {}, "Basic Industry": {} };
 let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [], weeklyBasic = [];
-let idxBySym = {}, idxChanges = {}, idxLoaded = false, bandBySym = {}, bandChanges = {}, bandLoaded = false, quadRows = [], quadStatus = [], marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
+let idxMembers = {}, idxStatus = {}, idxSel = "Nifty 50", idxBySym = {}, idxChanges = {}, idxLoaded = false, bandBySym = {}, bandChanges = {}, bandLoaded = false, quadRows = [], quadStatus = [], marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
 const TBL = {};
@@ -809,18 +828,19 @@ async function loadCSV(file) {
 function showMissing(id, message) {
   document.getElementById(id).innerHTML = `<p class="note">${esc(message)}</p>`;
 }
-const TAB_GROUP = { breadth: "gBreadth", flow: "gStocks", rsSector: "gStocks", rsIndustry: "gStocks", rsBasic: "gStocks", rsStocks: "gStocks",
+const TAB_GROUP = { adv: "gBreadth", wkly: "gBreadth", fii: "gBreadth", indexstocks: "gStocks", flow: "gStocks", rsSector: "gStocks", rsIndustry: "gStocks", rsBasic: "gStocks", rsStocks: "gStocks",
                     fin: "gStocks", ipo: "gStocks", stocks: "gScreen", score: "gScreen" };
-const TAB_BUTTON = { flow: "tabFlow", rsSector: "tabRsSector", rsIndustry: "tabRsIndustry", rsBasic: "tabRsBasic", rsStocks: "tabRsStocks",
+const TAB_BUTTON = { adv: "tabAdv", wkly: "tabWkly", fii: "tabFii", indexstocks: "tabIdx", flow: "tabFlow", rsSector: "tabRsSector", rsIndustry: "tabRsIndustry", rsBasic: "tabRsBasic", rsStocks: "tabRsStocks",
                      stocks: "tabStocks", score: "tabScore", fin: "tabFin", ipo: "tabIpo", newlist: "tabNew", rotation: "tabRot", how: "tabHow" };
 // the four relative-strength tabs share one panel; this says which level each one shows
 const RS_TAB = { rsSector: "Sector", rsIndustry: "Industry", rsBasic: "Basic Industry", rsStocks: "Stocks" };
 let rsMode = "Sector";
 const IPO_MIN_MCAP_CR = 100;      // IPOs and new listings with a known market cap below this are not considered
-const lastInGroup = { gStocks: "flow", gScreen: "stocks" };
+const lastInGroup = { gBreadth: "adv", gStocks: "flow", gScreen: "stocks" };
 function showGroup(g) { showTab(lastInGroup[g]); }
 function showTab(name) {
-  const panelId = name === "breadth" ? "mbreadth" : (RS_TAB[name] ? "rs" : name);
+  if (name === "breadth") name = lastInGroup.gBreadth;
+  const panelId = RS_TAB[name] ? "rs" : name;
   if (RS_TAB[name]) {
     if (rsMode !== RS_TAB[name]) rsSel = null;
     rsMode = RS_TAB[name];
@@ -829,11 +849,14 @@ function showTab(name) {
   const grp = TAB_GROUP[name] || "";
   ["gBreadth", "gStocks", "gScreen"].forEach(id => document.getElementById(id).classList.toggle("active", id === grp));
   if (lastInGroup[grp]) lastInGroup[grp] = name;
+  document.getElementById("sub_gBreadth").classList.toggle("show", grp === "gBreadth");
   document.getElementById("sub_gStocks").classList.toggle("show", grp === "gStocks");
   document.getElementById("sub_gScreen").classList.toggle("show", grp === "gScreen");
   Object.entries(TAB_BUTTON).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === name));
   hidePop();
-  if (name === "breadth") renderFii();
+  if (name === "fii") renderFii();
+  if (name === "adv") renderBreadthChart();
+  if (name === "indexstocks") renderIndexStocks();
   if (name === "rotation") renderRotation();
   if (name === "score") renderScorecard();
   if (RS_TAB[name]) { populateRsGroups(); renderRS(); }
@@ -1421,24 +1444,16 @@ function renderRegime() {
   const el = document.getElementById("regime");
   if (!marketRows.length) { el.innerHTML = ""; return; }
   const last = marketRows[marketRows.length - 1];
-  const label = last.Regime;
-  const color = REGIME_COLORS[label] || "#666";
-  const strip = marketRows.slice(-5).map(r => {
-    const c = REGIME_COLORS[r.Regime] || "#999";
-    return `<span class="pill" style="background:${c}22;color:${c}">${fmtDay(r.Date)} · ${esc(r.Regime)}</span>`;
-  }).join(" ");
   el.innerHTML = `
-    <div class="regime" style="border-left:6px solid ${color}">
-      <div><span class="rlabel" style="color:${color}">${esc(label)}</span>
-        <span class="sub">Market regime as of ${fmtDay(last.Date)}</span></div>
-      <div class="rtext">${esc(REGIME_TEXT[label] || "")}</div>
+    <div class="regime">
+      <div><b>Market summary</b> <span class="sub">as of ${fmtDay(last.Date)} · ${esc(last["Eligible stocks"] || "")} eligible stocks</span></div>
       <div class="rstats">
         Above 50-day: <b>${pctPlain(last["% Above 50-day"])}</b> ·
         Above 200-day: <b>${pctPlain(last["% Above 200-day"])}</b> ·
+        Near 52W high: <b>${pctPlain(last["% Within 20% of 52W high"])}</b> ·
         Near 3M high: <b>${pctPlain(last["% Within 20% of 3M high"])}</b> ·
         Advance/decline (1W): <b>${fmtN(last["Advance/decline (1W)"], 2)}</b>
       </div>
-      <div style="margin-top:8px">${strip}</div>
     </div>`;
 }
 
@@ -2563,6 +2578,69 @@ function renderFii() {
     <div class="note">Source: NSE cash-market provisional figures, read from NSE's website data feed. This is an unofficial route and can fail or change without notice. Days on which the nightly run could not read it are missing. FII/FPI = foreign portfolio investors; DII = domestic institutions such as mutual funds and insurers.</div>`;
 }
 
+// ---------- Index stocks (performance of Nifty indices from their member stocks) ----------
+const IDX_LIST = ["Nifty 50", "Nifty Next 50", "Nifty 100", "Nifty Midcap 100", "Nifty Midcap 150", "Nifty Smallcap 100", "Nifty Smallcap 250", "Nifty Microcap 250", "Nifty 500"];
+function idxMemberRows(name) {
+  return (idxMembers[name] || []).map(sym => stockBySym[sym]).filter(Boolean);
+}
+function idxSummary(name) {
+  const rows = idxMemberRows(name);
+  const med = f => median(rows.map(r => num(r[f])));
+  const share = f => { const v = rows.map(r => r[f]).filter(x => x === "Yes" || x === "No"); return v.length ? v.filter(x => x === "Yes").length / v.length * 100 : null; };
+  const d1 = rows.map(r => num(r["1D %"])).filter(v => v !== null);
+  return { Index: name, n: rows.length, listed: num((idxStatus[name] || {}).Rows), d1: med("1D %"), w1: med("1W %"), m1: med("1M %"), m3: med("3M %"),
+           m6: med("6M %"), y1: med("12M %"), a50: share("Above 50 DMA"), a200: share("Above 200 DMA"),
+           adv: d1.filter(v => v > 0).length, dec: d1.filter(v => v < 0).length, rs: med("RS 1Y"), rs3: med("RS 3M") };
+}
+const IDX_SUM_COLS = [
+  { k: "name", h: "Index", n: false, fz: 0, w: 150, help: "NSE index. Click the row to list its stocks below.", v: r => r.Index, c: r => `<b>${esc(r.Index)}</b>` },
+  { k: "n", h: "Stocks", n: true, d: -1, help: "Member stocks found in your stock list (the number NSE lists is in brackets when known).", v: r => r.n, c: r => r.n + (r.listed ? ` <span class="sub">(${r.listed})</span>` : "") },
+  { k: "d1", h: "1D %", n: true, d: -1, help: "Median 1-day return of the members.", v: r => r.d1, c: r => pctCell(r.d1) },
+  { k: "w1", h: "1W %", n: true, d: -1, help: "Median 1-week return of the members.", v: r => r.w1, c: r => pctCell(r.w1) },
+  { k: "m1", h: "1M %", n: true, d: -1, help: "Median 1-month return of the members.", v: r => r.m1, c: r => pctCell(r.m1) },
+  { k: "m3", h: "3M %", n: true, d: -1, help: "Median 3-month return of the members.", v: r => r.m3, c: r => pctCell(r.m3) },
+  { k: "m6", h: "6M %", n: true, d: -1, help: "Median 6-month return of the members.", v: r => r.m6, c: r => pctCell(r.m6) },
+  { k: "y1", h: "12M %", n: true, d: -1, help: "Median 12-month return of the members.", v: r => r.y1, c: r => pctCell(r.y1) },
+  { k: "a50", h: "% above 50-day", n: true, d: -1, help: "Share of members closing above their 50-day average.", v: r => r.a50, c: r => pctPlain(r.a50) },
+  { k: "a200", h: "% above 200-day", n: true, d: -1, help: "Share of members closing above their 200-day average.", v: r => r.a200, c: r => pctPlain(r.a200) },
+  { k: "ad", h: "Adv / dec today", n: true, d: -1, help: "Members up today / members down today.", v: r => (r.dec ? r.adv / r.dec : r.adv), c: r => `${r.adv} / ${r.dec}` },
+  { k: "rs3", h: "Median RS 3M", n: true, d: -1, help: "Median RS 3M rating of the members (1 to 99, against all eligible stocks).", v: r => r.rs3, c: r => fmtN(r.rs3, 0) },
+  { k: "rs", h: "Median RS 1Y", n: true, d: -1, help: "Median RS 1Y rating of the members (1 to 99, against all eligible stocks).", v: r => r.rs, c: r => fmtN(r.rs, 0) }
+];
+function pickIdx(el) { idxSel = el.dataset.idx; renderIndexStocks(); }
+function renderIndexStocks() {
+  const have = IDX_LIST.filter(n => (idxMembers[n] || []).length);
+  const info = document.getElementById("idxInfo");
+  if (!have.length) {
+    document.getElementById("idxsumBox").innerHTML = '<p class="note">No index lists yet. They appear after the next nightly run (daily.yml) that includes the index membership step; check data/index_membership_status.csv if they stay empty.</p>';
+    ["idxTitle", "idxChips", "idxmBox", "idxmCopy"].forEach(id => { document.getElementById(id).innerHTML = ""; });
+    document.getElementById("idxPick").innerHTML = "";
+    info.textContent = "";
+    return;
+  }
+  if (!have.includes(idxSel)) idxSel = have[0];
+  document.getElementById("idxPick").innerHTML = have.map(n => `<option${n === idxSel ? " selected" : ""}>${esc(n)}</option>`).join("");
+  const checked = Object.values(idxStatus).map(r => (r["Checked (IST)"] || "").slice(0, 10)).sort().pop();
+  info.textContent = checked ? "NSE lists last read " + checked : "";
+  const sums = have.map(idxSummary);
+  drawTable("idxsum", IDX_SUM_COLS, sums, {
+    key: "m3", dir: -1,
+    row: r => ` class="pick${r.Index === idxSel ? " selrow" : ""}" data-idx="${esc(r.Index)}" onclick="pickIdx(this)"`
+  });
+  const sm = sums.find(r => r.Index === idxSel);
+  const members = idxMemberRows(idxSel);
+  document.getElementById("idxTitle").textContent = idxSel + " stocks";
+  document.getElementById("idxChips").innerHTML = `<div style="margin:6px 0 10px">
+      <span class="chip">Stocks found: <b>${sm.n}${sm.listed ? " of " + sm.listed : ""}</b></span>
+      <span class="chip">Median 1D: <b>${pctPlain(sm.d1)}</b></span><span class="chip">1W: <b>${pctPlain(sm.w1)}</b></span>
+      <span class="chip">1M: <b>${pctPlain(sm.m1)}</b></span><span class="chip">3M: <b>${pctPlain(sm.m3)}</b></span>
+      <span class="chip">12M: <b>${pctPlain(sm.y1)}</b></span>
+      <span class="chip">Above 50-day: <b>${pctPlain(sm.a50)}</b></span><span class="chip">Above 200-day: <b>${pctPlain(sm.a200)}</b></span>
+      <span class="chip">Up / down today: <b>${sm.adv} / ${sm.dec}</b></span></div>`;
+  drawTable("idxm", drillCols(), members, { key: "mcap", dir: -1 });
+  document.getElementById("idxmCopy").innerHTML = copyBar("idxm");
+}
+
 // ---------- Financials ----------
 let finRows = [], calRows = [], finStatus = [], finQtrReady = false, finAutoSwitched = false;
 
@@ -3206,6 +3284,10 @@ async function init() {
   try { quadRows = await loadCSV("quadrant_weekly.csv"); } catch (e) { quadRows = []; }
   try { quadStatus = await loadCSV("quadrant_status.csv"); } catch (e) { quadStatus = []; }
   try {
+    (await loadCSV("index_members.csv")).forEach(r => { (idxMembers[r.Index] = idxMembers[r.Index] || []).push(r.Symbol); });
+    (await loadCSV("index_membership_status.csv")).forEach(r => { idxStatus[r.Index] = r; });
+  } catch (e) { idxMembers = {}; }
+  try {
     const im = await loadCSV("index_membership.csv");
     im.forEach(r => { idxBySym[r.Symbol] = r; });
     idxLoaded = im.length > 0;
@@ -3293,7 +3375,7 @@ async function init() {
   renderBest();
   renderCards();
   renderStocks();
-  showTab("breadth");
+  showTab("flow");
 }
 
 if ("serviceWorker" in navigator) {
