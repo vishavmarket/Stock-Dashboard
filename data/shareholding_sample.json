@@ -1,5 +1,19 @@
 {
- "records": [],
+ "records": [
+  {
+   "symbol": "SVATANTRA",
+   "count": 1,
+   "first": {
+    "date": "21-DEC-2026",
+    "pr_and_prgrp": "52.32",
+    "public_val": "47.68",
+    "employeeTrusts": "0",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1767884_23122026082252_WEB.xml",
+    "revisedStatus": "-",
+    "submissionDate": "23-DEC-2026"
+   }
+  }
+ ],
  "xbrl": [
   {
    "symbol": "DDEVPLSTIK",
