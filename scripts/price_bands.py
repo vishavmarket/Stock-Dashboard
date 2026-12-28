@@ -108,6 +108,10 @@ def read_table(text, want):
     picked = {}
     for key, needle in want.items():
         found = [c for c in names if needle in c.lower().replace("_", " ")]
+        if key == "old" and not found:            # NSE's real change file names its columns From and To
+            found = [c for c in names if c.strip().lower() == "from"]
+        if key == "new" and not found:
+            found = [c for c in names if c.strip().lower() == "to"]
         if key == "band":      # a change file also has OLD / NEW band columns; the list has just one
             found = [c for c in found if "old" not in c.lower() and "new" not in c.lower()] or found
         picked[key] = found[0] if found else None
@@ -167,6 +171,7 @@ def main():
     first_run = not os.path.exists("price_band_changes.csv")
     if not first_run:
         log = pd.read_csv("price_band_changes.csv", dtype=str, keep_default_na=False).reindex(columns=CHANGE_COLS)
+        first_run = log.empty                  # an empty log means the long look-back has not produced anything yet
     lookback = FIRST_RUN_BACKFILL_DAYS if first_run else NORMAL_LOOKBACK_DAYS
     new_rows = []
     for back in range(lookback + 1):
@@ -184,11 +189,19 @@ def main():
             note.append(f"change file {day:%d %b} unreadable")
             continue
         if not picked["symbol"] or not picked["new"]:
-            note.append(f"change file {day:%d %b} columns: {'|'.join(names)}")
+            if not any("columns:" in n for n in note):
+                note.append(f"change file {day:%d %b} columns: {'|'.join(names)}")
             continue
+        shown = 0
         for _, r in table.iterrows():
             sym = str(r[picked["symbol"]]).strip().upper()
             if sym not in mine:
+                continue
+            old_v = norm_band(r[picked["old"]]) if picked["old"] else ""
+            new_v = norm_band(r[picked["new"]])
+            if (old_v and band_number(old_v) == "" and old_v != "No band") or (band_number(new_v) == "" and new_v != "No band"):
+                if not any("not bands" in n for n in note):
+                    note.append(f"change file {day:%d %b}: From/To are not bands (e.g. {old_v!r} -> {new_v!r}); skipped")
                 continue
             when = parse_date(r[picked["date"]]) if picked["date"] else ""
             new_rows.append({"Symbol": sym, "Change Date": when or day.isoformat(),

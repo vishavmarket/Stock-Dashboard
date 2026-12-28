@@ -37,7 +37,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install tools
-        run: pip install pandas numpy requests
+        run: pip install pandas numpy requests yfinance
 
       - name: Run the financials update
         run: python scripts/financials.py

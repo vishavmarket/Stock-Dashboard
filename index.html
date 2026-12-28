@@ -17,6 +17,11 @@
   .subnav { display: none; gap: 8px; padding: 6px 20px 0; flex-wrap: wrap; }
   .subnav.show { display: flex; }
   .subnav button { padding: 6px 13px; border: 1px solid #cfd3c8; border-radius: 16px; background: #fff; color: #1f6b4f; font-size: 13px; cursor: pointer; }
+  .subnav button.subtle { font-size: 12px; padding: 4px 10px; color: #6b7068; background: #fafaf6; margin-left: 10px; }
+  .subnav button.subtle.active { background: #6b7068; color: #fff; border-color: #6b7068; }
+  .rssub { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; }
+  .rssub button { padding: 5px 12px; border: 1px solid #cfd3c8; border-radius: 6px; background: #fff; color: #1f6b4f; font-size: 13px; cursor: pointer; }
+  .rssub button.active { background: #1f6b4f; color: #fff; border-color: #1f6b4f; font-weight: bold; }
   .subnav button.active { background: #e3efe9; border-color: #1f6b4f; font-weight: bold; }
   .bchart { position: relative; touch-action: pan-y; }
   h1 { font-size: 22px; margin: 0 0 4px; }
@@ -88,6 +93,19 @@
   .pill.good { background: #e3f3ea; color: #1f7a4f; }
   .pill.mid { background: #e8eef5; color: #2c5a8a; }
   .pill.top { background: #1f7a4f; color: #fff; }
+  .qhero { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; background: #fff; border: 1px solid #dfe3d8; border-radius: 10px; padding: 14px 18px; margin: 10px 0 0; }
+  .qhl { min-width: 230px; }
+  .qhk { font-size: 11px; color: #5a6058; text-transform: uppercase; letter-spacing: .05em; }
+  .qhv { font-size: 32px; font-weight: bold; line-height: 1.15; margin: 2px 0 6px; }
+  .qbar { height: 9px; background: #e8ebe3; border-radius: 5px; overflow: hidden; margin-bottom: 4px; max-width: 260px; }
+  .qbar div { height: 100%; }
+  .qhr { flex: 1; min-width: 240px; font-size: 13px; line-height: 1.5; }
+  .qstrip { margin-top: 8px; }
+  .qdot { display: inline-block; width: 22px; height: 22px; border-radius: 4px; margin: 3px 3px 0 0; }
+  .qkey { font-size: 11px; color: #5a6058; margin-top: 4px; }
+  .qkey span { margin-right: 10px; white-space: nowrap; }
+  .qkey i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .qwhy { white-space: normal; display: block; font-size: 11px; color: #4a544e; line-height: 1.4; }
   .qcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 10px 0 12px; }
   .qcard { border: 1px solid #dfe3d8; border-radius: 8px; padding: 9px 11px; background: #fafbf8; font-size: 12px; line-height: 1.45; }
   .qcard .qh { font-size: 11px; color: #5a6058; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 3px; }
@@ -97,7 +115,6 @@
   .qctl { margin: 8px 0; font-size: 12px; }
   .qctl select { margin: 0 8px 0 4px; }
   .qwhy { white-space: normal; text-align: left; min-width: 260px; max-width: 460px; font-size: 11px; color: #4a544e; }
-  .qwrap { overflow-x: auto; max-height: 460px; }
   details.qrules { font-size: 12px; margin-top: 8px; line-height: 1.5; color: #3d4740; }
   details.qrules summary { cursor: pointer; font-weight: bold; }
   details.qrules p { margin: 5px 0; }
@@ -170,7 +187,6 @@
     <button id="gScreen" onclick="showGroup('gScreen')">Stock screener</button>
     <div class="navright">
       <button id="tabNew" class="small" onclick="showTab('newlist')">New listings</button>
-      <button id="tabRot" class="small" onclick="showTab('rotation')">Sector rotation</button>
       <button id="tabHow" class="small" onclick="showTab('how')">How it works</button>
     </div>
   </nav>
@@ -184,13 +200,11 @@
 </div>
 <div class="subnav" id="sub_gStocks">
   <button id="tabFlow" onclick="showTab('flow')">Money flow</button>
-  <button id="tabRsSector" onclick="showTab('rsSector')">Sector RS</button>
-  <button id="tabRsIndustry" onclick="showTab('rsIndustry')">Industry RS</button>
-  <button id="tabRsBasic" onclick="showTab('rsBasic')">Basic Industry RS</button>
-  <button id="tabRsStocks" onclick="showTab('rsStocks')">Stocks RS</button>
+  <button id="tabRs" onclick="showTab(lastRs)">Relative strength</button>
   <button id="tabFin" onclick="showTab('fin')">Financials</button>
   <button id="tabIpo" onclick="showTab('ipo')">IPO tracking</button>
   <button id="tabIdx" onclick="showTab('indexstocks')">Index stocks</button>
+  <button id="tabRot" class="subtle" onclick="showTab('rotation')">Sector rotation</button>
 </div>
 <div class="subnav" id="sub_gScreen">
   <button id="tabStocks" onclick="showTab('stocks')">Stocks and screens</button>
@@ -201,7 +215,6 @@
 
 <section id="adv" class="panel">
   <div id="regime"></div>
-  <div class="stats" id="breadth"></div>
   <div id="ad"></div>
 
   <div class="box">
@@ -249,6 +262,12 @@
 
 <!-- ===== RELATIVE STRENGTH (Sector RS, Industry RS, Basic Industry RS, Stocks RS share this panel) ===== -->
 <section id="rs" class="panel">
+  <div class="rssub" id="rsSub">
+    <button id="rsb_rsSector" onclick="showTab('rsSector')">Sector RS</button>
+    <button id="rsb_rsIndustry" onclick="showTab('rsIndustry')">Industry RS</button>
+    <button id="rsb_rsBasic" onclick="showTab('rsBasic')">Basic Industry RS</button>
+    <button id="rsb_rsStocks" onclick="showTab('rsStocks')">Stocks RS</button>
+  </div>
   <h2 id="rsTitle" style="margin:4px 0 2px"></h2>
   <div class="desc" id="rsIntro"></div>
   <div class="controls">
@@ -323,7 +342,7 @@
     </select>
     <select id="fIdx" onchange="renderStocks()">
       <option value="">Index: any</option><option>Nifty 50</option><option>Nifty Next 50</option><option>Nifty Midcap 150</option>
-      <option>Nifty Smallcap 250</option><option>Nifty Microcap 250</option><option>Outside these indices</option>
+      <option>Nifty Smallcap 250</option><option>Nifty Microcap 250</option><option>In Nifty Total Market (750)</option><option>Outside Nifty Total Market</option>
     </select>
   </div>
   <div class="controls" id="finFilters">
@@ -522,7 +541,7 @@
     <p>A stock symbol opens its chart on TradingView (with your saved layout) in a new tab. TradingView does not allow NSE symbols in its free embedded charts, so the chart cannot be shown inside this page without drawing it from our own price data.</p>
 
     <h3>Where things are</h3>
-    <p>The three main tabs (Stocks, Market Breadth, Stock screener) sit at the top, next to the title. <b>Stocks</b> (opens first): Money flow, Sector RS, Industry RS, Basic Industry RS, Stocks RS, Financials, IPO tracking and Index stocks (performance of Nifty 50, Next 50, Midcap, Smallcap and other indices from their member stocks). <b>Market Breadth</b> has three tabs: Advance / decline (market summary, breadth numbers, advance/decline table and the breadth chart; move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values), Weekly market breadth (the weekend verdict with history) and FII / DII flows. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings, Sector rotation and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
+    <p>The three main tabs (Stocks, Market Breadth, Stock screener) sit at the top, next to the title. <b>Stocks</b> (opens first): Money flow, Relative strength (four small tabs inside: Sector, Industry, Basic Industry and Stocks), Financials, IPO tracking, Index stocks and a small grey Sector rotation button (performance of Nifty 50, Next 50, Midcap, Smallcap and other indices from their member stocks). <b>Market Breadth</b> has three tabs: Advance / decline (market summary, breadth numbers, advance/decline table and the breadth chart; move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values), Weekly market breadth (the weekend verdict with history) and FII / DII flows. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
     <p><b>Files in the repository:</b> the website files (index.html, manifest.json, icon.svg, sw.js) are in the main folder. The Python programs are in <code>scripts/</code>. Every CSV and JSON file the programs write, and your stock list <code>stocks.csv</code>, are in <code>data/</code> (quarterly history files in <code>data/fin/</code>). The three workflows are in <code>.github/workflows/</code>; <code>.github/financials_run.txt</code> is the file Claude changes to start the financials job.</p>
 
     <h3>1. Returns</h3>
@@ -541,13 +560,13 @@
     <p>Each day, the share of all listed stocks with a close above their 50-day and 200-day averages is calculated for the last 63 trading days. Stocks without enough history are left out of that day's count.</p>
 
     <h3>5b. Weekend market verdict</h3>
-    <p>Four parameters (Bias, Trend, Swing, Breadth) and one verdict (Easy money, Tradable, Hard money, No money), taken on the last trading day of each week and refreshed nightly for the current week. The rules are written out under "How each one is worked out" on the Market Breadth tab. They follow the public Market Quadrant posts by Nitin R as closely as free data allows; his private scores are not rebuilt and his Momentum parameter is not shown.</p>
+    <p>Four parameters (Bias, Trend, Swing, Breadth) and one verdict (Easy money, Tradable, Hard money, No money), taken on the last trading day of each week and refreshed nightly for the current week. The rules are written out under "How each one is worked out" on the Market Breadth tab. They follow the public Market Quadrant posts by Nitin R as closely as free data allows; his private scores are not rebuilt.</p>
 
     <h3>5c. Circuit band</h3>
-    <p>The circuit band is the daily price limit NSE sets for a stock: 2%, 5%, 10% or 20% of the previous close, or "No band" for stocks that have no fixed limit. It is read each night from NSE's price band list and shown in the stock window (hover card, phone sheet, Find a stock). The "Changes" tab lists band revisions for that stock (from NSE's band-change file, with a nightly comparison as back-up). NSE's files are unofficial for this use and can be missing on a day.</p>
+    <p>The circuit band is the daily price limit NSE sets for a stock: 2%, 5%, 10% or 20% of the previous close, or "No fixed band" for stocks that NSE's list shows without a fixed limit (usually stocks with Futures &amp; Options, which get a flexible limit instead; this reading is not confirmed by NSE's file itself). About 10 stocks in your list are not in NSE's price band list at all (renamed or delisted symbols) and show "not in NSE list". It is read each night from NSE's price band list and shown in the stock window (hover card, phone sheet, Find a stock). The "Changes" tab lists band revisions for that stock (from NSE's band-change file, with a nightly comparison as back-up). NSE's files are unofficial for this use and can be missing on a day.</p>
 
     <h3>5d. Market cap, size class and index</h3>
-    <p>Market cap (₹ crore) = share count × latest price, with share counts from a free, unofficial source (some stocks have none). Size class follows SEBI's rule using our own ranking of the stocks in your list by market cap: the 100 biggest are Large cap, the next 150 are Mid cap, the rest Small cap. The official AMFI list uses a 6-month average and the whole market, so a few stocks near the edges can differ. Index membership (Nifty 50, Next 50, Midcap 150, Smallcap 250, Microcap 250) is read from NSE's own constituent lists every 15 days; the Changes tab of a stock shows when it joined or left. The Stocks and screens tab can filter by a market cap range in ₹ crore, size class or index.</p>
+    <p>Market cap (₹ crore) = share count × latest price, with share counts from a free, unofficial source (some stocks have none). Size class follows SEBI's rule using our own ranking of the stocks in your list by market cap: the 100 biggest are Large cap, the next 150 are Mid cap, the rest Small cap. The official AMFI list uses a 6-month average and the whole market, so a few stocks near the edges can differ. Index membership (Nifty 50, Next 50, Midcap 150, Smallcap 250, Microcap 250; together the Nifty Total Market of 750 stocks) is shown with the four-tier classification, and stocks outside all of them are labelled "Outside Nifty Total Market". It is read from NSE's own constituent lists every 15 days; the Changes tab of a stock shows when it joined or left. The Stocks and screens tab can filter by a market cap range in ₹ crore, size class or index.</p>
 
     <h3>6. Relative strength (1 to 99)</h3>
     <p>Each stock gets a percentile rank for each period: the share of eligible stocks it beats.</p>
@@ -637,7 +656,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 27 Dec 2026, Stocks first, Market Breadth in three tabs, Index stocks tab.</div>
+  <div>Page version: 28 Dec 2026, Relative strength tabs merged, new weekly verdict display, FII/DII hover line, Nifty Total Market.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -738,6 +757,7 @@ const REGIME_TEXT = {
 let groupRows = [], stockRows = [], stockBySym = {};
 let sectorsRS = [], industriesRS = [], basicRS = [], rsIdx = { Sector: {}, Industry: {}, "Basic Industry": {} };
 let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [], weeklyBasic = [];
+const IDX_OUT = "Outside Nifty Total Market";
 let idxMembers = {}, idxStatus = {}, idxSel = "Nifty 50", idxBySym = {}, idxChanges = {}, idxLoaded = false, bandBySym = {}, bandChanges = {}, bandLoaded = false, quadRows = [], quadStatus = [], marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
@@ -828,13 +848,13 @@ async function loadCSV(file) {
 function showMissing(id, message) {
   document.getElementById(id).innerHTML = `<p class="note">${esc(message)}</p>`;
 }
-const TAB_GROUP = { adv: "gBreadth", wkly: "gBreadth", fii: "gBreadth", indexstocks: "gStocks", flow: "gStocks", rsSector: "gStocks", rsIndustry: "gStocks", rsBasic: "gStocks", rsStocks: "gStocks",
+const TAB_GROUP = { adv: "gBreadth", wkly: "gBreadth", fii: "gBreadth", indexstocks: "gStocks", rotation: "gStocks", flow: "gStocks", rsSector: "gStocks", rsIndustry: "gStocks", rsBasic: "gStocks", rsStocks: "gStocks",
                     fin: "gStocks", ipo: "gStocks", stocks: "gScreen", score: "gScreen" };
-const TAB_BUTTON = { adv: "tabAdv", wkly: "tabWkly", fii: "tabFii", indexstocks: "tabIdx", flow: "tabFlow", rsSector: "tabRsSector", rsIndustry: "tabRsIndustry", rsBasic: "tabRsBasic", rsStocks: "tabRsStocks",
-                     stocks: "tabStocks", score: "tabScore", fin: "tabFin", ipo: "tabIpo", newlist: "tabNew", rotation: "tabRot", how: "tabHow" };
+const TAB_BUTTON = { adv: "tabAdv", wkly: "tabWkly", fii: "tabFii", indexstocks: "tabIdx", flow: "tabFlow", stocks: "tabStocks", score: "tabScore", fin: "tabFin", ipo: "tabIpo", newlist: "tabNew", rotation: "tabRot", how: "tabHow" };
 // the four relative-strength tabs share one panel; this says which level each one shows
 const RS_TAB = { rsSector: "Sector", rsIndustry: "Industry", rsBasic: "Basic Industry", rsStocks: "Stocks" };
 let rsMode = "Sector";
+let lastRs = "rsSector";
 const IPO_MIN_MCAP_CR = 100;      // IPOs and new listings with a known market cap below this are not considered
 const lastInGroup = { gBreadth: "adv", gStocks: "flow", gScreen: "stocks" };
 function showGroup(g) { showTab(lastInGroup[g]); }
@@ -853,6 +873,9 @@ function showTab(name) {
   document.getElementById("sub_gStocks").classList.toggle("show", grp === "gStocks");
   document.getElementById("sub_gScreen").classList.toggle("show", grp === "gScreen");
   Object.entries(TAB_BUTTON).forEach(([k, id]) => document.getElementById(id).classList.toggle("active", k === name));
+  document.getElementById("tabRs").classList.toggle("active", !!RS_TAB[name]);
+  if (RS_TAB[name]) lastRs = name;
+  Object.keys(RS_TAB).forEach(k => document.getElementById("rsb_" + k).classList.toggle("active", k === name));
   hidePop();
   if (name === "fii") renderFii();
   if (name === "adv") renderBreadthChart();
@@ -1042,25 +1065,32 @@ function tipHtml(key) {
   return `<div class="ptitle">${esc(c.h)}</div><div class="tipbody">${c.help}</div>`;
 }
 // ---------- Circuit band (NSE daily price limit) ----------
-function bandRank(text) { const m = /^(\d+(?:\.\d+)?)%$/.exec(text || ""); return m ? Number(m[1]) : (text === "No band" ? 100 : null); }
+const NO_BAND_TEXT = "No fixed band (F&O stock?)";
+function bandRank(text) { const m = /^(\d+(?:\.\d+)?)%$/.exec(text || ""); return m ? Number(m[1]) : ((text === "No band" || text === NO_BAND_TEXT) ? 100 : null); }
 function bandText(sym) {
   const b = bandBySym[sym];
   if (!b) return bandLoaded ? "not in NSE list" : "not loaded yet";
-  return b["Price Band"] === "No band" ? "No band" : b["Price Band"];
+  return b["Price Band"] === "No band" ? NO_BAND_TEXT : b["Price Band"];
+}
+function indexText(sym) {
+  const r = stockBySym[sym] || {};
+  if (!idxLoaded) return "not loaded yet";
+  if (!r["_idx"]) return "not in the index file";
+  const also = (r["_idxAll"] || "").split("|").map(x => x.trim()).filter(x => x && x !== r["_idx"] && x !== "Nifty 500" && x !== "Nifty Total Market");
+  return r["_idx"] + (also.length ? " (also in " + also.join(", ") + ")" : "");
 }
 function capLine(sym) {
   const r = stockBySym[sym] || {};
   const mc = num(r["Market Cap (Cr)"]);
   const parts = [`Market cap: <b>${mc === null ? "not available" : "₹" + fmtIN(mc, 0) + " crore"}</b>`];
   if (r["_cap"]) parts.push(esc(r["_cap"]));
-  if (r["_idx"]) parts.push(esc(r["_idx"]));
   return `<div class="pline">${parts.join(" · ")}</div>`;
 }
 function bandLine(sym) {
   const b = bandBySym[sym];
   if (!b) return `<div class="pline">Circuit band: <b>${esc(bandText(sym))}</b></div>`;
   const when = b["Last Change Date"] ? ` · changed ${esc(fmtDay(b["Last Change Date"]))} from ${esc(b["Previous Band"] || "–")}` : "";
-  return `<div class="pline">Circuit band: <b>${esc(b["Price Band"])}</b> (daily limit${b["Price Band"] === "No band" ? ": none fixed" : ""})${when}</div>`;
+  return `<div class="pline">Circuit band: <b>${esc(b["Price Band"] === "No band" ? NO_BAND_TEXT : b["Price Band"])}</b>${b["Price Band"] === "No band" ? " <span class=\"sub\">NSE's list shows no fixed daily limit; stocks in the Futures &amp; Options segment usually get a flexible limit instead</span>" : " (daily limit)"}${when}</div>`;
 }
 function idxChangesHtml(sym) {
   const m = idxBySym[sym], list = (idxChanges[sym] || []).slice().sort((a, b) => b.Date.localeCompare(a.Date));
@@ -1100,7 +1130,8 @@ function stockPop(sym) {
       Macro-economic sector: ${esc(r["Macro-Economic Sector"])}<br>
       Sector: ${esc(r.Sector)}<br>
       Industry: ${esc(r.Industry)}<br>
-      Basic industry: ${esc(r["Basic Industry"])}
+      Basic industry: ${esc(r["Basic Industry"])}<br>
+      Index: ${esc(indexText(sym))}
     </div>
     <table class="ptab">
       <thead><tr><th class="l"></th><th>Sector</th><th>Industry</th></tr></thead>
@@ -1316,6 +1347,7 @@ function showFind(sym, tab) {
               <tr><td class="l">Sector</td><td class="l">${esc(r.Sector)}</td></tr>
               <tr><td class="l">Industry</td><td class="l">${esc(r.Industry)}</td></tr>
               <tr><td class="l">Basic industry</td><td class="l">${esc(r["Basic Industry"])}</td></tr>
+              <tr><td class="l">Index</td><td class="l">${esc(indexText(r.Symbol))}</td></tr>
             </tbody>
           </table>
         </div>
@@ -1465,17 +1497,6 @@ const QUAD_RULES = [
   ["Breadth", "Five checks: more than 50% of stocks above their 10-day, 20-day and 50-day averages; the 5-day ratio of stocks up 4% or more to stocks down 4% or more at 2.0 or higher; more 4% up moves than 4% down moves over 5 days. Positive: 4 or 5 checks pass. Negative: 0 or 1. Mixed: 2 or 3. Improving or Worsening: the average of the 10, 20 and 50-day shares is more than 2 points above or below its value 5 sessions earlier. The 4% counts use stocks priced at ₹10 or more with a 20-day average traded value of ₹7 crore or more."],
   ["Verdict", "Points: Trend 2 (up) / 1 (sideways) / 0 (down); Swing 2 / 1 / 0; Breadth 2 (positive) / 1 (mixed) / 0 (negative); Bias 1 (bull) / 0.5 (transitional) / 0 (bear). Total 6 or more: Easy money. 4.5 to 5.5: Tradable. 2 to 4: Hard money. Below 2: No money. This verdict rule is ours, not his."]
 ];
-const QUAD_VIEWS = {
-  all: { label: "All parameters", cols: ["Bias", "Trend", "Swing", "Breadth", "Verdict", "Score"] },
-  Bias: { label: "Bias", cols: ["Bias", "% Above 200 DMA", "Days Above 50 On 200 DMA"], why: "Bias Why" },
-  Trend: { label: "Trend", cols: ["Trend", "Net New Highs (last 3)", "% Above 50 DMA", "Indices Above 50 DMA"], why: "Trend Why" },
-  Swing: { label: "Swing", cols: ["Swing", "% Above 10 DMA", "% Above 20 DMA", "Indices Above 10 DMA"], why: "Swing Why" },
-  Breadth: { label: "Breadth", cols: ["Breadth", "Breadth Checks", "% Above 10 DMA", "% Above 20 DMA", "% Above 50 DMA", "Up 4% (5D)", "Down 4% (5D)", "Ratio 5D"], why: "Breadth Why" },
-  Verdict: { label: "Verdict", cols: ["Verdict", "Score", "Bias", "Trend", "Swing", "Breadth"], why: "Verdict Why" }
-};
-const QUAD_HEAD = { "Days Above 50 On 200 DMA": "Sessions in a row above 50%", "Net New Highs (last 3)": "Net new highs, last 3 sessions", "Breadth Checks": "Checks passed (of 5)",
-                    "Up 4% (5D)": "Up 4%+ (5 days)", "Down 4% (5D)": "Down 4%+ (5 days)", "Ratio 5D": "Up/down ratio (5D)", "Indices Above 10 DMA": "Indices above 10-day", "Indices Above 50 DMA": "Indices above 50-day",
-                    "% Above 10 DMA": "% above 10-day", "% Above 20 DMA": "% above 20-day", "% Above 50 DMA": "% above 50-day", "% Above 200 DMA": "% above 200-day" };
 let quadView = "all", quadWeeks = "26";
 function quadClass(v) {
   const t = String(v || "").split(" &")[0];
@@ -1484,19 +1505,58 @@ function quadClass(v) {
   if (t === "Easy money") return "top";
   return "warn";
 }
-function quadPill(v, why) {
-  return `<span class="pill ${quadClass(v)}"${why ? ` title="${esc(why)}"` : ""}>${esc(v)}</span>`;
-}
-function quadCell(r, k) {
-  const v = r[k];
-  if (["Bias", "Trend", "Swing", "Breadth", "Verdict"].includes(k)) return `<td class="l">${quadPill(v, r[k + " Why"])}</td>`;
-  if (k === "Indices Above 10 DMA" || k === "Indices Above 50 DMA") return `<td>${v === "" || v === undefined ? "–" : esc(v) + " of " + esc(r["Indices Loaded"])}</td>`;
-  if (k === "Net New Highs (last 3)") return `<td>${esc(v)}</td>`;
-  if (k === "Breadth Checks" || k === "Days Above 50 On 200 DMA" || k === "Up 4% (5D)" || k === "Down 4% (5D)") return `<td>${esc(v)}</td>`;
-  if (k === "Score") return `<td><b>${fmtN(v, 1)}</b> of 7</td>`;
-  if (k === "Ratio 5D") return `<td>${v === "" ? "–" : fmtN(v, 2)}</td>`;
-  return `<td>${fmtN(v, 0)}%</td>`;
-}
+const VERDICT_COLORS = { "Easy money": "#1f7a4f", "Tradable": "#4c9a2a", "Hard money": "#c98a1b", "No money": "#b03a2e" };
+const QUAD_MEANING = {
+  "Easy money": "Conditions are broadly supportive: trend, swing and breadth mostly agree.",
+  "Tradable": "Reasonably supportive, but not every parameter agrees. Be selective.",
+  "Hard money": "Mixed or weak. Moves are harder to hold; position size and patience matter.",
+  "No money": "Broadly weak across the parameters. Protecting capital comes first."
+};
+const QUAD_RANK = {
+  Bias: { Bear: 0, Transitional: 1, Bull: 2 }, Trend: { Downtrend: 0, Sideways: 1, Uptrend: 2 },
+  Swing: { Downswing: 0, Neutral: 1, Upswing: 2 }, Breadth: { Negative: 0, Mixed: 1, Positive: 2 }
+};
+const QUAD_SUB = {
+  Bias: "Long-term direction", Trend: "Medium-term direction", Swing: "Short-term direction", Breadth: "How many stocks take part"
+};
+function quadLevel(k, v) { return QUAD_RANK[k][String(v || "").split(" &")[0]]; }
+function quadPill(v, why) { return `<span class="pill ${quadClass(v)}"${why ? ` title="${esc(why)}"` : ""}>${esc(v)}</span>`; }
+
+// History table columns (drawTable columns, so the headings sort and show their meaning on hover)
+const qState = (k, help) => ({ k, h: k, n: false, help, v: r => r[k], c: r => quadPill(r[k], r[k + " Why"]) });
+const qPct = (k, h, help) => ({ k, h, n: true, d: -1, help, v: r => num(r[k]), c: r => (num(r[k]) === null ? "–" : fmtN(r[k], 0) + "%") });
+const qInt = (k, h, help) => ({ k, h, n: true, d: -1, help, v: r => num(r[k]), c: r => (r[k] === "" || r[k] === undefined ? "–" : esc(r[k])) });
+const qIdx = (k, h, help) => ({ k, h, n: true, d: -1, help, v: r => num(r[k]), c: r => (r[k] === "" || r[k] === undefined ? "–" : esc(r[k]) + " of " + esc(r["Indices Loaded"])) });
+const qWhy = k => ({ k, h: "Why", n: false, w: 430, help: "The numbers behind that week's reading, in plain words.", v: r => r[k], c: r => `<span class="qwhy">${esc(r[k])}</span>` });
+const QUAD_COLS = {
+  wk: { k: "wk", h: "Week ending", n: false, fz: 0, w: 104, help: "The last trading day of the week. The latest row is the current week, refreshed every night.", v: r => r["Week ending"], c: r => esc(r["Week ending"]) },
+  Bias: qState("Bias", "Long-term direction from the share of stocks above their 200-day average: Bear, Transitional or Bull. Hover a label for the reason."),
+  Trend: qState("Trend", "Medium-term direction from 52-week net new highs and the share of stocks above their 50-day average: Downtrend, Sideways or Uptrend."),
+  Swing: qState("Swing", "Short-term direction from the share of stocks above their 10-day and 20-day averages: Downswing, Neutral or Upswing."),
+  Breadth: qState("Breadth", "How many stocks take part: Positive, Mixed or Negative, and whether that is improving, steady or worsening against 5 sessions earlier."),
+  Verdict: { k: "Verdict", h: "Verdict", n: false, help: "Our overall reading: Easy money (6 or more points), Tradable (4.5 to 5.5), Hard money (2 to 4), No money (below 2).", v: r => r.Verdict, c: r => quadPill(r.Verdict, r["Verdict Why"]) },
+  Score: { k: "Score", h: "Points (of 7)", n: true, d: -1, help: "Trend 0-2, Swing 0-2, Breadth 0-2 and Bias 0-1 (half a point for Transitional), added up. 7 is the best possible.", v: r => num(r.Score), c: r => fmtN(r.Score, 1) },
+  p200: qPct("% Above 200 DMA", "% above 200-day", "Share of listed stocks closing above their 200-day average on that day."),
+  run: qInt("Days Above 50 On 200 DMA", "Sessions in a row above 50%", "How many sessions in a row more than half of stocks have been above their 200-day average (Bull needs 21)."),
+  nnh: { k: "Net New Highs (last 3)", h: "Net new highs, last 3 sessions", n: true, d: -1, help: "Stocks at a 52-week high minus stocks at a 52-week low, for each of the last 3 sessions, oldest first. Uptrend needs all three positive.", v: r => r["Net New Highs (last 3)"], c: r => esc(r["Net New Highs (last 3)"]) },
+  p50: qPct("% Above 50 DMA", "% above 50-day", "Share of listed stocks closing above their 50-day average."),
+  i50: qIdx("Indices Above 50 DMA", "Indices above 50-day", "How many of the loaded indices are above their own 50-day average."),
+  p10: qPct("% Above 10 DMA", "% above 10-day", "Share of listed stocks closing above their 10-day average."),
+  p20: qPct("% Above 20 DMA", "% above 20-day", "Share of listed stocks closing above their 20-day average."),
+  i10: qIdx("Indices Above 10 DMA", "Indices above 10-day", "How many of the loaded indices are above their own 10-day average."),
+  chk: qInt("Breadth Checks", "Checks passed (of 5)", "Breadth checks passed: more than 50% above the 10, 20 and 50-day averages, 5-day up/down 4% ratio at 2 or more, and more 4% up moves than down moves."),
+  up4: qInt("Up 4% (5D)", "Up 4%+ (5 days)", "Stocks that rose 4% or more in a day, added over 5 sessions (stocks of ₹10+ and ₹7 crore+ traded value)."),
+  dn4: qInt("Down 4% (5D)", "Down 4%+ (5 days)", "Stocks that fell 4% or more in a day, added over 5 sessions."),
+  ratio: { k: "Ratio 5D", h: "Up / down ratio (5D)", n: true, d: -1, help: "Up-4% count divided by down-4% count over 5 sessions. 2 or more counts as a pass.", v: r => num(r["Ratio 5D"]), c: r => (r["Ratio 5D"] === "" ? "–" : fmtN(r["Ratio 5D"], 2)) }
+};
+const QUAD_VIEWS = {
+  all: { label: "All parameters", cols: ["Verdict", "Score", "Bias", "Trend", "Swing", "Breadth"] },
+  Bias: { label: "Bias", cols: ["Bias", "p200", "run"], why: "Bias Why" },
+  Trend: { label: "Trend", cols: ["Trend", "nnh", "p50", "i50"], why: "Trend Why" },
+  Swing: { label: "Swing", cols: ["Swing", "p10", "p20", "i10"], why: "Swing Why" },
+  Breadth: { label: "Breadth", cols: ["Breadth", "chk", "p10", "p20", "p50", "up4", "dn4", "ratio"], why: "Breadth Why" },
+  Verdict: { label: "Verdict", cols: ["Verdict", "Score", "Bias", "Trend", "Swing", "Breadth"], why: "Verdict Why" }
+};
 function renderQuadrant() {
   const el = document.getElementById("quadOut");
   if (!el) return;
@@ -1506,44 +1566,56 @@ function renderQuadrant() {
     return;
   }
   const last = rows[0], prev = rows[1];
-  const idxLoaded = quadStatus.filter(r => r.Status === "Loaded").map(r => r.Index);
-  const verdictText = {
-    "Easy money": "Conditions are broadly supportive: trend, swing and breadth mostly agree.",
-    "Tradable": "Reasonably supportive, but not every parameter agrees. Selective buying.",
-    "Hard money": "Mixed or weak. Moves are harder to hold; position sizes and patience matter.",
-    "No money": "Broadly weak across the parameters. Capital protection comes first."
-  }[last.Verdict] || "";
-  const changes = prev ? ["Bias", "Trend", "Swing", "Breadth", "Verdict"].filter(k => last[k] !== prev[k])
-    .map(k => `${k}: ${esc(prev[k])} → ${esc(last[k])}`) : [];
-  const cards = ["Bias", "Trend", "Swing", "Breadth"].map(k =>
-    `<div class="qcard"><div class="qh">${k}</div><div class="qs">${quadPill(last[k])}</div>${esc(last[k + " Why"])}</div>`).join("") +
-    `<div class="qcard off"><div class="qh">Momentum</div><div class="qs">Not shown</div>His momentum score is a private formula, so it cannot be rebuilt from free data. Left out on purpose rather than guessed.</div>`;
+  const idxLoadedNames = quadStatus.filter(r => r.Status === "Loaded").map(r => r.Index);
+  const color = VERDICT_COLORS[last.Verdict] || "#666";
+  const score = num(last.Score) || 0;
+  const verdictChange = prev && prev.Verdict !== last.Verdict ? `Last week: <b>${esc(prev.Verdict)}</b>` : (prev ? "Same as last week" : "");
+
+  const tiles = ["Bias", "Trend", "Swing", "Breadth"].map(k => {
+    const now = quadLevel(k, last[k]), before = prev ? quadLevel(k, prev[k]) : null;
+    const arrow = before === null || now === before ? '<span class="sub">no change from last week</span>'
+      : now > before ? `<span class="pos">▲ better than last week (${esc(prev[k])})</span>` : `<span class="neg">▼ weaker than last week (${esc(prev[k])})</span>`;
+    return `<div class="qcard"><div class="qh">${k} <span class="sub" style="text-transform:none;letter-spacing:0">· ${QUAD_SUB[k]}</span></div>
+      <div class="qs">${quadPill(last[k])}</div><div style="margin-bottom:4px">${arrow}</div>${esc(last[k + " Why"])}</div>`;
+  }).join("");
+
+  const strip = rows.slice(0, 12).reverse().map(r => {
+    const c = VERDICT_COLORS[r.Verdict] || "#999";
+    return `<span class="qdot" style="background:${c}" title="${esc(r["Week ending"])}: ${esc(r.Verdict)} (${esc(fmtN(r.Score, 1))} of 7)"></span>`;
+  }).join("");
 
   const view = QUAD_VIEWS[quadView] || QUAD_VIEWS.all;
   const n = quadWeeks === "all" ? rows.length : Number(quadWeeks);
-  const shown = rows.slice(0, n);
-  const head = ["Week ending (last trading day)"].concat(view.cols.map(c => QUAD_HEAD[c] || c)).concat(view.why ? ["Why"] : []);
-  const body = shown.map(r => `<tr><td class="l">${esc(r["Week ending"])}</td>${view.cols.map(k => quadCell(r, k)).join("")}${view.why ? `<td class="qwhy">${esc(r[view.why])}</td>` : ""}</tr>`).join("");
-  const opts = (map, cur) => Object.entries(map).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${esc(typeof v === "string" ? v : v.label)}</option>`).join("");
+  const opts = (map, cur) => Object.entries(map).map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${esc(v)}</option>`).join("");
 
   el.innerHTML = `
-    <div class="regime" style="margin:10px 0 0">
-      <div><span class="qbig">${quadPill(last.Verdict)}</span>
-        <span class="sub">Verdict as of ${esc(last["Week ending"])} · ${fmtN(last.Score, 1)} of 7 points${changes.length ? " · changed since last week: " + changes.join("; ") : " · no change since last week"}</span></div>
-      <div class="rtext">${esc(verdictText)}</div>
+    <div class="qhero" style="border-left:8px solid ${color}">
+      <div class="qhl">
+        <div class="qhk">Market verdict · week ending ${esc(last["Week ending"])}</div>
+        <div class="qhv" style="color:${color}">${esc(last.Verdict)}</div>
+        <div class="qbar" title="${fmtN(score, 1)} of 7 points"><div style="width:${(score / 7 * 100).toFixed(0)}%;background:${color}"></div></div>
+        <div class="sub">${fmtN(score, 1)} of 7 points · ${verdictChange}</div>
+      </div>
+      <div class="qhr">
+        <div>${esc(QUAD_MEANING[last.Verdict] || "")}</div>
+        <div class="qstrip"><span class="sub">Last 12 weeks, oldest to newest</span><div>${strip}</div>
+          <div class="qkey"><span><i style="background:#1f7a4f"></i>Easy money</span><span><i style="background:#4c9a2a"></i>Tradable</span><span><i style="background:#c98a1b"></i>Hard money</span><span><i style="background:#b03a2e"></i>No money</span></div></div>
+      </div>
     </div>
-    <div class="qcards">${cards}</div>
+    <div class="qcards">${tiles}</div>
     <div class="qctl">Show history for
       <select id="quadView" onchange="quadView=this.value;renderQuadrant()">${opts(Object.fromEntries(Object.entries(QUAD_VIEWS).map(([k, v]) => [k, v.label])), quadView)}</select>
       Weeks
       <select id="quadWeeks" onchange="quadWeeks=this.value;renderQuadrant()">${opts({ "13": "Last 13", "26": "Last 26", "52": "Last 52", "all": "All (" + rows.length + ")" }, quadWeeks)}</select>
+      <span class="sub">Move the mouse over a heading to see what it means; click it to sort.</span>
     </div>
-    <div class="qwrap"><table><thead><tr>${head.map((h, i) => `<th class="${i === 0 || (view.why && i === head.length - 1) ? "l" : ""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
+    <div class="wrap" id="qhBox" style="max-height:460px"></div>
     <details class="qrules"><summary>How each one is worked out</summary>
       ${QUAD_RULES.map(([k, t]) => `<p><b>${k}.</b> ${esc(t)}</p>`).join("")}
-      <p><b>What is different from his version.</b> His posts also use his own scores (MBI, 4.5R, XP, EM and a momentum score) whose formulas are not public, so those are not included and the Momentum parameter is not shown. The thresholds above are our reading of his posts (taken from the Substack edition because X cannot be read automatically) and are not confirmed by him. Weeks older than about a year cannot be recalculated, so history grows one week at a time.</p>
-      <p><b>Data.</b> Share of stocks above their averages uses every listed stock with enough price history (Yahoo, unofficial). Indices used for the Trend and Swing checks: ${idxLoaded.length ? esc(idxLoaded.join(", ")) : "none loaded, so those index checks are skipped"}.</p>
+      <p><b>What is different from his version.</b> His posts also use his own private scores (MBI, 4.5R, XP and EM) whose formulas are not public, so they are not included. The thresholds above are our reading of his posts (taken from the Substack edition because X cannot be read automatically) and are not confirmed by him. Weeks older than about a year cannot be recalculated, so history grows one week at a time.</p>
+      <p><b>Data.</b> Share of stocks above their averages uses every listed stock with enough price history (Yahoo, unofficial). Indices used for the Trend and Swing checks: ${idxLoadedNames.length ? esc(idxLoadedNames.join(", ")) : "none loaded, so those index checks are skipped"}.</p>
     </details>`;
+  drawTable("qh", [QUAD_COLS.wk].concat(view.cols.map(k => QUAD_COLS[k])).concat(view.why ? [qWhy(view.why)] : []), rows.slice(0, n), { key: "wk", dir: -1 });
 }
 
 // ---------- Breadth and advance/decline ----------
@@ -1642,7 +1714,7 @@ const SC = [
     help: "Large cap = the 100 biggest stocks in your list by market cap, Mid cap = the next 150 (101 to 250), Small cap = all the rest. This follows SEBI's size rule but uses our own market cap ranking of the stocks in your list, so it can differ a little from the official AMFI list.",
     v: r => r["_cap"] || "", c: r => (r["_cap"] ? esc(r["_cap"]) : "–") },
   { k: "idx", h: "Index", core: true, n: false,
-    help: "The NSE index the stock belongs to: Nifty 50, Nifty Next 50, Nifty Midcap 150, Nifty Smallcap 250 or Nifty Microcap 250. 'Outside these indices' means none of those five. Lists are read from NSE every 15 days.",
+    help: "The NSE index the stock belongs to: Nifty 50, Nifty Next 50, Nifty Midcap 150, Nifty Smallcap 250 or Nifty Microcap 250. 'Outside Nifty Total Market' means not among the 750 stocks of Nifty Total Market (Nifty 500 plus Microcap 250). Lists are read from NSE every 15 days.",
     v: r => r["_idx"] || "", c: r => (r["_idx"] ? `<span class="sub">${esc(r["_idx"].replace("Nifty ", ""))}</span>` : "–") },
   { k: "score", h: "Setup score", core: true, n: true, d: -1,
     help: "Combined score from 0 to 100: relative strength (50%), nearness to the 52-week and 3-month highs (20%), trend (15%) and sector and industry strength (15%). A ranking aid, not a prediction.",
@@ -2240,7 +2312,8 @@ function sizeFilterList() {
   if (lo !== null && !isNaN(lo)) out.push({ label: "Market cap " + fmtCr(lo) + "+", fn: r => { const x = num(r["Market Cap (Cr)"]); return x !== null && x >= lo; } });
   if (hi !== null && !isNaN(hi)) out.push({ label: "Market cap up to " + fmtCr(hi), fn: r => { const x = num(r["Market Cap (Cr)"]); return x !== null && x <= hi; } });
   if (val("fCap")) out.push({ label: val("fCap"), fn: r => r["_cap"] === val("fCap") });
-  if (val("fIdx")) out.push({ label: val("fIdx"), fn: r => r["_idx"] === val("fIdx") });
+  if (val("fIdx") === "In Nifty Total Market (750)") out.push({ label: val("fIdx"), fn: r => !!r["_idx"] && r["_idx"] !== IDX_OUT });
+  else if (val("fIdx")) out.push({ label: val("fIdx"), fn: r => r["_idx"] === val("fIdx") });
   return out;
 }
 const FIN_FILTER_IDS = ["fProfit", "fSales", "fEps", "fOpm", "fPro", "fProChg"];
@@ -2507,6 +2580,7 @@ function fiiSigned(v) {
   if (n === null) return "–";
   return `<span class="${n < 0 ? "neg" : (n > 0 ? "pos" : "")}">${n > 0 ? "+" : ""}${fmtIN(n, 0)}</span>`;
 }
+function fiiSignedText(v) { return (v > 0 ? "+" : "") + fmtIN(v, 0); }
 function renderFii() {
   const out = document.getElementById("fiiOut");
   const rows = fiiRows.filter(r => r.Date && (num(r["FII Net"]) !== null || num(r["DII Net"]) !== null))
@@ -2547,6 +2621,8 @@ function renderFii() {
       s += `<text x="${cx.toFixed(1)}" y="${H - 10}" font-size="10" text-anchor="${i === shown.length - 1 ? "end" : "middle"}" fill="#666">${fmtDay(r.Date)}</text>`;
     }
   });
+  s += `<g id="fcHover" style="display:none;pointer-events:none"><line id="fcLine" y1="${T}" y2="${H - B}" stroke="#444" stroke-width="1" stroke-dasharray="4 3"/>` +
+    `<g><rect id="fcBox" rx="5" fill="#fff" stroke="#bbb" width="150" height="66"/><text id="fcT0" font-weight="bold" fill="#1d2b24"/><text id="fcT1" fill="#1f7a4f"/><text id="fcT2" fill="#8a5a0b"/><text id="fcT3" fill="#444"/></g></g>`;
   s += "</svg>";
 
   const tableRows = [...rows].reverse().slice(0, 120).map(r => `<tr>
@@ -2576,10 +2652,34 @@ function renderFii() {
       <tbody>${tableRows}</tbody>
     </table></div>
     <div class="note">Source: NSE cash-market provisional figures, read from NSE's website data feed. This is an unofficial route and can fail or change without notice. Days on which the nightly run could not read it are missing. FII/FPI = foreign portfolio investors; DII = domestic institutions such as mutual funds and insurers.</div>`;
+  // vertical line with values: follows the mouse (or a finger) across the chart
+  const svg = out.querySelector("svg"), g = svg.querySelector("#fcHover");
+  const at = id => svg.querySelector("#" + id);
+  const showFc = ev => {
+    const box = svg.getBoundingClientRect();
+    if (!box.width) return;
+    const sx = (ev.clientX - box.left) / box.width * W;
+    const i = Math.max(0, Math.min(shown.length - 1, Math.floor((sx - L) / slot)));
+    const r = shown[i], px = L + slot * (i + 0.5);
+    const f = num(r["FII Net"]) || 0, d = num(r["DII Net"]) || 0;
+    g.style.display = "";
+    at("fcLine").setAttribute("x1", px); at("fcLine").setAttribute("x2", px);
+    const k = (12 * W / box.width) / 11;
+    const bw = 150 * k, bh = 66 * k, bx = px > W / 2 ? px - bw - 8 : px + 8;
+    at("fcBox").setAttribute("x", bx); at("fcBox").setAttribute("y", T + 2);
+    at("fcBox").setAttribute("width", bw); at("fcBox").setAttribute("height", bh);
+    [["fcT0", fmtDay(r.Date), 15], ["fcT1", "FII net: " + fiiSignedText(f) + " cr", 30], ["fcT2", "DII net: " + fiiSignedText(d) + " cr", 45], ["fcT3", "Together: " + fiiSignedText(f + d) + " cr", 60]].forEach(([id, t, dy]) => {
+      const e = at(id); e.textContent = t; e.setAttribute("font-size", 11 * k); e.setAttribute("x", bx + 7 * k); e.setAttribute("y", T + 2 + dy * k);
+    });
+  };
+  svg.addEventListener("pointermove", showFc);
+  svg.addEventListener("pointerdown", showFc);
+  svg.addEventListener("pointerleave", ev => { if (ev.pointerType !== "touch") g.style.display = "none"; });
+  document.addEventListener("pointerdown", ev => { if (!svg.contains(ev.target)) g.style.display = "none"; });
 }
 
 // ---------- Index stocks (performance of Nifty indices from their member stocks) ----------
-const IDX_LIST = ["Nifty 50", "Nifty Next 50", "Nifty 100", "Nifty Midcap 100", "Nifty Midcap 150", "Nifty Smallcap 100", "Nifty Smallcap 250", "Nifty Microcap 250", "Nifty 500"];
+const IDX_LIST = ["Nifty 50", "Nifty Next 50", "Nifty 100", "Nifty Midcap 100", "Nifty Midcap 150", "Nifty Smallcap 100", "Nifty Smallcap 250", "Nifty Microcap 250", "Nifty 500", "Nifty Total Market"];
 function idxMemberRows(name) {
   return (idxMembers[name] || []).map(sym => stockBySym[sym]).filter(Boolean);
 }
@@ -3342,7 +3442,10 @@ async function init() {
   capped.forEach((r, i) => { r["_cap"] = i < 100 ? "Large cap" : i < 250 ? "Mid cap" : "Small cap"; });
   stockRows.forEach(r => {
     const m = idxBySym[r.Symbol];
-    if (m && m["Index Class"]) { r["_idx"] = m["Index Class"]; r["_idxAll"] = m.Indices || ""; }
+    if (m && m["Index Class"]) {
+      r["_idx"] = m["Index Class"] === "Outside these indices" ? IDX_OUT : m["Index Class"];
+      r["_idxAll"] = m.Indices || "";
+    }
   });
 
   rsIdx = { Sector: {}, Industry: {}, "Basic Industry": {} };
@@ -3367,7 +3470,6 @@ async function init() {
   populateRsGroups();
   renderRegime();
   renderQuadrant();
-  renderBreadth();
   renderAD();
   renderBreadthChart();
   renderFlow();

@@ -51,6 +51,9 @@ FILINGS_PATH = "/api/integrated-filing-results"
 FILING_TYPE = "Integrated Filing- Financials"
 DATA_VER = "4"               # bump this to make every stock be looked at again; saved rows of ROW_VERS are kept and reused
 ROW_VERS = {"2", "3", "3x", "4"}        # history rows with these versions mean the same thing, so their files are not downloaded again
+YAHOO_FALLBACK = True        # stocks with no filings in NSE's feed get quarterly figures from Yahoo instead (basis shown as "Yahoo")
+YAHOO_FALLBACK_SINCE = "2026-12-28"   # "No filings" stocks checked before this date are tried again once, with the fallback
+YAHOO_BASIS = "Yahoo"
 FIN_DIR = "fin"              # history files, split by first letter of the symbol (fin/hist_A.csv ...)
 FILES_MAX = 8                # newest quarter's file and the ones before it, at most this many (NSE's feed starts about Dec 2024)
 
@@ -670,9 +673,71 @@ def repair_zero_profit(r):
     return r
 
 
+# Yahoo statement line names (first one found wins). Values are full rupees; EPS is per share.
+YAHOO_LINES = {
+    "sales": ["Total Revenue", "Operating Revenue"],
+    "net": ["Net Income Common Stockholders", "Net Income", "Net Income From Continuing Operation Net Minority Interest"],
+    "eps": ["Basic EPS", "Diluted EPS"],
+    "op": ["Operating Income", "EBIT"],
+    "pbt": ["Pretax Income"],
+    "tax": ["Tax Provision"],
+    "interest": ["Interest Expense"],
+    "dep": ["Reconciled Depreciation", "Depreciation And Amortization In Income Statement"],
+    "other": ["Other Income Expense", "Other Non Operating Income Expenses"],
+    "expenses": ["Total Expenses"],
+}
+
+
+def yahoo_quarter_rows(sym, debug_samples=None):
+    """Quarterly figures from Yahoo (unofficial) as history rows, or [] when Yahoo has none. Never raises."""
+    try:
+        import yfinance as yf
+        frame = yf.Ticker(sym + ".NS").quarterly_income_stmt
+    except Exception as error:
+        if debug_samples is not None and len(debug_samples) < 12:
+            debug_samples.append({"symbol": sym, "yahoo_error": str(error)[:200]})
+        return []
+    if frame is None or getattr(frame, "empty", True):
+        return []
+    rows = []
+    for col in frame.columns:
+        end = pd.Timestamp(col)
+        if pd.isna(end):
+            continue
+        end = end.tz_localize(None) if end.tzinfo is not None else end
+
+        def get(key, scale=1.0):
+            for name in YAHOO_LINES[key]:
+                if name in frame.index:
+                    v = to_float(frame.at[name, col])
+                    if pd.notna(v):
+                        return v * scale
+            return np.nan
+        sales, net = get("sales", CRORE), get("net", CRORE)
+        if pd.isna(sales) and pd.isna(net):
+            continue
+        rows.append({"Symbol": sym, "Basis": YAHOO_BASIS, "Type": "Q", "Period End": end.date().isoformat(),
+                     "Sales (Cr)": r2(sales), "Expenses (Cr)": r2(get("expenses", CRORE)), "Operating Profit (Cr)": r2(get("op", CRORE)),
+                     "Other Income (Cr)": r2(get("other", CRORE)), "Interest (Cr)": r2(get("interest", CRORE)),
+                     "Depreciation (Cr)": r2(get("dep", CRORE)), "PBT (Cr)": r2(get("pbt", CRORE)), "Tax (Cr)": r2(get("tax", CRORE)),
+                     "Net Profit (Cr)": r2(net), "EPS": r2(get("eps")),
+                     "Source QE": end.date().isoformat(), "Filed": "Yahoo", "Result Date": "", "Ver": DATA_VER})
+    if rows and debug_samples is not None and len(debug_samples) < 12:
+        debug_samples.append({"symbol": sym, "yahoo_rows": len(rows), "newest": rows[0]["Period End"]})
+    return rows
+
+
 def process_stock(nse, sym, cached, debug_samples):
     """List the company's filings, read the XBRL files not read before, return all its history rows."""
     raw = list_filings(nse, symbol=sym)
+    if not raw and YAHOO_FALLBACK:
+        ycached = [r for r in cached if r.get("Basis") == YAHOO_BASIS]
+        yrows = yahoo_quarter_rows(sym, debug_samples)
+        time.sleep(PAUSE_SEC)
+        if yrows:
+            return merge_hist(yrows), 0, 0, "", set(), ""
+        if ycached:                                   # Yahoo failed this time: keep what was saved before
+            return merge_hist(ycached), 0, 0, "", set(), ""
     filings = [norm_filing(r) for r in raw]
     seen_basis = {f["raw_basis"] for f in filings}
     chosen, _ = choose_files(filings)
@@ -709,7 +774,8 @@ def process_stock(nse, sym, cached, debug_samples):
     read_again = {(r["Source QE"], r["Basis"], r["Filed"]) for r in rows if r["Ver"] == DATA_VER}
     rows.extend(repair_zero_profit(r) for r in dropped if (r["Source QE"], r["Basis"], r["Filed"]) not in read_again)
     if not raw:
-        reason = "No results filings in NSE's feed (new listing, or not covered)"
+        reason = "No results filings in NSE's feed (new listing, or not covered); Yahoo had none either" if YAHOO_FALLBACK \
+            else "No results filings in NSE's feed (new listing, or not covered)"
     elif not chosen:
         reason = "Filings listed, but none with a figures file"
     elif year_only and not unreadable:
@@ -780,6 +846,10 @@ def main():
         new, refresh, upgrade = [], [], []
         for sym in sorted(universe, key=lambda x: priority.get(x, 10 ** 6)):
             if sym in old.index:
+                if (YAHOO_FALLBACK and old.at[sym, "Status"] == "No data" and str(old.at[sym, "No Data Reason"]).startswith("No results filings")
+                        and str(old.at[sym, "Checked On"]) < YAHOO_FALLBACK_SINCE):
+                    upgrade.append(sym)                # try once more with the Yahoo fallback
+                    continue
                 if old.at[sym, "Data Ver"] != DATA_VER:
                     upgrade.append(sym)                # saved with older definitions: read again (most traded first)
                     continue

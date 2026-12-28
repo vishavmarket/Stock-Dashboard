@@ -10,7 +10,6 @@ RULES    see the RULE_TEXT block below; shown on the website too.
 EDGES    a day counts only when at least half of the stocks traded; a stock is used for a number only when it has
          enough history for it (10, 20, 50, 200 sessions; 252 for 52-week highs and lows).
          Indices that Yahoo does not return are left out; with fewer than 2 indices the index conditions are ignored.
-         Momentum (his own score) is not rebuilt: his formula is not published.
 """
 import datetime
 import os
@@ -269,7 +268,6 @@ def build(prices, dates_all):
             old = old[old["Week ending"] < new["Week ending"].min()]
         new = pd.concat([old.reindex(columns=WEEK_COLS), new.astype(str)], ignore_index=True)
     new.to_csv("quadrant_weekly.csv", index=False)
-    status.append({"Index": "(note)", "Yahoo Ticker": "", "Status": "Momentum not rebuilt: his score is not published", "Last Date": "", "Rows": len(new)})
     pd.DataFrame(status).to_csv("quadrant_status.csv", index=False)
     print("Quadrant weeks saved:", len(new), "; indices loaded:", sum(1 for s in status if s["Status"] == "Loaded"))
     return new

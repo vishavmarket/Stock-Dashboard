@@ -1,1 +1,1 @@
-run 2026-12-25T04:00Z after folder regroup
+run 2026-12-28T15:00Z Yahoo fallback for stocks missing in NSE feed

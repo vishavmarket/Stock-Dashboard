@@ -11,7 +11,7 @@ Writes (data/):
   index_members.csv            Index, Symbol        one row per stock per index (only stocks that are in stocks.csv)
   index_membership.csv         Symbol, Index Class, Indices, Checked
                                Index Class = the broadest-to-narrowest 'home' of the stock: Nifty 50, Nifty Next 50, Nifty Midcap 150,
-                               Nifty Smallcap 250 or Nifty Microcap 250; 'Outside these indices' for the rest; blank if a list is missing
+                               Nifty Smallcap 250 or Nifty Microcap 250; 'Outside Nifty Total Market' (not in the 750 stocks) for the rest; blank if a list is missing
   index_membership_changes.csv Symbol, Date, Index, Change   (Joined / Left; grows, never shortened)
   index_membership_status.csv  per index: file, result, rows, matched, checked on
 
@@ -39,6 +39,7 @@ INDICES = [
     ("Nifty Midcap 100", "ind_niftymidcap100list.csv", 100),
     ("Nifty Smallcap 100", "ind_niftysmallcap100list.csv", 100),
     ("Nifty 500", "ind_nifty500list.csv", 500),
+    ("Nifty Total Market", "ind_niftytotalmarket_list.csv", 750),     # Nifty 500 + Microcap 250
 ]
 PRIMARY = [i[0] for i in INDICES[:5]]
 TOLERANCE = 0.15                 # a list is accepted when its row count is within 15% of the expected count
@@ -49,7 +50,7 @@ MEMBER_COLS = ["Index", "Symbol"]
 CLASS_COLS = ["Symbol", "Index Class", "Indices", "Checked"]
 CHANGE_COLS = ["Symbol", "Date", "Index", "Change"]
 STATUS_COLS = ["Index", "File", "Result", "Rows", "Matched", "Checked (IST)"]
-OTHER = "Outside these indices"
+OTHER = "Outside Nifty Total Market"
 
 
 def ist_now():
@@ -64,6 +65,8 @@ def due(today):
         return True
     st = pd.read_csv("index_membership_status.csv", dtype=str, keep_default_na=False)
     if st.empty or (st["Result"] != "OK").any():
+        return True
+    if {i[0] for i in INDICES} - set(st["Index"]):     # an index was added to the list: read it at once
         return True
     try:
         last = max(datetime.datetime.strptime(x[:10], "%Y-%m-%d").date() for x in st["Checked (IST)"])
