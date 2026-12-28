@@ -43,48 +43,48 @@
  ],
  "filing_list": [
   {
-   "attFileSize": "0 Bytes",
+   "attFileSize": "4.99 MB",
    "audited": "Un-Audited",
    "broadcast_Date": null,
-   "cmName": "Tembo Global Industries Limited",
+   "cmName": "Bhandari Hosiery Exports Limited",
    "consolidated": "Standalone",
-   "creation_Date": "26-Dec-2026 15:08:53",
+   "creation_Date": "28-Dec-2026 18:55:15",
    "diff": "00:00:01",
-   "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_221458_26122026150852_iXBRL_WEB.html",
-   "ixbrlFileSize": "118.11 KB",
-   "pdf_attach": null,
+   "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_222246_28122026185514_iXBRL_WEB.html",
+   "ixbrlFileSize": "97.18 KB",
+   "pdf_attach": "https://nsearchives.nseindia.in/corporate/BHANDARI_28122026185416_Clarification_Letter_And_FS.pdf",
    "qe_Date": "30-SEP-2026",
-   "revised_Date": "26-DEC-2026 15:08:52",
-   "revision_Remark": "As per the clarification letter enclosed in NEAPS _ Reports _ Periodic Compliance _ Result Adequacy and Accuracy",
-   "seq_Id": "221458",
-   "smName": "Tembo Global Industries Limited",
-   "symbol": "TEMBO",
+   "revised_Date": "28-DEC-2026 18:55:14",
+   "revision_Remark": "XBRL Resubmitted pursuant to exchange query",
+   "seq_Id": "222246",
+   "smName": "Bhandari Hosiery Exports Limited",
+   "symbol": "BHANDARI",
    "type": "Integrated Filing- Financials",
    "type_Sub": "Revision",
-   "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1768808_26122026030852_WEB.xml",
-   "xbrlFileSize": "168.44 KB"
+   "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1769550_28122026065513_WEB.xml",
+   "xbrlFileSize": "86.84 KB"
   },
   {
-   "attFileSize": "959.29 KB",
+   "attFileSize": "0 Bytes",
    "audited": "Un-Audited",
-   "broadcast_Date": null,
-   "cmName": "Dj Mediaprint & Logistics Limited",
+   "broadcast_Date": "28-Dec-2026 18:33:09",
+   "cmName": "Vivimed Labs Limited",
    "consolidated": "Consolidated",
-   "creation_Date": "26-Dec-2026 14:45:50",
-   "diff": "00:00:01",
-   "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_221447_26122026144549_iXBRL_WEB.html",
-   "ixbrlFileSize": "75.92 KB",
-   "pdf_attach": "https://nsearchives.nseindia.in/corporate/DJML_26122026144423_ReplyNSE221226__3_.pdf",
-   "qe_Date": "30-SEP-2026",
-   "revised_Date": "26-DEC-2026 14:45:49",
-   "revision_Remark": "Query reply received from exchange for mismatch in EPS of consolidated results",
-   "seq_Id": "221447",
-   "smName": "DJ Mediaprint & Logistics Limited",
-   "symbol": "DJML",
+   "creation_Date": "28-Dec-2026 18:33:31",
+   "diff": "00:00:22",
+   "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_222223_28122026183330_iXBRL_WEB.html",
+   "ixbrlFileSize": "40.25 KB",
+   "pdf_attach": "https://nsearchives.nseindia.in/corporate/null",
+   "qe_Date": "30-JUN-2026",
+   "revised_Date": null,
+   "revision_Remark": null,
+   "seq_Id": "222223",
+   "smName": "Vivimed Labs Limited",
+   "symbol": "VIVIMEDLAB",
    "type": "Integrated Filing- Financials",
-   "type_Sub": "Revision",
-   "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1768801_26122026024549_WEB.xml",
-   "xbrlFileSize": "59.19 KB"
+   "type_Sub": "Original",
+   "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1769526_28122026063330_WEB.xml",
+   "xbrlFileSize": "14.92 KB"
   }
  ],
  "xbrl": [
@@ -405,6 +405,41 @@
     ]
    },
    "head": ""
+  },
+  {
+   "symbol": "MCX",
+   "yahoo_rows": 6,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "TMCINDIA",
+   "yahoo_rows": 1,
+   "newest": "2026-06-30"
+  },
+  {
+   "symbol": "TIMEX",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "FOODLINK",
+   "yahoo_rows": 1,
+   "newest": "2025-03-31"
+  },
+  {
+   "symbol": "MIIL",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "ABBOTINDIA",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "DECNGOLD",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
   }
  ]
 }
