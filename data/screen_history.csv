@@ -72,9 +72,9 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-26,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,2299.5,-16.4,Yes,72.1,55.7,Yes,Yes,No,No,2.53,No,21.87,14.91,13955.0,2183.42,No,Yes
 2026-11-26,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,371.1,-5.57,Yes,95.5,98.2,Yes,Yes,Yes,Yes,0.37,Yes,18.17,424.23,49900.0,239.05,Yes,No
 2026-11-26,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,533.25,-3.91,Yes,79.8,86.1,Yes,Yes,Yes,Yes,0.72,No,20.2,88.91,17399.0,441.05,Yes,No
-2026-11-26,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1611.0,-2.48,Yes,85.9,76.0,Yes,Yes,Yes,Yes,1.25,Yes,14.83,2737.02,1157865.0,1377.39,No,No
+2026-11-26,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1611.0,-2.48,Yes,85.9,76.0,Yes,Yes,Yes,Yes,1.25,Yes,14.83,2737.02,1157896.0,1377.39,No,No
 2026-11-26,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,509.95,-2.21,Yes,93.9,81.2,Yes,Yes,Yes,Yes,0.73,Yes,15.7,987.09,507410.0,410.41,Yes,No
-2026-11-26,IDFCFIRSTB,IDFC First Bank Ltd,Financial Services,Banks,86.71,-3.24,Yes,65.1,63.7,Yes,Yes,Yes,No,1.63,No,20.87,198.51,74824.0,78.64,No,Yes
+2026-11-26,IDFCFIRSTB,IDFC First Bank Ltd,Financial Services,Banks,86.71,-3.24,Yes,65.1,63.7,Yes,Yes,Yes,No,1.63,No,20.87,198.51,74836.0,78.64,No,Yes
 2026-11-26,KARURVYSYA,Karur Vysya Bank Ltd,Financial Services,Banks,370.0,-7.0,Yes,80.0,76.9,Yes,Yes,Yes,Yes,1.26,Yes,9.56,122.6,35767.0,323.23,No,No
 2026-11-26,CUB,City Union Bank Ltd,Financial Services,Banks,239.0,-5.9,Yes,84.3,75.4,Yes,Yes,Yes,Yes,2.23,Yes,14.91,115.84,23680.0,213.86,No,No
 2026-11-26,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,162.82,-19.3,Yes,82.1,81.6,Yes,Yes,No,Yes,2.08,No,39.14,51.33,17929.0,147.35,No,Yes
@@ -228,8 +228,8 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-27,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,2282.9,-17.0,Yes,68.8,53.8,Yes,Yes,No,No,2.06,No,22.49,15.27,13855.0,2182.71,No,Yes
 2026-11-27,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,389.5,-0.89,Yes,97.3,98.9,Yes,Yes,Yes,Yes,0.49,Yes,23.03,445.74,52375.0,240.91,Yes,No
 2026-11-27,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,512.55,-7.64,Yes,74.8,82.9,Yes,Yes,Yes,Yes,0.72,No,13.42,91.15,16723.0,442.14,Yes,No
-2026-11-27,HDFCBANK,HDFC Bank Ltd,Financial Services,Banks,857.25,-14.36,Yes,89.0,62.7,Yes,Yes,No,No,1.52,No,26.03,3484.48,1323268.0,751.08,No,Yes
-2026-11-27,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1593.4,-3.55,Yes,83.0,74.1,Yes,Yes,Yes,Yes,1.21,Yes,14.89,2742.65,1145215.0,1378.83,No,No
+2026-11-27,HDFCBANK,HDFC Bank Ltd,Financial Services,Banks,857.25,-14.36,Yes,89.0,62.7,Yes,Yes,No,No,1.52,No,26.03,3484.48,1323289.0,751.08,No,Yes
+2026-11-27,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1593.4,-3.55,Yes,83.0,74.1,Yes,Yes,Yes,Yes,1.21,Yes,14.89,2742.65,1145246.0,1378.83,No,No
 2026-11-27,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,500.0,-4.12,Yes,93.0,79.8,Yes,Yes,Yes,Yes,0.71,Yes,12.99,976.61,497510.0,411.2,No,No
 2026-11-27,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,166.39,-17.53,Yes,81.8,81.6,Yes,Yes,No,Yes,2.23,No,34.28,57.63,18323.0,147.58,No,Yes
 2026-11-27,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,58.12,-7.11,Yes,94.4,88.1,Yes,Yes,Yes,Yes,0.91,Yes,7.02,89.94,15239.0,47.06,Yes,No
@@ -396,7 +396,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-11-30,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,2325.4,-15.45,Yes,71.8,56.3,Yes,Yes,No,No,1.55,No,25.12,15.67,14112.0,2182.11,No,Yes
 2026-11-30,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,419.95,-0.49,Yes,98.1,99.2,Yes,Yes,Yes,Yes,0.76,Yes,33.51,502.6,56469.0,242.96,Yes,No
 2026-11-30,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,531.9,-4.15,Yes,82.2,85.1,Yes,Yes,Yes,Yes,0.84,Yes,17.91,96.96,17355.0,443.39,Yes,No
-2026-11-30,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1685.1,0.0,Yes,87.8,78.9,Yes,Yes,Yes,Yes,1.24,Yes,22.32,2839.21,1211122.0,1381.02,No,No
+2026-11-30,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1685.1,0.0,Yes,87.8,78.9,Yes,Yes,Yes,Yes,1.24,Yes,22.32,2839.21,1211155.0,1381.02,No,No
 2026-11-30,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,511.55,-1.91,Yes,91.5,80.2,Yes,Yes,Yes,Yes,0.77,Yes,16.26,938.59,509002.0,412.11,Yes,No
 2026-11-30,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,155.77,-22.79,No,64.5,70.6,Yes,Yes,No,Yes,2.37,No,27.86,61.86,17153.0,147.73,No,Yes
 2026-11-30,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,57.97,-7.35,Yes,92.8,88.0,Yes,Yes,Yes,Yes,0.72,Yes,6.09,87.06,15199.0,47.18,Yes,No
@@ -506,7 +506,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-01,RKFORGE,Ramkrishna Forg.,Automobile and Auto Components,Auto Components,809.3,-1.12,Yes,82.1,83.1,Yes,Yes,Yes,Yes,0.99,Yes,20.73,101.04,15018.0,652.89,Yes,No
 2026-12-01,LUMAXTECH,Lumax Auto Tech.,Automobile and Auto Components,Auto Components,2429.2,-4.28,Yes,92.0,87.5,Yes,Yes,Yes,Yes,0.62,Yes,18.01,45.93,16557.0,1827.32,Yes,No
 2026-12-01,BANCOINDIA,Banco Products,Automobile and Auto Components,Auto Components,701.15,-4.86,Yes,83.2,65.7,Yes,Yes,Yes,Yes,0.83,Yes,20.15,29.15,10029.0,628.55,No,No
-2026-12-01,SHARDAMOTR,Sharda Motor,Automobile and Auto Components,Auto Components,1140.7,-0.72,Yes,95.4,81.9,Yes,Yes,Yes,Yes,1.21,Yes,37.61,42.2,6548.0,872.48,Yes,No
+2026-12-01,SHARDAMOTR,Sharda Motor,Automobile and Auto Components,Auto Components,1140.7,-0.72,Yes,95.4,81.9,Yes,Yes,Yes,Yes,1.21,Yes,37.61,42.2,6549.0,872.48,Yes,No
 2026-12-01,WHEELS,Wheels India,Automobile and Auto Components,Auto Components,2262.3,-11.25,Yes,98.3,96.2,Yes,Yes,Yes,Yes,0.44,Yes,2.98,18.13,6077.0,1765.75,Yes,No
 2026-12-01,MMFL,M M Forgings,Automobile and Auto Components,Auto Components,665.45,-5.34,Yes,72.3,81.4,Yes,Yes,Yes,Yes,0.65,No,34.69,27.96,3213.0,544.71,Yes,No
 2026-12-01,KROSS,Kross Ltd,Automobile and Auto Components,Auto Components,278.65,-14.63,Yes,94.3,87.8,Yes,Yes,Yes,Yes,0.24,Yes,-7.38,31.67,1839.0,223.24,Yes,No
@@ -571,7 +571,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-01,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,2292.8,-16.64,Yes,66.6,53.0,Yes,Yes,No,No,1.58,No,25.14,15.63,13915.0,2181.55,No,Yes
 2026-12-01,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,431.55,-0.1,Yes,98.9,99.5,Yes,Yes,Yes,Yes,0.91,Yes,34.8,544.89,58029.0,245.08,Yes,No
 2026-12-01,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,524.05,-5.57,Yes,76.5,82.7,Yes,Yes,Yes,Yes,0.63,No,17.05,97.77,17099.0,444.59,Yes,No
-2026-12-01,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1646.0,-2.32,Yes,83.4,75.8,Yes,Yes,Yes,Yes,1.2,Yes,18.71,2936.25,1183020.0,1383.09,No,No
+2026-12-01,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1646.0,-2.32,Yes,83.4,75.8,Yes,Yes,Yes,Yes,1.2,Yes,18.71,2936.25,1183052.0,1383.09,No,No
 2026-12-01,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,519.7,-1.05,Yes,89.9,79.9,Yes,Yes,Yes,Yes,0.78,Yes,13.22,946.98,517111.0,413.11,No,No
 2026-12-01,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,153.19,-24.07,No,60.0,67.8,Yes,Yes,No,Yes,2.46,No,25.31,63.88,16869.0,147.9,No,Yes
 2026-12-01,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,57.86,-7.53,Yes,92.2,86.7,Yes,Yes,Yes,Yes,0.64,Yes,2.28,85.82,15170.0,47.31,Yes,No
@@ -744,7 +744,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-02,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,41.82,-14.62,Yes,99.9,90.8,Yes,Yes,Yes,Yes,4.3,Yes,68.22,129.73,2094.0,24.12,No,Yes
 2026-12-02,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,431.15,-1.79,Yes,98.8,99.5,Yes,Yes,Yes,Yes,0.96,Yes,32.85,541.29,57975.0,247.2,Yes,No
 2026-12-02,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,538.9,-2.89,Yes,84.6,86.7,Yes,Yes,Yes,Yes,0.64,Yes,21.9,101.59,17583.0,445.87,Yes,No
-2026-12-02,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1650.0,-2.08,Yes,85.7,76.6,Yes,Yes,Yes,Yes,1.1,Yes,18.03,2979.81,1185895.0,1385.32,No,No
+2026-12-02,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1650.0,-2.08,Yes,85.7,76.6,Yes,Yes,Yes,Yes,1.1,Yes,18.03,2979.81,1185927.0,1385.32,No,No
 2026-12-02,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,519.35,-1.11,Yes,90.9,80.0,Yes,Yes,Yes,Yes,0.77,Yes,12.51,938.22,516763.0,414.1,No,No
 2026-12-02,J&KBANK,Jammu & Kashmir Bank Ltd,Financial Services,Banks,148.51,-26.39,No,58.1,64.6,Yes,Yes,No,Yes,2.14,No,26.73,65.35,16354.0,148.05,No,Yes
 2026-12-02,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,58.27,-6.87,Yes,93.8,87.5,Yes,Yes,Yes,Yes,0.61,Yes,5.01,86.94,15278.0,47.44,Yes,No
@@ -919,7 +919,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-03,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,44.05,-10.07,Yes,100.0,92.4,Yes,Yes,Yes,Yes,3.78,Yes,75.08,133.11,2206.0,24.25,No,Yes
 2026-12-03,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,429.15,-2.24,Yes,98.9,99.5,Yes,Yes,Yes,Yes,0.97,Yes,26.04,533.79,57706.0,249.32,Yes,No
 2026-12-03,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,548.0,-1.25,Yes,83.6,86.6,Yes,Yes,Yes,Yes,0.71,Yes,21.04,104.22,17880.0,447.22,Yes,No
-2026-12-03,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1643.0,-2.5,Yes,82.3,75.5,Yes,Yes,Yes,Yes,1.08,Yes,18.42,2974.77,1180864.0,1387.58,No,No
+2026-12-03,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1643.0,-2.5,Yes,82.3,75.5,Yes,Yes,Yes,Yes,1.08,Yes,18.42,2974.77,1180896.0,1387.58,No,No
 2026-12-03,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,517.35,-1.49,Yes,90.8,79.9,Yes,Yes,Yes,Yes,0.77,Yes,12.87,921.27,514773.0,415.04,No,No
 2026-12-03,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,54.46,-12.96,Yes,87.7,81.1,Yes,Yes,Yes,Yes,0.75,Yes,-0.09,90.24,14279.0,47.54,Yes,No
 2026-12-03,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,41.9,-10.43,Yes,94.5,87.5,Yes,Yes,Yes,Yes,4.54,Yes,34.12,131.51,1654.0,33.23,Yes,Yes
@@ -1097,7 +1097,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-04,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,43.67,-10.84,Yes,100.0,92.3,Yes,Yes,Yes,Yes,3.08,Yes,74.05,132.64,2187.0,24.38,No,Yes
 2026-12-04,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,439.9,-0.14,Yes,99.0,99.6,Yes,Yes,Yes,Yes,0.93,Yes,29.96,544.33,59152.0,251.5,Yes,No
 2026-12-04,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,554.7,-1.12,Yes,85.7,88.0,Yes,Yes,Yes,Yes,0.76,Yes,21.33,107.19,18099.0,448.62,Yes,No
-2026-12-04,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1663.0,-1.31,Yes,84.6,76.9,Yes,Yes,Yes,Yes,1.11,Yes,16.74,2994.81,1195238.0,1390.13,No,No
+2026-12-04,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1663.0,-1.31,Yes,84.6,76.9,Yes,Yes,Yes,Yes,1.11,Yes,16.74,2994.81,1195270.0,1390.13,No,No
 2026-12-04,AXISBANK,Axis Bank Ltd,Financial Services,Banks,1443.0,-1.35,Yes,83.7,68.0,Yes,Yes,Yes,Yes,1.1,Yes,17.06,1179.31,449666.0,1281.73,No,No
 2026-12-04,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,529.95,-1.32,Yes,91.5,81.3,Yes,Yes,Yes,Yes,0.86,Yes,14.05,928.82,527310.0,416.06,Yes,No
 2026-12-04,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,54.97,-12.15,Yes,88.2,81.0,Yes,Yes,Yes,Yes,0.88,Yes,1.87,92.2,14413.0,47.65,Yes,No
@@ -1279,7 +1279,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-07,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,43.02,-12.17,Yes,99.9,92.4,Yes,Yes,Yes,Yes,1.13,Yes,51.11,134.33,2154.0,24.51,No,No
 2026-12-07,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,453.75,-0.06,Yes,99.1,99.6,Yes,Yes,Yes,Yes,0.8,Yes,34.84,579.05,61014.0,253.76,Yes,No
 2026-12-07,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,542.4,-3.32,Yes,81.6,84.7,Yes,Yes,Yes,Yes,0.59,Yes,17.47,106.5,17697.0,449.94,Yes,No
-2026-12-07,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1652.2,-1.95,Yes,82.9,75.1,Yes,Yes,Yes,Yes,0.92,Yes,16.02,2770.67,1187476.0,1392.68,No,No
+2026-12-07,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1652.2,-1.95,Yes,82.9,75.1,Yes,Yes,Yes,Yes,0.92,Yes,16.02,2770.67,1187508.0,1392.68,No,No
 2026-12-07,AXISBANK,Axis Bank Ltd,Financial Services,Banks,1454.0,-0.59,Yes,83.0,68.5,Yes,Yes,Yes,Yes,0.91,Yes,18.02,1161.0,453093.0,1282.78,No,No
 2026-12-07,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,522.4,-2.73,Yes,88.9,79.4,Yes,Yes,Yes,Yes,0.75,Yes,13.71,911.66,519798.0,417.0,No,No
 2026-12-07,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,56.58,-9.57,Yes,89.5,82.0,Yes,Yes,Yes,Yes,0.87,Yes,1.31,92.84,14835.0,47.76,Yes,No
@@ -1458,7 +1458,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-08,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,369.1,-6.3,Yes,97.4,87.3,Yes,Yes,Yes,Yes,1.94,Yes,14.01,88.15,4946.0,253.53,Yes,No
 2026-12-08,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,443.5,-3.43,Yes,99.1,99.6,Yes,Yes,Yes,Yes,0.71,Yes,29.96,601.27,59636.0,255.92,Yes,No
 2026-12-08,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,539.95,-3.75,Yes,80.1,84.1,Yes,Yes,Yes,Yes,0.58,Yes,12.08,99.81,17617.0,451.29,Yes,No
-2026-12-08,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1666.5,-1.1,Yes,84.1,75.8,Yes,Yes,Yes,Yes,0.85,Yes,11.1,2590.51,1197754.0,1395.43,No,No
+2026-12-08,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1666.5,-1.1,Yes,84.1,75.8,Yes,Yes,Yes,Yes,0.85,Yes,11.1,2590.51,1197786.0,1395.43,No,No
 2026-12-08,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,518.8,-3.4,Yes,89.8,79.5,Yes,Yes,Yes,Yes,0.66,Yes,11.09,885.12,516216.0,417.91,No,No
 2026-12-08,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,56.74,-9.32,Yes,86.5,81.2,Yes,Yes,Yes,Yes,0.96,Yes,0.75,94.64,14877.0,47.88,Yes,No
 2026-12-08,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,43.09,-7.89,Yes,94.9,89.2,Yes,Yes,Yes,Yes,2.84,Yes,29.09,141.5,1701.0,33.47,Yes,Yes
@@ -1643,7 +1643,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-09,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,40.44,-17.44,Yes,99.9,90.7,Yes,Yes,Yes,Yes,0.66,No,49.34,136.3,2025.0,24.72,Yes,No
 2026-12-09,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,469.5,-0.1,Yes,99.3,99.7,Yes,Yes,Yes,Yes,0.89,Yes,38.54,659.36,63132.0,258.2,Yes,No
 2026-12-09,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,552.35,-1.54,Yes,84.1,86.3,Yes,Yes,Yes,Yes,0.51,Yes,18.43,87.11,18022.0,452.71,Yes,No
-2026-12-09,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1665.3,-1.18,Yes,83.9,75.4,Yes,Yes,Yes,Yes,0.85,Yes,5.99,2479.58,1196891.0,1398.13,No,No
+2026-12-09,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1665.3,-1.18,Yes,83.9,75.4,Yes,Yes,Yes,Yes,0.85,Yes,5.99,2479.58,1196924.0,1398.13,No,No
 2026-12-09,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,518.7,-3.42,Yes,88.4,78.2,Yes,Yes,Yes,Yes,0.65,Yes,8.06,875.7,516116.0,418.89,No,No
 2026-12-09,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,57.75,-7.7,Yes,88.3,82.4,Yes,Yes,Yes,Yes,1.03,Yes,0.0,95.24,15142.0,47.99,Yes,No
 2026-12-09,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,43.64,-6.71,Yes,95.3,90.4,Yes,Yes,Yes,Yes,1.25,Yes,33.13,146.57,1722.0,33.56,Yes,No
@@ -1823,7 +1823,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-10,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,39.49,-19.38,Yes,99.9,89.9,Yes,Yes,Yes,Yes,0.45,No,45.83,136.6,1978.0,24.83,Yes,No
 2026-12-10,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,470.1,-1.03,Yes,99.3,99.7,Yes,Yes,Yes,Yes,0.97,Yes,37.12,676.1,63213.0,260.46,Yes,No
 2026-12-10,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,545.45,-2.77,Yes,83.6,86.5,Yes,Yes,Yes,Yes,0.43,Yes,12.68,85.59,17797.0,454.09,Yes,No
-2026-12-10,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1660.0,-1.49,Yes,83.5,74.6,Yes,Yes,Yes,Yes,0.8,Yes,4.47,2342.42,1193082.0,1400.93,No,No
+2026-12-10,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1660.0,-1.49,Yes,83.5,74.6,Yes,Yes,Yes,Yes,0.8,Yes,4.47,2342.42,1193114.0,1400.93,No,No
 2026-12-10,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,510.0,-5.04,Yes,88.1,77.4,Yes,Yes,Yes,Yes,0.69,Yes,6.36,853.05,507460.0,419.82,No,No
 2026-12-10,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,56.72,-9.35,Yes,88.9,81.5,Yes,Yes,Yes,Yes,0.9,Yes,-3.34,90.03,14871.0,48.1,Yes,No
 2026-12-10,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,42.01,-10.2,Yes,94.7,88.2,Yes,Yes,Yes,Yes,1.03,Yes,27.46,148.05,1658.0,33.64,Yes,No
@@ -1894,7 +1894,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-10,SHYAMMETL,Shyam Metalics,Capital Goods,Industrial Products,1347.7,-5.56,Yes,91.0,88.3,Yes,Yes,Yes,Yes,0.52,Yes,2.06,35.34,37518.0,1070.89,Yes,No
 2026-12-10,SBCL,Shivalik Bimetal,Capital Goods,Industrial Products,1258.9,-1.99,Yes,82.6,91.6,Yes,Yes,Yes,Yes,1.44,Yes,26.15,25.16,21755.0,908.45,Yes,No
 2026-12-10,SAMBHV,Sambhv Steel,Capital Goods,Industrial Products,183.01,-3.16,Yes,96.0,93.4,Yes,Yes,Yes,Yes,0.62,Yes,11.68,43.25,5393.0,135.26,Yes,No
-2026-12-10,VSSL,Vardhman Special,Capital Goods,Industrial Products,400.9,-8.26,Yes,78.4,82.1,Yes,Yes,Yes,Yes,5.5,No,8.0,17.0,3876.0,331.46,Yes,No
+2026-12-10,VSSL,Vardhman Special,Capital Goods,Industrial Products,400.9,-8.26,Yes,78.4,82.1,Yes,Yes,Yes,Yes,5.5,No,8.0,17.0,3877.0,331.46,Yes,No
 2026-12-10,MANAKCOAT,Manaksia Coated,Capital Goods,Industrial Products,171.15,-7.41,Yes,97.0,84.5,Yes,Yes,Yes,Yes,1.01,Yes,4.87,42.16,2030.0,126.47,Yes,No
 2026-12-10,RATNAVEER,Ratnaveer Precis,Capital Goods,Industrial Products,474.95,-3.46,Yes,98.8,99.2,Yes,Yes,Yes,Yes,0.54,Yes,30.27,177.76,3986.0,267.28,Yes,No
 2026-12-10,INOXINDIA,Inox India,Capital Goods,Industrial Products,2303.3,-3.91,Yes,66.1,80.4,Yes,Yes,Yes,Yes,1.12,No,21.25,92.3,20952.0,1929.39,Yes,No
@@ -2000,7 +2000,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-11,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,39.95,-18.44,Yes,100.0,90.6,Yes,Yes,Yes,Yes,0.37,No,46.07,137.24,2001.0,24.93,Yes,No
 2026-12-11,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,465.2,-2.06,Yes,99.6,99.8,Yes,Yes,Yes,Yes,0.91,Yes,31.41,594.74,62554.0,262.72,Yes,No
 2026-12-11,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,526.35,-6.18,Yes,76.6,82.1,Yes,Yes,Yes,Yes,0.34,No,8.3,83.29,17174.0,455.31,Yes,No
-2026-12-11,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1674.0,-0.66,Yes,87.2,76.4,Yes,Yes,Yes,Yes,0.75,Yes,6.52,2278.77,1203144.0,1403.63,No,No
+2026-12-11,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1674.0,-0.66,Yes,87.2,76.4,Yes,Yes,Yes,Yes,0.75,Yes,6.52,2278.77,1203177.0,1403.63,No,No
 2026-12-11,AXISBANK,Axis Bank Ltd,Financial Services,Banks,1467.5,-0.17,Yes,85.5,67.8,Yes,Yes,Yes,Yes,0.76,Yes,9.81,1111.14,457300.0,1287.07,No,No
 2026-12-11,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,520.5,-3.08,Yes,90.3,79.0,Yes,Yes,Yes,Yes,0.61,Yes,6.73,821.28,517907.0,420.78,No,No
 2026-12-11,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,56.37,-9.91,Yes,87.7,81.0,Yes,Yes,Yes,Yes,0.76,Yes,-6.76,88.19,14780.0,48.2,Yes,No
@@ -2171,7 +2171,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-14,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,365.35,-7.25,Yes,97.5,88.0,Yes,Yes,Yes,Yes,0.61,Yes,12.22,91.03,4896.0,257.47,Yes,No
 2026-12-14,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,437.75,-7.84,Yes,98.7,99.4,Yes,Yes,Yes,Yes,0.95,Yes,13.76,588.28,58863.0,264.77,Yes,No
 2026-12-14,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,529.65,-5.59,Yes,78.9,83.1,Yes,Yes,Yes,Yes,0.41,No,6.86,77.5,17281.0,456.49,Yes,No
-2026-12-14,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1678.4,-0.4,Yes,87.6,77.1,Yes,Yes,Yes,Yes,0.75,Yes,5.56,2246.85,1206307.0,1406.36,No,No
+2026-12-14,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1678.4,-0.4,Yes,87.6,77.1,Yes,Yes,Yes,Yes,0.75,Yes,5.56,2246.85,1206339.0,1406.36,No,No
 2026-12-14,AXISBANK,Axis Bank Ltd,Financial Services,Banks,1462.9,-1.22,Yes,84.9,67.9,Yes,Yes,Yes,Yes,0.77,Yes,8.94,1112.55,455867.0,1288.21,No,No
 2026-12-14,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,522.4,-2.73,Yes,91.6,79.6,Yes,Yes,Yes,Yes,0.57,Yes,6.53,818.3,519798.0,421.74,No,No
 2026-12-14,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,55.27,-11.67,Yes,86.3,79.1,Yes,Yes,Yes,Yes,0.7,Yes,-9.87,84.69,14491.0,48.29,No,No
@@ -2333,7 +2333,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-15,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,373.9,-5.08,Yes,97.4,88.6,Yes,Yes,Yes,Yes,0.53,Yes,12.89,88.52,5011.0,258.49,Yes,No
 2026-12-15,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,442.25,-6.89,Yes,98.6,99.4,Yes,Yes,Yes,Yes,1.27,Yes,17.06,640.64,59468.0,266.82,Yes,No
 2026-12-15,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,525.05,-6.41,Yes,76.1,82.1,Yes,Yes,Yes,Yes,0.45,No,4.6,76.83,17131.0,457.61,Yes,No
-2026-12-15,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1667.5,-1.04,Yes,87.6,76.7,Yes,Yes,Yes,Yes,0.71,Yes,5.3,2280.28,1198473.0,1409.12,No,No
+2026-12-15,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1667.5,-1.04,Yes,87.6,76.7,Yes,Yes,Yes,Yes,0.71,Yes,5.3,2280.28,1198505.0,1409.12,No,No
 2026-12-15,AXISBANK,Axis Bank Ltd,Financial Services,Banks,1462.3,-1.26,Yes,84.5,67.5,Yes,Yes,Yes,Yes,0.72,Yes,9.86,1113.0,455680.0,1289.51,No,No
 2026-12-15,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,516.2,-3.88,Yes,89.8,78.1,Yes,Yes,Yes,Yes,0.58,Yes,5.66,814.13,513629.0,422.65,No,No
 2026-12-15,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,56.4,-9.86,Yes,88.6,81.1,Yes,Yes,Yes,Yes,0.58,Yes,-8.83,85.11,14788.0,48.39,Yes,No
@@ -2495,7 +2495,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-16,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,368.75,-6.38,Yes,96.4,88.3,Yes,Yes,Yes,Yes,0.47,Yes,7.15,84.8,4942.0,259.53,Yes,No
 2026-12-16,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,445.9,-6.13,Yes,98.8,99.5,Yes,Yes,Yes,Yes,1.09,Yes,23.21,649.0,59958.0,268.92,Yes,No
 2026-12-16,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,527.85,-5.91,Yes,79.4,84.4,Yes,Yes,Yes,Yes,0.55,No,5.31,75.16,17223.0,458.79,Yes,No
-2026-12-16,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1633.3,-3.07,Yes,86.8,75.6,Yes,Yes,Yes,Yes,0.65,Yes,3.05,2223.27,1173892.0,1411.64,No,No
+2026-12-16,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1633.3,-3.07,Yes,86.8,75.6,Yes,Yes,Yes,Yes,0.65,Yes,3.05,2223.27,1173924.0,1411.64,No,No
 2026-12-16,AXISBANK,Axis Bank Ltd,Financial Services,Banks,1440.0,-2.77,Yes,83.7,66.3,Yes,Yes,Yes,Yes,0.72,Yes,7.27,1102.21,448731.0,1290.64,No,No
 2026-12-16,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,517.0,-3.73,Yes,90.3,78.8,Yes,Yes,Yes,Yes,0.61,Yes,4.61,813.4,514425.0,423.56,No,No
 2026-12-16,SOUTHBANK,South Indian Bank Ltd,Financial Services,Banks,55.52,-11.27,Yes,87.8,80.6,Yes,Yes,Yes,Yes,0.5,Yes,-10.23,83.33,14557.0,48.5,Yes,No
@@ -2670,7 +2670,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-17,APEX,Apex Frozen Food,Fast Moving Consumer Goods,Food Products,380.05,-25.64,No,63.3,58.6,Yes,Yes,No,No,3.96,No,24.71,40.82,1188.0,367.61,No,Yes
 2026-12-17,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,430.95,-9.27,Yes,97.8,99.0,Yes,Yes,Yes,Yes,1.03,Yes,17.79,652.83,57948.0,271.0,Yes,No
 2026-12-17,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,558.85,-2.3,Yes,86.6,89.1,Yes,Yes,Yes,Yes,2.26,Yes,7.93,120.29,18234.0,460.21,Yes,No
-2026-12-17,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1659.5,-1.52,Yes,87.1,76.9,Yes,Yes,Yes,Yes,0.67,Yes,3.8,2245.66,1192723.0,1414.5,No,No
+2026-12-17,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1659.5,-1.52,Yes,87.1,76.9,Yes,Yes,Yes,Yes,0.67,Yes,3.8,2245.66,1192755.0,1414.5,No,No
 2026-12-17,AXISBANK,Axis Bank Ltd,Financial Services,Banks,1429.7,-3.46,Yes,81.0,66.0,Yes,Yes,Yes,Yes,0.76,Yes,4.43,1090.8,445521.0,1291.78,No,No
 2026-12-17,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,518.9,-3.38,Yes,89.9,79.1,Yes,Yes,Yes,Yes,0.59,Yes,4.35,772.67,516315.0,424.52,No,No
 2026-12-17,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,40.28,-13.89,Yes,93.6,87.1,Yes,Yes,Yes,Yes,0.32,Yes,-6.69,97.38,1590.0,33.92,Yes,No
@@ -2835,7 +2835,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-18,DOMS,DOMS Industries,Fast Moving Consumer Goods,Household Products,2518.4,-8.44,Yes,83.8,66.1,Yes,Yes,No,No,1.79,No,23.39,14.82,15284.0,2182.43,No,Yes
 2026-12-18,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,442.85,-6.77,Yes,98.0,99.1,Yes,Yes,Yes,Yes,1.07,Yes,21.93,657.71,59548.0,273.14,Yes,No
 2026-12-18,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,572.3,-1.55,Yes,85.9,89.4,Yes,Yes,Yes,Yes,3.29,Yes,9.11,133.05,18673.0,461.72,Yes,No
-2026-12-18,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1636.3,-2.9,Yes,83.7,75.2,Yes,Yes,Yes,Yes,0.69,Yes,2.19,2227.37,1176048.0,1417.24,No,No
+2026-12-18,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1636.3,-2.9,Yes,83.7,75.2,Yes,Yes,Yes,Yes,0.69,Yes,2.19,2227.37,1176080.0,1417.24,No,No
 2026-12-18,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,520.85,-3.02,Yes,89.5,79.8,Yes,Yes,Yes,Yes,0.61,Yes,5.25,775.32,518256.0,425.48,No,No
 2026-12-18,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,39.8,-14.92,Yes,93.9,86.4,Yes,Yes,Yes,Yes,0.29,Yes,-1.02,96.2,1571.0,33.97,Yes,No
 2026-12-18,PNB,Punjab National Bank,Financial Services,Banks,148.7,-4.98,Yes,90.6,81.0,Yes,Yes,Yes,Yes,0.75,Yes,-0.58,408.71,170900.0,118.57,Yes,No
@@ -3015,7 +3015,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-21,HMAAGRO,HMA Agro Inds.,Fast Moving Consumer Goods,Food Products,40.33,-17.66,Yes,99.3,90.7,Yes,Yes,Yes,Yes,0.23,No,37.46,119.62,2020.0,25.49,Yes,No
 2026-12-21,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,431.7,-9.12,Yes,98.2,99.2,Yes,Yes,Yes,Yes,0.91,Yes,17.97,657.38,58049.0,275.19,Yes,No
 2026-12-21,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,559.85,-3.69,Yes,87.4,89.7,Yes,Yes,Yes,Yes,3.54,Yes,5.7,140.05,18267.0,463.12,Yes,No
-2026-12-21,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1624.4,-3.6,Yes,86.7,76.1,Yes,Yes,Yes,Yes,0.73,Yes,0.96,2154.34,1167496.0,1419.83,No,No
+2026-12-21,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1624.4,-3.6,Yes,86.7,76.1,Yes,Yes,Yes,Yes,0.73,Yes,0.96,2154.34,1167527.0,1419.83,No,No
 2026-12-21,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,522.0,-2.8,Yes,90.2,80.2,Yes,Yes,Yes,Yes,0.67,Yes,3.78,763.21,519400.0,426.41,Yes,No
 2026-12-21,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,41.15,-12.04,Yes,96.0,88.2,Yes,Yes,Yes,Yes,0.25,Yes,4.44,96.2,1624.0,34.03,Yes,No
 2026-12-21,PNB,Punjab National Bank,Financial Services,Banks,141.22,-9.76,Yes,87.1,77.8,Yes,Yes,Yes,Yes,0.72,Yes,-8.8,394.58,162303.0,118.84,No,No
@@ -3179,7 +3179,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-22,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,359.15,-11.11,Yes,95.7,86.5,Yes,Yes,Yes,Yes,1.61,Yes,6.59,119.68,4813.0,263.63,Yes,No
 2026-12-22,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,402.9,-15.18,Yes,98.5,99.3,Yes,Yes,Yes,Yes,0.75,No,10.19,692.17,54176.0,277.08,Yes,No
 2026-12-22,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,569.45,-2.04,Yes,87.5,90.0,Yes,Yes,Yes,Yes,3.58,Yes,8.38,137.18,18580.0,464.57,Yes,No
-2026-12-22,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1620.0,-3.86,Yes,89.0,77.5,Yes,Yes,Yes,Yes,0.67,Yes,-1.22,2055.49,1164333.0,1422.4,No,No
+2026-12-22,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1620.0,-3.86,Yes,89.0,77.5,Yes,Yes,Yes,Yes,0.67,Yes,-1.22,2055.49,1164364.0,1422.4,No,No
 2026-12-22,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,514.25,-4.25,Yes,91.9,80.4,Yes,Yes,Yes,Yes,0.72,Yes,-0.3,750.7,511689.0,427.26,Yes,No
 2026-12-22,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,40.36,-13.72,Yes,96.2,88.1,Yes,Yes,Yes,Yes,0.23,Yes,2.13,95.93,1593.0,34.09,Yes,No
 2026-12-22,PNB,Punjab National Bank,Financial Services,Banks,141.73,-9.43,Yes,88.7,79.2,Yes,Yes,Yes,Yes,0.7,Yes,-8.76,380.77,162889.0,119.12,No,No
@@ -3273,7 +3273,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-23,FLUOROCHEM,Gujarat Fluoroch,Chemicals,Chemicals & Petrochemicals,5614.2,-2.36,Yes,91.3,89.2,Yes,Yes,Yes,Yes,0.95,Yes,14.69,88.85,61672.0,4454.0,Yes,No
 2026-12-23,NAVINFLUOR,Navin Fluorine International Ltd,Chemicals,Chemicals & Petrochemicals,11778.0,-2.58,Yes,96.9,93.3,Yes,Yes,Yes,Yes,0.64,Yes,15.99,209.49,60458.0,8527.28,Yes,No
 2026-12-23,AETHER,Aether Industries Ltd,Chemicals,Chemicals & Petrochemicals,2014.5,-4.3,Yes,90.7,92.4,Yes,Yes,Yes,Yes,1.08,Yes,26.15,74.98,26745.0,1547.25,Yes,No
-2026-12-23,ANURAS,Anupam Rasayan India Ltd,Chemicals,Chemicals & Petrochemicals,1364.4,-6.0,Yes,86.0,67.0,Yes,Yes,Yes,Yes,1.24,Yes,3.87,68.61,15533.0,1255.64,No,No
+2026-12-23,ANURAS,Anupam Rasayan India Ltd,Chemicals,Chemicals & Petrochemicals,1364.4,-6.0,Yes,86.0,67.0,Yes,Yes,Yes,Yes,1.24,Yes,3.87,68.61,15534.0,1255.64,No,No
 2026-12-23,FINEORG,Fine Organic,Chemicals,Chemicals & Petrochemicals,6609.0,-1.75,Yes,93.7,86.3,Yes,Yes,Yes,Yes,0.69,Yes,17.97,18.85,20263.0,5237.52,Yes,No
 2026-12-23,PRIVISCL,Privi Speciality Chemicals Ltd,Chemicals,Chemicals & Petrochemicals,4154.4,-0.99,Yes,86.2,78.6,Yes,Yes,Yes,Yes,1.51,Yes,14.85,54.86,16228.0,3518.25,No,No
 2026-12-23,MBAPL,M B Agro Prod.,Chemicals,Fertilizers & Agrochemicals,193.15,-7.58,Yes,88.8,92.6,Yes,Yes,Yes,Yes,0.47,Yes,0.49,14.45,8463.0,156.84,Yes,No
@@ -3335,7 +3335,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-23,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,361.25,-10.59,Yes,95.4,86.9,Yes,Yes,Yes,Yes,1.66,Yes,5.15,120.55,4841.0,264.62,Yes,No
 2026-12-23,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,408.25,-14.05,Yes,99.5,99.7,Yes,Yes,Yes,Yes,0.8,Yes,12.73,708.35,54896.0,278.99,Yes,No
 2026-12-23,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,576.35,-1.34,Yes,90.0,91.3,Yes,Yes,Yes,Yes,3.5,Yes,6.78,137.51,18805.0,466.1,Yes,No
-2026-12-23,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1632.1,-3.15,Yes,89.8,77.9,Yes,Yes,Yes,Yes,0.68,Yes,2.94,1968.85,1173030.0,1425.01,No,No
+2026-12-23,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1632.1,-3.15,Yes,89.8,77.9,Yes,Yes,Yes,Yes,0.68,Yes,2.94,1968.85,1173061.0,1425.01,No,No
 2026-12-23,AXISBANK,Axis Bank Ltd,Financial Services,Banks,1401.1,-5.4,Yes,80.1,65.5,Yes,Yes,Yes,Yes,0.71,Yes,0.9,878.42,436609.0,1295.81,No,No
 2026-12-23,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,510.6,-4.93,Yes,91.0,79.4,Yes,Yes,Yes,Yes,0.77,Yes,1.54,756.76,508057.0,428.05,No,No
 2026-12-23,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,40.06,-14.37,Yes,96.2,87.8,Yes,Yes,Yes,Yes,0.21,Yes,4.76,95.67,1581.0,34.14,Yes,No
@@ -3496,7 +3496,7 @@ Date,Symbol,Company Name,Sector,Industry,Price,% From 52W High,Within 20% of Hig
 2026-12-24,PARAGMILK,Parag Milk Foods,Fast Moving Consumer Goods,Food Products,354.8,-12.19,Yes,93.8,86.1,Yes,Yes,Yes,Yes,1.62,Yes,4.85,120.23,4755.0,265.57,Yes,No
 2026-12-24,CUPID,Cupid,Fast Moving Consumer Goods,Personal Products,405.35,-14.66,Yes,99.0,99.5,Yes,Yes,Yes,Yes,0.82,Yes,10.65,710.94,54506.0,280.93,Yes,No
 2026-12-24,HONASA,Honasa Consumer,Fast Moving Consumer Goods,Personal Products,575.35,-1.51,Yes,91.0,91.6,Yes,Yes,Yes,Yes,1.41,Yes,7.25,137.37,18773.0,467.59,Yes,No
-2026-12-24,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1630.0,-3.27,Yes,91.2,79.0,Yes,Yes,Yes,Yes,0.61,Yes,-0.61,1910.33,1171520.0,1427.68,No,No
+2026-12-24,ICICIBANK,ICICI Bank Ltd,Financial Services,Banks,1630.0,-3.27,Yes,91.2,79.0,Yes,Yes,Yes,Yes,0.61,Yes,-0.61,1910.33,1171552.0,1427.68,No,No
 2026-12-24,AXISBANK,Axis Bank Ltd,Financial Services,Banks,1393.3,-5.92,Yes,81.6,66.8,Yes,Yes,Yes,Yes,0.7,Yes,-1.75,847.09,434178.0,1296.85,No,No
 2026-12-24,KOTAKBANK,Kotak Mahindra Bank Ltd,Financial Services,Banks,510.0,-5.04,Yes,92.2,80.3,Yes,Yes,Yes,Yes,0.76,Yes,0.2,751.74,507460.0,428.91,Yes,No
 2026-12-24,DHANBANK,Dhanlaxmi Bank Ltd,Financial Services,Banks,40.16,-14.15,Yes,96.6,88.0,Yes,Yes,Yes,Yes,0.19,Yes,7.9,95.55,1585.0,34.18,Yes,No
