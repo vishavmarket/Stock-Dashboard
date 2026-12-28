@@ -1,45 +1,5 @@
 {
- "records": [
-  {
-   "symbol": "UJINPHARMA",
-   "count": 1,
-   "first": {
-    "date": "23-DEC-2026",
-    "pr_and_prgrp": "61.24",
-    "public_val": "38.76",
-    "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1768287_24122026044222_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "24-DEC-2026"
-   }
-  },
-  {
-   "symbol": "CARLINDIA",
-   "count": 1,
-   "first": {
-    "date": "23-DEC-2026",
-    "pr_and_prgrp": "85",
-    "public_val": "15",
-    "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1768267_24122026043121_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "24-DEC-2026"
-   }
-  },
-  {
-   "symbol": "DHOOTTRANS",
-   "count": 2,
-   "first": {
-    "date": "30-SEP-2026",
-    "pr_and_prgrp": "82.78",
-    "public_val": "17.22",
-    "employeeTrusts": "0",
-    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1740804_17102026041328_WEB.xml",
-    "revisedStatus": "-",
-    "submissionDate": "17-OCT-2026"
-   }
-  }
- ],
+ "records": [],
  "xbrl": [
   {
    "symbol": "DDEVPLSTIK",

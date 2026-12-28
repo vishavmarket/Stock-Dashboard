@@ -1,2 +1,2 @@
 Run finished (IST),Host,Fetched this run,With data,No data,Errors,Stopped early,Fields seen,Note
-2026-12-28 15:17,https://www.nseindia.in,62,3,59,0,,broadcastDate cgTimeStamp countString date desc employeeTrusts format index industry isin name newColumn pr_and_prgrp promoterDematNotes publicShareholdingNotes public_val recordId remarksWeb revisedData revisedDate revisedRemark revisedStatus revisionDate revisionRemark shareholdingPatternNotes sub,2216 of 2433 stocks have a shareholding pattern saved; 2032 have the FII / DII split; 3 pattern files read this run. 
+2026-12-28 15:32,https://www.nseindia.in,31,0,31,0,,,2216 of 2464 stocks have a shareholding pattern saved; 2032 have the FII / DII split; 0 pattern files read this run. 
