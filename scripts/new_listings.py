@@ -3,13 +3,15 @@
 A SEPARATE step that runs inside the financials workflow. It only writes:
   new_listings.csv         recent main-board listings missing from stocks.csv, with a suggested NSE classification
   ipo_tracking.csv         recent main-board listings that ARE in stocks.csv (feeds the IPO tracking tab: listing date)
+  not_in_list.csv          every main-board symbol that is not in stocks.csv (recent and older), newest first
   new_listings_status.csv  what this run did
   new_listings_sample.json a raw classification record from NSE, so field names can be checked
 
 How it works:
   1. NSE's official list of all listed equities (EQUITY_L.csv) is downloaded
   2. symbols in series EQ, BE or BZ (main board) that are not in stocks.csv and were listed within NEW_DAYS are kept
-     (older symbols missing from stocks.csv were left out on purpose and are ignored)
+     (older symbols missing from stocks.csv were left out on purpose and are ignored; they are still listed in not_in_list.csv)
+     Rights entitlements (symbol ending -RE1, name ending -RE) are never counted or listed.
   3. for the newest ones, NSE's quote feed gives the four-tier classification (macro-economic sector, sector,
      industry, basic industry); each is matched to the exact spelling already used in stocks.csv
 
@@ -44,12 +46,19 @@ PAUSE_SEC = 0.5
 COLS = ["Symbol", "Company Name", "Series", "Listing Date", "Days Since Listing", "Macro-Economic Sector", "Sector",
         "Industry", "Basic Industry", "Class Check", "ISIN", "Listing Type", "Market Cap (Cr)"]
 STATUS_COLS = ["Run finished (IST)", "Symbols in NSE list", "Main board", "Missing from stocks.csv", "Listed recently",
-               "Classified", "Spelling to check", "Note", "Tracked IPOs", "Moved from SME list"]
+               "Classified", "Spelling to check", "Note", "Tracked IPOs", "Moved from SME list", "Rights entitlements left out"]
 TIERS = ["Macro-Economic Sector", "Sector", "Industry", "Basic Industry"]
 IPO_COLS = ["Symbol", "Company Name", "Series", "Listing Date", "Days Since Listing", "ISIN", "Listing Type"]
 MIGRATION_PATH = "/static/companies-listing/raising-capital-public-issues-emerge-selecting-a-migration-to-main-board"
 DATE_RE = r"\d{1,2}-[A-Za-z]{3}-\d{4}"
 SYM_RE = r"[A-Z0-9&\-]{2,20}"
+
+
+def is_rights_entitlement(symbol, name=""):
+    """Rights entitlements (symbol like CAMLIN-RE1, name ending -RE) are not shares: they are left out everywhere."""
+    sym, nm = str(symbol or "").strip().upper(), str(name or "").strip().upper()
+    return bool(re.search(r"-RE\d*$", sym) or re.search(r"[-\s]RE\d*$", nm) or "RIGHTS ENTITLEMENT" in nm)
+
 
 
 def norm(text):
@@ -160,11 +169,21 @@ def main():
     name_col = F.pick_key(df.columns, ["NAME OF COMPANY"], "name")
     isin_col = F.pick_key(df.columns, ["ISIN NUMBER"], "isin")
     main_board = df[df[series_col].str.strip().isin(MAIN_BOARD_SERIES)].copy()
+    rights = main_board.apply(lambda r: is_rights_entitlement(r["SYMBOL"], r[name_col]), axis=1)
+    status["Rights entitlements left out"] = int(rights.sum())
+    main_board = main_board[~rights].copy()
     status["Main board"] = len(main_board)
     main_board["_sym"] = main_board["SYMBOL"].str.strip().str.upper()
     main_board["_date"] = pd.to_datetime(main_board[date_col].str.strip(), format="%d-%b-%Y", errors="coerce")
     missing = main_board[~main_board["_sym"].isin(have)]
     status["Missing from stocks.csv"] = len(missing)
+    # every main-board symbol that is not in stocks.csv, so you can see what the "not in your list" number is made of
+    other = missing.sort_values("_date", ascending=False)
+    pd.DataFrame({"Symbol": other["_sym"], "Company Name": other[name_col].str.strip(), "Series": other[series_col].str.strip(),
+                  "Listing Date": other["_date"].dt.date.astype(str).replace("NaT", ""),
+                  "Days Since Listing": (pd.Timestamp(today) - other["_date"]).dt.days,
+                  "ISIN": other[isin_col].str.strip() if isin_col else ""}
+                 ).to_csv("not_in_list.csv", index=False)
     recent = missing[missing["_date"] >= pd.Timestamp(today) - pd.Timedelta(days=NEW_DAYS)].sort_values("_date", ascending=False)
     status["Listed recently"] = len(recent)
 

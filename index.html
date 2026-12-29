@@ -157,6 +157,8 @@
   .pline { color: #4a544e; margin: 2px 0 6px; }
   .ptier { font-size: 12px; margin: 6px 0; background: #f7f8f3; padding: 6px 8px; border-radius: 6px; line-height: 1.5; }
   .ptab { width: 100%; font-size: 12px; }
+  .ptab td.l, .ptab th.l { text-align: left; }
+  .findcard .pline { font-size: 12px; }
   .ptab th, .ptab td { padding: 3px 5px; background: none; color: #1d2b24; position: static; border-bottom: 1px solid #eee; text-align: right; white-space: nowrap; }
   .ptab th { color: #5a6058; font-weight: bold; }
   .tipbody { font-size: 12.5px; color: #2b3530; }
@@ -305,6 +307,27 @@
         <option value="up">Moved up over the period</option>
       </select>
     </div>
+    <div class="controls" id="rsStkFilters">
+      <span class="sub">Filters:</span>
+      <input id="rMcapMin" type="number" min="0" step="100" placeholder="Market cap from (₹ cr)" oninput="renderRsStocks()" style="width:170px">
+      <input id="rMcapMax" type="number" min="0" step="100" placeholder="to (₹ cr)" oninput="renderRsStocks()" style="width:110px">
+      <select id="rCap" onchange="renderRsStocks()"><option value="">Size: any</option><option>Large cap</option><option>Mid cap</option><option>Small cap</option></select>
+      <input id="rRs1" type="number" min="0" max="99" placeholder="RS 1Y at least" oninput="renderRsStocks()" style="width:120px">
+      <input id="rRs3" type="number" min="0" max="99" placeholder="RS 3M at least" oninput="renderRsStocks()" style="width:120px">
+      <select id="rNear" onchange="renderRsStocks()">
+        <option value="">From 52W high: any</option><option value="5">Within 5% of 52W high</option><option value="10">Within 10%</option>
+        <option value="15">Within 15%</option><option value="20">Within 20%</option><option value="30">Within 30%</option>
+      </select>
+      <select id="rSales" onchange="renderRsStocks()">
+        <option value="">Sales YoY: any</option><option value="0">Sales up</option><option value="10">Sales up 10%+</option>
+        <option value="20">Sales up 20%+</option><option value="30">Sales up 30%+</option><option value="50">Sales up 50%+</option>
+      </select>
+      <select id="rProfit" onchange="renderRsStocks()">
+        <option value="">Profit YoY: any</option><option value="0">Profit up (turnarounds count)</option><option value="10">Profit up 10%+</option>
+        <option value="20">Profit up 20%+</option><option value="30">Profit up 30%+</option><option value="50">Profit up 50%+</option>
+      </select>
+      <button class="btn ghost" onclick="clearRsFilters()">Clear filters</button>
+    </div>
     <div class="wrap" id="rsstkBox"></div>
     <div id="rsstkCopy"></div>
     <div class="note" id="rsstkNote"></div>
@@ -401,7 +424,6 @@
 
 <!-- ===== FINANCIALS ===== -->
 <section id="fin" class="panel">
-  <div class="desc">Latest quarterly results (sales, net profit and EPS, with growth against the same quarter last year and the previous quarter) for the stocks in your list, and the results meetings coming up. Click a company name to open its quarterly and yearly results and its shareholding pattern, laid out like Screener. Source: NSE's website data feeds. This is an unofficial route and can be incomplete or change without notice, so check the company's filing before acting on a number.</div>
   <div class="sub" id="finStatus" style="margin-bottom:8px"></div>
   <div class="fdbox" id="finDetail"></div>
   <div class="controls">
@@ -439,6 +461,7 @@
     <div class="desc">Tick stocks in the table, then copy them for TradingView or Dhan. If nothing is ticked, every stock currently shown is copied.</div>
     <div id="finCopy"></div>
   </div>
+  <div class="desc" style="margin-top:14px"><b>About this tab.</b> Latest quarterly results (sales, net profit and EPS, with growth against the same quarter last year and the previous quarter) for the stocks in your list, and the results meetings coming up. Click a company name to open its quarterly and yearly results and its shareholding pattern, laid out like Screener. Source: NSE's website data feeds. This is an unofficial route and can be incomplete or change without notice, so check the company's filing before acting on a number.</div>
   <div class="note">Sales is revenue from operations for the quarter (other income is not included) and net profit is the part belonging to the company's owners, both in rupees crore, as on Screener. Stocks saved before 21 Dec 2026 showed total income and total profit until they are read again over the next few nights. Growth is computed here from NSE's last few quarters: YoY compares with the same quarter a year earlier, QoQ with the previous quarter. Growth is left blank when the earlier figure was zero or a loss; those cases are labelled Turnaround, Fell to loss or Loss. Banks and some financial companies report in a different layout, so their figures may be blank or differ. Consolidated figures are used when NSE provides them, otherwise standalone.</div>
 </section>
 
@@ -447,6 +470,12 @@
   <div class="desc">New main-board listings (IPOs and other new symbols from the last 400 days) that are on NSE's official list but not in your stock list yet. Pick the four classification levels from the drop-downs (they only offer the names already in your stocks.csv; a choice at a lower level fills the levels above it), tick the ones you want and press "Add to stock list": a GitHub page opens, you press Submit new issue, and a workflow adds them to stocks.csv and starts the price update. Once a stock is in stocks.csv it leaves this list and appears in the IPO tracking tab.</div>
   <div class="sub" id="newStatus" style="margin-bottom:8px"></div>
   <div id="newBox"></div>
+  <details class="box" id="notInList" style="margin-top:12px">
+    <summary><b id="notInListTitle">Other main-board symbols that are not in your list</b></summary>
+    <div class="desc" style="margin-top:6px">Every symbol on NSE's main-board list (series EQ, BE, BZ) that is not in your stock list, newest listing first. Rights entitlements (symbols ending -RE1) are left out. Series BE means trade-for-trade settlement; BZ means the company is not complying with exchange rules; both are usually thin or troubled stocks, which is a common reason to leave them out.</div>
+    <input id="notInListSearch" placeholder="Search symbol or company" oninput="renderNotInList()" style="margin:6px 0">
+    <div class="wrap" id="notinBox" style="max-height:60vh"></div>
+  </details>
   <div class="copyrow">
     <button class="btn" onclick="addNewRows()">Add to stock list</button>
     <button class="btn ghost" onclick="copyNewRows()">Copy rows for stocks.csv</button>
@@ -563,7 +592,7 @@
     <p>Four parameters (Bias, Trend, Swing, Breadth) and one verdict (Easy money, Tradable, Hard money, No money), taken on the last trading day of each week and refreshed nightly for the current week. The rules are written out under "How each one is worked out" on the Market Breadth tab. They follow the public Market Quadrant posts by Nitin R as closely as free data allows; his private scores are not rebuilt.</p>
 
     <h3>5c. Circuit band</h3>
-    <p>The circuit band is the daily price limit NSE sets for a stock: 2%, 5%, 10% or 20% of the previous close, or "No fixed band" for stocks that NSE's list shows without a fixed limit (usually stocks with Futures &amp; Options, which get a flexible limit instead; this reading is not confirmed by NSE's file itself). About 10 stocks in your list are not in NSE's price band list at all (renamed or delisted symbols) and show "not in NSE list". It is read each night from NSE's price band list and shown in the stock window (hover card, phone sheet, Find a stock). The "Changes" tab lists band revisions for that stock (from NSE's band-change file, with a nightly comparison as back-up). NSE's files are unofficial for this use and can be missing on a day.</p>
+    <p>The circuit band is the daily price limit NSE sets for a stock: 2%, 5%, 10% or 20% of the previous close, or "No fixed circuit (F&amp;O stock)" for stocks that trade in Futures &amp; Options: NSE sets no fixed daily limit for them (RELIANCE, TCS, HDFCBANK and about 200 others) and applies a flexible band instead, starting at 10% of the previous close and widening in steps when hit (per NSE's price band rules). A dozen stocks in your list are not in NSE's price band list at all (renamed, suspended or delisted symbols) and show "not in NSE's band list". It is read each night from NSE's price band list and shown in the stock window (hover card, phone sheet, Find a stock). The "Changes" tab lists band revisions for that stock (from NSE's band-change file, with a nightly comparison as back-up). NSE's files are unofficial for this use and can be missing on a day.</p>
 
     <h3>5d. Market cap, size class and index</h3>
     <p>Market cap (₹ crore) = share count × latest price, with share counts from a free, unofficial source (some stocks have none). Size class follows SEBI's rule using our own ranking of the stocks in your list by market cap: the 100 biggest are Large cap, the next 150 are Mid cap, the rest Small cap. The official AMFI list uses a 6-month average and the whole market, so a few stocks near the edges can differ. Index membership (Nifty 50, Next 50, Midcap 150, Smallcap 250, Microcap 250; together the Nifty Total Market of 750 stocks) is shown with the four-tier classification, and stocks outside all of them are labelled "Outside Nifty Total Market". It is read from NSE's own constituent lists every 15 days; the Changes tab of a stock shows when it joined or left. The Stocks and screens tab can filter by a market cap range in ₹ crore, size class or index.</p>
@@ -656,7 +685,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 28 Dec 2026, Relative strength tabs merged, new weekly verdict display, FII/DII hover line, Nifty Total Market.</div>
+  <div>Page version: 29 Dec 2026, profit labels, Stock RS filters, Find a stock layout, IPO price reasons, not-in-list symbols.</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -1065,11 +1094,11 @@ function tipHtml(key) {
   return `<div class="ptitle">${esc(c.h)}</div><div class="tipbody">${c.help}</div>`;
 }
 // ---------- Circuit band (NSE daily price limit) ----------
-const NO_BAND_TEXT = "No fixed band (F&O stock?)";
+const NO_BAND_TEXT = "No fixed circuit (F&O stock)";
 function bandRank(text) { const m = /^(\d+(?:\.\d+)?)%$/.exec(text || ""); return m ? Number(m[1]) : ((text === "No band" || text === NO_BAND_TEXT) ? 100 : null); }
 function bandText(sym) {
   const b = bandBySym[sym];
-  if (!b) return bandLoaded ? "not in NSE list" : "not loaded yet";
+  if (!b) return bandLoaded ? "not in NSE's band list (renamed, suspended or delisted?)" : "not loaded yet";
   return b["Price Band"] === "No band" ? NO_BAND_TEXT : b["Price Band"];
 }
 function indexText(sym) {
@@ -1090,7 +1119,7 @@ function bandLine(sym) {
   const b = bandBySym[sym];
   if (!b) return `<div class="pline">Circuit band: <b>${esc(bandText(sym))}</b></div>`;
   const when = b["Last Change Date"] ? ` · changed ${esc(fmtDay(b["Last Change Date"]))} from ${esc(b["Previous Band"] || "–")}` : "";
-  return `<div class="pline">Circuit band: <b>${esc(b["Price Band"] === "No band" ? NO_BAND_TEXT : b["Price Band"])}</b>${b["Price Band"] === "No band" ? " <span class=\"sub\">NSE's list shows no fixed daily limit; stocks in the Futures &amp; Options segment usually get a flexible limit instead</span>" : " (daily limit)"}${when}</div>`;
+  return `<div class="pline">Circuit band: <b>${esc(b["Price Band"] === "No band" ? NO_BAND_TEXT : b["Price Band"])}</b>${b["Price Band"] === "No band" ? " <span class=\"sub\">NSE gives stocks that trade in Futures &amp; Options no fixed daily limit. A flexible band applies instead: 10% of the previous close at the start of the day, widened in steps if the price keeps hitting it</span>" : " (daily limit)"}${when}</div>`;
 }
 function idxChangesHtml(sym) {
   const m = idxBySym[sym], list = (idxChanges[sym] || []).slice().sort((a, b) => b.Date.localeCompare(a.Date));
@@ -1350,6 +1379,8 @@ function showFind(sym, tab) {
               <tr><td class="l">Index</td><td class="l">${esc(indexText(r.Symbol))}</td></tr>
             </tbody>
           </table>
+          <h3 class="sec">Latest results</h3>
+          ${finPopBlock(r.Symbol)}
         </div>
         <div>
           <h3 class="sec">How its group is doing</h3>
@@ -1359,8 +1390,7 @@ function showFind(sym, tab) {
           </table></div>
         </div>
       </div>
-      <h3 class="sec">Financials</h3>
-      <div style="max-width:420px">${finPopBlock(r.Symbol)}</div>
+      <div id="findQtr"></div>
       ${CHART_WINDOW ? '<h3 class="sec">Chart</h3><div class="tvbox" id="tvFindBox" style="height:460px"></div>' : ""}
       </div>
       <div id="findChanges" style="display:none">
@@ -1377,9 +1407,27 @@ function showFind(sym, tab) {
     </div>`;
 
   if (CHART_WINDOW) mountTV(document.getElementById("tvFindBox"), r.Symbol);
+  fillFindQuarters(r.Symbol);
   if (tab === "changes") findTab("changes");
   document.getElementById("findGoSec").onclick = () => openGroupFromFind("Sector", r.Sector);
   document.getElementById("findGoInd").onclick = () => openGroupFromFind("Industry", indKey);
+}
+
+// Last six quarters under the Find a stock card (Screener-style, key rows only); the full tables open from the Financials tab.
+async function fillFindQuarters(sym) {
+  const box = document.getElementById("findQtr");
+  if (!box) return;
+  try {
+    const hist = await loadShard("hist", sym);
+    const basis = finPickBasis(hist);
+    const byEnd = {};
+    hist.filter(x => x.Basis === basis && x.Type === "Q").forEach(x => { byEnd[x["Period End"]] = x; });
+    const ends = Object.keys(byEnd).sort().slice(-6);
+    const target = box;                       // the element of the card that asked; harmless if the card was replaced meanwhile
+    if (!ends.length) { target.innerHTML = ""; return; }
+    target.innerHTML = `<h3 class="sec">Last ${ends.length} quarters <span class="sub">(${esc(basis)}, ₹ crore)</span></h3>` + finTable(ends, byEnd, true, true) +
+      `<div class="note"><a class="finlink" data-findet="${esc(sym)}">Open all quarters, yearly results and shareholding</a></div>`;
+  } catch (e) { /* history appears after the nightly financials run */ }
 }
 
 function openGroupFromFind(level, key) {
@@ -1738,16 +1786,11 @@ const SC = [
   retCol("fsq", "Sales QoQ", "F Sales QoQ %", "Latest quarter's sales growth against the quarter before it."),
   { k: "fpy", h: "Profit YoY", n: true, d: -1,
     help: "Latest quarter's net profit growth against the same quarter a year earlier. Blank growth is shown as Turnaround, Fell to loss or Loss.",
-    v: r => { const g = num(r["F Profit YoY %"]); return g !== null ? g : (r["F Profit Note"] === "Turnaround" ? 9999 : null); },
-    c: r => {
-      const g = num(r["F Profit YoY %"]);
-      if (g !== null) return pctCell(g);
-      const n = r["F Profit Note"];
-      return n ? `<span class="pill ${n === "Turnaround" ? "good" : "warn"}">${esc(n)}</span>` : "–";
-    } },
+    v: r => growthValue(r, "F Profit YoY %"),
+    c: r => growthCell(r, "F Profit YoY %") },
   { k: "fpq", h: "Profit QoQ", n: true, d: -1,
-    help: "Latest quarter's net profit growth against the quarter before it. Blank when the earlier quarter was a loss or has no figures.",
-    v: r => num(r["F Profit QoQ %"]), c: r => pctCell(r["F Profit QoQ %"]) },
+    help: "Latest quarter's net profit growth against the quarter before it. When the earlier quarter was a loss it shows Turnaround, Fell to loss or Loss instead of a percentage.",
+    v: r => growthValue(r, "F Profit QoQ %"), c: r => growthCell(r, "F Profit QoQ %") },
   retCol("fey", "EPS YoY", "F EPS YoY %", "Latest quarter's EPS growth against the same quarter a year earlier."),
   numCol("fopm", "OPM %", "F OPM %", 1, "Operating margin of the latest quarter: operating profit as a share of sales. Blank for banks and financial companies."),
   numCol("fpro", "Promoters %", "SH Promoters %", 1, "Share held by promoters and the promoter group in the latest shareholding pattern."),
@@ -2080,7 +2123,7 @@ const RS_INTRO = {
   "Sector": "Every sector ranked by group RS 1Y (median returns of its eligible stocks over 3, 6, 9 and 12 months, 40/20/20/20). Rank 1 is the strongest.",
   "Industry": "Every industry ranked the same way, among all industries with at least 4 eligible stocks.",
   "Basic Industry": "Every basic industry (the finest of the four NSE tiers) ranked the same way. Only basic industries with at least 4 eligible stocks are ranked, so small ones are left out.",
-  "Stocks": "Every eligible stock with its RS 1Y rank now and 1 to 4 weeks ago, so you can see which stocks are climbing or sliding. Rank 1 is the strongest RS 1Y among eligible stocks."
+  "Stocks": "Every eligible stock with its RS 1Y rank now and 1 to 4 weeks ago, so you can see which stocks are climbing or sliding. Rank 1 is the strongest RS 1Y among eligible stocks. The filters narrow the list by market cap, size, RS, distance from the 52-week high and sales or profit growth."
 };
 
 function renderRS() {
@@ -2200,7 +2243,7 @@ function rsStockColumns(lookback) {
   const fin = DRILL_FIN_KEYS.map(k => SC_BY_KEY[k]);
   const rankCol = (k, h, help, f) => ({ k, h, help, n: true, d: 1, v: r => r[f], c: r => (r[f] == null ? "–" : r[f]) });
   return [
-    SC_BY_KEY.sno, SC_BY_KEY.pick, SC_BY_KEY.sym,
+    SC_BY_KEY.sno, SC_BY_KEY.pick, SC_BY_KEY.sym, SC_BY_KEY.mcap, SC_BY_KEY.cap,
     rankCol("rk0", "Rank 1Y", "Today's rank by RS 1Y among eligible stocks. Rank 1 is the strongest. Stocks too new to have an RS 1Y show a dash.", "_rk0"),
     rankCol("rk1", "1W ago", "Rank 1 week (5 trading days) ago.", "_rk1"),
     rankCol("rk2", "2W ago", "Rank 2 weeks ago.", "_rk2"),
@@ -2216,6 +2259,37 @@ function rsStockColumns(lookback) {
     { k: "rsi", h: "Industry", n: false, help: "Industry from your four-tier classification.", v: r => r.Industry || "", c: r => `<span class="sub">${esc(r.Industry || "")}</span>` }
   ];
 }
+const RS_FILTER_IDS = ["rMcapMin", "rMcapMax", "rCap", "rRs1", "rRs3", "rNear", "rSales", "rProfit"];
+function clearRsFilters() {
+  RS_FILTER_IDS.forEach(id => { document.getElementById(id).value = ""; });
+  renderRsStocks();
+}
+// Filters of the Stocks RS table. A stock that lacks the figure fails that filter (profit: a turnaround counts as "up").
+function rsFilterList() {
+  const val = id => document.getElementById(id).value.trim();
+  const out = [];
+  const numOf = id => (val(id) === "" || isNaN(Number(val(id)))) ? null : Number(val(id));
+  const lo = numOf("rMcapMin"), hi = numOf("rMcapMax");
+  if (lo !== null) out.push(r => { const x = num(r["Market Cap (Cr)"]); return x !== null && x >= lo; });
+  if (hi !== null) out.push(r => { const x = num(r["Market Cap (Cr)"]); return x !== null && x <= hi; });
+  if (val("rCap")) out.push(r => r["_cap"] === val("rCap"));
+  if (numOf("rRs1") !== null) out.push(r => { const x = num(r["RS 1Y"]); return x !== null && x >= numOf("rRs1"); });
+  if (numOf("rRs3") !== null) out.push(r => { const x = num(r["RS 3M"]); return x !== null && x >= numOf("rRs3"); });
+  if (numOf("rNear") !== null) out.push(r => { const x = num(r["% From 52W High"]); return x !== null && x >= -numOf("rNear"); });
+  const growth = (id, field, turnaround) => {
+    const min = numOf(id);
+    if (min === null) return;
+    out.push(r => {
+      const g = num(r[field]);
+      if (g === null) return turnaround && min === 0 && noteOf(r, field) === "Turnaround";
+      return min === 0 ? g > 0 : g >= min;
+    });
+  };
+  growth("rSales", "F Sales YoY %", false);
+  growth("rProfit", "F Profit YoY %", true);
+  return out;
+}
+
 function renderRsStocks() {
   const lookback = Number(document.getElementById("wLookback").value);
   document.getElementById("stockMovers").innerHTML = stockMoverCard(lookback, "up") + stockMoverCard(lookback, "down");
@@ -2223,6 +2297,7 @@ function renderRsStocks() {
   stockRanks.forEach(r => { rk[r.Symbol] = r; });
   const tokens = queryTokens(document.getElementById("rsStkSearch").value);
   const filt = document.getElementById("rsStkFilter").value;
+  const rsFilters = rsFilterList();
   const rows = [];
   stockRows.forEach(s => {
     if (s["Passes Filters"] !== "Yes") return;
@@ -2237,6 +2312,7 @@ function renderRsStocks() {
     if (filt === "rs3" && !(num(s["RS 3M"]) >= 80)) return;
     if (filt === "up" && !(row._chg !== null && row._chg > 0)) return;
     if (tokens.length && matchCount(row, tokens, (row.Sector || "") + " " + (row.Industry || "")) !== tokens.length) return;
+    if (!rsFilters.every(f => f(row))) return;
     rows.push(row);
   });
   const st = TBL.rsstk || { key: "rk0", dir: 1 };
@@ -2325,7 +2401,7 @@ function finFilterList() {
     const min = Number(val(id));
     out.push({ label: label + (min === 0 ? " up" : " up " + min + "%+"), fn: r => {
       const g = num(r[field]);
-      if (g === null) return !!turnaroundCounts && min === 0 && r["F Profit Note"] === "Turnaround";
+      if (g === null) return !!turnaroundCounts && min === 0 && noteOf(r, field) === "Turnaround";
       return g > min || (min !== 0 && g >= min);
     } });
   };
@@ -2751,16 +2827,24 @@ function qLabel(iso) {
 function dayNum(iso) { return iso ? Date.parse(iso + "T00:00:00") : null; }
 function todayIso() { return new Date().toLocaleDateString("en-CA"); }
 
+// Profit growth cell: the percentage, or a label when growth cannot be worked out (loss to profit and so on).
+// Works for the Financials rows ("Profit YoY %") and for stock rows ("F Profit YoY %").
+function noteOf(r, field) {
+  const pre = field.startsWith("F ") ? "F " : "";
+  const which = field.includes("QoQ") ? "QoQ" : "YoY";
+  return r[pre + "Profit " + which + " Note"] || (which === "YoY" ? r[pre + "Profit Note"] : "") || "";
+}
 function growthCell(r, field) {
   const v = num(r[field]);
   if (v !== null) return pctCell(v);
-  const note = r["Profit Note"];
+  const note = noteOf(r, field);
   return note ? `<span class="pill ${note === "Turnaround" ? "good" : "warn"}">${esc(note)}</span>` : "–";
 }
-const profitYoYValue = r => {
-  const v = num(r["Profit YoY %"]);
-  return v !== null ? v : (r["Profit Note"] === "Turnaround" ? 9999 : null);
+const growthValue = (r, field) => {
+  const v = num(r[field]);
+  return v !== null ? v : (noteOf(r, field) === "Turnaround" ? 9999 : null);
 };
+const profitYoYValue = r => growthValue(r, "Profit YoY %");
 
 const FIN_TEXT = {
   co: { k: "co", h: "Company", n: false, help: "Company name from your stock list. Click it to open the quarterly and yearly results and the shareholding pattern.",
@@ -2785,9 +2869,11 @@ const FIN_COLS = [
     help: "Net profit for the quarter in rupees crore, the part belonging to the company's owners. Negative means a loss.",
     v: r => num(r["Net Profit (Cr)"]), c: r => fmtIN(r["Net Profit (Cr)"], 0) },
   { k: "py", h: "Profit YoY", n: true, d: -1,
-    help: "Net profit growth against the same quarter a year earlier. Blank growth is shown as Turnaround (loss to profit), Fell to loss, or Loss (loss in both quarters).",
+    help: "Net profit growth against the same quarter a year earlier. A percentage cannot be worked out when the earlier quarter was a loss, so it shows Turnaround (loss to profit), Fell to loss, or Loss (loss in both quarters).",
     v: profitYoYValue, c: r => growthCell(r, "Profit YoY %") },
-  retCol("pq", "Profit QoQ", "Profit QoQ %", "Net profit growth against the previous quarter."),
+  { k: "pq", h: "Profit QoQ", n: true, d: -1,
+    help: "Net profit growth against the previous quarter. When the earlier quarter was a loss it shows Turnaround, Fell to loss or Loss instead of a percentage; No earlier quarter means Yahoo or NSE gave too few quarters.",
+    v: r => growthValue(r, "Profit QoQ %"), c: r => growthCell(r, "Profit QoQ %") },
   { k: "eps", h: "EPS (₹)", n: true, d: -1,
     help: "Earnings per share for the quarter, in rupees.",
     v: r => num(r["EPS"]), c: r => fmtN(r["EPS"], 2) },
@@ -2896,7 +2982,7 @@ function renderFin() {
     const passP = r => {
       if (pMin === "") return true;
       const v = num(r["Profit YoY %"]);
-      if (v === null) return pMin === "0" && r["Profit Note"] === "Turnaround";
+      if (v === null) return pMin === "0" && noteOf(r, "Profit YoY %") === "Turnaround";
       return v > Number(pMin) || (pMin !== "0" && v >= Number(pMin));
     };
     const passS = r => {
@@ -2946,7 +3032,7 @@ function finPopBlock(sym) {
       <thead><tr><th class="l"></th><th>₹ cr</th><th>YoY</th><th>QoQ</th></tr></thead>
       <tbody>
         ${row("Sales", fmtIN(f["Income (Cr)"], 0), pctCell(f["Income YoY %"]), pctCell(f["Income QoQ %"]))}
-        ${row("Net profit", fmtIN(f["Net Profit (Cr)"], 0), growthCell(f, "Profit YoY %"), pctCell(f["Profit QoQ %"]))}
+        ${row("Net profit", fmtIN(f["Net Profit (Cr)"], 0), growthCell(f, "Profit YoY %"), growthCell(f, "Profit QoQ %"))}
         ${row("EPS (₹)", fmtN(f.EPS, 2), pctCell(f["EPS YoY %"]), pctCell(f["EPS QoQ %"]))}
       </tbody>
     </table>
@@ -2977,7 +3063,7 @@ function finPickBasis(h) {
 }
 
 // One Screener-style table: periods across (oldest to newest), a row per line item; rows with no figures are left out.
-function finTable(periods, byEnd, quarterly) {
+function finTable(periods, byEnd, quarterly, compact) {
   const get = (end, k) => num((byEnd[end] || {})[k]);
   const lines = [];
   const add = (label, fn, o) => {
@@ -3012,7 +3098,8 @@ function finTable(periods, byEnd, quarterly) {
   };
   const cls = (v, kind) => (v !== null && v < 0 && kind !== "pct" ? "neg" : (kind === "g" && v > 0 ? "pos" : ""));
   const head = periods.map(e => `<th>${longLabel(e)}</th>`).join("");
-  const body = lines.map(l =>
+  const shownLines = compact ? lines.filter(l => l.key || l.sub || l.label === "OPM %") : lines;
+  const body = shownLines.map(l =>
     `<tr class="${l.key ? "key" : ""}${l.sub ? " subr" : ""}"><td class="rowh">${l.label}</td>` +
     l.cells.map(v => `<td class="${cls(v, l.kind)}">${fmt(v, l.kind)}</td>`).join("") + `</tr>`).join("");
   return `<div class="fdt-wrap"><table class="fdt"><thead><tr><th class="rowh">₹ crore</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
@@ -3105,7 +3192,7 @@ document.addEventListener("click", e => {
 });
 
 // ---------- New listings ----------
-let newRows = null, newStatus = [], ipoFile = null, stocksCsv = null;
+let newRows = null, newStatus = [], ipoFile = null, stocksCsv = null, noPriceBySym = null;
 const newPicked = new Set();
 const TIER_NAMES = ["Macro-Economic Sector", "Sector", "Industry", "Basic Industry"];
 const TIER_SHORT = ["Macro sector", "Sector", "Industry", "Basic industry"];
@@ -3163,7 +3250,32 @@ function changeTier(sym, t, v) {
 }
 const isReady = sel => sel.every(x => x);
 
+let notInList = null;
+async function renderNotInList() {
+  if (notInList === null) { try { notInList = await loadCSV("not_in_list.csv"); } catch (e) { notInList = []; } }
+  const tokens = queryTokens(document.getElementById("notInListSearch").value);
+  const rows = notInList.filter(r => !tokens.length || matchCount({ Symbol: r.Symbol, "Company Name": r["Company Name"] }, tokens, "") === tokens.length);
+  document.getElementById("notInListTitle").textContent =
+    `Other main-board symbols that are not in your list (${notInList.length})`;
+  if (!notInList.length) {
+    document.getElementById("notinBox").innerHTML = '<p class="note">The list appears after the next financials run.</p>';
+    return;
+  }
+  const cols = [
+    { k: "no", h: "S.No", n: true, fz: 0, w: 52, help: "Row number in the list as shown.", v: r => r._no, c: r => r._no },
+    { k: "sym", h: "Symbol", n: false, help: "NSE symbol.", v: r => r.Symbol, c: r => `<a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a>` },
+    { k: "nm", h: "Company", n: false, help: "Company name from NSE's list.", v: r => r["Company Name"], c: r => esc(r["Company Name"]) },
+    { k: "se", h: "Series", n: false, help: "EQ = normal. BE = trade-for-trade settlement. BZ = not complying with exchange rules.", v: r => r.Series, c: r => esc(r.Series) },
+    { k: "ld", h: "Listed", n: true, d: -1, help: "Date of listing on NSE.", v: r => dayNum(r["Listing Date"]), c: r => (r["Listing Date"] ? fmtDay(r["Listing Date"]) : "–") },
+    { k: "dy", h: "Days listed", n: true, d: -1, help: "Days since the listing date.", v: r => num(r["Days Since Listing"]), c: r => fmtN(r["Days Since Listing"], 0) }
+  ];
+  rows.forEach((r, i) => { r._no = i + 1; });
+  const st = TBL.notin || { key: "ld", dir: -1 };
+  drawTable("notin", cols, rows, { key: st.key, dir: st.dir });
+}
+
 async function renderNewList() {
+  renderNotInList();
   const box = document.getElementById("newBox");
   const keep = box.querySelector(".wrap");
   const top = keep ? keep.scrollTop : 0;
@@ -3179,7 +3291,8 @@ async function renderNewList() {
   const hidden = all.length - notAdded.length;
   const st = newStatus[0];
   document.getElementById("newStatus").innerHTML = st
-    ? `Last check ${esc(st["Run finished (IST)"])} IST · ${esc(st["Missing from stocks.csv"] || "0")} main-board symbols are not in your list; ${esc(st["Listed recently"] || "0")} of them were listed in the last 400 days` +
+    ? `Last check ${esc(st["Run finished (IST)"])} IST · ${esc(st["Missing from stocks.csv"] || "0")} main-board symbols are not in your list; ${esc(st["Listed recently"] || "0")} of them were listed in the last 400 days and the other ${Math.max(0, Number(st["Missing from stocks.csv"] || 0) - Number(st["Listed recently"] || 0))} are older listings (open "Other main-board symbols" below to see them)` +
+      (num(st["Rights entitlements left out"]) ? ` · ${esc(st["Rights entitlements left out"])} rights entitlements ignored` : "") +
       (hidden ? ` · ${hidden} already added by you (see IPO tracking)` : "") +
       (small ? ` · ${small} left out because their market cap is under ₹${IPO_MIN_MCAP_CR} crore` : "") +
       (st.Note ? ` · <span class="neg">${esc(st.Note)}</span>` : "")
@@ -3297,7 +3410,7 @@ const IPO_COLS = [
     c: r => (r["Listing Date"] ? new Date(r["Listing Date"] + "T00:00:00").toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "2-digit" }) : "–") },
   { k: "dl", h: "Days listed", n: true, d: 1, help: "Calendar days since listing.", v: r => num(r["_days"]), c: r => (num(r["_days"]) === null ? "–" : r["_days"]) },
   { k: "px", h: "Price (₹)", n: true, d: -1, help: "Latest end-of-day price from the nightly price update.",
-    v: r => num(r.Price), c: r => (num(r.Price) === null ? '<span class="sub">waiting for first price update</span>' : fmtIN(r.Price, 2)) },
+    v: r => num(r.Price), c: r => (num(r.Price) === null ? `<span class="sub">${esc((noPriceBySym && noPriceBySym[r.Symbol] && noPriceBySym[r.Symbol].Reason) || "no price yet (reason appears after the next nightly run)")}</span>` : fmtIN(r.Price, 2)) },
   SC_BY_KEY.mcap,
   SC_BY_KEY.d1, SC_BY_KEY.w1, SC_BY_KEY.m1,
   { k: "fh", h: "% From High", n: true, d: -1, help: "How far the price is below the highest price since listing (the 52-week high of a new stock). 0% means it is at the high.",
@@ -3316,6 +3429,10 @@ async function renderIpo() {
   }
   await loadStocksCsv();
   if (ipoFile === null) { try { ipoFile = await loadCSV("ipo_tracking.csv"); } catch (e) { ipoFile = []; } }
+  if (noPriceBySym === null) {
+    noPriceBySym = {};
+    try { (await loadCSV("no_price_reason.csv")).forEach(r => { noPriceBySym[r.Symbol] = r; }); } catch (e) { /* appears after the next nightly run */ }
+  }
   if (newRows === null) {
     try { newRows = await loadCSV("new_listings.csv"); } catch (e) { newRows = []; }
     try { newStatus = await loadCSV("new_listings_status.csv"); } catch (e) { newStatus = []; }
@@ -3429,6 +3546,7 @@ async function init() {
     const f = finBySym[r.Symbol], h = shBySym[r.Symbol];
     if (f) {
       r["F Sales YoY %"] = f["Income YoY %"]; r["F Profit YoY %"] = f["Profit YoY %"]; r["F Profit Note"] = f["Profit Note"];
+      r["F Profit YoY Note"] = f["Profit YoY Note"]; r["F Profit QoQ Note"] = f["Profit QoQ Note"];
       r["F Sales QoQ %"] = f["Income QoQ %"]; r["F Profit QoQ %"] = f["Profit QoQ %"];
       r["F EPS YoY %"] = f["EPS YoY %"]; r["F OPM %"] = f["OPM %"];
       r["F Quarter"] = f["Quarter End"]; r["F Sales (Cr)"] = f["Income (Cr)"]; r["F Net Profit (Cr)"] = f["Net Profit (Cr)"]; r["F EPS"] = f.EPS;

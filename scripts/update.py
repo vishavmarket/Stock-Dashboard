@@ -203,6 +203,8 @@ meta.columns = [c.strip() for c in meta.columns]
 for col in META_COLS:
     meta[col] = meta[col].astype(str).str.strip()
 meta["Symbol"] = meta["Symbol"].str.upper()
+# rights entitlements (CAMLIN-RE1 ...) are not shares: never tracked
+meta = meta[~(meta["Symbol"].str.contains(r"-RE\d*$", regex=True) | meta["Company Name"].str.upper().str.contains(r"[-\s]RE\d*$", regex=True))]
 meta = meta.drop_duplicates(subset="Symbol").reset_index(drop=True)
 meta["Yahoo Code"] = meta["Symbol"] + ".NS"
 codes = meta["Yahoo Code"].tolist()
@@ -1217,6 +1219,22 @@ group_out.to_csv("group_performance.csv", index=False)
 
 no_data = meta.loc[~meta["Yahoo Code"].isin(list(price_data.keys())), "Symbol"]
 pd.DataFrame({"Symbols with no price data": no_data.values}).to_csv("failed.csv", index=False)
+
+# Why a stock has no price row (feeds the "waiting for price" note in the IPO tracking tab)
+reason_rows = []
+for _, srow in latest_stocks[latest_stocks["Price"].isna()].iterrows():
+    code = srow["Yahoo Code"]
+    df_code = price_data.get(code)
+    if df_code is None:
+        why, bars, last = "Yahoo has no prices for this symbol", 0, ""
+    else:
+        bars, last = len(df_code), df_code.index.max().date().isoformat()
+        if bars < MIN_BARS:
+            why = f"Yahoo has only {bars} day(s) of prices (the page needs {MIN_BARS})"
+        else:
+            why = "Prices are old (last price more than 5 days before the data date)"
+    reason_rows.append({"Symbol": srow["Symbol"], "Yahoo Code": code, "Days of prices": bars, "Last price date": last, "Reason": why})
+pd.DataFrame(reason_rows, columns=["Symbol", "Yahoo Code", "Days of prices", "Last price date", "Reason"]).to_csv("no_price_reason.csv", index=False)
 
 print("Eligible stocks:", int((latest_stocks["Passes Filters"] == "Yes").sum()))
 print("Setup score available:", int(latest_stocks["Setup Score"].notna().sum()))

@@ -77,6 +77,8 @@ def main():
         company = f[6]
         if not SYMBOL_OK.match(sym):
             rejected.append((sym, "symbol must be capital letters, digits, & or -"))
+        elif re.search(r"-RE\d*$", sym):
+            rejected.append((sym, "rights entitlements are not added"))
         elif sym in have:
             rejected.append((sym, "already in stocks.csv"))
         elif not company or len(company) > 120 or re.search(r"[\r\n]", company):

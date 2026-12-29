@@ -1,1 +1,1 @@
-run 2026-12-28T15:00Z Yahoo fallback for stocks missing in NSE feed
+run 2026-12-29T05:00Z SME index + Yahoo retry, profit labels

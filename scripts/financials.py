@@ -52,7 +52,7 @@ FILING_TYPE = "Integrated Filing- Financials"
 DATA_VER = "4"               # bump this to make every stock be looked at again; saved rows of ROW_VERS are kept and reused
 ROW_VERS = {"2", "3", "3x", "4"}        # history rows with these versions mean the same thing, so their files are not downloaded again
 YAHOO_FALLBACK = True        # stocks with no filings in NSE's feed get quarterly figures from Yahoo instead (basis shown as "Yahoo")
-YAHOO_FALLBACK_SINCE = "2026-12-28"   # "No filings" stocks checked before this date are tried again once, with the fallback
+# "No filings" stocks are tried once more with the SME index and the Yahoo fallback (until their reason says "SME list")
 YAHOO_BASIS = "Yahoo"
 FIN_DIR = "fin"              # history files, split by first letter of the symbol (fin/hist_A.csv ...)
 FILES_MAX = 8                # newest quarter's file and the ones before it, at most this many (NSE's feed starts about Dec 2024)
@@ -63,7 +63,7 @@ SUMMARY_COLS = ["Symbol", "Status", "Checked On", "Quarter End", "Result Date", 
                 "Income (Cr)", "Income YoY %", "Income QoQ %",
                 "Net Profit (Cr)", "Profit YoY %", "Profit QoQ %", "Profit Note",
                 "EPS", "EPS YoY %", "Quarters",
-                "EPS QoQ %", "OPM %", "Data Ver", "No Data Reason"]
+                "EPS QoQ %", "OPM %", "Data Ver", "No Data Reason", "Profit YoY Note", "Profit QoQ Note"]
 HIST_COLS = ["Symbol", "Basis", "Type", "Period End", "Sales (Cr)", "Expenses (Cr)", "Operating Profit (Cr)",
              "Other Income (Cr)", "Interest (Cr)", "Depreciation (Cr)", "PBT (Cr)", "Tax (Cr)",
              "Net Profit (Cr)", "EPS", "Source QE", "Filed", "Result Date", "Ver"]
@@ -270,10 +270,10 @@ def fetch_meetings(nse, universe, today):
 # ---------------------------------------------------------------------
 # Filings (integrated filing feed) and XBRL files
 # ---------------------------------------------------------------------
-def list_filings(nse, symbol=None, start=None, end=None, max_pages=12):
+def list_filings(nse, symbol=None, start=None, end=None, max_pages=12, index_name="equities"):
     out, page = [], 1
     while page <= max_pages:
-        params = {"index": "equities", "type": FILING_TYPE, "page": page, "size": 20, "period_ended": "all"}
+        params = {"index": index_name, "type": FILING_TYPE, "page": page, "size": 20, "period_ended": "all"}
         if symbol:
             params["symbol"] = symbol
         if start:
@@ -533,6 +533,22 @@ def quarter_rows(hist):
     return out
 
 
+def profit_note(latest_profit, base):
+    """Label for a profit growth that cannot be shown as a percentage."""
+    if base is None:
+        return "No earlier quarter"
+    p0 = base["profit"]
+    if pd.isna(latest_profit) or pd.isna(p0):
+        return "No figure"
+    if p0 <= 0 < latest_profit:
+        return "Turnaround"
+    if latest_profit <= 0 < p0:
+        return "Fell to loss"
+    if latest_profit <= 0 and p0 <= 0:
+        return "Loss"
+    return ""
+
+
 def summarise(sym, quarters, checked_on):
     rows = best_basis_rows(quarters)
     if not rows:
@@ -558,6 +574,8 @@ def summarise(sym, quarters, checked_on):
         "Profit YoY %": growth(latest["profit"], yoy["profit"]) if yoy else np.nan,
         "Profit QoQ %": growth(latest["profit"], qoq["profit"]) if qoq else np.nan,
         "Profit Note": note,
+        "Profit YoY Note": profit_note(latest["profit"], yoy),
+        "Profit QoQ Note": profit_note(latest["profit"], qoq),
         "EPS": round(latest["eps"], 2) if pd.notna(latest["eps"]) else np.nan,
         "EPS YoY %": growth(latest["eps"], yoy["eps"]) if yoy else np.nan,
         "Quarters": len(rows),
@@ -727,9 +745,19 @@ def yahoo_quarter_rows(sym, debug_samples=None):
     return rows
 
 
+SME_USED = []     # symbols whose filings were found under NSE's SME index (shown in the status note)
+
+
 def process_stock(nse, sym, cached, debug_samples):
     """List the company's filings, read the XBRL files not read before, return all its history rows."""
     raw = list_filings(nse, symbol=sym)
+    if not raw:
+        try:                                          # companies that listed on the SME platform file under another index
+            raw = list_filings(nse, symbol=sym, index_name="sme", max_pages=3)
+        except Exception:
+            raw = []
+        if raw:
+            SME_USED.append(sym)
     if not raw and YAHOO_FALLBACK:
         ycached = [r for r in cached if r.get("Basis") == YAHOO_BASIS]
         yrows = yahoo_quarter_rows(sym, debug_samples)
@@ -774,7 +802,7 @@ def process_stock(nse, sym, cached, debug_samples):
     read_again = {(r["Source QE"], r["Basis"], r["Filed"]) for r in rows if r["Ver"] == DATA_VER}
     rows.extend(repair_zero_profit(r) for r in dropped if (r["Source QE"], r["Basis"], r["Filed"]) not in read_again)
     if not raw:
-        reason = "No results filings in NSE's feed (new listing, or not covered); Yahoo had none either" if YAHOO_FALLBACK \
+        reason = "No results filings in NSE's feed (new listing, or not covered); SME list and Yahoo had none either" if YAHOO_FALLBACK \
             else "No results filings in NSE's feed (new listing, or not covered)"
     elif not chosen:
         reason = "Filings listed, but none with a figures file"
@@ -847,7 +875,7 @@ def main():
         for sym in sorted(universe, key=lambda x: priority.get(x, 10 ** 6)):
             if sym in old.index:
                 if (YAHOO_FALLBACK and old.at[sym, "Status"] == "No data" and str(old.at[sym, "No Data Reason"]).startswith("No results filings")
-                        and str(old.at[sym, "Checked On"]) < YAHOO_FALLBACK_SINCE):
+                        and "SME list" not in str(old.at[sym, "No Data Reason"])):
                     upgrade.append(sym)                # try once more with the Yahoo fallback
                     continue
                 if old.at[sym, "Data Ver"] != DATA_VER:
@@ -929,6 +957,14 @@ def main():
                 if k in summary and k not in ("Symbol", "Checked On", "Data Ver", "Status"):
                     v = summary[k]
                     records[sym][k] = "" if (isinstance(v, float) and np.isnan(v)) else str(v)
+    # The two profit labels (YoY and QoQ) are worked out again for every saved stock from its history (no download)
+    for sym, rows in hist.items():
+        if sym in new_rows or sym not in records or records[sym].get("Status") != "OK":
+            continue
+        summary = summarise(sym, quarter_rows(rows), today)
+        if summary:
+            records[sym]["Profit YoY Note"] = summary["Profit YoY Note"]
+            records[sym]["Profit QoQ Note"] = summary["Profit QoQ Note"]
     for sym, row in new_rows.items():
         base = {c: "" for c in SUMMARY_COLS if c != "Symbol"}
         base.update({k: v for k, v in row.items() if k != "Symbol"})
@@ -949,6 +985,8 @@ def main():
     except Exception:
         pass
 
+    if SME_USED:
+        status["Note"] += f"{len(SME_USED)} stocks had their filings under NSE's SME index (e.g. {', '.join(SME_USED[:5])}). "
     status.update({"Host": nse.host or "none worked", "Fetched this run": attempted,
                    "With data": counts["ok"], "No data": counts["nodata"], "Errors": counts["errors"],
                    "Stopped early": stopped, "Filing basis values": " | ".join(sorted(basis_seen))[:120],
