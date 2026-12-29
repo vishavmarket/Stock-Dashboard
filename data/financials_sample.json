@@ -203,6 +203,56 @@
     "tags": []
    },
    "head": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><!--IFIndAs V2.1 (26-06-2026)--><xbrli:xbrl xmlns:xbrli=\"http://www.xbrl.org/2003/instance\" xmlns:in-capmkt=\"http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt\" xmlns:in-capmkt-ent=\"http://www.sebi.gov.in/xbrl/IntegratedFinance_IndAS/2026-01-31/in-capmkt/in-capmkt-ent\" xmlns:in-capmkt-roles=\"http://www.sebi.gov.in/xbrl/IntegratedFinance_IndAS/2026-01-31/in-capmkt-roles\" xmlns:in-capmkt-types=\"http://www.sebi.gov.in/xbrl/2026-01-31/in-capmkt-types\" xmlns:iso4217=\"http://www.xbrl.org/2003/iso4217\" xmlns:link=\"http://www.xbrl.org/2003/linkbase\" "
+  },
+  {
+   "symbol": "ONIXSOLAR",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "FREDUN",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "PANORAMA",
+   "yahoo_rows": 5,
+   "newest": "2026-06-30"
+  },
+  {
+   "symbol": "BPLPHARMA",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "KMCSHIL",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "INDOKEM",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "SUNRAKSHAK",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "HAZOOR",
+   "yahoo_rows": 6,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "SPELS",
+   "yahoo_rows": 6,
+   "newest": "2026-09-30"
+  },
+  {
+   "symbol": "BRAHMINFRA",
+   "yahoo_rows": 5,
+   "newest": "2026-09-30"
   }
  ]
 }
