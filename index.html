@@ -424,7 +424,6 @@
 
 <!-- ===== FINANCIALS ===== -->
 <section id="fin" class="panel">
-  <div class="sub" id="finStatus" style="margin-bottom:8px"></div>
   <div class="fdbox" id="finDetail"></div>
   <div class="controls">
     <select id="finView" onchange="finViewChanged()">
@@ -463,6 +462,7 @@
   </div>
   <div class="desc" style="margin-top:14px"><b>About this tab.</b> Latest quarterly results (sales, net profit and EPS, with growth against the same quarter last year and the previous quarter) for the stocks in your list, and the results meetings coming up. Click a company name to open its quarterly and yearly results and its shareholding pattern, laid out like Screener. Source: NSE's website data feeds. This is an unofficial route and can be incomplete or change without notice, so check the company's filing before acting on a number.</div>
   <div class="note">Sales is revenue from operations for the quarter (other income is not included) and net profit is the part belonging to the company's owners, both in rupees crore, as on Screener. Stocks saved before 21 Dec 2026 showed total income and total profit until they are read again over the next few nights. Growth is computed here from NSE's last few quarters: YoY compares with the same quarter a year earlier, QoQ with the previous quarter. Growth is left blank when the earlier figure was zero or a loss; those cases are labelled Turnaround, Fell to loss or Loss. Banks and some financial companies report in a different layout, so their figures may be blank or differ. Consolidated figures are used when NSE provides them, otherwise standalone.</div>
+  <div class="sub" id="finStatus" style="margin-top:10px"></div>
 </section>
 
 <!-- ===== NEW LISTINGS ===== -->
@@ -502,7 +502,7 @@
 </section>
 
 <section id="ipo" class="panel">
-  <div class="desc">Stocks from your stock list that listed on NSE in the last 400 days, newest first. A stock whose market cap is known and under ₹100 crore is not shown. Stocks that pass the usual price and traded-value filters take part in the Money flow and Relative strength groups from their 6th trading day (their longer-period figures fill in as history grows). NSE's list gives the date a company moved from its SME platform to the main board as its listing date, so those are kept apart (choose "Moved from SME or relisted" to see them). Price, strength and score columns come from the nightly price update, so a stock you added today shows "waiting" until that update has run. For a new stock the 52-week high and low are measured since listing, and RS 1Y appears only after about a year of trading.</div>
+  <div class="desc">Stocks from your stock list that listed on NSE in the last 400 days, newest first. A stock whose market cap is known and under ₹100 crore is not shown. Stocks that pass the usual price and traded-value filters take part in the Money flow and Relative strength groups from their 6th trading day (their longer-period figures fill in as history grows). NSE's list gives the date a company moved from its SME platform to the main board as its listing date, so those are kept apart (choose "Moved from SME or relisted" to see them). A stock with fewer than 6 trading days shows its price and day count only. Where Yahoo has no prices for a new listing, NSE's own daily files are used (not adjusted for splits or bonuses). Price, strength and score columns come from the nightly price update, so a stock you added today shows "waiting" until that update has run. For a new stock the 52-week high and low are measured since listing, and RS 1Y appears only after about a year of trading.</div>
   <div class="controls">
     <select id="ipoType" onchange="renderIpo()">
       <option value="ipo">New IPOs only</option>
@@ -519,6 +519,9 @@
       <option value="all">All prices</option>
       <option value="10">Hide stocks under ₹10</option>
     </select>
+    <select id="ipoSector" onchange="ipoClassChanged(0)"><option value="">Sector: all</option></select>
+    <select id="ipoIndustry" onchange="ipoClassChanged(1)"><option value="">Industry: all</option></select>
+    <select id="ipoBasic" onchange="ipoClassChanged(2)"><option value="">Basic industry: all</option></select>
     <input id="ipoSearch" type="search" placeholder="Search symbol or company" oninput="renderIpo()">
   </div>
   <div class="sub" id="ipoInfo" style="margin-bottom:8px"></div>
@@ -615,7 +618,7 @@
     <p>The score is a ranking aid, not a prediction. The scorecard tests whether it works.</p>
 
     <h3>9. Market summary</h3>
-    <p>The Advance / decline tab opens with a one-line summary taken from the nightly market file: the share of eligible stocks above their 50-day and 200-day averages, within 20% of their 52-week and 3-month highs, and the one-week advance/decline ratio. The earlier regime label (Broad uptrend, Narrowing, Weak, Mixed) is no longer shown; the nightly file still records it.</p>
+    <p>The Advance / decline tab opens with a one-line summary taken from the nightly market file: the share of eligible stocks above their 50-day and 200-day averages, within 20% of their 52-week and 3-month highs, and the one-week advance/decline ratio. Each reading is green if it is higher than on the previous trading day and red if it is lower (hover or hold to see the earlier value). The earlier regime label (Broad uptrend, Narrowing, Weak, Mixed) is no longer shown; the nightly file still records it.</p>
 
     <h3>10. Narrow range, inside day and tightening</h3>
     <ul>
@@ -685,7 +688,7 @@
 
 <footer class="foot">
   <div>Developed by <b>Vishav Jain</b>.</div>
-  <div>Page version: 29 Dec 2026, profit labels, Stock RS filters, Find a stock layout, IPO price reasons, not-in-list symbols.</div>
+  <div>Page version: 29 Dec 2026</div>
   <div>Based on end-of-day (EOD) market data from freely available public sources (Yahoo Finance). Educational use only, not investment advice.</div>
 </footer>
 
@@ -1524,15 +1527,23 @@ function renderRegime() {
   const el = document.getElementById("regime");
   if (!marketRows.length) { el.innerHTML = ""; return; }
   const last = marketRows[marketRows.length - 1];
+  const prev = marketRows.length > 1 ? marketRows[marketRows.length - 2] : null;
+  // green = higher than the previous trading day, red = lower, plain = unchanged or nothing to compare
+  const reading = (col, text) => {
+    const now = num(last[col]), was = prev ? num(prev[col]) : null;
+    const cls = now === null || was === null || now === was ? "" : now > was ? "pos" : "neg";
+    const tip = was === null ? "" : ` title="Previous day (${fmtDay(prev.Date)}): ${esc(prev[col])}"`;
+    return `<b class="${cls}"${tip}>${text}</b>`;
+  };
   el.innerHTML = `
     <div class="regime">
-      <div><b>Market summary</b> <span class="sub">as of ${fmtDay(last.Date)} · ${esc(last["Eligible stocks"] || "")} eligible stocks</span></div>
+      <div><b>Market summary</b> <span class="sub">as of ${fmtDay(last.Date)} · ${esc(last["Eligible stocks"] || "")} eligible stocks · green = higher than the previous trading day, red = lower</span></div>
       <div class="rstats">
-        Above 50-day: <b>${pctPlain(last["% Above 50-day"])}</b> ·
-        Above 200-day: <b>${pctPlain(last["% Above 200-day"])}</b> ·
-        Near 52W high: <b>${pctPlain(last["% Within 20% of 52W high"])}</b> ·
-        Near 3M high: <b>${pctPlain(last["% Within 20% of 3M high"])}</b> ·
-        Advance/decline (1W): <b>${fmtN(last["Advance/decline (1W)"], 2)}</b>
+        Above 50-day: ${reading("% Above 50-day", pctPlain(last["% Above 50-day"]))} ·
+        Above 200-day: ${reading("% Above 200-day", pctPlain(last["% Above 200-day"]))} ·
+        Near 52W high: ${reading("% Within 20% of 52W high", pctPlain(last["% Within 20% of 52W high"]))} ·
+        Near 3M high: ${reading("% Within 20% of 3M high", pctPlain(last["% Within 20% of 3M high"]))} ·
+        Advance/decline (1W): ${reading("Advance/decline (1W)", fmtN(last["Advance/decline (1W)"], 2))}
       </div>
     </div>`;
 }
@@ -3192,7 +3203,7 @@ document.addEventListener("click", e => {
 });
 
 // ---------- New listings ----------
-let newRows = null, newStatus = [], ipoFile = null, stocksCsv = null, noPriceBySym = null;
+let newRows = null, newStatus = [], ipoFile = null, stocksCsv = null, noPriceBySym = null, shortBySym = null;
 const newPicked = new Set();
 const TIER_NAMES = ["Macro-Economic Sector", "Sector", "Industry", "Basic Industry"];
 const TIER_SHORT = ["Macro sector", "Sector", "Industry", "Basic industry"];
@@ -3410,7 +3421,7 @@ const IPO_COLS = [
     c: r => (r["Listing Date"] ? new Date(r["Listing Date"] + "T00:00:00").toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "2-digit" }) : "–") },
   { k: "dl", h: "Days listed", n: true, d: 1, help: "Calendar days since listing.", v: r => num(r["_days"]), c: r => (num(r["_days"]) === null ? "–" : r["_days"]) },
   { k: "px", h: "Price (₹)", n: true, d: -1, help: "Latest end-of-day price from the nightly price update.",
-    v: r => num(r.Price), c: r => (num(r.Price) === null ? `<span class="sub">${esc((noPriceBySym && noPriceBySym[r.Symbol] && noPriceBySym[r.Symbol].Reason) || "no price yet (reason appears after the next nightly run)")}</span>` : fmtIN(r.Price, 2)) },
+    v: r => num(r.Price), c: r => (num(r.Price) === null ? `<span class="sub">${esc((noPriceBySym && noPriceBySym[r.Symbol] && noPriceBySym[r.Symbol].Reason) || "no price yet (reason appears after the next nightly run)")}</span>` : fmtIN(r.Price, 2) + (r.Days ? ` <span class="sub">(${esc(r.Days)} day${r.Days === "1" ? "" : "s"}${r["Data as of"] ? ", " + fmtDay(r["Data as of"]) : ""})</span>` : "")) },
   SC_BY_KEY.mcap,
   SC_BY_KEY.d1, SC_BY_KEY.w1, SC_BY_KEY.m1,
   { k: "fh", h: "% From High", n: true, d: -1, help: "How far the price is below the highest price since listing (the 52-week high of a new stock). 0% means it is at the high.",
@@ -3420,6 +3431,25 @@ const IPO_COLS = [
   SC_BY_KEY.rs3, SC_BY_KEY.rs1, SC_BY_KEY.score, SC_BY_KEY.val,
   { k: "ind", h: "Industry", n: false, help: "Industry from your four-tier classification.", v: r => r.Industry || "", c: r => `<span class="sub">${esc(r.Industry || "")}</span>` }
 ];
+const IPO_CLASS = [["ipoSector", "Sector", "Sector"], ["ipoIndustry", "Industry", "Industry"], ["ipoBasic", "Basic Industry", "Basic industry"]];
+function ipoClassChanged(level) {
+  IPO_CLASS.slice(level + 1).forEach(([id]) => { document.getElementById(id).value = ""; });
+  renderIpo();
+}
+// fill the three drop-downs with what is in the rows, each narrowed by the one before it, then filter the rows
+function ipoClassFilter(rows) {
+  IPO_CLASS.forEach(([id, col, label]) => {
+    const el = document.getElementById(id), keep = el.value;
+    const counts = {};
+    rows.forEach(r => { if (r[col]) counts[r[col]] = (counts[r[col]] || 0) + 1; });
+    if (keep && !counts[keep]) counts[keep] = 0;
+    el.innerHTML = `<option value="">${label}: all</option>` + Object.keys(counts).sort((a, b) => a.localeCompare(b))
+      .map(v => `<option value="${esc(v)}">${esc(v)} (${counts[v]})</option>`).join("");
+    el.value = keep;
+    if (keep) rows = rows.filter(r => r[col] === keep);
+  });
+  return rows;
+}
 function saveIpoPrice() { try { localStorage.setItem("ipoPrice", document.getElementById("ipoPrice").value); } catch (e) {} }
 let ipoPriceLoaded = false;
 async function renderIpo() {
@@ -3432,6 +3462,10 @@ async function renderIpo() {
   if (noPriceBySym === null) {
     noPriceBySym = {};
     try { (await loadCSV("no_price_reason.csv")).forEach(r => { noPriceBySym[r.Symbol] = r; }); } catch (e) { /* appears after the next nightly run */ }
+  }
+  if (shortBySym === null) {
+    shortBySym = {};
+    try { (await loadCSV("short_prices.csv")).forEach(r => { shortBySym[r.Symbol] = r; }); } catch (e) { /* appears after the next nightly run */ }
   }
   if (newRows === null) {
     try { newRows = await loadCSV("new_listings.csv"); } catch (e) { newRows = []; }
@@ -3453,7 +3487,8 @@ async function renderIpo() {
     const ld = Date.parse(r["Listing Date"] + "T00:00:00");
     const days = isNaN(ld) ? null : Math.max(0, Math.round((today - ld) / 86400000));
     if (days !== null && days > maxAge) return;
-    const base = stockBySym[r.Symbol] || {};
+    let base = stockBySym[r.Symbol] || {};
+    if (num(base.Price) === null && shortBySym[r.Symbol]) base = Object.assign({}, base, shortBySym[r.Symbol]);
     const c = cls[k] || {};
     const row = Object.assign({}, c, base, { Symbol: r.Symbol, "Company Name": base["Company Name"] || c["Company Name"] || r["Company Name"],
       "Listing Date": r["Listing Date"], _days: days === null ? "" : String(days) });
@@ -3471,6 +3506,10 @@ async function renderIpo() {
   if (kindSel !== "all") {
     for (let i = rows.length - 1; i >= 0; i--) if ((ipoKind(rows[i]) === "moved") !== (kindSel === "moved")) rows.splice(i, 1);
   }
+  const beforeClass = rows.length;
+  const shown = ipoClassFilter(rows.slice());
+  rows.length = 0;
+  shown.forEach(r => rows.push(r));
   const waiting = rows.filter(r => num(r.Price) === null).length;
   const st = newStatus[0];
   document.getElementById("ipoInfo").textContent = rows.length
@@ -3478,6 +3517,7 @@ async function renderIpo() {
       (kindSel === "ipo" && movedCount ? ` (${movedCount} moved from SME or relisted, hidden)` : "") + (waiting ? `, ${waiting} waiting for their first price update` : "") +
       (smallCount ? ` · ${smallCount} left out (market cap under ₹${IPO_MIN_MCAP_CR} crore)` : "") + (penny ? ` · ${penny} under ₹10 hidden` : "") +
       (st ? ` · listing dates checked ${st["Run finished (IST)"]} IST` : "")
+    : beforeClass ? "No stock matches this sector / industry choice with the other filters."
     : "No recent listings from your stock list to show yet. Add stocks from the New listings tab; they appear here after the next nightly check.";
   if (!rows.length) { document.getElementById("ipoBox").innerHTML = ""; return; }
   drawTable("ipo", IPO_COLS, rows, { key: "ld", dir: -1 });

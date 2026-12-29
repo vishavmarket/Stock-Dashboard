@@ -405,6 +405,121 @@ YAHOO_HAD_LATEST, NSE_ADDED = add_nse_final_bars(price_data, EXPECTED_DAY)
 
 
 # ---------------------------------------------------------------------
+# 2a. New listings that Yahoo's data feed does not give: other Yahoo periods, then NSE's daily files
+# ---------------------------------------------------------------------
+NSE_BARS_FILE = "nse_new_listing_bars.csv"
+NSE_BARS_COLS = ["Date", "Symbol", "Open", "High", "Low", "Close", "Volume"]
+NSE_BARS_LIMIT_SEC = 600     # time allowed per night; the newest days are read first, the rest next night
+NSE_BARS_MAX_DAYS = 260      # weekdays of history at most
+NSE_SOURCED = set()          # symbols whose prices come from NSE's files
+
+
+def listing_dates():
+    try:
+        t = pd.read_csv("ipo_tracking.csv", dtype=str).fillna("")
+        out = {}
+        for _, r in t.iterrows():
+            d = pd.to_datetime(r["Listing Date"], format="%Y-%m-%d", errors="coerce")
+            if pd.notna(d):
+                out[str(r["Symbol"]).strip().upper()] = d
+        return out
+    except Exception as error:
+        print("Could not read ipo_tracking.csv:", error)
+        return {}
+
+
+def fill_new_listings(data, listed, expected):
+    short = {s: d for s, d in listed.items()
+             if s + ".NS" in codes and len(data.get(s + ".NS", [])) < MIN_BARS}
+    if not short:
+        return
+    # Yahoo refuses long periods for some very new symbols, so ask again in other ways
+    for sym in short:
+        code = sym + ".NS"
+        for period in ["max", "1mo", "5d"]:
+            try:
+                df = clean(yf.Ticker(code).history(period=period, auto_adjust=True))
+            except Exception:
+                continue
+            if len(df) > len(data.get(code, [])):
+                data[code] = df
+            if len(data.get(code, [])) >= MIN_BARS:
+                break
+        time.sleep(0.3)
+    short = {s: d for s, d in short.items() if len(data.get(s + ".NS", [])) < max(MIN_BARS, 1)}
+    try:
+        cache = pd.read_csv(NSE_BARS_FILE, dtype={"Date": str, "Symbol": str})[NSE_BARS_COLS]
+    except Exception:
+        cache = pd.DataFrame(columns=NSE_BARS_COLS)
+    # symbols already built from NSE files stay on NSE files, so their history does not disappear
+    for sym in cache["Symbol"].unique():
+        if sym in listed and sym + ".NS" in codes:
+            yahoo = data.get(sym + ".NS", [])
+            have = cache[(cache["Symbol"] == sym) & cache["Close"].notna()]
+            if len(yahoo) < len(have) or sym in short:
+                short[sym] = listed[sym]
+    if not short:
+        return
+    done = set(zip(cache["Date"], cache["Symbol"]))
+    oldest = (expected - pd.tseries.offsets.BDay(NSE_BARS_MAX_DAYS)).normalize()
+    days = pd.bdate_range(max(min(short.values()), oldest), expected)
+    started, failures, new_rows = time.time(), 0, []
+    for day in reversed(days):
+        key = day.date().isoformat()
+        want = [s for s, d in short.items() if d <= day and (key, s) not in done]
+        if not want:
+            continue
+        if time.time() - started > NSE_BARS_LIMIT_SEC or failures >= 10:
+            print("Stopped reading NSE's daily files for new listings; the rest follow next night.")
+            break
+        table = fetch_nse_daily_file(day.date())
+        if table is None:          # holiday, not published yet, or NSE refused
+            failures += 1
+            continue
+        failures = 0
+        table["SYMBOL"] = table["SYMBOL"].astype(str).str.strip().str.upper()
+        table["SERIES"] = table["SERIES"].astype(str).str.strip().str.upper()
+        table["DAY"] = pd.to_datetime(table["DATE1"].astype(str).str.strip(), format="%d-%b-%Y", errors="coerce")
+        table = table[table["SERIES"].isin(["EQ", "BE", "BZ"]) & (table["DAY"] == day)]
+        table = table.drop_duplicates("SYMBOL").set_index("SYMBOL")
+        if table.empty:
+            continue
+        for sym in want:
+            row = {"Date": key, "Symbol": sym}
+            if sym in table.index:
+                r = table.loc[sym]
+                for name, col in [("Open", "OPEN_PRICE"), ("High", "HIGH_PRICE"), ("Low", "LOW_PRICE"),
+                                  ("Close", "CLOSE_PRICE"), ("Volume", "TTL_TRD_QNTY")]:
+                    row[name] = pd.to_numeric(r[col], errors="coerce")
+            new_rows.append(row)
+        time.sleep(0.5)
+    if new_rows:
+        added = pd.DataFrame(new_rows, columns=NSE_BARS_COLS)
+        cache = added if cache.empty else pd.concat([cache, added], ignore_index=True)
+    cache = cache[cache["Symbol"].isin(list(listed))].drop_duplicates(["Date", "Symbol"], keep="last")
+    cache.sort_values(["Symbol", "Date"]).to_csv(NSE_BARS_FILE, index=False)
+    for sym in short:
+        t = cache[cache["Symbol"] == sym].copy()
+        for col in ["Open", "High", "Low", "Close", "Volume"]:
+            t[col] = pd.to_numeric(t[col], errors="coerce")
+        t = t.dropna(subset=["Open", "High", "Low", "Close", "Volume"])
+        if len(t) == 0 or len(t) < len(data.get(sym + ".NS", [])):
+            continue
+        t.index = pd.to_datetime(t["Date"], format="%Y-%m-%d")
+        data[sym + ".NS"] = t.sort_index()[["Open", "High", "Low", "Close", "Volume"]]
+        NSE_SOURCED.add(sym)
+    print(f"NSE daily files gave prices for {len(NSE_SOURCED)} new listings")
+
+
+try:
+    LISTED = listing_dates()
+    fill_new_listings(price_data, LISTED, EXPECTED_DAY)
+except Exception as error:      # never stops the price update
+    LISTED = {}
+    print("New-listing price fill failed (ignored):", error)
+
+
+# ---------------------------------------------------------------------
 # 2b. Share counts and market caps
 # ---------------------------------------------------------------------
 def fetch_market_info(code):
@@ -1217,6 +1332,24 @@ group_out = pd.concat(group_hist).round(2)
 group_out = group_out.sort_values(["Date", "Level", "Group"])
 group_out.to_csv("group_performance.csv", index=False)
 
+# price only, for new listings that do not yet have the 6 days a full row needs
+short_rows = []
+for sym in sorted(set(meta["Symbol"]) & set(LISTED)):
+    df_code = price_data.get(sym + ".NS")
+    if df_code is None or not 0 < len(df_code) < MIN_BARS:
+        continue
+    c = df_code["Close"].astype(float)
+    price = float(c.iloc[-1])
+    hi, lo = float(df_code["High"].max()), float(df_code["Low"].min())
+    short_rows.append({"Symbol": sym, "Price": round(price, 2), "Data as of": df_code.index[-1].date().isoformat(),
+                       "Days": len(df_code),
+                       "1D %": round((price / float(c.iloc[-2]) - 1) * 100, 2) if len(c) > 1 else "",
+                       "% From 52W High": round((price / hi - 1) * 100, 2),
+                       "% Above 52W Low": round((price / lo - 1) * 100, 2),
+                       "Source": "NSE" if sym in NSE_SOURCED else "Yahoo"})
+pd.DataFrame(short_rows, columns=["Symbol", "Price", "Data as of", "Days", "1D %", "% From 52W High",
+                                  "% Above 52W Low", "Source"]).to_csv("short_prices.csv", index=False)
+
 no_data = meta.loc[~meta["Yahoo Code"].isin(list(price_data.keys())), "Symbol"]
 pd.DataFrame({"Symbols with no price data": no_data.values}).to_csv("failed.csv", index=False)
 
@@ -1226,11 +1359,11 @@ for _, srow in latest_stocks[latest_stocks["Price"].isna()].iterrows():
     code = srow["Yahoo Code"]
     df_code = price_data.get(code)
     if df_code is None:
-        why, bars, last = "Yahoo has no prices for this symbol", 0, ""
+        why, bars, last = "No prices from Yahoo or NSE's daily files yet", 0, ""
     else:
         bars, last = len(df_code), df_code.index.max().date().isoformat()
         if bars < MIN_BARS:
-            why = f"Yahoo has only {bars} day(s) of prices (the page needs {MIN_BARS})"
+            why = f"Only {bars} day(s) of prices so far (rankings need {MIN_BARS})"
         else:
             why = "Prices are old (last price more than 5 days before the data date)"
     reason_rows.append({"Symbol": srow["Symbol"], "Yahoo Code": code, "Days of prices": bars, "Last price date": last, "Reason": why})

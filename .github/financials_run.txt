@@ -1,1 +1,1 @@
-run 2026-12-29T05:00Z SME index + Yahoo retry, profit labels
+run 2026-12-29T12:40Z save not_in_list.csv

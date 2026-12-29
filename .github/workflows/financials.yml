@@ -57,7 +57,7 @@ jobs:
           cd data
           for f in financials.csv results_calendar.csv financials_status.csv financials_sample.json fin \
                    shareholding.csv shareholding_status.csv shareholding_sample.json \
-                   new_listings.csv ipo_tracking.csv new_listings_status.csv new_listings_sample.json; do
+                   new_listings.csv not_in_list.csv ipo_tracking.csv new_listings_status.csv new_listings_sample.json; do
             if [ -e "$f" ]; then git add -A "$f"; fi
           done
           git commit -m "Financials update" || echo "No changes to save"
