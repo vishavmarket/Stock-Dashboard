@@ -1,5 +1,45 @@
 {
- "records": [],
+ "records": [
+  {
+   "symbol": "MCX",
+   "count": 11,
+   "first": {
+    "date": "31-DEC-2018",
+    "pr_and_prgrp": "0",
+    "public_val": "99.74",
+    "employeeTrusts": "0.26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_135027_81441_12022019114042_WEB.xml",
+    "revisedStatus": "-",
+    "submissionDate": "12-FEB-2019"
+   }
+  },
+  {
+   "symbol": "ABBOTINDIA",
+   "count": 13,
+   "first": {
+    "date": "31-DEC-2018",
+    "pr_and_prgrp": "74.99",
+    "public_val": "25.01",
+    "employeeTrusts": "0",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_135002_80302_07022019051355_WEB.xml",
+    "revisedStatus": "-",
+    "submissionDate": "07-FEB-2019"
+   }
+  },
+  {
+   "symbol": "BAYERCROP",
+   "count": 13,
+   "first": {
+    "date": "31-DEC-2018",
+    "pr_and_prgrp": "68.69",
+    "public_val": "31.31",
+    "employeeTrusts": "0",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_135024_81421_12022019110239_WEB.xml",
+    "revisedStatus": "-",
+    "submissionDate": "12-FEB-2019"
+   }
+  }
+ ],
  "xbrl": [
   {
    "symbol": "DDEVPLSTIK",
