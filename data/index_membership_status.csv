@@ -1,10 +1,11 @@
 Index,File,Result,Rows,Matched,Checked (IST)
-Nifty 50,ind_nifty50list.csv,OK,50,50,2026-12-28 10:55
-Nifty Next 50,ind_niftynext50list.csv,OK,50,50,2026-12-28 10:55
-Nifty Midcap 150,ind_niftymidcap150list.csv,OK,150,149,2026-12-28 10:55
-Nifty Smallcap 250,ind_niftysmallcap250list.csv,OK,250,248,2026-12-28 10:55
-Nifty Microcap 250,ind_niftymicrocap250_list.csv,OK,251,247,2026-12-28 10:55
-Nifty 100,ind_nifty100list.csv,OK,100,100,2026-12-28 10:55
-Nifty Midcap 100,ind_niftymidcap100list.csv,OK,100,100,2026-12-28 10:55
-Nifty Smallcap 100,ind_niftysmallcap100list.csv,OK,100,100,2026-12-28 10:55
-Nifty 500,ind_nifty500list.csv,OK,500,497,2026-12-28 10:55
+Nifty 50,ind_nifty50list.csv,OK,50,50,2026-12-29 06:01
+Nifty Next 50,ind_niftynext50list.csv,OK,50,50,2026-12-29 06:01
+Nifty Midcap 150,ind_niftymidcap150list.csv,OK,150,149,2026-12-29 06:01
+Nifty Smallcap 250,ind_niftysmallcap250list.csv,OK,250,248,2026-12-29 06:01
+Nifty Microcap 250,ind_niftymicrocap250_list.csv,OK,251,247,2026-12-29 06:01
+Nifty 100,ind_nifty100list.csv,OK,100,100,2026-12-29 06:01
+Nifty Midcap 100,ind_niftymidcap100list.csv,OK,100,100,2026-12-29 06:01
+Nifty Smallcap 100,ind_niftysmallcap100list.csv,OK,100,100,2026-12-29 06:01
+Nifty 500,ind_nifty500list.csv,OK,500,497,2026-12-29 06:01
+Nifty Total Market,ind_niftytotalmarket_list.csv,OK,751,744,2026-12-29 06:01
