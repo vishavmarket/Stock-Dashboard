@@ -1,2 +1,2 @@
 Run finished (IST),Data as of,Run started (IST),Expected day,Attempts,Coverage %,Yahoo had expected day,Added from NSE,Trigger,Note
-2026-12-29 18:27,2026-12-29,2026-12-29 18:02,2026-12-29,1,99.1,2443,0,workflow_dispatch,OK
+2026-12-31 02:56,2026-12-30,2026-12-31 02:23,2026-12-30,1,98.9,49,2388,schedule,OK
