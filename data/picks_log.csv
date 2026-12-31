@@ -88,6 +88,10 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-11-30,MOTILALOFS,Motilal Oswal Financial Services Ltd,83.5,1219.2,8.68,-6.81,Sector NR,backfill
 2026-11-30,ALIVUS,Alivus Life,78.9,1434.6,6.69,-6.81,Sector NR,backfill
 2026-11-30,KROSS,Kross Ltd,78.1,279.15,-13.36,-6.81,Sector NR,backfill
+2026-12-01,SAILIFE,Sai Life Sciences Ltd,88.9,1851.2,18.1,-6.67,Sector NR,backfill
+2026-12-01,APLLTD,Alembic Pharma,86.6,1024.9,11.47,-6.67,Sector NR,backfill
+2026-12-01,MOTILALOFS,Motilal Oswal Financial Services Ltd,83.4,1224.9,10.38,-6.67,Sector NR,backfill
+2026-12-01,SAREGAMA,Saregama India,82.3,609.05,-12.41,-6.67,Sector NR,backfill
 2026-12-09,WELSPUNLIV,Welspun Living,97.3,291.9,,,Sector NR,live
 2026-12-09,PGIL,Pearl Global Ind,95.3,1539.3,,,Sector NR,live
 2026-12-09,PVRINOX,PVR Inox,93.8,1699.3,,,Sector NR,live
@@ -132,6 +136,9 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-12-30,CORONA,Corona Remedies,88.6,2621.6,,,Sector NR,live
 2026-12-30,GOKEX,Gokaldas Exports,87.2,916.8,,,Sector NR,live
 2026-12-30,TIPSMUSIC,Tips Music,75.0,757.3,,,Sector NR,live
+2026-12-31,CORONA,Corona Remedies,89.7,2637.4,,,Sector NR,live
+2026-12-31,PDSL,PDS,80.7,443.85,,,Sector NR,live
+2026-12-31,TIPSMUSIC,Tips Music,73.8,755.95,,,Sector NR,live
 2026-10-09,SBC,SBC Exports,94.1,62.43,9.74,0.54,Setup,backfill
 2026-10-09,FILATEX,Filatex India,93.3,109.06,-8.22,0.54,Setup,backfill
 2026-10-09,SHREEJISPG,Shreeji Ship. Gl,92.5,811.8,8.55,0.54,Setup,backfill
@@ -812,6 +819,26 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-11-30,AARTIPHARM,Aarti Pharma,90.8,1026.45,13.87,-6.81,Setup,backfill
 2026-11-30,EMCURE,Emcure Pharmaceuticals Ltd,90.7,2323.1,-4.81,-6.81,Setup,backfill
 2026-11-30,MCX,MCX,90.6,4100.7,-7.09,-6.81,Setup,backfill
+2026-12-01,ICIL,Indo Count Inds.,97.7,665.25,3.11,-6.67,Setup,backfill
+2026-12-01,SBC,SBC Exports,96.2,71.86,-18.15,-6.67,Setup,backfill
+2026-12-01,FILATEX,Filatex India,95.9,119.03,-12.87,-6.67,Setup,backfill
+2026-12-01,DIVISLAB,Divi's Laboratories Ltd,95.7,12134.0,7.8,-6.67,Setup,backfill
+2026-12-01,PGIL,Pearl Global Ind,95.1,1522.2,9.45,-6.67,Setup,backfill
+2026-12-01,SYNCOMF,Syncom Formul.,94.3,27.63,4.56,-6.67,Setup,backfill
+2026-12-01,WELSPUNLIV,Welspun Living,94.0,283.0,-4.01,-6.67,Setup,backfill
+2026-12-01,SANSERA,Sansera Enginee.,93.7,4966.2,10.48,-6.67,Setup,backfill
+2026-12-01,GLAND,Gland Pharma Ltd,93.4,3506.8,-3.7,-6.67,Setup,backfill
+2026-12-01,RAYMOND,Raymond,93.4,1324.0,-15.14,-6.67,Setup,backfill
+2026-12-01,LAURUSLABS,Laurus Labs Ltd,93.0,2519.3,6.66,-6.67,Setup,backfill
+2026-12-01,GCSL,Gretex Corporate,92.9,855.0,-46.71,-6.67,Setup,backfill
+2026-12-01,ACUTAAS,Acutaas Chemical,92.3,4115.0,3.4,-6.67,Setup,backfill
+2026-12-01,WOCKPHARMA,Wockhardt Ltd,92.0,2445.2,-8.23,-6.67,Setup,backfill
+2026-12-01,NITINSPIN,Nitin Spinners,91.6,736.05,-1.43,-6.67,Setup,backfill
+2026-12-01,SHREEJISPG,Shreeji Ship. Gl,91.6,924.45,-25.8,-6.67,Setup,backfill
+2026-12-01,CUPID,Cupid,91.4,431.55,-54.08,-6.67,Setup,backfill
+2026-12-01,EMCURE,Emcure Pharmaceuticals Ltd,91.4,2352.3,-6.39,-6.67,Setup,backfill
+2026-12-01,AARTIPHARM,Aarti Pharma,91.1,1038.5,12.54,-6.67,Setup,backfill
+2026-12-01,SANGAMIND,Sangam India,91.0,701.05,0.51,-6.67,Setup,backfill
 2026-12-07,SBC,SBC Exports,97.8,73.7,,,Setup,live
 2026-12-07,ICIL,Indo Count Inds.,96.7,688.3,,,Setup,live
 2026-12-07,GCSL,Gretex Corporate,96.2,881.7,,,Setup,live
@@ -1152,3 +1179,23 @@ Date,Symbol,Company Name,Setup Score,Price,Return 21D %,Benchmark 21D %,Scorecar
 2026-12-30,ICIL,Indo Count Inds.,90.3,666.45,,,Setup,live
 2026-12-30,AUROPHARMA,Aurobindo Pharma Ltd,90.1,1948.0,,,Setup,live
 2026-12-30,RKFORGE,Ramkrishna Forg.,89.9,882.15,,,Setup,live
+2026-12-31,LUMAXTECH,Lumax Auto Tech.,96.0,2879.9,,,Setup,live
+2026-12-31,DIVISLAB,Divi's Laboratories Ltd,96.0,13080.0,,,Setup,live
+2026-12-31,GLENMARK,Glenmark Pharmaceuticals Ltd,95.4,3361.3,,,Setup,live
+2026-12-31,SONACOMS,Sona BLW Precis.,95.2,1034.0,,,Setup,live
+2026-12-31,FORCEMOT,Force Motors Ltd,94.0,27200.0,,,Setup,live
+2026-12-31,PPLPHARMA,Piramal Pharma,93.9,270.42,,,Setup,live
+2026-12-31,RKFORGE,Ramkrishna Forg.,93.5,915.15,,,Setup,live
+2026-12-31,SCPL,Sheetal Cool,93.4,1029.9,,,Setup,live
+2026-12-31,ICIL,Indo Count Inds.,93.1,685.95,,,Setup,live
+2026-12-31,CRAFTSMAN,Craftsman Auto,92.9,14001.0,,,Setup,live
+2026-12-31,AEGISLOG,Aegis Logistics Ltd,92.7,1660.6,,,Setup,live
+2026-12-31,SANSERA,Sansera Enginee.,92.6,5486.9,,,Setup,live
+2026-12-31,SAILIFE,Sai Life Sciences Ltd,92.3,2186.3,,,Setup,live
+2026-12-31,RUBICON,Rubicon Research,92.0,2128.6,,,Setup,live
+2026-12-31,MOTILALOFS,Motilal Oswal Financial Services Ltd,91.8,1352.0,,,Setup,live
+2026-12-31,SUDEEPPHRM,Sudeep Pharma,91.7,1549.0,,,Setup,live
+2026-12-31,MANOMAY,Manomay Tex Indi,90.7,291.95,,,Setup,live
+2026-12-31,APLLTD,Alembic Pharma,90.5,1142.5,,,Setup,live
+2026-12-31,ANTHEM,Anthem Bioscienc,90.4,1063.5,,,Setup,live
+2026-12-31,ALIVUS,Alivus Life,90.3,1565.0,,,Setup,live
