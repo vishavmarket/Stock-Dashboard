@@ -1,0 +1,46 @@
+name: Past winners returns
+
+# Yearly gains for the frozen lists in data/past_winners.csv, and the change since each year end.
+on:
+  schedule:
+    - cron: "10 14 * * 1-5"     # 7:40 PM IST
+  workflow_dispatch:
+  push:
+    paths:
+      - "data/past_winners.csv"
+      - "scripts/past_winners.py"
+      - ".github/workflows/past_winners.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: past-winners
+  cancel-in-progress: false
+
+jobs:
+  winners:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pandas yfinance
+      - run: python scripts/past_winners.py
+      - name: Save results back to GitHub
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          git add data/past_winners_returns.csv
+          git commit -m "Past winners update" || echo "No changes to save"
+          for try in 1 2 3 4; do
+            git pull --rebase -X theirs origin ${{ github.ref_name }} && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          exit 1

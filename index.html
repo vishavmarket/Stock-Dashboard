@@ -187,6 +187,7 @@
     <button id="gStocks" class="active" onclick="showGroup('gStocks')">Stocks</button>
     <button id="gBreadth" onclick="showGroup('gBreadth')">Market Breadth</button>
     <button id="gScreen" onclick="showGroup('gScreen')">Stock screener</button>
+    <button id="gPast" onclick="showTab('past')">Past winners</button>
     <div class="navright">
       <button id="tabNew" class="small" onclick="showTab('newlist')">New listings</button>
       <button id="tabHow" class="small" onclick="showTab('how')">How it works</button>
@@ -465,6 +466,13 @@
   <div class="sub" id="finStatus" style="margin-top:10px"></div>
 </section>
 
+<!-- ===== PAST WINNERS ===== -->
+<section id="past" class="panel">
+  <div class="desc">Your frozen lists of each year's winners. Gain = last trading day of the year against last trading day of the year before, adjusted for splits and bonuses, dividends not added. "Part" = the stock first traded during that year, so its gain starts from its first day. A list is chosen after the year is known, so its own return is always high; "Since year end" shows what happened afterwards. Prices are from Yahoo (unofficial).</div>
+  <div class="subnav show" id="pwYears"></div>
+  <div id="pwOut"></div>
+</section>
+
 <!-- ===== NEW LISTINGS ===== -->
 <section id="newlist" class="panel">
   <div class="desc">New main-board listings (IPOs and other new symbols from the last 400 days) that are on NSE's official list but not in your stock list yet. Pick the four classification levels from the drop-downs (they only offer the names already in your stocks.csv; a choice at a lower level fills the levels above it), tick the ones you want and press "Add to stock list": a GitHub page opens, you press Submit new issue, and a workflow adds them to stocks.csv and starts the price update. Once a stock is in stocks.csv it leaves this list and appears in the IPO tracking tab.</div>
@@ -664,6 +672,9 @@
 
     <h3>20. Stocks with no results saved</h3>
     <p>In the Financials tab, choose "Stocks with no results saved" to see which stocks have no quarterly figures and why: not covered by NSE's results feed (often new listings), only half-yearly or annual figures filed, or a results file that could not be read (tried again later). Stocks checked before reasons were recorded show "Not checked yet" until the nightly run reads them again.</p>
+
+    <h3>22. Past winners</h3>
+    <p>Lists you froze for each year. Year gain = last close of the year against last close of the year before (splits and bonuses adjusted, no dividends); a stock that first traded during the year is marked Part. Median = the middle stock; average = equal money in each. "Times" = a sector's share of winners divided by its share of your stock list. Stocks NSE no longer lists are named at the end of the year's page and left out of the figures; a renamed stock can also appear there. Stocks missing from your list are offered on the New listings tab. The returns job runs each weekday evening.</p>
 
     <h3>21. New listings</h3>
     <p>The nightly run compares NSE's official list of listed main-board shares with your stocks.csv and lists symbols listed in the last 400 days that you do not have. NSE's four-level classification is used as a first guess where it matches your names; if it could not be fetched, or does not match, choose the four levels yourself from the drop-downs, which only offer names already in your stocks.csv (choosing a lower level fills the levels above it). Tick the rows and press "Add to stock list": a GitHub page opens with the rows filled in, you press Submit new issue, and within a minute a workflow adds them to stocks.csv (it only accepts requests from your own GitHub account, checks every row and replies on the request with what it added or rejected). "Copy rows for stocks.csv" is the manual alternative. Once a stock is in stocks.csv it disappears from this list. Older symbols that are missing from your list are assumed to be left out on purpose.</p>
@@ -881,7 +892,7 @@ function showMissing(id, message) {
   document.getElementById(id).innerHTML = `<p class="note">${esc(message)}</p>`;
 }
 const TAB_GROUP = { adv: "gBreadth", wkly: "gBreadth", fii: "gBreadth", indexstocks: "gStocks", rotation: "gStocks", flow: "gStocks", rsSector: "gStocks", rsIndustry: "gStocks", rsBasic: "gStocks", rsStocks: "gStocks",
-                    fin: "gStocks", ipo: "gStocks", stocks: "gScreen", score: "gScreen" };
+                    fin: "gStocks", ipo: "gStocks", stocks: "gScreen", score: "gScreen", past: "gPast" };
 const TAB_BUTTON = { adv: "tabAdv", wkly: "tabWkly", fii: "tabFii", indexstocks: "tabIdx", flow: "tabFlow", stocks: "tabStocks", score: "tabScore", fin: "tabFin", ipo: "tabIpo", newlist: "tabNew", rotation: "tabRot", how: "tabHow" };
 // the four relative-strength tabs share one panel; this says which level each one shows
 const RS_TAB = { rsSector: "Sector", rsIndustry: "Industry", rsBasic: "Basic Industry", rsStocks: "Stocks" };
@@ -899,7 +910,7 @@ function showTab(name) {
   }
   document.querySelectorAll(".panel").forEach(p => p.classList.toggle("show", p.id === panelId));
   const grp = TAB_GROUP[name] || "";
-  ["gBreadth", "gStocks", "gScreen"].forEach(id => document.getElementById(id).classList.toggle("active", id === grp));
+  ["gBreadth", "gStocks", "gScreen", "gPast"].forEach(id => document.getElementById(id).classList.toggle("active", id === grp));
   if (lastInGroup[grp]) lastInGroup[grp] = name;
   document.getElementById("sub_gBreadth").classList.toggle("show", grp === "gBreadth");
   document.getElementById("sub_gStocks").classList.toggle("show", grp === "gStocks");
@@ -918,6 +929,7 @@ function showTab(name) {
   if (name === "fin") renderFin();
   if (name === "newlist") renderNewList();
   if (name === "ipo") renderIpo();
+  if (name === "past") renderPast();
 }
 
 // The key a stock has at each group level (the same text the nightly files use)
@@ -3295,6 +3307,7 @@ async function renderNewList() {
     try { newStatus = await loadCSV("new_listings_status.csv"); } catch (e) { newStatus = []; }
   }
   await loadStocksCsv();
+  await addMissingWinners();
   const all = newRows;
   const notAdded = all.filter(r => !haveSyms.has(String(r.Symbol).trim().toUpperCase()));
   const small = notAdded.filter(r => num(r["Market Cap (Cr)"]) !== null && num(r["Market Cap (Cr)"]) < IPO_MIN_MCAP_CR).length;
@@ -3334,7 +3347,7 @@ async function renderNewList() {
       return `<tr>
       <td><input type="checkbox" ${newPicked.has(r.Symbol) ? "checked" : ""} onchange="toggleNew('${esc(r.Symbol)}', this.checked)"></td>
       <td class="l"><a href="${chartUrl(r.Symbol)}" data-chart="${esc(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></td>
-      <td class="l">${esc(r["Company Name"])}${r["Listing Type"] === "Moved from SME" ? ' <span class="pill warn" title="Already traded on NSE\'s SME platform; the date shown is when it moved to the main board">Moved from SME</span>' : ""}${nse}</td><td>${fmtDay(r["Listing Date"])}</td><td>${esc(r["Days Since Listing"])}</td><td>${num(r["Market Cap (Cr)"]) === null ? "–" : fmtIN(r["Market Cap (Cr)"], 0)}</td>
+      <td class="l">${esc(r["Company Name"])}${r["Listing Type"] === "Past winner" ? ' <span class="pill good" title="On one of your past winners lists and not yet in your stock list">Past winner</span>' : ""}${r["Listing Type"] === "Moved from SME" ? ' <span class="pill warn" title="Already traded on NSE\'s SME platform; the date shown is when it moved to the main board">Moved from SME</span>' : ""}${nse}</td><td>${fmtDay(r["Listing Date"])}</td><td>${esc(r["Days Since Listing"])}</td><td>${num(r["Market Cap (Cr)"]) === null ? "–" : fmtIN(r["Market Cap (Cr)"], 0)}</td>
       ${[0, 1, 2, 3].map(t => `<td class="l">${dd(r, t)}</td>`).join("")}
       <td>${ready ? '<span class="pill good">Ready</span>' : '<span class="pill warn">Choose all 4</span>'}</td></tr>`;
     }).join("") + `</tbody></table></div>`;
@@ -3521,6 +3534,195 @@ async function renderIpo() {
     : "No recent listings from your stock list to show yet. Add stocks from the New listings tab; they appear here after the next nightly check.";
   if (!rows.length) { document.getElementById("ipoBox").innerHTML = ""; return; }
   drawTable("ipo", IPO_COLS, rows, { key: "ld", dir: -1 });
+}
+
+// ---------- Past winners ----------
+const PW_YEARS = Array.from({ length: 11 }, (_, i) => 2026 - i);
+const PW_COLORS = ["#1f6b4f", "#c98a1b", "#2f6fb3", "#b03a2e", "#7a4fa3", "#1f9aa8", "#8a5a2b", "#c2477f", "#5b7a1f", "#444b8c", "#d1632a", "#6b7068"];
+let pwData = null, pwView = "summary", pwMetric = "count", pwOn = null;
+
+async function loadPast() {
+  if (pwData !== null) return;
+  let list = [], ret = [], outside = [];
+  try { list = await loadCSV("past_winners.csv"); } catch (e) {}
+  try { ret = await loadCSV("past_winners_returns.csv"); } catch (e) {}
+  try { outside = await loadCSV("not_in_list.csv"); } catch (e) {}
+  const R = Object.fromEntries(ret.map(r => [r.Year + "|" + r.Symbol, r]));
+  pwData = { rows: list.map(r => Object.assign({}, R[r.Year + "|" + r.Symbol] || {}, { Year: Number(r.Year), Symbol: r.Symbol })),
+    outside: Object.fromEntries(outside.map(r => [r.Symbol, r])) };
+}
+// stocks on a winners list that NSE lists but your stocks.csv does not have: offer them on the New listings tab
+async function addMissingWinners() {
+  await loadPast();
+  const have = new Set((newRows || []).map(r => r.Symbol));
+  pwData.rows.forEach(r => {
+    const o = pwData.outside[r.Symbol];
+    if (!o || haveSyms.has(r.Symbol) || have.has(r.Symbol) || r.Status === "Delisted or renamed") return;
+    have.add(r.Symbol);
+    newRows.push({ Symbol: r.Symbol, "Company Name": o["Company Name"], "Listing Date": o["Listing Date"],
+      "Days Since Listing": o["Days Since Listing"], "Listing Type": "Past winner" });
+  });
+}
+const pwMedian = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const pwMean = a => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+const pwPct = v => (v === null ? "–" : `<span class="${v > 0 ? "pos" : v < 0 ? "neg" : ""}">${v > 0 ? "+" : ""}${fmtN(v, 1)}%</span>`);
+const pwGains = (rows, col) => rows.filter(r => r.Status !== "Delisted or renamed").map(r => num(r[col || "Gain %"])).filter(v => v !== null);
+function pwEnrich() {
+  const cls = Object.fromEntries(stocksCsv.map(r => [String(r.Symbol).toUpperCase(), r]));
+  const years = {};
+  pwData.rows.forEach(r => { (years[r.Symbol] = years[r.Symbol] || []).push(r.Year); });
+  return pwData.rows.map(r => {
+    const c = cls[r.Symbol] || {}, s = stockBySym[r.Symbol] || {}, o = pwData.outside[r.Symbol] || {};
+    return Object.assign({}, r, { "Company Name": c["Company Name"] || o["Company Name"] || r.Symbol,
+      Sector: c.Sector || "Not classified", Industry: c.Industry || "Not classified",
+      "Market Cap (Cr)": s["Market Cap (Cr)"] || "", "Passes Filters": s["Passes Filters"] || "",
+      _inList: !!c.Symbol, _also: years[r.Symbol].filter(y => y !== r.Year).sort() });
+  });
+}
+function pwShowYear(v) { pwView = v; renderPast(); }
+async function renderPast() {
+  await loadStocksCsv();
+  await loadPast();
+  const all = pwEnrich();
+  const has = new Set(all.map(r => r.Year));
+  document.getElementById("pwYears").innerHTML = ["summary", ...PW_YEARS].map(y =>
+    `<button class="${String(pwView) === String(y) ? "active" : ""}"${y !== "summary" && !has.has(y) ? ' style="opacity:.45"' : ""} onclick="pwShowYear('${y}')">${y === "summary" ? "Summary" : y}</button>`).join("");
+  if (pwView === "summary") pwSummary(all); else pwYear(all, Number(pwView));
+}
+function pwTiles(items) {
+  return `<div class="box" style="display:flex;flex-wrap:wrap;gap:10px 26px">` +
+    items.map(([k, v, s]) => `<div><div class="sub">${k}</div><div style="font-size:18px;font-weight:bold">${v}</div><div class="sub">${s || ""}</div></div>`).join("") + "</div>";
+}
+function pwGroupTable(title, rows, col) {
+  const listTotal = stocksCsv.length || 1;
+  const listCount = {};
+  stocksCsv.forEach(r => { listCount[r[col]] = (listCount[r[col]] || 0) + 1; });
+  const g = {};
+  rows.forEach(r => { (g[r[col]] = g[r[col]] || []).push(r); });
+  const body = Object.entries(g).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([name, m]) => {
+    const share = m.length / rows.length * 100, base = listCount[name] ? listCount[name] / listTotal * 100 : null;
+    return `<tr><td class="l">${esc(name)}</td><td>${m.length}</td><td>${fmtN(share, 1)}%</td><td>${base === null ? "–" : fmtN(base, 1) + "%"}</td>` +
+      `<td>${base ? fmtN(share / base, 1) + "×" : "–"}</td><td>${pwPct(pwMedian(pwGains(m)))}</td><td>${pwPct(pwMean(pwGains(m)))}</td></tr>`;
+  }).join("");
+  return `<h3 class="sec">${title}</h3><div class="wrap" style="max-height:45vh"><table><thead><tr><th class="l">${col}</th><th>Winners</th>
+    <th title="Share of this year's winners">Share</th><th title="Share of all stocks in your list">Share of your list</th>
+    <th title="Share of winners divided by share of your list. Above 1 = more winners than its size would suggest.">Times</th>
+    <th>Median gain</th><th>Average gain</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+const PW_COLS = [
+  { k: "no", h: "S.No", n: true, fz: 0, w: 52, help: "Row number as shown.", v: r => r.Symbol, c: (r, n) => n },
+  { k: "sym", h: "Symbol", n: false, fz: 52, w: 112, help: "NSE symbol. Opens the TradingView chart.", v: r => r.Symbol,
+    c: r => `<a href="${chartUrl(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a>` },
+  { k: "co", h: "Company", n: false, help: "Company name.", v: r => r["Company Name"], c: r => esc(r["Company Name"]) },
+  { k: "g", h: "Year gain %", n: true, d: -1, help: "Last close of the year against last close of the year before. Part = from the first day of trading that year.",
+    v: r => num(r["Gain %"]), c: r => (num(r["Gain %"]) === null ? "–" : pwPct(num(r["Gain %"])) + (r["Part Year"] === "Yes" ? ' <span class="pill warn">Part</span>' : "")) },
+  { k: "se", h: "Since year end %", n: true, d: -1, help: "Latest close against the year's last close. Blank until the next year starts.",
+    v: r => num(r["Since Year End %"]), c: r => pwPct(num(r["Since Year End %"])) },
+  { k: "sec", h: "Sector", n: false, help: "Sector from your classification.", v: r => r.Sector, c: r => esc(r.Sector) },
+  { k: "ind", h: "Industry", n: false, help: "Industry from your classification.", v: r => r.Industry, c: r => esc(r.Industry) },
+  { k: "mc", h: "Market Cap ₹cr", n: true, d: -1, help: "Today's market cap (not the value in that year).", v: r => num(r["Market Cap (Cr)"]),
+    c: r => (num(r["Market Cap (Cr)"]) === null ? "–" : fmtIN(r["Market Cap (Cr)"], 0)) },
+  { k: "al", h: "Also in", n: false, help: "Other years in which this stock is on your lists.", v: r => r._also.join(", "), c: r => r._also.join(", ") }
+];
+function pwYear(all, year) {
+  const out = document.getElementById("pwOut");
+  const rows = all.filter(r => r.Year === year);
+  if (!rows.length) { out.innerHTML = `<p class="note">The ${year} list has not been added yet.</p>`; return; }
+  const gone = rows.filter(r => r.Status === "Delisted or renamed");
+  const live = rows.filter(r => r.Status !== "Delisted or renamed");
+  const g = pwGains(rows), since = pwGains(rows, "Since Year End %");
+  const ranked = live.filter(r => num(r["Gain %"]) !== null).sort((a, b) => num(b["Gain %"]) - num(a["Gain %"]));
+  const best = ranked[0], worst = ranked[ranked.length - 1];
+  const missing = live.filter(r => !r._inList);
+  const noPrice = live.filter(r => num(r["Gain %"]) === null);
+  out.innerHTML = pwTiles([["Stocks", rows.length, `${g.length} with a gain`], ["Median gain", pwPct(pwMedian(g)), "middle stock"],
+      ["Average gain", pwPct(pwMean(g)), "equal money in each"], ["Best", best ? pwPct(num(best["Gain %"])) : "–", best ? esc(best.Symbol) : ""],
+      ["Worst", worst ? pwPct(num(worst["Gain %"])) : "–", worst ? esc(worst.Symbol) : ""],
+      ["Since year end", pwPct(pwMedian(since)), since.length ? "median" : "starts next year"]]) +
+    (g.length ? "" : '<p class="note">Gains appear after the "Past winners returns" job has run on GitHub. Reload in a few minutes.</p>') +
+    pwGroupTable("By sector", live, "Sector") + pwGroupTable("By industry", live, "Industry") +
+    `<h3 class="sec">Stocks</h3><div class="wrap" id="pwsBox"></div><div>${copyBar("pws")}</div>` +
+    (missing.length ? `<p class="note">Not in your stock list: <b>${missing.map(r => esc(r.Symbol)).join(", ")}</b>. <a href="#" onclick="showTab('newlist');return false">Add from the New listings tab</a>.</p>` : "") +
+    (noPrice.length ? `<p class="note">No price for this year: ${noPrice.map(r => esc(r.Symbol)).join(", ")} (left out of the figures).</p>` : "") +
+    (gone.length ? `<p class="note"><b>Delisted or renamed</b> (not in NSE's current lists; left out of the tables and figures): ${gone.map(r => esc(r.Symbol) + (num(r["Gain %"]) === null ? "" : " (" + year + " gain " + fmtN(r["Gain %"], 1) + "%)")).join(", ")}.</p>` : "");
+  drawTable("pws", PW_COLS, live, { key: "g", dir: -1 });
+}
+function pwSetMetric(v) { pwMetric = v; renderPast(); }
+function pwToggle(i) { const s = pwSectors[i]; if (pwOn.has(s)) pwOn.delete(s); else pwOn.add(s); renderPast(); }
+let pwSectors = [];
+function pwSummary(all) {
+  const out = document.getElementById("pwOut");
+  const live = all.filter(r => r.Status !== "Delisted or renamed");
+  const years = [...PW_YEARS].reverse();
+  const byYear = Object.fromEntries(years.map(y => [y, live.filter(r => r.Year === y)]));
+  const total = {};
+  live.forEach(r => { total[r.Sector] = (total[r.Sector] || 0) + 1; });
+  pwSectors = Object.keys(total).sort((a, b) => total[b] - total[a] || a.localeCompare(b));
+  if (!pwSectors.length) { out.innerHTML = '<p class="note">No lists added yet.</p>'; return; }
+  if (pwOn === null) pwOn = new Set(pwSectors.slice(0, 6));
+  const value = (s, y) => {
+    const list = byYear[y];
+    if (!list.length) return null;
+    const m = list.filter(r => r.Sector === s);
+    if (pwMetric === "count") return m.length;
+    if (pwMetric === "share") return m.length / list.length * 100;
+    return pwMedian(pwGains(m));
+  };
+  const color = s => PW_COLORS[pwSectors.indexOf(s) % PW_COLORS.length];
+  const fmtV = v => (v === null ? "–" : pwMetric === "count" ? String(v) : fmtN(v, 1) + "%");
+  const shown = pwSectors.filter(s => pwOn.has(s));
+  const vals = shown.flatMap(s => years.map(y => value(s, y))).filter(v => v !== null);
+  const lo = Math.min(0, ...vals), hi = Math.max(1, ...vals);
+  const W = Math.max(320, Math.min(1300, out.clientWidth || 900)), H = 320, L = 44, R = 14, T = 12, B = 26;
+  const x = i => L + i * (W - L - R) / (years.length - 1), y = v => T + (hi - v) * (H - T - B) / (hi - lo);
+  let svg = "";
+  for (let i = 0; i <= 4; i++) {
+    const v = lo + (hi - lo) * i / 4;
+    svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e5e8df"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#6b7068">${Math.round(v)}</text>`;
+  }
+  years.forEach((yr, i) => { if (W > 600 || i % 2 === 0) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#6b7068">${yr}</text>`; });
+  shown.forEach(s => {
+    let path = "", pen = false;
+    years.forEach((yr, i) => {
+      const v = value(s, yr);
+      if (v === null) { pen = false; return; }
+      path += (pen ? "L" : "M") + x(i) + " " + y(v); pen = true;
+      svg += `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${color(s)}"/>`;
+    });
+    svg += `<path d="${path}" fill="none" stroke="${color(s)}" stroke-width="2"/>`;
+  });
+  svg += `<line id="pwLine" y1="${T}" y2="${H - B}" stroke="#1d2b24" stroke-dasharray="4 3" style="display:none"/>`;
+  const overall = years.filter(yr => byYear[yr].length).reverse();
+  const head = `<tr><th class="l">Sector</th>${overall.map(yr => `<th>${yr}</th>`).join("")}</tr>`;
+  const foot = [["Stocks", yr => byYear[yr].length], ["Median gain", yr => pwPct(pwMedian(pwGains(byYear[yr])))],
+    ["Average gain", yr => pwPct(pwMean(pwGains(byYear[yr])))], ["Since year end (median)", yr => pwPct(pwMedian(pwGains(byYear[yr], "Since Year End %")))]];
+  out.innerHTML = `<div class="box">
+      <select onchange="pwSetMetric(this.value)">
+        <option value="count"${pwMetric === "count" ? " selected" : ""}>Number of winners by sector</option>
+        <option value="share"${pwMetric === "share" ? " selected" : ""}>Share of winners by sector (%)</option>
+        <option value="gain"${pwMetric === "gain" ? " selected" : ""}>Median gain by sector (%)</option>
+      </select>
+      <div style="margin:8px 0;display:flex;flex-wrap:wrap;gap:6px">${pwSectors.map((s, i) => `<button class="chip" style="cursor:pointer;border:2px solid ${pwOn.has(s) ? color(s) : "transparent"};opacity:${pwOn.has(s) ? 1 : .55}" onclick="pwToggle(${i})">${esc(s)}</button>`).join("")}</div>
+      <svg id="pwSvg" viewBox="0 0 ${W} ${H}" width="100%" style="touch-action:pan-y">${svg}</svg>
+      <div class="sub" id="pwRead">Move the mouse over the chart (or touch it) to read one year. Tap a sector name to show or hide its line.</div>
+    </div>
+    <h3 class="sec">All years (${{ count: "number of winners", share: "share of winners", gain: "median gain" }[pwMetric]})</h3>
+    <div class="wrap"><table><thead>${head}</thead><tbody>` +
+    foot.map(([k, f]) => `<tr><td class="l"><b>${k}</b></td>${overall.map(yr => `<td><b>${f(yr)}</b></td>`).join("")}</tr>`).join("") +
+    pwSectors.map(s => `<tr><td class="l">${esc(s)}</td>${overall.map(yr => `<td>${fmtV(value(s, yr))}</td>`).join("")}</tr>`).join("") + "</tbody></table></div>";
+  const el = document.getElementById("pwSvg");
+  const show = ev => {
+    const box = el.getBoundingClientRect();
+    const px = (ev.clientX - box.left) * W / box.width;
+    const i = Math.max(0, Math.min(years.length - 1, Math.round((px - L) / ((W - L - R) / (years.length - 1)))));
+    const line = document.getElementById("pwLine");
+    line.setAttribute("x1", x(i)); line.setAttribute("x2", x(i)); line.style.display = "";
+    const items = shown.map(s => [s, value(s, years[i])]).filter(a => a[1] !== null).sort((a, b) => b[1] - a[1]);
+    document.getElementById("pwRead").innerHTML = `<b>${years[i]}</b>: ` + (items.length ?
+      items.map(([s, v]) => `<span class="chip" style="border-left:4px solid ${color(s)}">${esc(s)} <b>${fmtV(v)}</b></span>`).join("") : "no list yet");
+  };
+  el.addEventListener("pointermove", show);
+  el.addEventListener("pointerdown", show);
 }
 
 // ---------- Start ----------
