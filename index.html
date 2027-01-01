@@ -480,7 +480,7 @@
   <div id="newBox"></div>
   <details class="box" id="notInList" style="margin-top:12px">
     <summary><b id="notInListTitle">Other main-board symbols that are not in your list</b></summary>
-    <div class="desc" style="margin-top:6px">Every symbol on NSE's main-board list (series EQ, BE, BZ) that is not in your stock list, newest listing first. Rights entitlements (symbols ending -RE1) are left out. Series BE means trade-for-trade settlement; BZ means the company is not complying with exchange rules; both are usually thin or troubled stocks, which is a common reason to leave them out.</div>
+    <div class="desc" style="margin-top:6px">Press "Choose 4 levels" on a row: it moves to the table above, where you pick the levels and press "Add to stock list". Every symbol on NSE's main-board list (series EQ, BE, BZ) that is not in your stock list, newest listing first. Rights entitlements (symbols ending -RE1) are left out. Series BE means trade-for-trade settlement; BZ means the company is not complying with exchange rules; both are usually thin or troubled stocks, which is a common reason to leave them out.</div>
     <input id="notInListSearch" placeholder="Search symbol or company" oninput="renderNotInList()" style="margin:6px 0">
     <div class="wrap" id="notinBox" style="max-height:60vh"></div>
   </details>
@@ -3274,6 +3274,24 @@ function changeTier(sym, t, v) {
 const isReady = sel => sel.every(x => x);
 
 let notInList = null;
+let newPickedOther = new Set();
+try { newPickedOther = new Set(JSON.parse(localStorage.getItem("newOther") || "[]")); } catch (e) {}
+// rows chosen from the "other symbols" table join the upper table, which has the four drop-downs
+function addPickedOther() {
+  const have = new Set((newRows || []).map(r => r.Symbol));
+  (notInList || []).forEach(r => {
+    if (!newPickedOther.has(r.Symbol) || have.has(r.Symbol)) return;
+    newRows.push({ Symbol: r.Symbol, "Company Name": r["Company Name"], "Listing Date": r["Listing Date"],
+      "Days Since Listing": r["Days Since Listing"], "Listing Type": "Picked" });
+  });
+}
+async function pickOther(sym) {
+  newPickedOther.add(sym);
+  try { localStorage.setItem("newOther", JSON.stringify([...newPickedOther])); } catch (e) {}
+  await renderNewList();
+  const el = document.querySelector(`#newBox tr[data-sym="${CSS.escape(sym)}"]`);
+  if (el) { el.scrollIntoView({ block: "center" }); el.style.background = "#fff3cd"; }
+}
 async function renderNotInList() {
   if (notInList === null) { try { notInList = await loadCSV("not_in_list.csv"); } catch (e) { notInList = []; } }
   const tokens = queryTokens(document.getElementById("notInListSearch").value);
@@ -3290,7 +3308,9 @@ async function renderNotInList() {
     { k: "nm", h: "Company", n: false, help: "Company name from NSE's list.", v: r => r["Company Name"], c: r => esc(r["Company Name"]) },
     { k: "se", h: "Series", n: false, help: "EQ = normal. BE = trade-for-trade settlement. BZ = not complying with exchange rules.", v: r => r.Series, c: r => esc(r.Series) },
     { k: "ld", h: "Listed", n: true, d: -1, help: "Date of listing on NSE.", v: r => dayNum(r["Listing Date"]), c: r => (r["Listing Date"] ? fmtDay(r["Listing Date"]) : "–") },
-    { k: "dy", h: "Days listed", n: true, d: -1, help: "Days since the listing date.", v: r => num(r["Days Since Listing"]), c: r => fmtN(r["Days Since Listing"], 0) }
+    { k: "dy", h: "Days listed", n: true, d: -1, help: "Days since the listing date.", v: r => num(r["Days Since Listing"]), c: r => fmtN(r["Days Since Listing"], 0) },
+    { k: "add", h: "Add", n: false, help: "Moves the stock to the table above, where you choose its four levels.", v: r => (haveSyms.has(r.Symbol) ? 1 : 0),
+      c: r => (haveSyms.has(r.Symbol) ? '<span class="sub">in your list</span>' : newPickedOther.has(r.Symbol) ? `<button class="btn ghost" onclick="pickOther('${esc(r.Symbol)}')">Shown above</button>` : `<button class="btn" onclick="pickOther('${esc(r.Symbol)}')">Choose 4 levels</button>`) }
   ];
   rows.forEach((r, i) => { r._no = i + 1; });
   const st = TBL.notin || { key: "ld", dir: -1 };
@@ -3298,7 +3318,8 @@ async function renderNotInList() {
 }
 
 async function renderNewList() {
-  renderNotInList();
+  await loadStocksCsv();
+  await renderNotInList();
   const box = document.getElementById("newBox");
   const keep = box.querySelector(".wrap");
   const top = keep ? keep.scrollTop : 0;
@@ -3308,6 +3329,10 @@ async function renderNewList() {
   }
   await loadStocksCsv();
   await addMissingWinners();
+  addPickedOther();
+  // chosen rows first, newest choice on top
+  const order = [...newPickedOther];
+  newRows.sort((a, b) => order.indexOf(b.Symbol) - order.indexOf(a.Symbol));
   const all = newRows;
   const notAdded = all.filter(r => !haveSyms.has(String(r.Symbol).trim().toUpperCase()));
   const small = notAdded.filter(r => num(r["Market Cap (Cr)"]) !== null && num(r["Market Cap (Cr)"]) < IPO_MIN_MCAP_CR).length;
@@ -3344,7 +3369,7 @@ async function renderNewList() {
       const ready = isReady(sel[r.Symbol]);
       const nse = r["Class Check"] === "Check spelling"
         ? `<div class="sub">NSE says: ${esc([r["Macro-Economic Sector"], r.Sector, r.Industry, r["Basic Industry"]].filter(Boolean).join(" › "))}</div>` : "";
-      return `<tr>
+      return `<tr data-sym="${esc(r.Symbol)}">
       <td><input type="checkbox" ${newPicked.has(r.Symbol) ? "checked" : ""} onchange="toggleNew('${esc(r.Symbol)}', this.checked)"></td>
       <td class="l"><a href="${chartUrl(r.Symbol)}" data-chart="${esc(r.Symbol)}" target="_blank" rel="noopener">${esc(r.Symbol)}</a></td>
       <td class="l">${esc(r["Company Name"])}${r["Listing Type"] === "Past winner" ? ' <span class="pill good" title="On one of your past winners lists and not yet in your stock list">Past winner</span>' : ""}${r["Listing Type"] === "Moved from SME" ? ' <span class="pill warn" title="Already traded on NSE\'s SME platform; the date shown is when it moved to the main board">Moved from SME</span>' : ""}${nse}</td><td>${fmtDay(r["Listing Date"])}</td><td>${esc(r["Days Since Listing"])}</td><td>${num(r["Market Cap (Cr)"]) === null ? "–" : fmtIN(r["Market Cap (Cr)"], 0)}</td>
@@ -3538,6 +3563,7 @@ async function renderIpo() {
 
 // ---------- Past winners ----------
 const PW_YEARS = Array.from({ length: 11 }, (_, i) => 2026 - i);
+const PW_PARTIAL = { 2021: "the TradingView page could only be read up to PRAJIND (111 stocks). The rest will be added when you send them." };
 const PW_COLORS = ["#1f6b4f", "#c98a1b", "#2f6fb3", "#b03a2e", "#7a4fa3", "#1f9aa8", "#8a5a2b", "#c2477f", "#5b7a1f", "#444b8c", "#d1632a", "#6b7068"];
 let pwData = null, pwView = "summary", pwMetric = "count", pwOn = null;
 
@@ -3593,21 +3619,26 @@ function pwTiles(items) {
   return `<div class="box" style="display:flex;flex-wrap:wrap;gap:10px 26px">` +
     items.map(([k, v, s]) => `<div><div class="sub">${k}</div><div style="font-size:18px;font-weight:bold">${v}</div><div class="sub">${s || ""}</div></div>`).join("") + "</div>";
 }
-function pwGroupTable(title, rows, col) {
-  const listTotal = stocksCsv.length || 1;
-  const listCount = {};
+function pwGroupData(rows, col) {
+  const listTotal = stocksCsv.length || 1, listCount = {}, g = {};
   stocksCsv.forEach(r => { listCount[r[col]] = (listCount[r[col]] || 0) + 1; });
-  const g = {};
   rows.forEach(r => { (g[r[col]] = g[r[col]] || []).push(r); });
-  const body = Object.entries(g).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([name, m]) => {
+  return Object.entries(g).map(([name, m]) => {
     const share = m.length / rows.length * 100, base = listCount[name] ? listCount[name] / listTotal * 100 : null;
-    return `<tr><td class="l">${esc(name)}</td><td>${m.length}</td><td>${fmtN(share, 1)}%</td><td>${base === null ? "–" : fmtN(base, 1) + "%"}</td>` +
-      `<td>${base ? fmtN(share / base, 1) + "×" : "–"}</td><td>${pwPct(pwMedian(pwGains(m)))}</td><td>${pwPct(pwMean(pwGains(m)))}</td></tr>`;
-  }).join("");
-  return `<h3 class="sec">${title}</h3><div class="wrap" style="max-height:45vh"><table><thead><tr><th class="l">${col}</th><th>Winners</th>
-    <th title="Share of this year's winners">Share</th><th title="Share of all stocks in your list">Share of your list</th>
-    <th title="Share of winners divided by share of your list. Above 1 = more winners than its size would suggest.">Times</th>
-    <th>Median gain</th><th>Average gain</th></tr></thead><tbody>${body}</tbody></table></div>`;
+    return { name, n: m.length, share, base, times: base ? share / base : null, med: pwMedian(pwGains(m)), avg: pwMean(pwGains(m)) };
+  }).sort((a, b) => a.name.localeCompare(b.name));
+}
+function pwDrawGroup(tid, rows, col) {
+  const one = v => (v === null ? "–" : fmtN(v, 1) + "%");
+  drawTable(tid, [
+    { k: "nm", h: col, n: false, help: col + " from your classification.", v: r => r.name, c: r => esc(r.name) },
+    { k: "n", h: "Winners", n: true, d: -1, help: "Number of this year's winners.", v: r => r.n, c: r => r.n },
+    { k: "sh", h: "Share", n: true, d: -1, help: "Share of this year's winners.", v: r => r.share, c: r => one(r.share) },
+    { k: "ls", h: "Share of your list", n: true, d: -1, help: "Share of all stocks in your list.", v: r => r.base, c: r => one(r.base) },
+    { k: "x", h: "Times", n: true, d: -1, help: "Share of winners divided by share of your list. Above 1 = more winners than its size would suggest.", v: r => r.times, c: r => (r.times === null ? "–" : fmtN(r.times, 1) + "×") },
+    { k: "md", h: "Median gain", n: true, d: -1, help: "Gain of the middle stock.", v: r => r.med, c: r => pwPct(r.med) },
+    { k: "av", h: "Average gain", n: true, d: -1, help: "Equal money in each stock.", v: r => r.avg, c: r => pwPct(r.avg) }
+  ], pwGroupData(rows, col), { key: "n", dir: -1 });
 }
 const PW_COLS = [
   { k: "no", h: "S.No", n: true, fz: 0, w: 52, help: "Row number as shown.", v: r => r.Symbol, c: (r, n) => n },
@@ -3635,16 +3666,18 @@ function pwYear(all, year) {
   const best = ranked[0], worst = ranked[ranked.length - 1];
   const missing = live.filter(r => !r._inList);
   const noPrice = live.filter(r => num(r["Gain %"]) === null);
-  out.innerHTML = pwTiles([["Stocks", rows.length, `${g.length} with a gain`], ["Median gain", pwPct(pwMedian(g)), "middle stock"],
+  out.innerHTML = (PW_PARTIAL[year] ? `<p class="note"><b>Incomplete list:</b> ${PW_PARTIAL[year]}</p>` : "") + pwTiles([["Stocks", rows.length, `${g.length} with a gain`], ["Median gain", pwPct(pwMedian(g)), "middle stock"],
       ["Average gain", pwPct(pwMean(g)), "equal money in each"], ["Best", best ? pwPct(num(best["Gain %"])) : "–", best ? esc(best.Symbol) : ""],
       ["Worst", worst ? pwPct(num(worst["Gain %"])) : "–", worst ? esc(worst.Symbol) : ""],
       ["Since year end", pwPct(pwMedian(since)), since.length ? "median" : "starts next year"]]) +
     (g.length ? "" : '<p class="note">Gains appear after the "Past winners returns" job has run on GitHub. Reload in a few minutes.</p>') +
-    pwGroupTable("By sector", live, "Sector") + pwGroupTable("By industry", live, "Industry") +
+    `<h3 class="sec">By sector</h3><div class="wrap" id="pwsecBox" style="max-height:45vh"></div><h3 class="sec">By industry</h3><div class="wrap" id="pwindBox" style="max-height:45vh"></div>` +
     `<h3 class="sec">Stocks</h3><div class="wrap" id="pwsBox"></div><div>${copyBar("pws")}</div>` +
     (missing.length ? `<p class="note">Not in your stock list: <b>${missing.map(r => esc(r.Symbol)).join(", ")}</b>. <a href="#" onclick="showTab('newlist');return false">Add from the New listings tab</a>.</p>` : "") +
     (noPrice.length ? `<p class="note">No price for this year: ${noPrice.map(r => esc(r.Symbol)).join(", ")} (left out of the figures).</p>` : "") +
     (gone.length ? `<p class="note"><b>Delisted or renamed</b> (not in NSE's current lists; left out of the tables and figures): ${gone.map(r => esc(r.Symbol) + (num(r["Gain %"]) === null ? "" : " (" + year + " gain " + fmtN(r["Gain %"], 1) + "%)")).join(", ")}.</p>` : "");
+  pwDrawGroup("pwsec", live, "Sector");
+  pwDrawGroup("pwind", live, "Industry");
   drawTable("pws", PW_COLS, live, { key: "g", dir: -1 });
 }
 function pwSetMetric(v) { pwMetric = v; renderPast(); }
