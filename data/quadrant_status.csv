@@ -1,6 +1,6 @@
 Index,Yahoo Ticker,Status,Last Date,Rows
-Nifty 50,^NSEI,Loaded,2026-12-30,544
-Nifty Bank,^NSEBANK,Loaded,2026-12-30,543
+Nifty 50,^NSEI,Loaded,2026-12-31,544
+Nifty Bank,^NSEBANK,Loaded,2026-12-31,543
 Nifty Midcap 100,NIFTY_MIDCAP_100.NS/^CNXMIDCAP,Not loaded,,0
-Nifty Smallcap 250,NIFTYSMLCAP250.NS,Loaded,2026-12-30,543
-Nifty Next 50,^NSMIDCP,Loaded,2026-12-30,543
+Nifty Smallcap 250,NIFTYSMLCAP250.NS,Loaded,2026-12-31,543
+Nifty Next 50,^NSMIDCP,Loaded,2026-12-31,543
