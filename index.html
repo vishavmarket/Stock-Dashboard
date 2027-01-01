@@ -3563,7 +3563,7 @@ async function renderIpo() {
 
 // ---------- Past winners ----------
 const PW_YEARS = Array.from({ length: 11 }, (_, i) => 2026 - i);
-const PW_PARTIAL = { 2021: "the TradingView page could only be read up to PRAJIND (111 stocks). The rest will be added when you send them." };
+const PW_PARTIAL = { 2016: "the 2016 link holds the same 72 stocks as the 2017 list, so please check it. Its 2016 figures are for the 2017 stocks.", 2021: "the TradingView page could only be read up to PRAJIND (111 stocks). The rest will be added when you send them." };
 const PW_COLORS = ["#1f6b4f", "#c98a1b", "#2f6fb3", "#b03a2e", "#7a4fa3", "#1f9aa8", "#8a5a2b", "#c2477f", "#5b7a1f", "#444b8c", "#d1632a", "#6b7068"];
 let pwData = null, pwView = "summary", pwMetric = "count", pwOn = null;
 
@@ -3666,7 +3666,7 @@ function pwYear(all, year) {
   const best = ranked[0], worst = ranked[ranked.length - 1];
   const missing = live.filter(r => !r._inList);
   const noPrice = live.filter(r => num(r["Gain %"]) === null);
-  out.innerHTML = (PW_PARTIAL[year] ? `<p class="note"><b>Incomplete list:</b> ${PW_PARTIAL[year]}</p>` : "") + pwTiles([["Stocks", rows.length, `${g.length} with a gain`], ["Median gain", pwPct(pwMedian(g)), "middle stock"],
+  out.innerHTML = (PW_PARTIAL[year] ? `<p class="note"><b>Check this list:</b> ${PW_PARTIAL[year]}</p>` : "") + pwTiles([["Stocks", rows.length, `${g.length} with a gain`], ["Median gain", pwPct(pwMedian(g)), "middle stock"],
       ["Average gain", pwPct(pwMean(g)), "equal money in each"], ["Best", best ? pwPct(num(best["Gain %"])) : "–", best ? esc(best.Symbol) : ""],
       ["Worst", worst ? pwPct(num(worst["Gain %"])) : "–", worst ? esc(worst.Symbol) : ""],
       ["Since year end", pwPct(pwMedian(since)), since.length ? "median" : "starts next year"]]) +
