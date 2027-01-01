@@ -87,6 +87,8 @@ def yearly(close, year, today):
     inside = close[close.index.year == year]
     if inside.empty:
         return None
+    if len(inside) > 20 and inside.nunique() == 1:   # one unchanging price all year: Yahoo has no real data
+        return {}
     before = close[close.index < pd.Timestamp(year, 1, 1)]
     part = before.empty or (pd.Timestamp(year, 1, 1) - before.index[-1]).days > 15
     start_date, start = (inside.index[0], inside.iloc[0]) if part else (before.index[-1], before.iloc[-1])
@@ -122,7 +124,7 @@ def main():
         kept = old.get((year, sym))
         if figures:
             row.update(figures)
-        elif kept and kept.get("Gain %"):
+        elif figures is None and kept and kept.get("Gain %"):
             row.update({k: kept.get(k, "") for k in COLS[3:]})
         trading = close is not None and (today - close.index[-1].date()).days <= RECENT_DAYS
         if not trading and nse and sym not in nse:
