@@ -87,7 +87,7 @@ def yearly(close, year, today):
     inside = close[close.index.year == year]
     if inside.empty:
         return None
-    if len(inside) > 20 and inside.nunique() == 1:   # one unchanging price all year: Yahoo has no real data
+    if len(inside) > 20 and inside.round(2).nunique() <= 2 and round(inside.iloc[-1] / inside.iloc[0], 3) == 1:   # a flat line: Yahoo has no real data
         return {}
     before = close[close.index < pd.Timestamp(year, 1, 1)]
     part = before.empty or (pd.Timestamp(year, 1, 1) - before.index[-1]).days > 15
