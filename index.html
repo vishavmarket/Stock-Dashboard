@@ -3118,7 +3118,7 @@ function finTable(periods, byEnd, quarterly, compact) {
     if (cells.some(v => v !== null)) lines.push(Object.assign({ label, cells }, o || {}));
   };
   const ratio = (a, b) => e => { const x = get(e, a), y = get(e, b); return x !== null && y !== null && y > 0 ? x / y * 100 : null; };
-  const grow = (k, lo, hi) => e => { const p = finPartner(byEnd, e, lo, hi); return p ? finGrowth(get(e, k), num(p[k])) : null; };
+  const grow = (k, lo, hi) => e => { const p = finPartner(byEnd, e, lo, hi); return p && (p.Format || "") === ((byEnd[e] || {}).Format || "") ? finGrowth(get(e, k), num(p[k])) : null; };   // no growth across an accounting change
   add("Sales", e => get(e, "Sales (Cr)"), { kind: "cr", key: true });
   add("Expenses", e => get(e, "Expenses (Cr)"), { kind: "cr" });
   add("Operating profit", e => get(e, "Operating Profit (Cr)"), { kind: "cr", key: true });

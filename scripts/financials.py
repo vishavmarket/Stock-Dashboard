@@ -66,7 +66,7 @@ SUMMARY_COLS = ["Symbol", "Status", "Checked On", "Quarter End", "Result Date", 
                 "EPS QoQ %", "OPM %", "Data Ver", "No Data Reason", "Profit YoY Note", "Profit QoQ Note"]
 HIST_COLS = ["Symbol", "Basis", "Type", "Period End", "Sales (Cr)", "Expenses (Cr)", "Operating Profit (Cr)",
              "Other Income (Cr)", "Interest (Cr)", "Depreciation (Cr)", "PBT (Cr)", "Tax (Cr)",
-             "Net Profit (Cr)", "EPS", "Source QE", "Filed", "Result Date", "Ver"]
+             "Net Profit (Cr)", "EPS", "Source QE", "Filed", "Result Date", "Ver", "Format"]
 NUM_HIST = ["Sales (Cr)", "Expenses (Cr)", "Operating Profit (Cr)", "Other Income (Cr)", "Interest (Cr)",
             "Depreciation (Cr)", "PBT (Cr)", "Tax (Cr)", "Net Profit (Cr)", "EPS"]
 CAL_COLS = ["Symbol", "Meeting Date", "Purpose", "Details", "Status"]
@@ -343,20 +343,23 @@ def local(tag):
 
 # XBRL element names (lower case) for each figure we keep. First name found wins.
 TAGS = {
-    "sales": ["revenuefromoperations"],
+    # insurers have no "revenue from operations": premium stands in (general: Ind AS, then old format; life: net premium)
+    "sales": ["revenuefromoperations", "insurancerevenue", "premiumearned", "netpremiumincome"],
     "other": ["otherincome"],
     "income": ["income", "totalincome"],
     "expenses": ["expenses", "totalexpenses"],
     "finance": ["financecosts"],
     "dep": ["depreciationdepletionandamortisationexpense"],
-    "pbt": ["profitbeforetax"],
-    "tax": ["taxexpense"],
+    "pbt": ["profitbeforetax", "profitlossbeforetax", "profitorlossbeforetax"],
+    "tax": ["taxexpense", "provisionsfortaxes", "provisionfortax"],
     "np_total": ["profitlossforperiod", "profitloss", "profitlossforperiodfromcontinuingoperations",
-                 "profitlossfromcontinuingoperations", "netprofitloss"],
+                 "profitlossfromcontinuingoperations", "netprofitloss",
+                 "profitlossaftertaxandextraordinaryitems", "profitlossaftertax"],
     "np_owner": ["profitorlossattributabletoownersofparent", "profitlossattributabletoownersofparent"],
 }
 EPS_TAGS = ["basicearningslosspersharefromcontinuinganddiscontinuedoperations",
-            "basicearningslosspersharefromcontinuingoperations"]
+            "basicearningslosspersharefromcontinuingoperations",
+            "basicanddilutedepsafterextraordinaryitemsnetoftaxexpensefortheperiodnottobeannualized"]
 CRORE = 1e-7      # NSE's XBRL files hold full rupees whatever 'level of rounding' says (checked on real files)
 
 
@@ -369,7 +372,8 @@ def period_values(low):
         return np.nan
 
     v = {k: first(names) for k, names in TAGS.items()}
-    skip = ("discontinu", "discontin", "noncontrolling", "comprehensive", "beforetax", "before")
+    # "carried" = profit carried to balance sheet: the running total of all years, never a quarter's profit
+    skip = ("discontinu", "discontin", "noncontrolling", "comprehensive", "beforetax", "before", "carried")
     if np.isnan(v["np_owner"]):                      # fallback: any 'profit ... attributable to owners of parent' element
         for k in low:
             if "attributabletoownersofparent" in k and "profit" in k and not any(x in k for x in skip) \
@@ -415,6 +419,7 @@ def period_values(low):
     out = {k: (x * CRORE if not np.isnan(x) else np.nan) for k, x in out.items()}
     out["eps"] = eps
     out["_fix"] = fixed
+    out["_fmt"] = "IndAS" if "insurancerevenue" in low else ("Insurer" if ("premiumearned" in low or "netpremiumincome" in low) else "")
     return out
 
 
@@ -528,7 +533,7 @@ def quarter_rows(hist):
             continue
         sales, op = to_float(h["Sales (Cr)"]), to_float(h["Operating Profit (Cr)"])
         out.append({"qe": end, "basis": h["Basis"], "income": sales, "profit": to_float(h["Net Profit (Cr)"]),
-                    "eps": to_float(h["EPS"]), "filed": h.get("Result Date", ""),
+                    "eps": to_float(h["EPS"]), "filed": h.get("Result Date", ""), "fmt": h.get("Format", ""),
                     "opm": (op / sales * 100) if pd.notna(op) and pd.notna(sales) and sales > 0 else np.nan})
     return out
 
@@ -556,6 +561,13 @@ def summarise(sym, quarters, checked_on):
     latest = rows[0]
     yoy = partner(rows, latest, 350, 380)
     qoq = partner(rows, latest, 80, 100)
+    # an insurer that moved to the new accounting format: the two quarters are not like for like, so no growth figures
+    changed_y = yoy is not None and yoy.get("fmt", "") != latest.get("fmt", "")
+    changed_q = qoq is not None and qoq.get("fmt", "") != latest.get("fmt", "")
+    if changed_y:
+        yoy = None
+    if changed_q:
+        qoq = None
     note = ""
     if yoy is not None and pd.notna(latest["profit"]) and pd.notna(yoy["profit"]):
         if yoy["profit"] <= 0 < latest["profit"]:
@@ -574,8 +586,8 @@ def summarise(sym, quarters, checked_on):
         "Profit YoY %": growth(latest["profit"], yoy["profit"]) if yoy else np.nan,
         "Profit QoQ %": growth(latest["profit"], qoq["profit"]) if qoq else np.nan,
         "Profit Note": note,
-        "Profit YoY Note": profit_note(latest["profit"], yoy),
-        "Profit QoQ Note": profit_note(latest["profit"], qoq),
+        "Profit YoY Note": "Accounting changed" if changed_y else profit_note(latest["profit"], yoy),
+        "Profit QoQ Note": "Accounting changed" if changed_q else profit_note(latest["profit"], qoq),
         "EPS": round(latest["eps"], 2) if pd.notna(latest["eps"]) else np.nan,
         "EPS YoY %": growth(latest["eps"], yoy["eps"]) if yoy else np.nan,
         "Quarters": len(rows),
@@ -663,7 +675,8 @@ def hist_row(sym, basis, p, src_qe, stamp, filed_date):
             "Other Income (Cr)": r2(v["other"]), "Interest (Cr)": r2(v["interest"]),
             "Depreciation (Cr)": r2(v["dep"]), "PBT (Cr)": r2(v["pbt"]), "Tax (Cr)": r2(v["tax"]),
             "Net Profit (Cr)": r2(v["net"]), "EPS": r2(v["eps"]),
-            "Source QE": src_qe, "Filed": stamp, "Result Date": filed_date, "Ver": DATA_VER}
+            "Source QE": src_qe, "Filed": stamp, "Result Date": filed_date, "Ver": DATA_VER,
+            "Format": v.get("_fmt") or ("Insurer" if sym in INSURERS else "")}
 
 
 def to_num(x):
@@ -770,6 +783,8 @@ def process_stock(nse, sym, cached, debug_samples):
     seen_basis = {f["raw_basis"] for f in filings}
     chosen, _ = choose_files(filings)
     cached = [r for r in cached if r["Ver"] in ROW_VERS]
+    if sym in INSURERS:                                # rows read before insurers were understood hold wrong figures
+        cached = [r for r in cached if r.get("Format")]
     bad = {(r["Source QE"], r["Basis"], r["Filed"]) for r in cached if suspicious(r)}
     dropped = [r for r in cached if (r["Source QE"], r["Basis"], r["Filed"]) in bad]
     cached = [r for r in cached if (r["Source QE"], r["Basis"], r["Filed"]) not in bad]   # read those files again
@@ -815,6 +830,9 @@ def process_stock(nse, sym, cached, debug_samples):
     return merge_hist(rows), len(raw), failures, first_failure, seen_basis, reason
 
 
+INSURERS = set()      # filled in main() from stocks.csv
+
+
 def main():
     started = time.time()
     today = today_ist()
@@ -822,6 +840,9 @@ def main():
     stocks = pd.read_csv("stocks.csv")
     stocks.columns = [c.strip() for c in stocks.columns]
     universe = {str(s).strip().upper() for s in stocks["Symbol"]}
+
+    INSURERS.update(str(r["Symbol"]).strip().upper() for _, r in stocks.iterrows()
+                    if str(r.get("Basic Industry", "")).strip() in ("General Insurance", "Life Insurance"))
 
     priority = {}
     try:
@@ -874,6 +895,9 @@ def main():
         new, refresh, upgrade = [], [], []
         for sym in sorted(universe, key=lambda x: priority.get(x, 10 ** 6)):
             if sym in old.index:
+                if sym in INSURERS and any(not r.get("Format") for r in hist.get(sym, [])):
+                    upgrade.append(sym)
+                    continue
                 if (YAHOO_FALLBACK and old.at[sym, "Status"] == "No data" and str(old.at[sym, "No Data Reason"]).startswith("No results filings")
                         and "SME list" not in str(old.at[sym, "No Data Reason"])):
                     upgrade.append(sym)                # try once more with the Yahoo fallback
