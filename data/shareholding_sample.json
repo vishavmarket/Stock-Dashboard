@@ -4,7 +4,7 @@
   {
    "symbol": "DDEVPLSTIK",
    "url": "https://nsearchives.nseindia.in/corporate/xbrl/SHP_1542104_07102025184543_WEB.xml",
-   "error": "mismatched tag: line 45, column 2"
+   "error": "https://nsearchives.nseindia.com/corporate/xbrl/SHP_1542104_07102025184543_WEB.xml: HTTP 404"
   }
  ]
 }
