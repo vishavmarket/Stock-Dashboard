@@ -39,6 +39,10 @@ jobs:
       - name: Install tools
         run: pip install pandas numpy requests yfinance
 
+      - name: Show the figure names in a few results files (only when data/peek_symbols.txt exists)
+        continue-on-error: true
+        run: python scripts/xbrl_peek.py
+
       - name: Run the financials update
         run: python scripts/financials.py
 
@@ -57,7 +61,7 @@ jobs:
           cd data
           for f in financials.csv results_calendar.csv financials_status.csv financials_sample.json fin \
                    shareholding.csv shareholding_status.csv shareholding_sample.json \
-                   new_listings.csv not_in_list.csv ipo_tracking.csv new_listings_status.csv new_listings_sample.json; do
+                   new_listings.csv not_in_list.csv ipo_tracking.csv new_listings_status.csv new_listings_sample.json xbrl_peek.json; do
             if [ -e "$f" ]; then git add -A "$f"; fi
           done
           git commit -m "Financials update" || echo "No changes to save"
