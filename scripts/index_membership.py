@@ -41,6 +41,23 @@ INDICES = [
     ("Nifty 500", "ind_nifty500list.csv", 500),
     ("Nifty Total Market", "ind_niftytotalmarket_list.csv", 750),     # Nifty 500 + Microcap 250
 ]
+# Sectoral indices. Expected = None: their stock counts change, so any list of 5 to 60 stocks is accepted.
+INDICES += [(n, f, None) for n, f in (
+    ("Nifty Auto", "ind_niftyautolist.csv"),
+    ("Nifty Bank", "ind_niftybanklist.csv"),
+    ("Nifty Financial Services", "ind_niftyfinancelist.csv"),
+    ("Nifty Private Bank", "ind_nifty_privatebanklist.csv"),
+    ("Nifty PSU Bank", "ind_niftypsubanklist.csv"),
+    ("Nifty IT", "ind_niftyitlist.csv"),
+    ("Nifty Pharma", "ind_niftypharmalist.csv"),
+    ("Nifty Healthcare", "ind_niftyhealthcarelist.csv"),
+    ("Nifty FMCG", "ind_niftyfmcglist.csv"),
+    ("Nifty Consumer Durables", "ind_niftyconsumerdurableslist.csv"),
+    ("Nifty Metal", "ind_niftymetallist.csv"),
+    ("Nifty Oil & Gas", "ind_niftyoilgaslist.csv"),
+    ("Nifty Realty", "ind_niftyrealtylist.csv"),
+    ("Nifty Media", "ind_niftymedialist.csv"),
+)]
 PRIMARY = [i[0] for i in INDICES[:5]]
 TOLERANCE = 0.15                 # a list is accepted when its row count is within 15% of the expected count
 CHECK_EVERY_DAYS = 15
@@ -151,8 +168,9 @@ def main():
         except Exception as error:
             status_rows.append([name, file, f"Not read ({str(error)[:120]}); old list kept", "", "", stamp])
             continue
-        if not symbols or abs(len(symbols) - expected) > expected * TOLERANCE:
-            status_rows.append([name, file, f"Odd row count {len(symbols)} (expected about {expected}); old list kept", len(symbols), "", stamp])
+        odd = not 5 <= len(symbols) <= 60 if expected is None else abs(len(symbols) - expected) > expected * TOLERANCE
+        if not symbols or odd:
+            status_rows.append([name, file, f"Odd row count {len(symbols)} (expected about {expected or '5 to 60'}); old list kept", len(symbols), "", stamp])
             continue
         matched = {s for s in symbols if s in mine_set}
         before = members.get(name, set())

@@ -536,6 +536,13 @@ def fetch_market_info(code):
         mcap = positive_number(info["market_cap"])
     except Exception:
         pass
+    if not shares and not mcap:          # some new or thinly traded listings only have it in Yahoo's fuller profile
+        try:
+            full = yf.Ticker(code).info
+            shares = positive_number(full.get("sharesOutstanding"))
+            mcap = positive_number(full.get("marketCap"))
+        except Exception:
+            pass
     return shares, mcap
 
 

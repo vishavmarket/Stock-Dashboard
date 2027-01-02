@@ -44,7 +44,9 @@
   .regime { background: #fff; border: 1px solid #dfe3d8; border-radius: 10px; padding: 12px 16px; margin: 0 0 14px; }
   .rlabel { font-size: 20px; font-weight: bold; }
   .rtext { font-size: 14px; color: #2b3530; margin: 6px 0; line-height: 1.45; }
-  .rstats { font-size: 13px; color: #4a544e; }
+  .rboxes { margin-bottom: 0; }
+  .rboxes .stat { flex: 1 1 120px; min-width: 120px; background: #f8f9f5; }
+  .rchg { font-size: 12px; font-weight: normal; }
   .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
   .stat { background: #fff; border: 1px solid #dfe3d8; border-radius: 8px; padding: 7px 11px; font-size: 12px; min-width: 140px; }
   .stat b { display: block; font-size: 17px; }
@@ -206,7 +208,7 @@
   <button id="tabRs" onclick="showTab(lastRs)">Relative strength</button>
   <button id="tabFin" onclick="showTab('fin')">Financials</button>
   <button id="tabIpo" onclick="showTab('ipo')">IPO tracking</button>
-  <button id="tabIdx" onclick="showTab('indexstocks')">Index stocks</button>
+  <button id="tabIdx" onclick="showTab('indexstocks')">Index</button>
   <button id="tabRot" class="subtle" onclick="showTab('rotation')">Sector rotation</button>
 </div>
 <div class="subnav" id="sub_gScreen">
@@ -237,8 +239,8 @@
 
 <section id="fii" class="panel">
   <h3 class="sec">FII / DII flows</h3>
-  <div class="desc">Net buying and selling by foreign investors (FII/FPI) and domestic institutions (DII) in the cash market, in rupees crore, as published by NSE. Positive = net buying. NSE publishes figures for the latest day only, so this history grows by one day each night.</div>
   <div id="fiiOut"></div>
+  <div class="note">Net buying and selling by foreign investors (FII/FPI) and domestic institutions such as mutual funds and insurers (DII) in the cash market, in rupees crore. Positive = net buying. NSE publishes figures for the latest day only, so this history grows by one day each night; a day the nightly run could not read is missing. Source: NSE's provisional cash-market figures, read from its website data feed. This is an unofficial route and can fail or change without notice.</div>
 </section>
 
 <!-- ===== MONEY FLOW ===== -->
@@ -430,7 +432,7 @@
     <select id="finView" onchange="finViewChanged()">
       <option value="latest">Latest reported quarter</option>
       <option value="upcoming">Results coming up (next 30 days)</option>
-      <option value="nodata">Stocks with no results saved (and why)</option>
+      <option value="nodata">Missing or incomplete results (and why)</option>
     </select>
     <select id="finQtr" onchange="renderFin()"></select>
     <select id="finProfit" onchange="renderFin()">
@@ -497,6 +499,10 @@
 <!-- ===== IPO TRACKING ===== -->
 <!-- ===== INDEX STOCKS ===== -->
 <section id="indexstocks" class="panel">
+  <div class="rssub">
+    <button id="idxg_broad" onclick="idxGroup='broad';renderIndexStocks()">Broad indices</button>
+    <button id="idxg_sector" onclick="idxGroup='sector';renderIndexStocks()">Sectoral indices</button>
+  </div>
   <div class="desc">How each NSE index is doing, worked out from its member stocks (median of the members' returns, share above the 50-day and 200-day averages, advances and declines today). Click a row, or choose an index, to see its stocks below. Members are every stock of the index found in your stock list, whether or not it passes the usual eligibility filters. The lists come from NSE and are re-read every 15 days; the nightly prices are our own, so index values will not match the official index exactly.</div>
   <div class="controls">
     <select id="idxPick" onchange="idxSel=this.value;renderIndexStocks()"></select>
@@ -581,7 +587,7 @@
     <p>A stock symbol opens its chart on TradingView (with your saved layout) in a new tab. TradingView does not allow NSE symbols in its free embedded charts, so the chart cannot be shown inside this page without drawing it from our own price data.</p>
 
     <h3>Where things are</h3>
-    <p>The three main tabs (Stocks, Market Breadth, Stock screener) sit at the top, next to the title. <b>Stocks</b> (opens first): Money flow, Relative strength (four small tabs inside: Sector, Industry, Basic Industry and Stocks), Financials, IPO tracking, Index stocks and a small grey Sector rotation button (performance of Nifty 50, Next 50, Midcap, Smallcap and other indices from their member stocks). <b>Market Breadth</b> has three tabs: Advance / decline (market summary, breadth numbers, advance/decline table and the breadth chart; move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values), Weekly market breadth (the weekend verdict with history) and FII / DII flows. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
+    <p>The three main tabs (Stocks, Market Breadth, Stock screener) sit at the top, next to the title. <b>Stocks</b> (opens first): Money flow, Relative strength (four small tabs inside: Sector, Industry, Basic Industry and Stocks), Financials, IPO tracking, Index (broad and sectoral indices) and a small grey Sector rotation button (performance of Nifty 50, Next 50, Midcap, Smallcap and other indices from their member stocks). <b>Market Breadth</b> has three tabs: Advance / decline (market summary, breadth numbers, advance/decline table and the breadth chart; move the mouse over it, or touch and slide on a phone, for a vertical line with that day's values), Weekly market breadth (the weekend verdict with history) and FII / DII flows. <b>Stock screener</b>: Stocks and screens, and Scorecard. The small buttons on the right open New listings and this page. The tables of a group's stocks (Money flow, Relative strength) and the Find a stock card now include the latest financial figures.</p>
     <p><b>Files in the repository:</b> the website files (index.html, manifest.json, icon.svg, sw.js) are in the main folder. The Python programs are in <code>scripts/</code>. Every CSV and JSON file the programs write, and your stock list <code>stocks.csv</code>, are in <code>data/</code> (quarterly history files in <code>data/fin/</code>). The three workflows are in <code>.github/workflows/</code>; <code>.github/financials_run.txt</code> is the file Claude changes to start the financials job.</p>
 
     <h3>1. Returns</h3>
@@ -801,7 +807,7 @@ let groupRows = [], stockRows = [], stockBySym = {};
 let sectorsRS = [], industriesRS = [], basicRS = [], rsIdx = { Sector: {}, Industry: {}, "Basic Industry": {} };
 let histSectors = [], histIndustries = [], weeklySectors = [], weeklyIndustries = [], weeklyBasic = [];
 const IDX_OUT = "Outside Nifty Total Market";
-let idxMembers = {}, idxStatus = {}, idxSel = "Nifty 50", idxBySym = {}, idxChanges = {}, idxLoaded = false, bandBySym = {}, bandChanges = {}, bandLoaded = false, quadRows = [], quadStatus = [], marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
+let idxMembers = {}, idxStatus = {}, idxSel = "Nifty 50", idxGroup = "broad", idxBySym = {}, idxChanges = {}, idxLoaded = false, bandBySym = {}, bandChanges = {}, bandLoaded = false, quadRows = [], quadStatus = [], marketRows = [], picksRows = [], breadthRows = [], fiiRows = [], stockRanks = [], lastRun = [], latestDate = "";
 const picked = new Set();
 const selScreens = new Set();
 const TBL = {};
@@ -1540,22 +1546,25 @@ function renderRegime() {
   if (!marketRows.length) { el.innerHTML = ""; return; }
   const last = marketRows[marketRows.length - 1];
   const prev = marketRows.length > 1 ? marketRows[marketRows.length - 2] : null;
-  // green = higher than the previous trading day, red = lower, plain = unchanged or nothing to compare
-  const reading = (col, text) => {
+  // one box per reading: value, then (change from the previous trading day); green = up, red = down
+  const box = (label, col, dp, unit) => {
     const now = num(last[col]), was = prev ? num(prev[col]) : null;
-    const cls = now === null || was === null || now === was ? "" : now > was ? "pos" : "neg";
+    const diff = now === null || was === null ? null : Number((now - was).toFixed(dp));
+    const cls = diff === null || diff === 0 ? "" : diff > 0 ? "pos" : "neg";
+    const val = now === null ? "–" : fmtN(now, dp) + unit;
+    const chg = diff === null ? "" : ` <span class="rchg">(${diff > 0 ? "+" : ""}${fmtN(diff, dp)})</span>`;
     const tip = was === null ? "" : ` title="Previous day (${fmtDay(prev.Date)}): ${esc(prev[col])}"`;
-    return `<b class="${cls}"${tip}>${text}</b>`;
+    return `<div class="stat"${tip}><b class="${cls}">${val}${chg}</b>${label}</div>`;
   };
   el.innerHTML = `
     <div class="regime">
-      <div><b>Market summary</b> <span class="sub">as of ${fmtDay(last.Date)} · ${esc(last["Eligible stocks"] || "")} eligible stocks · green = higher than the previous trading day, red = lower</span></div>
-      <div class="rstats">
-        Above 50-day: ${reading("% Above 50-day", pctPlain(last["% Above 50-day"]))} ·
-        Above 200-day: ${reading("% Above 200-day", pctPlain(last["% Above 200-day"]))} ·
-        Near 52W high: ${reading("% Within 20% of 52W high", pctPlain(last["% Within 20% of 52W high"]))} ·
-        Near 3M high: ${reading("% Within 20% of 3M high", pctPlain(last["% Within 20% of 3M high"]))} ·
-        Advance/decline (1W): ${reading("Advance/decline (1W)", fmtN(last["Advance/decline (1W)"], 2))}
+      <div style="margin-bottom:8px"><b>Market summary</b> <span class="sub">as of ${fmtDay(last.Date)} · ${esc(last["Eligible stocks"] || "")} eligible stocks · in brackets: change from ${prev ? fmtDay(prev.Date) : "the previous day"}</span></div>
+      <div class="stats rboxes">
+        ${box("Above 50-day average", "% Above 50-day", 1, "%")}
+        ${box("Above 200-day average", "% Above 200-day", 1, "%")}
+        ${box("Near 52W high", "% Within 20% of 52W high", 1, "%")}
+        ${box("Near 3M high", "% Within 20% of 3M high", 1, "%")}
+        ${box("Advance/decline (1W)", "Advance/decline (1W)", 2, "")}
       </div>
     </div>`;
 }
@@ -2689,9 +2698,24 @@ function renderFii() {
     return;
   }
   const last = rows[rows.length - 1];
-  const sumLast = (key, n) => rows.slice(-n).reduce((s, r) => s + (num(r[key]) || 0), 0);
-  const card = (label, v) => `<div class="stat"><b>${fiiSigned(v)}</b>${label}</div>`;
-  const n5 = Math.min(5, rows.length), n20 = Math.min(20, rows.length);
+  // 1 day, 1 week (5 saved days), month to date, year to date: all counted back from the newest saved day
+  const periods = [
+    { h: "1 day", list: rows.slice(-1), start: last.Date },
+    { h: "1 week", list: rows.slice(-5), start: "" },
+    { h: "This month", list: rows.filter(r => r.Date.slice(0, 7) === last.Date.slice(0, 7)), start: last.Date.slice(0, 7) + "-01" },
+    { h: "This year", list: rows.filter(r => r.Date.slice(0, 4) === last.Date.slice(0, 4)), start: last.Date.slice(0, 4) + "-01-01" }
+  ];
+  const span_ = p => {
+    const a = p.list[0].Date, n = p.list.length;
+    const partial = p.start && p.start !== last.Date && rows[0].Date > p.start;
+    return (n > 1 ? fmtDay(a) + " to " : "") + fmtDay(last.Date) + " · " + n + (n > 1 ? " days" : " day") + (partial ? " · saved data starts late" : "");
+  };
+  const sumTable = `<div class="wrap" style="margin-bottom:12px"><table>
+    <thead><tr><th class="l">Net (₹ cr)</th>${periods.map(p => `<th>${p.h}</th>`).join("")}</tr></thead>
+    <tbody>${[["FII / FPI", "FII Net"], ["DII", "DII Net"]].map(([label, k]) =>
+      `<tr><td class="l"><b>${label}</b></td>${periods.map(p => `<td><b>${fiiSigned(p.list.reduce((t, r) => t + (num(r[k]) || 0), 0))}</b></td>`).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    <div class="sub" style="margin:-6px 0 12px">${periods.map(p => "<b>" + p.h + ":</b> " + span_(p)).join(" &nbsp;·&nbsp; ")}</div>`;
 
   const shown = rows.slice(-40);
   const W = 640, H = 260, L = 52, R = 10, T = 12, B = 30;
@@ -2731,14 +2755,7 @@ function renderFii() {
       <td>${fiiSigned((num(r["FII Net"]) || 0) + (num(r["DII Net"]) || 0))}</td></tr>`).join("");
 
   out.innerHTML = `
-    <div class="stats">
-      ${card("FII net, " + fmtDay(last.Date) + " (₹ cr)", last["FII Net"])}
-      ${card("DII net, " + fmtDay(last.Date) + " (₹ cr)", last["DII Net"])}
-      ${card("FII net, last " + n5 + " days (₹ cr)", sumLast("FII Net", n5))}
-      ${card("DII net, last " + n5 + " days (₹ cr)", sumLast("DII Net", n5))}
-      ${card("FII net, last " + n20 + " days (₹ cr)", sumLast("FII Net", n20))}
-      ${card("DII net, last " + n20 + " days (₹ cr)", sumLast("DII Net", n20))}
-    </div>
+    ${sumTable}
     <div class="legend">
       <span class="pill" style="background:#1f7a4f22;color:#1f7a4f">FII / FPI net</span>
       <span class="pill" style="background:#c98a1b22;color:#8a5a0b">DII net</span>
@@ -2749,8 +2766,7 @@ function renderFii() {
     <div class="wrap"><table>
       <thead><tr><th class="l">Date</th><th>FII buy</th><th>FII sell</th><th>FII net</th><th>DII buy</th><th>DII sell</th><th>DII net</th><th>FII + DII net</th></tr></thead>
       <tbody>${tableRows}</tbody>
-    </table></div>
-    <div class="note">Source: NSE cash-market provisional figures, read from NSE's website data feed. This is an unofficial route and can fail or change without notice. Days on which the nightly run could not read it are missing. FII/FPI = foreign portfolio investors; DII = domestic institutions such as mutual funds and insurers.</div>`;
+    </table></div>`;
   // vertical line with values: follows the mouse (or a finger) across the chart
   const svg = out.querySelector("svg"), g = svg.querySelector("#fcHover");
   const at = id => svg.querySelector("#" + id);
@@ -2779,6 +2795,7 @@ function renderFii() {
 
 // ---------- Index stocks (performance of Nifty indices from their member stocks) ----------
 const IDX_LIST = ["Nifty 50", "Nifty Next 50", "Nifty 100", "Nifty Midcap 100", "Nifty Midcap 150", "Nifty Smallcap 100", "Nifty Smallcap 250", "Nifty Microcap 250", "Nifty 500", "Nifty Total Market"];
+const IDX_SECTORS = ["Nifty Auto", "Nifty Bank", "Nifty Financial Services", "Nifty Private Bank", "Nifty PSU Bank", "Nifty IT", "Nifty Pharma", "Nifty Healthcare", "Nifty FMCG", "Nifty Consumer Durables", "Nifty Metal", "Nifty Oil & Gas", "Nifty Realty", "Nifty Media"];
 function idxMemberRows(name) {
   return (idxMembers[name] || []).map(sym => stockBySym[sym]).filter(Boolean);
 }
@@ -2808,10 +2825,11 @@ const IDX_SUM_COLS = [
 ];
 function pickIdx(el) { idxSel = el.dataset.idx; renderIndexStocks(); }
 function renderIndexStocks() {
-  const have = IDX_LIST.filter(n => (idxMembers[n] || []).length);
+  ["broad", "sector"].forEach(g => document.getElementById("idxg_" + g).classList.toggle("active", g === idxGroup));
+  const have = (idxGroup === "sector" ? IDX_SECTORS : IDX_LIST).filter(n => (idxMembers[n] || []).length);
   const info = document.getElementById("idxInfo");
   if (!have.length) {
-    document.getElementById("idxsumBox").innerHTML = '<p class="note">No index lists yet. They appear after the next nightly run (daily.yml) that includes the index membership step; check data/index_membership_status.csv if they stay empty.</p>';
+    document.getElementById("idxsumBox").innerHTML = '<p class="note">No ' + (idxGroup === "sector" ? "sectoral " : "") + 'index lists yet. They appear after the next nightly run (daily.yml) that includes the index membership step; check data/index_membership_status.csv if they stay empty.</p>';
     ["idxTitle", "idxChips", "idxmBox", "idxmCopy"].forEach(id => { document.getElementById(id).innerHTML = ""; });
     document.getElementById("idxPick").innerHTML = "";
     info.textContent = "";
@@ -2909,7 +2927,7 @@ const FIN_COLS = [
 ];
 const NODATA_COLS = [
   SC_BY_KEY.sno, SYM_NOPICK, FIN_TEXT.co,
-  { k: "rsn", h: "Why no results", n: false,
+  { k: "rsn", h: "What is missing and why", n: false,
     help: "Why this stock has no quarterly results saved. Half-yearly reporters file only half-year and annual figures; stocks not covered by NSE's results feed (often new listings) have no filings there. 'Not checked yet' means the stock was last read before reasons were recorded; it is filled in over the next nightly runs.",
     v: r => r["No Data Reason"] || "Not checked yet", c: r => esc(r["No Data Reason"] || "Not checked yet") },
   { k: "chk", h: "Last checked", n: true, d: -1, help: "Date the nightly job last tried this stock. It is tried again after 30 days.",
@@ -2975,11 +2993,17 @@ function renderFin() {
 
   let rows, cols, info, key, dir;
   if (view === "nodata") {
-    rows = finRows.filter(r => r.Status === "No data").map(withStock).filter(r => passUniv(r) && passText(r));
+    rows = finRows.map(r => {
+      if (r.Status === "No data") return r;
+      if (r.Status !== "OK") return null;
+      const why = r["Income (Cr)"] === "" ? "Sales not read from the results file (insurers use a different format)"
+        : r["Net Profit (Cr)"] === "" ? "Net profit not given by " + (r.Basis === "Yahoo" ? "Yahoo" : "NSE") : "";
+      return why ? Object.assign({}, r, { "No Data Reason": why }) : null;
+    }).filter(Boolean).map(withStock).filter(r => passUniv(r) && passText(r));
     const by = {};
     rows.forEach(r => { const k = r["No Data Reason"] || "Not checked yet"; by[k] = (by[k] || 0) + 1; });
     cols = NODATA_COLS; key = "rsn"; dir = 1;
-    info = `${rows.length} stocks have no results saved: ` + Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} × ${k}`).join("; ") + ".";
+    info = `${rows.length} stocks have missing or incomplete results: ` + Object.entries(by).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} × ${k}`).join("; ") + ".";
   } else if (view === "upcoming") {
     const finBy = Object.fromEntries(finRows.map(r => [r.Symbol, r]));
     rows = calRows.filter(r => r["Meeting Date"] && daysTo(r["Meeting Date"]) >= 0 && daysTo(r["Meeting Date"]) <= 30)

@@ -57,6 +57,13 @@ for code in codes:
 
 print(f"Price data found for {len(prices)} of {len(codes)} stocks")
 
+# Yahoo is often late with the newest day: take it from NSE's own daily file, so the chart reaches the same day as the tables
+try:
+    import nse_daily
+    nse_daily.fill_missing_days(prices)
+except Exception as error:
+    print("NSE backup for the newest day failed (ignored):", repr(error))
+
 # Trading days where at least half the stocks traded
 counts = {}
 for df in prices.values():
