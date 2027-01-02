@@ -2958,6 +2958,7 @@ function finViewChanged() {
   delete TBL.fin;
   const up = document.getElementById("finView").value !== "latest";
   ["finQtr", "finProfit", "finSales"].forEach(id => { document.getElementById(id).style.display = up ? "none" : ""; });
+  document.getElementById("finUniv").style.display = document.getElementById("finView").value === "nodata" ? "none" : "";
   renderFin();
 }
 
@@ -2999,7 +3000,7 @@ function renderFin() {
       const why = r["Income (Cr)"] === "" ? "Sales not read from the results file (insurers use a different format)"
         : r["Net Profit (Cr)"] === "" ? "Net profit not given by " + (r.Basis === "Yahoo" ? "Yahoo" : "NSE") : "";
       return why ? Object.assign({}, r, { "No Data Reason": why }) : null;
-    }).filter(Boolean).map(withStock).filter(r => passUniv(r) && passText(r));
+    }).filter(Boolean).map(withStock).filter(passText);   // the full list, whatever the eligibility filter says
     const by = {};
     rows.forEach(r => { const k = r["No Data Reason"] || "Not checked yet"; by[k] = (by[k] || 0) + 1; });
     cols = NODATA_COLS; key = "rsn"; dir = 1;
